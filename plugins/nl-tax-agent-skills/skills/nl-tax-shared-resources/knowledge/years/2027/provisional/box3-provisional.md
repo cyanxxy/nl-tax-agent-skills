@@ -1,0 +1,177 @@
+# Rule note: Box 3 for the voorlopige aanslag 2027 -- fictitious return only
+
+source_ids: bd_box3_2027_provisional, bd_provisional_rates_2027, bd_fisin_box3_assets_debts_2027, bd_fisin_2027_belastingberekening
+workflow: provisional_assessment
+tax_year: 2027
+status: preparation_only
+last_verified: "2026-12-11"
+review_status: needs_review
+
+The official pages below were read on 11 December 2026. No human content review
+has taken place, so this note supports draft preparation only.
+
+## Rule
+
+For the 2027 voorlopige aanslag, box 3 is calculated using ONLY the fictitious
+return method (forfaitair rendement). The official page states that the
+voorlopige aanslag cannot use werkelijk rendement because it is only known
+after the year ends.
+
+Use only this explanatory note: "Werkelijk rendement is not part of provisional 2027."
+
+## Actual-return boundary
+
+Reject any field, input prompt, calculation, or method-choice wording that tries
+to use werkelijk rendement in this provisional workflow. If the user asks, say:
+"Werkelijk rendement may become relevant when filing the annual 2027 return in
+2028."
+
+## Reference date (peildatum)
+
+The peildatum for the 2027 provisional assessment is **1 January 2027**. Value
+assets and candidate debts at this date, then apply the debt
+inclusion/exclusion screen before any debt enters the Box 3 total. A request
+made before 1 January 2027 uses the taxpayer's estimate of those values.
+
+## Heffingsvrij vermogen (tax-free allowance) 2027
+
+- Single taxpayer: EUR 60,280
+- Fiscal partners (combined): EUR 120,560
+
+**One official page disagrees.** The voorlopige-aanslag rates page
+(`bd_provisional_rates_2027`), the box 3 voorlopige aanslag 2027 page
+(`bd_box3_2027_provisional`) and the Fiscale informatie 2027 calculation
+chapter all use EUR 60,280. The Fiscale informatie 2027 box 3 chapter
+(`bd_fisin_box3_assets_debts_2027`) prints EUR 60,098 and EUR 120,196. This
+note uses EUR 60,280 because it is the figure on the pages that describe how
+the voorlopige aanslag 2027 is calculated. The difference is EUR 182 of
+exempt capital per person; do not present either figure as exact to the euro,
+and let the live portal calculation control.
+
+The heffingsvrij vermogen is deducted from the rendementsgrondslag to determine
+the grondslag sparen en beleggen.
+
+## Drempel schulden
+
+- Single taxpayer: EUR 3,900
+- Fiscal partners (combined): EUR 7,800
+
+Only the amount of accepted qualifying Box 3 debts above this threshold is
+treated as aftrekbare schulden.
+
+## Asset categories and fictitious return percentages
+
+### Categorie I -- Banktegoeden (savings and bank deposits)
+
+- Includes: savings accounts, current accounts, deposits, term deposits.
+- Includes contant geld only for the amount above the cash exemption
+  (EUR 683 per person, EUR 1,366 for fiscal partners).
+- Fictitious return percentage for 2027 provisional: **1.27%** (provisional).
+
+### Categorie II -- Overige bezittingen (other assets)
+
+- Includes: investments, listed and unlisted securities, crypto-assets, real
+  estate (not being own home), receivables, rights to periodic payments, other
+  assets.
+- Green investments: the Fiscale informatie 2027 box 3 chapter states a 2027
+  exemption of at most EUR 200 per person (EUR 400 for fiscal partners) and
+  says the exemption was lowered for 2027. Worked example 5 on the box 3
+  voorlopige aanslag 2027 page still uses EUR 26,715 per person together with
+  2026 percentages, so that example is not a source for 2027 parameters. Treat
+  any green-investment exemption as a manual portal review item.
+- Fictitious return percentage for 2027 provisional: **6.38%** (already fixed).
+
+### Categorie III -- Schulden (debts)
+
+- Include only debts that pass the official Box 3 debt screen. Examples may
+  include consumer debt, a negative bank balance, financing for investments or
+  a second home, and a mortgage debt that is not deductible in Box 1.
+- Exclude debts that belong in Box 1 or Box 2 and other published exclusions,
+  including most Dutch tax debts. Inheritance-tax debt is a published example
+  that can belong in Box 3, so a generic `tax debt` label is not enough.
+- Do not infer qualification merely because a debt is not an own-home
+  mortgage. Record the debt type and purpose, check it against the official
+  list, and keep an unresolved row out of accepted totals as `manual_review`.
+- Fictitious return percentage for 2027 provisional: **2.85%** (provisional).
+
+## Box 3 tax rate 2027
+
+- Box 3 tax rate: **36%**, applied to the calculated fictitious return.
+
+The percentages for banktegoeden and schulden are provisional and are set
+definitively in early 2028 for the 2027 annual assessment. The percentage for
+overige bezittingen is already fixed.
+
+## Calculation method for provisional assessment
+
+1. **Bereken het belastbaar rendement**
+   - Banktegoeden * 1.27%
+   - Overige bezittingen * 6.38%
+   - Aftrekbare schulden * 2.85%, subtracted from the asset returns
+   - Aftrekbare schulden = total accepted qualifying Box 3 debts minus the debt threshold
+2. **Bereken de rendementsgrondslag**
+   - Rendementsgrondslag = banktegoeden + overige bezittingen - aftrekbare schulden
+3. **Bereken de grondslag sparen en beleggen**
+   - Grondslag sparen en beleggen = rendementsgrondslag - heffingsvrij vermogen
+   - If the result is negative or zero, use EUR 0 and no box 3 tax is due
+4. **Bereken het aandeel in de rendementsgrondslag**
+   - Aandeel = taxpayer's share of the grondslag sparen en beleggen divided by
+     the rendementsgrondslag, times 100. The 2027 page rounds this percentage
+     to 2 decimals. A workpack may show a clearly labeled review estimate with
+     that convention, but the live Mijn Belastingdienst calculation and the
+     resulting beschikking are authoritative.
+5. **Bereken het voordeel uit sparen en beleggen**
+   - Box 3 income = belastbaar rendement * aandeel in de rendementsgrondslag
+6. **Bereken hoeveel belasting moet worden betaald**
+   - Box 3 tax = box 3 income * 36%
+
+### Published check values
+
+The box 3 voorlopige aanslag 2027 page gives these outcomes, usable to check
+arithmetic: EUR 150,000 savings without a partner gives EUR 1,905 return, a
+59.81% share, EUR 1,139 box 3 income and EUR 410 tax. EUR 150,000 savings,
+EUR 275,000 other assets and a EUR 100,000 debt without a partner gives
+EUR 16,711 return, an 81.67% share, EUR 13,647 box 3 income and EUR 4,913 tax.
+The same page prints "EUR 150,000 - EUR 120,560 = EUR 31,286" in its partner
+example; the correct difference is EUR 29,440 and the page's later figures use
+EUR 29,440. Do not copy the printed subtotal.
+
+## Partner allocation
+
+When taxpayers qualify as fiscal partners:
+
+- The joint grondslag sparen en beleggen can be freely allocated between
+  partners; any split is permitted as long as it totals 100%.
+- The allocation applies to the joint box 3 base, not per individual asset or
+  debt.
+
+## Developer instruction
+
+When building the workpack for box 3 in the voorlopige aanslag 2027:
+
+1. Collect the value of all assets and candidate debts per category on
+   peildatum 1 January 2027; accept a debt into Box 3 totals only after the
+   official inclusion/exclusion screen, and keep unresolved debts under manual
+   review.
+2. Use ONLY the fictitious return method.
+3. Separately identify green investments and cash amounts because exemptions
+   can change what is included.
+4. Present the full breakdown using the official step names above.
+5. Mark the output as a provisional-assessment estimate; the live portal and
+   resulting beschikking control.
+
+## Common failure
+
+Do not use the 2026 percentages, heffingsvrij vermogen or debt threshold for
+2027. Do not treat every non-own-home debt as a Box 3 debt. Do not apply the
+heffingsvrij vermogen before calculating the belastbaar rendement. Reject
+werkelijk-rendement inputs, fields, calculations, and method choices in the
+provisional flow. Do not allocate individual assets or debts between fiscal
+partners for the fictitious calculation.
+
+## Official sources
+
+- `bd_box3_2027_provisional` — Hoe is het box 3-inkomen op mijn voorlopige aanslag 2027 berekend?: https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-2027
+- `bd_provisional_rates_2027` — Voorlopige aanslag 2027: gebruikte tarieven en heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen
+- `bd_fisin_box3_assets_debts_2027` — Fiscale informatie 2027, hoofdstuk 13 -- Bezittingen en schulden (box 3): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/bezittingen_en_schulden_box_3_
+- `bd_fisin_2027_belastingberekening` — Fiscale informatie 2027, hoofdstuk 29 -- Hoe wordt de belasting berekend?: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening

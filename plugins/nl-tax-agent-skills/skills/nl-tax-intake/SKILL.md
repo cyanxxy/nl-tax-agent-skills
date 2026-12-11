@@ -1,6 +1,6 @@
 ---
 name: nl-tax-intake
-description: "Screens a Dutch tax preparation request and routes it to the right workflow: annual income-tax return (aangifte inkomstenbelasting) 2025 or 2026, voorlopige aanslag 2026 (request, change, review, stopzetten), M-biljet or C-biljet, btw-aangifte or suppletie, opgaaf ICP, or OSS/IOSS. Asks only the screening questions that change the route and finds a saved workpack to resume. Use when the user wants help preparing, filling in, or resuming Dutch tax paperwork for Mijn Belastingdienst. Not needed again once a preparation workflow has started. For questions about how a rule works, use nl-tax-knowledge."
+description: "Screens a Dutch tax preparation request and routes it to the right workflow: annual income-tax return (aangifte inkomstenbelasting) 2025 or 2026, voorlopige aanslag 2026 or 2027 (request, change, review, stopzetten), M-biljet or C-biljet, btw-aangifte or suppletie, opgaaf ICP, or OSS/IOSS. Asks only the screening questions that change the route and finds a saved workpack to resume. Use when the user wants help preparing, filling in, or resuming Dutch tax paperwork for Mijn Belastingdienst. Not needed again once a preparation workflow has started. For questions about how a rule works, use nl-tax-knowledge."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[annual|international|request|change|review|stopzetten|vat|vat-correction|icp|oss]"
 allowed-tools: Read Glob Grep
@@ -29,9 +29,11 @@ set the order.
   sentence and return to the tax question.
 - **Annual and provisional stay separate.** Annual 2025 works from actuals,
   provisional 2026 from estimates; never carry an amount from one into the
-  other automatically. Provisional 2026 Box 3 is fictitious-only. If the user
+  other automatically. Provisional Box 3 is fictitious-only for 2026 and 2027. If the user
   raises werkelijk rendement within a provisional 2026 flow, say: "Werkelijk rendement may become
-  relevant when filing the annual 2026 return in 2027."
+  relevant when filing the annual 2026 return in 2027." Within a provisional
+  2027 flow, say: "Werkelijk rendement may become relevant when filing the
+  annual 2027 return in 2028."
 - **Invisible routing.** Never mention skill names, handoffs, resource loading,
   or path resolution to the user.
 
@@ -116,6 +118,9 @@ workflow; never search the folder.
 
 - Annual 2025: `workspace/nl-tax-annual-2025-workpack.md`.
 - Voorlopige aanslag 2026: `workspace/nl-tax-provisional-2026-workpack.md`.
+- Voorlopige aanslag 2027: `workspace/nl-tax-provisional-2027-workpack.md`.
+- If a voorlopige-aanslag request does not name the tax year, first ask once
+  whether it is about 2026 or 2027, then check only that year's path.
 - Annual 2026: `workspace/nl-tax-annual-2026-workpack.md`.
 - If the request names 2026 without saying whether it is the annual 2026
   return or the voorlopige aanslag 2026, first ask that one question, then
@@ -182,7 +187,7 @@ blocked (section 4 of `unsupported-cases.md`).
 
 For stopzetten, ask whether the taxpayer receives a monthly refund or pays a
 monthly amount. Stopzetten applies only to a refund. A taxpayer who pays
-monthly routes to `provisional_2026_change`: simply ceasing payment does not
+monthly routes to `provisional_2026_change` (or `provisional_2027_change`): simply ceasing payment does not
 correct the estimate and can create arrears under the current beschikking. Do
 not predict a later annual lump sum as a certainty.
 
@@ -213,6 +218,16 @@ Route to exactly one owner at a time:
 - `provisional_2026_request`, `provisional_2026_change`,
   `provisional_2026_review`, or `provisional_2026_stopzetten`: the provisional
   workflow.
+- `provisional_2027_request`, `provisional_2027_change`,
+  `provisional_2027_review`, or `provisional_2027_stopzetten`: the same
+  provisional workflow for tax year 2027, as a draft preview. Everything this
+  skill and its references say about provisional 2026 screening, anchors,
+  stopzetten routing and boundaries applies to 2027 with the differences in
+  `../nl-tax-shared-resources/reference/provisional-tax-years.md`.
+  A taxpayer who already had a voorlopige aanslag for 2026 received the 2027
+  one automatically, so their 2027 route is review or change, not request.
+  Tax year 2027 is open for the voorlopige aanslag only; any other 2027
+  request stays blocked.
 - `manual_review`, `unsupported`, or a specific blocked label from
   `unsupported-cases.md` (`annual_2025_deceased_f_form`,
   `annual_2025_foreign_treaty_heavy` for resident treaty-heavy cases): terminal.

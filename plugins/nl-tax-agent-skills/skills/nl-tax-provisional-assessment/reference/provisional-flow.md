@@ -1,5 +1,11 @@
 # Provisional Flow — Subflow Routing and Conversation Contract
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For a
+> `provisional_2027_<subflow>` workflow apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
+> the skill directory): 2027 identity, file, notes, dates and figures replace the
+> 2026 ones, and readiness stays `draft`.
+
 This is the common routing and conversation contract for the 2026 provisional-assessment workflow. Load this index when the workflow starts, then load exactly one active subflow file. If routing changes, stop using the old subflow and load exactly one newly active subflow.
 
 ## Contents

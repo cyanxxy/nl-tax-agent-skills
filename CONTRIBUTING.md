@@ -91,7 +91,7 @@ CI enforces this:
 ```json
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "skills": "./skills",
   "interface": {
     "displayName": "NL Tax Agent Skills",
@@ -430,11 +430,11 @@ python3 ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py \
 
 ## Release process
 
-Both plugin manifests pin a fixed version (currently `0.6.0`):
+Both plugin manifests pin a fixed version (currently `0.7.0`):
 
 ```text
-plugins/nl-tax-agent-skills/.claude-plugin/plugin.json   # "version": "0.6.0"
-plugins/nl-tax-agent-skills/.codex-plugin/plugin.json    # "version": "0.6.0"
+plugins/nl-tax-agent-skills/.claude-plugin/plugin.json   # "version": "0.7.0"
+plugins/nl-tax-agent-skills/.codex-plugin/plugin.json    # "version": "0.7.0"
 ```
 
 The workpack templates record the same value as `plugin_version` in Appendix A;

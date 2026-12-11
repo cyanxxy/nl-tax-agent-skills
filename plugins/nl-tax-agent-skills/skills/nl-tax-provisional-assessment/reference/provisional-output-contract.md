@@ -1,5 +1,11 @@
 # Provisional Output Contract — Required Sections and Validation Rules
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For a
+> `provisional_2027_<subflow>` workflow apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
+> the skill directory): 2027 identity, file, notes, dates and figures replace the
+> 2026 ones, and readiness stays `draft`.
+
 ## Contents
 
 - Purpose
@@ -514,7 +520,7 @@ Do not expand it into generic credential boilerplate.
 
 `Appendix A — Resume record` is one fenced `yaml` block with
 `workpack_format: nl-tax-workpack`, `workpack_version: "2.0"`,
-`plugin_version: "0.6.0"`, `workflow: provisional_2026_<subflow>`,
+`plugin_version: "0.7.0"`, `workflow: provisional_2026_<subflow>`,
 `tax_year: 2026`, `created_at`, `updated_at`, `save_consent`, `readiness`,
 `generation_confirmed`, `queued_workflow: null`, `sections`, and
 `sources_loaded`. `save_consent` defaults to `not_given` in the template and is

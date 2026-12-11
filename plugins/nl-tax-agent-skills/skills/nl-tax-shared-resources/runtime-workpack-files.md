@@ -137,7 +137,7 @@ return-capable structured control presents clearly separate choices).
 
 ## One file per workflow
 
-Resident annual 2025, resident annual 2026, provisional 2026, international
+Resident annual 2025, resident annual 2026, provisional 2026, provisional 2027, international
 returns, domestic VAT, ICP and each OSS scheme stay separate. Each confirmed
 workflow identity has exactly one file, never a combined one. Use
 `../nl-tax-shared-resources/reference/workflow-scopes.yaml` as the single
@@ -153,6 +153,7 @@ questions or tax treatment:
 | ICP, confirmed year and coverage | `workspace/nl-tax-icp-<year>-<period>-workpack.md` |
 | OSS/IOSS, confirmed scheme and period | `workspace/nl-tax-oss-<scheme>-<year>-<period>-workpack.md` |
 | provisional 2026 (any subflow) | `workspace/nl-tax-provisional-2026-workpack.md` |
+| provisional 2027 (any subflow, draft) | `workspace/nl-tax-provisional-2027-workpack.md` |
 | VAT return, confirmed year and period | `workspace/nl-tax-vat-<year>-<period>-workpack.md` |
 | VAT correction, confirmed year and period | `workspace/nl-tax-vat-correction-<year>-<period>-workpack.md` |
 

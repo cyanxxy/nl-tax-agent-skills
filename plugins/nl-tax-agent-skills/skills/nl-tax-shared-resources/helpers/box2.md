@@ -31,6 +31,8 @@ owning skill directory):
 - **Provisional 2026:**
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/box2.md` (2026 provisional Box 2 bracket threshold, rates, and estimate rules)
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/fisin-aanmerkelijk-belang.md` (2026 substantial-interest & excessive-borrowing guidance)
+- **Provisional 2027 (draft):** everything this module says about `provisional_2026` applies to `provisional_2027` with 2027 values.
+  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/box2.md` (2027 rates and bracket boundary, substantial interest, and the unresolved excessive-borrowing threshold)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.
@@ -39,9 +41,9 @@ Appendix A `sources_loaded`.
 
 Before any Box 2 calculation:
 
-1. Require explicit `workflow` (`annual_2025` or `provisional_2026`) and
-   matching integer `tax_year` (`2025` or `2026`); never infer one from the
-   other.
+1. Require explicit `workflow` (`annual_2025`, `provisional_2026` or
+   `provisional_2027`) and matching integer `tax_year` (`2025`, `2026` or
+   `2027`); never infer one from the other.
 2. Require `substantial_interest_pct` (generally >= 5% directly or indirectly
    with a fiscal partner, across shares, profit-sharing certificates /
    `winstbewijzen`, options, or similar rights in a company), actual booleans

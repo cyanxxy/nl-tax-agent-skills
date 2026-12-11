@@ -1,0 +1,74 @@
+# Rule note: Voorlopige aanslag 2027 — refund and payment timing
+
+source_ids: bd_provisional_refund_timing_2027, bd_provisional_unsolicited_2027
+workflow: provisional_assessment
+tax_year: 2027
+status: preparation_only
+last_verified: "2026-12-11"
+review_status: needs_review
+
+The official pages below were read on 11 December 2026. No human content review
+has taken place, so this note supports draft preparation only.
+
+## Rule
+
+When a 2027 voorlopige aanslag results in a refund (teruggaaf), the
+Belastingdienst pays it out automatically across the year. These are reference
+notes for workpack preparation — not a payment guarantee; the Belastingdienst
+controls the actual payment runs.
+
+## Refund payment schedule (teruggaaf)
+
+- The amount on the voorlopige aanslag is a **yearly amount**, paid in **equal
+  monthly termijnen**, automatically.
+- The **first payment** arrives about **8 weeks** after the request.
+- **Subsequent payments** usually fall on the **15th of the month**. If the
+  15th is a weekend or public holiday, payment moves to the next working day.
+- Months that passed before the request are included in the monthly payments
+  that remain.
+- The refund is paid in one amount only when the termijn amount is less than
+  EUR 50, when fewer than 2 termijnen remain in the year, or when the
+  assessment is received after the year has ended. This happens automatically;
+  the taxpayer cannot arrange it. The money then arrives within about 1 week
+  of the date on the voorlopige aanslag.
+- If the refund is set off (verrekend) against an outstanding amount, payout
+  can take longer.
+
+### Worked example
+
+The official page gives: a request on 1 May showing a EUR 7,000 refund leads
+to a first payment around the end of June, with the yearly amount spread over
+7 termijnen (June to December) of EUR 1,000 each and the last payment around
+15 December.
+
+## Paying a voorlopige aanslag 2027
+
+A voorlopige aanslag 2027 with an amount to pay can be paid in at most 11
+instalments or in one payment. For an assessment received in December 2026 the
+first instalment must be received before 1 March 2027. The beschikking states
+the amounts and dates; do not derive an instalment schedule in the workpack.
+
+## Changing a voorlopige aanslag mid-year
+
+If the user changes the voorlopige aanslag during the year, the replacement
+beschikking may re-spread a recalculated yearly amount over the remaining
+termijnen. The portal preview is an estimate; the new beschikking controls the
+actual amount and timing. Prepare and verify the complete dataset; the change
+form requires all applicable categories, not only the changed item.
+
+## Developer instruction
+
+Use this only to set expectations in the provisional workpack. Do not present
+exact dates or amounts as guaranteed, and do not convert a workpack estimate
+into a payment promise.
+
+## Common failure
+
+Do not promise a lump-sum refund for a mid-year request — a refund is paid in
+monthly termijnen across the remaining year unless one of the three published
+one-payment situations applies.
+
+## Official sources
+
+- `bd_provisional_refund_timing_2027` — Ik heb een voorlopige aanslag 2027 aangevraagd en ik krijg geld terug - hoe gaat dit?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-en-wanneer-krijg-ik-mijn-geld
+- `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag

@@ -1,16 +1,43 @@
 ---
 name: nl-tax-provisional-assessment
-description: "Prepares a 2026 Dutch voorlopige aanslag (provisional assessment) workpack for manual entry: request a new one, change an existing one, review it against current circumstances, or stop it (stopzetten). Works from expected 2026 wages, mortgage, Box 2, Box 3 (fictitious method only), ZZP expected profit, and partner facts; a change re-enters the complete data set. Use when the user wants monthly 2026 tax refunds or payments set, adjusted, checked, or stopped, for example after buying a home, a salary change, or starting as ZZP. For a question about how a rule works, use nl-tax-knowledge."
+description: "Prepares a 2026 or 2027 Dutch voorlopige aanslag (provisional assessment) workpack for manual entry: request a new one, change an existing one, review it against current circumstances, or stop it (stopzetten). Works from expected wages, mortgage, Box 2, Box 3 (fictitious method only), ZZP expected profit, and partner facts for that tax year; a change re-enters the complete data set. Use when the user wants monthly 2026 or 2027 tax refunds or payments set, adjusted, checked, or stopped, for example after buying a home, a salary change, starting as ZZP, or receiving the automatic 2027 assessment. 2027 is a draft preview. For a question about how a rule works, use nl-tax-knowledge."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
-argument-hint: "[2026] [request|change|review|stopzetten|confirm]"
+argument-hint: "[2026|2027] [request|change|review|stopzetten|confirm]"
 allowed-tools: Read Glob Grep
 ---
 
 # NL Tax Provisional Assessment
 
-Prepare a source-traceable 2026 voorlopige-aanslag workpack with the taxpayer
-for a request, change, review, or stopzetten. The work happens in the
-conversation; the taxpayer or an authorized human performs every portal action.
+Prepare a source-traceable voorlopige-aanslag workpack for tax year 2026 or
+2027 with the taxpayer, for a request, change, review, or stopzetten. The work
+happens in the conversation; the taxpayer or an authorized human performs every
+portal action.
+
+## Tax year
+
+This workflow covers two tax years, one at a time: `provisional_2026_<subflow>`
+(reviewed) and `provisional_2027_<subflow>` (draft preview). Settle the tax
+year before anything else. If the request, the intake result, or a resumed
+workpack does not name it, ask once: "Is this about your voorlopige aanslag for
+2026 or for 2027?" Never infer it from the current date.
+
+The rest of this skill, its reference files, and its templates are written
+with 2026 as the tax year. **For 2027, read
+`../nl-tax-shared-resources/reference/provisional-tax-years.md` first and apply
+it throughout:** the 2027 identity, file, knowledge notes, dates, form name
+and Box 3 sentences replace their 2026 counterparts, and every rate or amount
+comes from the 2027 notes. For 2027, also:
+
+- tell the taxpayer once, at the start, that the 2027 rules were read from the
+  official Belastingdienst pages by the agent and have not been reviewed by a
+  tax professional;
+- keep readiness at `draft`, including the field map, and make no
+  manual-entry checklist offer;
+- carry every source conflict a 2027 note names into the workpack as a manual
+  portal review item.
+
+Never mix the two years in one workpack, field map, or calculation. When the
+taxpayer wants both years, finish or pause one before starting the other.
 
 ## Critical boundaries
 
@@ -25,16 +52,19 @@ conversation; the taxpayer or an authorized human performs every portal action.
   a document. Never present a final calculation or describe the workpack as
   official advice.
 - **Nothing is written by default.** The only file this skill may write is
-  `workspace/nl-tax-provisional-2026-workpack.md`, and only after the user
+  the active tax year's workpack, `workspace/nl-tax-provisional-2026-workpack.md`
+  or `workspace/nl-tax-provisional-2027-workpack.md`, and only after the user
   consents to saving. Never write the annual workpack or any other file, and
   never copy, move, rename, or rewrite the user's documents.
-- **Annual and provisional stay separate.** Use only 2026 provisional sources,
-  facts, and file. Do not copy annual actuals into provisional facts: a 2025
-  amount informs a 2026 estimate only after the taxpayer reviews or states that
+- **Annual and provisional stay separate.** Use only the active tax year's
+  provisional sources, facts, and file. Do not copy annual actuals, or another
+  year's provisional figures, into provisional facts: an earlier-year amount
+  informs this year's estimate only after the taxpayer reviews or states that
   estimate, recorded with provisional provenance.
 - **Box 3 is fictitious-only.** Never request, calculate, or offer werkelijk
   rendement or a method choice. If the user asks, say: "Werkelijk rendement may
-  become relevant when filing the annual 2026 return in 2027."
+  become relevant when filing the annual 2026 return in 2027." (for 2027:
+  "... the annual 2027 return in 2028.")
 - **Stopzetten is only for a monthly refund.** A taxpayer who pays monthly and
   finds the amount wrong goes to the change subflow. Simply ceasing payments
   does not correct the estimate and can create arrears under the current
@@ -66,16 +96,19 @@ workspace). Never depend on vendor-specific environment variables.
 
 Confirm one active subflow from the conversation, or from Appendix A of a
 resumed workpack: `provisional_2026_request`, `provisional_2026_change`,
-`provisional_2026_review`, or `provisional_2026_stopzetten`. If the intake
-screening facts (scope, residency, taxpayer type, fiscal partner, 2026 AOW
-status, Box 2 and business screening) are not yet established in the
+`provisional_2026_review`, or `provisional_2026_stopzetten`, or the same four
+with `2027`. If the intake
+screening facts (scope, residency, taxpayer type, fiscal partner, the tax
+year's AOW status, Box 2 and business screening) are not yet established in the
 conversation or a resumed `Taxpayer profile summary`, let `nl-tax-intake`
 establish only the missing facts, then continue here. Never restart a completed
 intake. For a change, give the full re-entry notice before those questions too.
 
-If the user attaches a saved provisional workpack, or
-`workspace/nl-tax-provisional-2026-workpack.md` exists in the working folder,
-load `reference/resume-contract.md` before asking anything else.
+If the user attaches a saved provisional workpack, or the active tax year's
+file (`workspace/nl-tax-provisional-2026-workpack.md` or
+`workspace/nl-tax-provisional-2027-workpack.md`) exists in the working folder,
+load `reference/resume-contract.md` before asking anything else. Check only
+the path of the tax year the user asked about.
 
 When this workflow starts after the completed annual handoff (the user asked
 for both), the original request authorizes provisional collection without
@@ -94,8 +127,8 @@ Apply Save consent and One yes/no question per reply in
 counts as consent, the replace-or-keep question, withdrawal, and downloads on
 hosts without a writable folder. For this workflow:
 
-- The only file is `workspace/nl-tax-provisional-2026-workpack.md`, for every
-  subflow. On consent, create it from `templates/provisional-workpack.md` at
+- The only file is the active tax year's
+  `workspace/nl-tax-provisional-<2026|2027>-workpack.md`, for every subflow. On consent, create it from `templates/provisional-workpack.md` at
   once with everything established so far and `save_consent: given` in
   Appendix A; mark sections not yet discussed as not started, never with
   placeholders that look like values.
@@ -136,7 +169,10 @@ active and `reference/stopzetten-guidance.md` only while stopzetten is active.
 If a payment case redirects from stopzetten to change, record the redirect,
 stop using the stopzetten files, and load only the change files.
 
-Load only the exact source resource required by the active subflow or topic:
+Load only the exact source resource required by the active subflow or topic.
+The list below gives the 2026 notes; for 2027 load the matching note from the
+table in `../nl-tax-shared-resources/reference/provisional-tax-years.md`
+instead, never the 2026 one:
 
 - request procedure: `../nl-tax-shared-resources/knowledge/years/2026/provisional/request-flow.md`
 - change procedure: `../nl-tax-shared-resources/knowledge/years/2026/provisional/change-flow.md`
@@ -172,7 +208,7 @@ the generation gate, whichever comes first. Load
 
 - Label forward-looking amounts as estimates and carried values as baseline
   (`B:`); never silently treat a missing value as zero.
-- Apply the 2026 AOW status `below_all_year`, `reaches_during_year`, or
+- Apply the active tax year's AOW status `below_all_year`, `reaches_during_year`, or
   `aow_all_year` from the `Taxpayer profile summary`, separately for a partner.
   For a transition, keep the month, use the published month-specific
   first-bracket rate, and use the live portal result for affected credits
@@ -189,7 +225,8 @@ the generation gate, whichever comes first. Load
   income-tax change and the Zvw assessment is not established in the reviewed
   sources, so name it, ask the taxpayer to check it separately, and record what
   they find; sizing or merging a Zvw amount stays out of scope.
-- Own-home review uses the WOZ value with peildatum 1 January 2025 and keeps
+- Own-home review uses the WOZ value with peildatum 1 January 2025 (for 2027:
+  1 January 2026) and keeps
   every `box1_own_home_balance` component. Candidate Box 3 debts enter accepted
   totals only after the official inclusion/exclusion screen; unresolved debts
   stay manual-review rows.
@@ -209,7 +246,7 @@ produce the final workpack while any applicable section is `not_started` or
 `Missing information`, and no blocking item may remain. `box2` and
 `winst_forecast` are gate members wherever they apply and are complete as not
 applicable only from a `Taxpayer profile summary` fact or a user answer, never
-from a blank field.
+from a blank field. For 2027 the derived readiness is `draft` at most.
 
 Then summarize readiness and what the workpack will contain, and ask only
 whether to produce it now. Keep that the only question in the reply: never add
@@ -243,7 +280,8 @@ save consent is active, with `generation_confirmed: true` and the derived
 After the output (and, for request or change, the field map) is produced, the
 save offer comes next in its own reply if it is still due, and a manual-entry
 checklist offer comes in the reply after that, or straight away when no save
-offer is due. When consent is active but the host has no writable working
+offer is due. For 2027 make no checklist offer: say once that the 2027 preview
+stops at the draft workpack and field map until the 2027 rules are reviewed. When consent is active but the host has no writable working
 folder, or the working folder may not outlast the session, deliver the
 download at this point.
 
@@ -269,8 +307,8 @@ failed check as a success.
 
 ## End-of-turn report
 
-In two to four sentences, tell the user which 2026 provisional-assessment topic
-was covered, whether values came from documents, chat, or a baseline, and what
+In two to four sentences, tell the user which provisional-assessment topic
+was covered and for which tax year, whether values came from documents, chat, or a baseline, and what
 comes next. Do not mention internal subflows, skill handoffs, or status names.
 Mention the saved file only when it is first created, when saving stops, or
 when the user asks.

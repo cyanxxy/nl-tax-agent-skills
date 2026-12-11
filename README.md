@@ -73,12 +73,13 @@ flowchart LR
 | ✅ | **Annual income-tax return (*aangifte IB*)**<br/><sub>Box 1 (wages, eigen woning), Box 2, Box 3, deductions, credits, fiscal-partner allocation</sub> | `2025` | Workpack + field map + checklist |
 | ✅ | **Winst uit onderneming (*eenmanszaak / ZZP*)**<br/><sub>Ondernemer test, urencriterium, KIA, zelfstandigen-/startersaftrek, MKB-winstvrijstelling, Zvw reminder; ROW fallback</sub> | `2025` | Workpack + field map + checklist |
 | ✅ | **Voorlopige aanslag**<br/><sub>Request, change (full re-entry), review, or stopzetten (refunds only), incl. expected ZZP profit</sub> | `2026` | Workpack + field map + checklist |
+| 🧪 | **Voorlopige aanslag 2027**<br/><sub>Same four routes with the 2027 rates, credits, Box 3 and own-home figures; checks an automatically extended assessment</sub> | `2027` | Draft workpack + field map *(blockers only)* |
 | ✅ | **Dutch tax rule questions**<br/><sub>Reviewed rules + draft topics (clearly flagged as awaiting human review)</sub> | `2025` · `2026` | Sourced answer with official links |
 | 🧪 | **btw-aangifte & suppletie**<br/><sub>Sales/purchase reconciliation, reverse charge, KOR screening, private use, pro-rata, herziening, BUA, margin</sub> | `2025` · `2026` | Draft workpack + field map *(blockers only)* |
 | 🧪 | **Opgaaf ICP & OSS / IOSS**<br/><sub>Separate per-period / per-scheme drafts; customer VAT IDs kept as aliases</sub> | `2025` · `2026` | Draft workpack + field map *(blockers only)* |
 | 🧪 | **M-biljet & C-biljet**<br/><sub>Migration year (emigration/immigration) and nonresident returns</sub> | `2025` *(2026 evidence)* | Draft workpack *(blockers only)* |
 | 🧪 | **Annual return 2026 (pre-collection)**<br/><sub>Gather actual YTD evidence separately from provisional forecasts</sub> | `2026` | Draft workpack *(blockers only)* |
-| ⛔ | **Out of scope:** VOF / maatschap / CV, BV / DGA profit, staking, agrarisch, zeevarenden, deceased (*F-biljet*), tax year `2027` | — | Routed to manual review / blocked |
+| ⛔ | **Out of scope:** VOF / maatschap / CV, BV / DGA profit, staking, agrarisch, zeevarenden, deceased (*F-biljet*), tax year `2027` other than the voorlopige aanslag | — | Routed to manual review / blocked |
 
 <sub>✅ **Reviewed** — sources reviewed; full workpack, field map, and optional manual-entry checklist. &nbsp;·&nbsp; 🧪 **Draft preview** — sources still await human tax review; never labeled filing-ready and checklists list blockers only.</sub>
 
@@ -177,6 +178,7 @@ Just ask in plain Dutch or English—attach your documents whenever you're ready
 | **VIA / single-section check** | `I have my pre-filled 2025 VIA open in Mijn Belastingdienst. Help me verify just my eigen woning (WOZ, mortgage interest, erfpacht) and check if tariefsaanpassing applies.` |
 | **Full 2025 annual return** | `Help me prepare my 2025 Dutch income-tax workpack. I have my jaaropgaaf, mortgage statement, and bank overview attached.` |
 | **2026 voorlopige aanslag** | `Help me change my 2026 voorlopige aanslag after a salary raise. Ask me for the full dataset estimates you need.` |
+| **2027 voorlopige aanslag** *(draft)* | `I just received my voorlopige aanslag 2027. Help me check it against what I expect for 2027.` |
 | **Both workflows together** | `Prepare my 2025 annual return and then help me request a 2026 voorlopige aanslag.` *(Annual finishes first; 2025 and 2026 facts stay strictly isolated.)* |
 | **ZZP VAT draft** | `Prepare a draft btw-aangifte for Q3 2026 from my sales and purchase ledgers.` |
 
@@ -192,7 +194,7 @@ Plain language works on every host. When you want to target a specific skill dir
 | `nl-tax-intake` | `annual`, `international`, `request`, `change`, `review`, `stopzetten`, `vat`, `vat-correction`, `icp`, `oss` | Scope screening & routing |
 | `nl-tax-knowledge` | your question | Read-only rule lookup (writes nothing) |
 | `nl-tax-annual-return` | `2025`, `confirm` | Annual return 2025 (full, VIA check, or focused section) |
-| `nl-tax-provisional-assessment` | `2026`, `request`, `change`, `review`, `stopzetten`, `confirm` | Voorlopige aanslag 2026 |
+| `nl-tax-provisional-assessment` | `2026` or `2027`, `request`, `change`, `review`, `stopzetten`, `confirm` | Voorlopige aanslag 2026, or 2027 *(draft)* |
 | `nl-tax-annual-return-2026` | `2026` | Annual return 2026 evidence collection *(draft)* |
 | `nl-tax-international-return` | `M` or `C`, `2025` or `2026` | M-biljet or C-biljet *(draft)* |
 | `nl-tax-vat-return` | year, period (`Q1`–`Q4`, `M01`–`M12`, `Y`) | btw-aangifte *(draft)* |
@@ -219,6 +221,7 @@ Plain language works on every host. When you want to target a specific skill dir
 |---|---|
 | Annual return 2025 | `nl-tax-annual-2025-workpack.md` |
 | Voorlopige aanslag 2026 | `nl-tax-provisional-2026-workpack.md` |
+| Voorlopige aanslag 2027 *(draft)* | `nl-tax-provisional-2027-workpack.md` |
 | Annual return 2026 *(draft)* | `nl-tax-annual-2026-workpack.md` |
 | VAT return *(draft)* | `nl-tax-vat-<year>-<period>-workpack.md` |
 | VAT correction *(draft)* | `nl-tax-vat-correction-<year>-<period>-workpack.md` |

@@ -1,5 +1,11 @@
 ## Stopzetten subflow
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For a
+> `provisional_2027_<subflow>` workflow apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
+> the skill directory): 2027 identity, file, notes, dates and figures replace the
+> 2026 ones, and readiness stays `draft`.
+
 ### Conversational review checkpoints
 
 1. Is the stopzetten subflow confirmed in the conversation, or in Appendix A of a resumed workpack?

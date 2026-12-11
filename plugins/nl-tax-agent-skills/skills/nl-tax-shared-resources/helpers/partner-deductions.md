@@ -36,6 +36,8 @@ owning skill directory):
   - `../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md`, `own-home.md`, and `credits.md` (bracket rates, high-income deduction-rate cap, heffingskorting phase-outs)
 - **Provisional 2026:**
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md` and `own-home.md` (2026 provisional brackets, cap rate, credits)
+- **Provisional 2027 (draft):** everything this module says about provisional 2026 applies with 2027 values.
+  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` and `own-home.md` (2027 provisional brackets and credits; the 2027 cap rate is not published, so show the threshold only)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.

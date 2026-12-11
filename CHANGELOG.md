@@ -5,6 +5,50 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] — 2026-12-11 — Voorlopige aanslag 2027 (draft)
+
+The provisional-assessment workflow now also covers tax year 2027, as a
+draft preview. Nothing changes for annual 2025 or the voorlopige aanslag 2026.
+
+### Added
+
+- **Voorlopige aanslag 2027.** `nl-tax-provisional-assessment` prepares a
+  request, change, review or stopzetten for 2027 next to 2026, with its own
+  identity (`provisional_2027_<subflow>`) and its own file,
+  `workspace/nl-tax-provisional-2027-workpack.md`. The workflow asks for the
+  tax year when the request does not name it and never mixes the two years.
+- **Eleven 2027 knowledge notes** under
+  `nl-tax-shared-resources/knowledge/years/2027/provisional/`: rates and
+  credits, Box 2, Box 3, own home, expected business profit, Zvw, the request,
+  change, review and stopzetten procedures, and refund and payment timing.
+  They carry the 2027 dates the Belastingdienst publishes: the form opened on
+  1 December 2026, a 2026 assessment is extended automatically, a 2026 change
+  after 15 October (to pay) or 20 November (to receive) is not carried into
+  2027, and stopzetten is possible until 1 October 2027.
+- **`reference/provisional-tax-years.md`.** One table of what differs between
+  the 2026 and 2027 workflows (identity, file, notes, peildata, form name,
+  stopzetten cutoff, Box 3 sentences) and how the 2026-worded workflow files
+  are read for 2027.
+- **2027 rule questions.** `nl-tax-knowledge` answers voorlopige aanslag 2027
+  questions from the 2027 notes and labels them as draft.
+
+### Draft status
+
+- The 2027 notes were read from the official Belastingdienst pages on
+  11 December 2026 by the agent and have not been reviewed by a tax
+  professional (`review_status: needs_review`). `provisional_2027` is a draft
+  scope in `workflow-scopes.yaml`: readiness stays `draft`, and the submit
+  companion lists blockers instead of a manual-entry checklist.
+- The notes name the places where official 2027 pages disagree or print a
+  figure that does not add up, and turn each into a manual portal review item:
+  the AOW transition rates for June and August, the top eigenwoningforfait
+  row, the Box 3 heffingsvrij vermogen in one handbook chapter, one
+  arbeidskorting row, and the Box 2 excessive-borrowing threshold.
+- The 2027 tariefsaanpassing percentage and the 2027 per-kilometre amount were
+  not published on the pages read, so the notes state no figure for them.
+- Tax year 2027 stays blocked for every workflow other than the voorlopige
+  aanslag.
+
 ## [0.6.0] — 2026-11-19 — 13 skills, inline sources, prefilled-return mode
 
 The plugin drops from 19 skills to 13 and loads less text per conversation.

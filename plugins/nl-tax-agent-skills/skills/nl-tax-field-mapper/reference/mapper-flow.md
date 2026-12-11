@@ -40,7 +40,8 @@ Read, in order:
 1. The reviewed workpack facts. Normally they are in this conversation. If the
    taxpayer attached a saved workpack, read it. If one sits at the fixed path
    (`workspace/nl-tax-annual-2025-workpack.md` or
-   `workspace/nl-tax-provisional-2026-workpack.md`, or the owner's exact
+   `workspace/nl-tax-provisional-2026-workpack.md`, the 2027 equivalent
+   `workspace/nl-tax-provisional-2027-workpack.md`, or the owner's exact
    extended path from `../nl-tax-shared-resources/reference/workflow-scopes.yaml`
    or the VAT period path) and the user has not
    confirmed it in this conversation through the owning workflow's
@@ -255,6 +256,7 @@ Edit only these parts of the one workflow file. Choose that file by the
 owner's Appendix A `workflow` identity, never by the map's `workflow` enum:
 `annual_2025` uses `workspace/nl-tax-annual-2025-workpack.md`;
 `provisional_2026_*` uses `workspace/nl-tax-provisional-2026-workpack.md`;
+`provisional_2027_*` uses `workspace/nl-tax-provisional-2027-workpack.md`;
 `annual_2026` uses `workspace/nl-tax-annual-2026-workpack.md`; VAT, ICP,
 OSS/IOSS and international identities use the exact path that
 `../nl-tax-shared-resources/reference/workflow-scopes.yaml` or the runtime

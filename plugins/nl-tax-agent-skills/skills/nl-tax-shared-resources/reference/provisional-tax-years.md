@@ -1,0 +1,105 @@
+# Provisional tax years: 2026 and 2027
+
+The voorlopige-aanslag workflow covers two tax years. Each is a separate
+workflow identity with its own knowledge notes and its own workpack file. This
+file is the single place that says what differs between them. It records scope
+and facts; it never chooses a question or a tax treatment.
+
+## Which year
+
+The taxpayer names the tax year of the voorlopige aanslag. If a
+voorlopige-aanslag request does not name one, ask once: "Is this about your
+voorlopige aanslag for 2026 or for 2027?" Never infer the year from the current
+date. A taxpayer can have both: a late change to 2026 and a check of 2027 are
+two workflows and two files, handled one at a time.
+
+## Year table
+
+| | 2026 | 2027 |
+|---|---|---|
+| Workflow identity | `provisional_2026_<subflow>` | `provisional_2027_<subflow>` |
+| `tax_year` | `2026` | `2027` |
+| The only file the workflow may write | `workspace/nl-tax-provisional-2026-workpack.md` | `workspace/nl-tax-provisional-2027-workpack.md` |
+| Knowledge directory | `knowledge/years/2026/provisional/` | `knowledge/years/2027/provisional/` |
+| Maturity | reviewed | draft: sources read by the agent on 11 December 2026, no human review |
+| Maximum readiness | `review_ready` | `draft` |
+| Manual-entry checklist | allowed | not allowed until the 2027 notes are human-reviewed |
+| Online form | `Verzoek of wijziging voorlopige aanslag 2026` | `Verzoek of wijziging voorlopige aanslag 2027`, available from 1 December 2026 |
+| Box 3 peildatum | 1 January 2026 | 1 January 2027 |
+| Own-home WOZ peildatum | 1 January 2025 | 1 January 2026 |
+| Return the portal offers to pre-fill from | per the 2026 notes | the return over 2025 |
+| Stopzetten possible until | 1 October 2026 | 1 October 2027 |
+| Retroactive stop date for deductions and IACK | 1 January 2026 | 1 January 2027 |
+| In-workpack Box 3 line | "Werkelijk rendement is not part of provisional 2026." | "Werkelijk rendement is not part of provisional 2027." |
+| Box 3 redirect when asked | "Werkelijk rendement may become relevant when filing the annual 2026 return in 2027." | "Werkelijk rendement may become relevant when filing the annual 2027 return in 2028." |
+| Prior-year annual documents that may be cited as sources | 2025 | 2025 and 2026 |
+
+## Knowledge notes per year
+
+| Topic | 2026 note | 2027 note |
+|---|---|---|
+| Request procedure | `years/2026/provisional/request-flow.md` | `years/2027/provisional/request-flow.md` |
+| Change procedure | `years/2026/provisional/change-flow.md` | `years/2027/provisional/change-flow.md` |
+| Review procedure | `years/2026/provisional/review-flow.md` | `years/2027/provisional/review-flow.md` |
+| Stopzetten procedure | `years/2026/provisional/stopzetten-flow.md` | `years/2027/provisional/stopzetten-flow.md` |
+| Rates and credits | `years/2026/provisional/rates-and-credits.md` | `years/2027/provisional/rates-and-credits.md` |
+| Box 2 | `years/2026/provisional/box2.md` and `fisin-aanmerkelijk-belang.md` | `years/2027/provisional/box2.md` (covers both) |
+| Box 3 | `years/2026/provisional/box3-provisional.md` | `years/2027/provisional/box3-provisional.md` |
+| Own home | `years/2026/provisional/own-home.md` | `years/2027/provisional/own-home.md` |
+| Refund and payment timing | `years/2026/provisional/refund-payment-timing.md` | `years/2027/provisional/refund-payment-timing.md` |
+| Expected business profit | `years/2026/provisional/winst-provisional-2026.md` | `years/2027/provisional/winst-provisional-2027.md` |
+| Zvw companion | `years/2026/provisional/zvw-provisional-2026.md` | `years/2027/provisional/zvw-provisional-2027.md` |
+| Baseline and delta (VVA/EVA) | `years/2026/provisional/vva-eva-baseline-delta.md` | the same note: it describes the mechanism and carries no year-specific amount |
+
+All paths are under `nl-tax-shared-resources/knowledge/`.
+
+## How to read the workflow files for 2027
+
+The provisional skill's flow, subflow, delta, stopzetten, resume and output
+files, its templates, the provisional field-map reference, and the helper
+modules were written with 2026 as the provisional tax year. For a
+`provisional_2027_<subflow>` workflow, apply them unchanged except that:
+
+1. Every provisional tax-year reference to 2026 means 2027: the workflow
+   identity, `tax_year`, the workpack title and path, section headings, the
+   Box 3 peildatum key and "estimates for 2026".
+2. Every date, form name, sentence and prior-year reference listed in the year
+   table takes its 2027 value from that table, not 2026 plus one by guesswork.
+3. Every rate, amount, percentage and threshold comes from the 2027 knowledge
+   notes. A figure printed in a 2026 note or a 2026-worded example is never a
+   2027 figure. Where a 2027 note says a figure is not published or is a manual
+   portal review item, record it that way; never fall back to the 2026 figure.
+4. The 2027 notes for expected business profit and Zvw state that their method
+   is in the matching 2026 note. Reading that 2026 note for the method is
+   allowed; taking an amount from it is not.
+
+Never mix the two years in one workpack, one field map or one calculation.
+
+## Draft status of 2027
+
+`provisional_2027` is a draft workflow in
+`reference/workflow-scopes.yaml`. The owner:
+
+- tells the taxpayer once, at the start: "The 2027 rules I use were read from
+  the official Belastingdienst pages by the agent on 11 December 2026 and have
+  not been reviewed by a tax professional. Where two official pages disagree I
+  will say so."
+- collects facts, prepares the workpack and, for request or change, a field
+  map, all at `draft` readiness;
+- carries every source conflict a 2027 note names (for example an AOW
+  transition in June or August, a WOZ value above the top eigenwoningforfait
+  threshold, excessive borrowing in Box 2) into the workpack as a manual
+  portal review item.
+
+The submit companion shows only blockers for a 2027 provisional workpack, as it
+does for every draft workflow.
+
+## Carry-over between the years
+
+- A taxpayer who had a voorlopige aanslag for 2026 gets one for 2027
+  automatically; the 2027 route is then review or change, not request.
+- A change to the 2026 assessment made after 15 October 2026 (amount to pay)
+  or after 20 November 2026 (amount to receive) is not carried into 2027.
+- A saved 2026 provisional workpack may be cited as a source document for a
+  2027 workflow. Its amounts become 2027 facts only when the taxpayer reviews
+  or states the 2027 estimate; nothing is copied across automatically.

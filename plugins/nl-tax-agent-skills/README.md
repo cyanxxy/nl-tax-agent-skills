@@ -6,8 +6,8 @@ workpack for manual entry in Mijn Belastingdienst. It covers the **annual
 return 2025** and the **voorlopige aanslag 2026** (request, change, review, or
 stopzetten), and answers rule questions for both years.
 
-It also prepares **draft-only previews**: ZZP VAT returns and corrections,
-ICP declarations, OSS and IOSS returns, M (migration) and C (nonresident)
+It also prepares **draft-only previews**: the voorlopige aanslag 2027, ZZP VAT
+returns and corrections, ICP declarations, OSS and IOSS returns, M (migration) and C (nonresident)
 income-tax returns, and evidence collection for the resident annual return
 2026 (see [Draft-only previews](#draft-only-previews) below). Their official
 sources await human tax-content review, so these drafts are not filing-ready
@@ -74,7 +74,7 @@ In Claude Code, each workflow is also a slash command, for example
 | `/nl-tax-agent-skills:nl-tax-intake` | `annual`, `international`, `request`, `change`, `review`, `stopzetten`, `vat`, `vat-correction`, `icp`, `oss` | Not sure where to start: screens scope and routes |
 | `/nl-tax-agent-skills:nl-tax-knowledge` | your question | Rule questions only; prepares and saves nothing |
 | `/nl-tax-agent-skills:nl-tax-annual-return` | `2025`, `confirm` | Annual return 2025 |
-| `/nl-tax-agent-skills:nl-tax-provisional-assessment` | `2026`, `request`, `change`, `review`, `stopzetten`, `confirm` | Voorlopige aanslag 2026 |
+| `/nl-tax-agent-skills:nl-tax-provisional-assessment` | `2026` or `2027`, `request`, `change`, `review`, `stopzetten`, `confirm` | Voorlopige aanslag 2026, or 2027 (draft) |
 | `/nl-tax-agent-skills:nl-tax-annual-return-2026` | `2026` | Annual return 2026 evidence (draft) |
 | `/nl-tax-agent-skills:nl-tax-international-return` | `M` or `C`, `2025` or `2026` | Migration or nonresident return (draft) |
 | `/nl-tax-agent-skills:nl-tax-vat-return` | year, period (`Q1`-`Q4`, `M01`-`M12`, `Y`) | btw-aangifte (draft) |
@@ -103,6 +103,7 @@ scheme) in a `workspace/` folder inside your working folder:
 
 - `workspace/nl-tax-annual-2025-workpack.md` for the annual 2025 return
 - `workspace/nl-tax-provisional-2026-workpack.md` for the 2026 voorlopige aanslag
+- `workspace/nl-tax-provisional-2027-workpack.md` for the draft 2027 voorlopige aanslag
 - `workspace/nl-tax-vat-<year>-<period>-workpack.md` for a draft VAT return
 - `workspace/nl-tax-vat-correction-<year>-<period>-workpack.md` for a draft VAT
   correction of one already filed period
@@ -159,6 +160,7 @@ conversation you share under its own terms.
 | Annual income-tax return, including Box 1 and own home, Box 2, Box 3, and deductions | 2025 |
 | Winst uit onderneming for a straightforward eenmanszaak / ZZP | 2025 |
 | Voorlopige aanslag: request, change, review, stopzetten | 2026 |
+| Draft voorlopige aanslag: request, change, review, stopzetten (no checklist) | 2027 |
 | Rule questions, including the rules behind the draft-only previews | 2025 / 2026 |
 | Draft ZZP VAT return, KOR screening, and correction or suppletie of one filed period (no checklist) | 2025 / 2026, exact assigned period |
 | Draft ICP declaration (no checklist) | 2025 / 2026, exact period |
@@ -167,9 +169,10 @@ conversation you share under its own terms.
 | Draft resident annual income-tax evidence collection (no checklist) | 2026, pending year-end |
 
 For Box 3, annual 2025 compares the fictitious and actual-return methods as
-information only; provisional 2026 uses the fictitious method only. Other
-business forms (VOF, maatschap, CV, DGA/BV, staking), returns for a deceased
-person, and tax year 2027 are routed to manual review or blocked. Part-year
+information only; provisional 2026 and 2027 use the fictitious method only.
+Other business forms (VOF, maatschap, CV, DGA/BV, staking), returns for a
+deceased person, and tax year 2027 for anything other than the voorlopige
+aanslag are routed to manual review or blocked. Part-year
 residence (emigration or immigration) and nonresidence use the draft migration
 (M) or nonresident (C) workflow; disputed residence and treaty questions stay
 review blockers.
@@ -181,7 +184,7 @@ review blockers.
 | `nl-tax-intake` | Checks scope and starts the right workflow; writes nothing |
 | `nl-tax-knowledge` | Answers 2025 / 2026 rule questions; writes nothing |
 | `nl-tax-annual-return` | Prepares the annual 2025 workpack and reads your documents |
-| `nl-tax-provisional-assessment` | Prepares the 2026 voorlopige aanslag workpack and reads your documents |
+| `nl-tax-provisional-assessment` | Prepares the 2026 voorlopige aanslag workpack, or a draft 2027 one, and reads your documents |
 | `nl-tax-annual-return-2026` | Collects draft evidence for the resident annual return 2026 in its own workpack, without reusing the 2025 or provisional forms |
 | `nl-tax-vat-return` | Reconciles a period's invoices, input VAT, and rubrics into a draft VAT workpack |
 | `nl-tax-vat-correction` | Keeps the filed and revised totals of one filed period and prepares draft correction or suppletie material |
@@ -192,16 +195,16 @@ review blockers.
 | `nl-tax-submit-companion` | Builds a manual-entry checklist when you ask for one; for a draft-only preview it lists only the blockers |
 
 `skills/nl-tax-shared-resources/` holds the source-cited knowledge notes (with
-inline official links; the VAT, cross-border, international, and annual 2026
-notes still await human review), the internal domain helpers (`helpers/`), the
+inline official links; the voorlopige aanslag 2027, VAT, cross-border,
+international, and annual 2026 notes still await human review), the internal domain helpers (`helpers/`), the
 workflow scope registry, and the shared runtime contracts. The plugin is
 plugin-only: install it as one package. The skills reference each other through
 sibling paths, so a single skill copied or uploaded on its own does not work.
 
 ## Draft-only previews
 
-The VAT, ICP, OSS/IOSS, M/C, and annual 2026 workflows produce draft workpacks
-only. Their rules come from official sources that a human tax reviewer has not
+The voorlopige aanslag 2027, VAT, ICP, OSS/IOSS, M/C, and annual 2026
+workflows produce draft workpacks only. Their rules come from official sources that a human tax reviewer has not
 yet checked, and the exact Mijn Belastingdienst screens for the annual 2026 and
 M/C returns are not final. Until that review is done, the assistant never calls
 these drafts complete or ready to file, and a requested manual-entry checklist

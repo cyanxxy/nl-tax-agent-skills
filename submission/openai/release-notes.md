@@ -1,4 +1,4 @@
-# OpenAI Plugin Directory release 0.6.0
+# OpenAI Plugin Directory release 0.7.0
 
 NL Tax Agent Skills is a skills-only plugin for preparing source-traceable Dutch
 individual income-tax workpacks for manual Mijn Belastingdienst entry. It
@@ -13,7 +13,13 @@ written by default, and saving requires consent. Each saved workpack holds
 the evidence, questions, resume record and field map for its workflow and
 period, scheme or form.
 
-Release 0.6.0 reduces the package from 19 skills to 13: the six background
+Release 0.7.0 adds a draft-only voorlopige aanslag 2027 preview to the
+provisional workflow, with its own workpack file and 2027 knowledge notes read
+from the official Belastingdienst pages on 11 December 2026. Those notes await
+human review, so 2027 output stays a draft without a manual-entry checklist.
+The reviewed annual 2025 and provisional 2026 workflows are unchanged.
+
+Release 0.6.0 reduced the package from 19 skills to 13: the six background
 helpers are now plain reference files read by the workflow that needs them.
 Every tax-rule note carries its official source titles and links inline, and
 the annual 2025 workflow adds a check-my-prefilled-return mode and a

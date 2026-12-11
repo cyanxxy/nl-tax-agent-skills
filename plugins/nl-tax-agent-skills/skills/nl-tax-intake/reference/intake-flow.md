@@ -1,5 +1,12 @@
 # Intake Flow Contract
 
+> **Voorlopige aanslag 2027.** Where this contract says provisional 2026, the same
+> screening, resume check, anchors and routing apply to a
+> `provisional_2027_<subflow>` request, using
+> `workspace/nl-tax-provisional-2027-workpack.md` and the differences in
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md`. Ask the
+> tax year once when a voorlopige-aanslag request does not name it.
+
 For annual 2026, annual M or C (migration or nonresident 2025/2026), ICP or
 OSS/IOSS intent, use
 `reference/extended-routing.md` before this resident 2025/provisional 2026

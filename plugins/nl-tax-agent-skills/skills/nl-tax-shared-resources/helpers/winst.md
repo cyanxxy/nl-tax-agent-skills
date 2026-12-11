@@ -91,6 +91,17 @@ it names:
 - `../nl-tax-shared-resources/knowledge/years/2026/provisional/winst-provisional-2026.md`
 - `../nl-tax-shared-resources/knowledge/years/2026/provisional/zvw-provisional-2026.md`
 
+For a **provisional 2027 expected-profit forecast** (draft), load the same
+`winst-2026-provisional.md` module for the output contract and questions, and
+read every figure from the two 2027 notes instead:
+
+- `../nl-tax-shared-resources/knowledge/years/2027/provisional/winst-provisional-2027.md`
+- `../nl-tax-shared-resources/knowledge/years/2027/provisional/zvw-provisional-2027.md`
+
+Those two notes say which parts of the matching 2026 note describe the
+unchanged method. Use `workflow: "provisional_2027"` and never state a 2026
+amount for 2027.
+
 Do not load the annual 2025 entrepreneur notes or `../nl-tax-shared-resources/helpers/winst-2025.md`;
 this mode needs one sourced, user-reviewed forecast, not annual rates,
 deductions, accounts, or the annual profit chain.

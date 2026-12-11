@@ -10,9 +10,9 @@ allowed-tools: Read Glob Grep
 
 Answer Dutch individual income-tax and VAT (btw) rule questions from the
 source-cited notes bundled with this plugin. The income-tax notes for the annual
-2025 return and the voorlopige aanslag 2026 are reviewed. The VAT, VAT
-adjustment, ICP, OSS/IOSS, international (M/C) and annual 2026 notes are draft
-notes with review status `needs_review`. This skill is a read-only lookup
+2025 return and the voorlopige aanslag 2026 are reviewed. The voorlopige
+aanslag 2027, VAT, VAT adjustment, ICP, OSS/IOSS, international (M/C) and
+annual 2026 notes are draft notes with review status `needs_review`. This skill is a read-only lookup
 that writes nothing: it never creates or updates `workspace/` files, workpacks,
 field maps, or checklists.
 
@@ -31,6 +31,9 @@ subject, such as "You (the taxpayer)".
 - Covered (reviewed notes): the annual income-tax return for 2025 and the
   voorlopige aanslag (provisional assessment) for 2026, including supported
   sole-trader topics.
+- Covered (draft notes, `needs_review`): the voorlopige aanslag for 2027
+  (rates, credits, Box 2, Box 3, own home, expected profit, Zvw, and the
+  request, change, review and stopzetten procedures).
 - Covered (draft notes with review status `needs_review`; disclose that status
   in every answer): the btw-aangifte (VAT return) and suppletie (VAT
   correction) for 2025 and 2026, VAT adjustments (private use, pro-rata
@@ -87,6 +90,13 @@ or a partner allocation.
   question needs no income-tax workflow screening.
 - Apply each note's "Developer instruction" and "Common failure" sections as
   guidance, and state any manual-review or unsupported boundary the note sets.
+- Voorlopige aanslag 2027: answer from the `years/2027/provisional/` notes,
+  never from a 2026 note, and disclose their `needs_review` status. Where a
+  2027 note says a figure is not yet published or that two official pages
+  disagree, say exactly that. Box 3 is fictitious-only; for werkelijk
+  rendement say: "Werkelijk rendement may become relevant when filing the
+  annual 2027 return in 2028." When a voorlopige-aanslag question names no
+  year and the answer differs between 2026 and 2027, give both, labelled.
 - Box 3, voorlopige aanslag 2026 (not the annual 2026 return): fictitious
   method only. If the user asks about werkelijk rendement for the voorlopige
   aanslag 2026, say: "Werkelijk rendement may become relevant when filing the

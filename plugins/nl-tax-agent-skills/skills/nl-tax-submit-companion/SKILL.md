@@ -64,7 +64,8 @@ with consent. Conceptual/internal rows cannot become entries, and a legacy
 resident 2025/provisional map or submit-step sequence cannot replace these
 workflows' unreviewed inventory. Never manufacture a final 2026 form.
 
-For VAT, ICP, OSS/IOSS, international and annual 2026 workpacks, while a
+For VAT, ICP, OSS/IOSS, international, annual 2026 and provisional 2027
+workpacks, while a
 required source-content review or an exact form or schema review is pending,
 or while the `workflow-scopes.yaml` draft readiness ceiling applies, show only
 **Blockers**, with no entry amounts or filing steps, and write no checklist,

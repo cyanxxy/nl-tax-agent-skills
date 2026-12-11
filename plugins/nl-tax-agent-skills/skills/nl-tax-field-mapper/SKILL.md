@@ -1,6 +1,6 @@
 ---
 name: nl-tax-field-mapper
-description: "Maps a confirmed Dutch tax workpack to the matching Mijn Belastingdienst or Mijn Belastingdienst Zakelijk fields, with each value's source and every missing or blocked field: annual 2025 and 2026, voorlopige aanslag 2026, btw-aangifte, suppletie, opgaaf ICP, OSS/IOSS, and M- or C-biljet. Use when a workpack has been generated in this conversation or attached, and the user or the owning workflow asks for its field map. For a general question about which field or rubriek an item belongs in, use nl-tax-knowledge."
+description: "Maps a confirmed Dutch tax workpack to the matching Mijn Belastingdienst or Mijn Belastingdienst Zakelijk fields, with each value's source and every missing or blocked field: annual 2025 and 2026, voorlopige aanslag 2026 and 2027, btw-aangifte, suppletie, opgaaf ICP, OSS/IOSS, and M- or C-biljet. Use when a workpack has been generated in this conversation or attached, and the user or the owning workflow asks for its field map. For a general question about which field or rubriek an item belongs in, use nl-tax-knowledge."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[annual|provisional|vat|vat-correction|icp|oss|international] [year] [period|form]"
 allowed-tools: Read Glob Grep
@@ -8,7 +8,7 @@ allowed-tools: Read Glob Grep
 
 # NL Tax Field Mapper
 
-Turn a reviewed workpack from a supported owner (annual 2025, provisional 2026,
+Turn a reviewed workpack from a supported owner (annual 2025, provisional 2026 or 2027,
 VAT return or VAT correction, ICP, OSS/IOSS, international M-biljet or
 C-biljet, or annual 2026) into a source-traceable field map for manual entry in
 Mijn Belastingdienst. This skill is the only author of the field map. Continue the same tax conversation and
@@ -48,6 +48,7 @@ boundaries below, and each one has its own identity-keyed path.
   `workflow` identity, never by the map's `workflow` enum:
   `annual_2025` uses `workspace/nl-tax-annual-2025-workpack.md`;
   `provisional_2026_*` uses `workspace/nl-tax-provisional-2026-workpack.md`;
+  `provisional_2027_*` uses `workspace/nl-tax-provisional-2027-workpack.md`;
   `annual_2026` uses `workspace/nl-tax-annual-2026-workpack.md`; VAT, ICP,
   OSS/IOSS and international identities use the single path that
   `../nl-tax-shared-resources/reference/workflow-scopes.yaml` or the VAT
@@ -67,6 +68,10 @@ boundaries below, and each one has its own identity-keyed path.
 - **Each map pairs with exactly one workflow identity.** The reviewed resident
   schemas pair `annual_return` with `2025` and `provisional_assessment` with
   `2026`. The draft extended identities come from `workflow-scopes.yaml`:
+  `provisional_assessment` with `2027` for the `provisional_2027_*` identities
+  (the provisional field inventory with the 2027 peildata and notes from
+  `../nl-tax-shared-resources/reference/provisional-tax-years.md`; the map
+  stays `draft`),
   `annual_return` with `2026` for the `annual_2026` identity (conceptual
   `annual2026.*` internal_routing rows only, never the 2025 screen fields),
   `international_return` with its year and `return_form`, `icp_declaration`
