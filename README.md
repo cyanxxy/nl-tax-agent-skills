@@ -32,8 +32,8 @@ Works in **Claude**, **Claude Code**, **Codex**, **ChatGPT**, **Antigravity**, a
 ### 1. Ask Dutch tax questions
 *Fast, read-only knowledge source*
 
-- Answers 2025 & 2026 rule questions from bundled Belastingdienst & Wet IB 2001 notes with **inline official links**.
-- Supports **side-by-side 2025 vs. 2026 comparisons** with every figure tied to its exact year and workflow.
+- Answers 2025 & 2026 rule questions, plus the **2027 voorlopige aanslag**, from bundled Belastingdienst & Wet IB 2001 notes with **inline official links**.
+- Supports **side-by-side year comparisons** (2025 vs. 2026 vs. the 2027 voorlopige aanslag) with every figure tied to its exact year and workflow.
 - Zero intake screening, zero personal data collected, **zero files written**.
 
 </td>
@@ -73,8 +73,8 @@ flowchart LR
 | ✅ | **Annual income-tax return (*aangifte IB*)**<br/><sub>Box 1 (wages, eigen woning), Box 2, Box 3, deductions, credits, fiscal-partner allocation</sub> | `2025` | Workpack + field map + checklist |
 | ✅ | **Winst uit onderneming (*eenmanszaak / ZZP*)**<br/><sub>Ondernemer test, urencriterium, KIA, zelfstandigen-/startersaftrek, MKB-winstvrijstelling, Zvw reminder; ROW fallback</sub> | `2025` | Workpack + field map + checklist |
 | ✅ | **Voorlopige aanslag**<br/><sub>Request, change (full re-entry), review, or stopzetten (refunds only), incl. expected ZZP profit</sub> | `2026` | Workpack + field map + checklist |
-| 🧪 | **Voorlopige aanslag 2027**<br/><sub>Same four routes with the 2027 rates, credits, Box 3 and own-home figures; checks an automatically extended assessment</sub> | `2027` | Draft workpack + field map *(blockers only)* |
-| ✅ | **Dutch tax rule questions**<br/><sub>Reviewed rules + draft topics (clearly flagged as awaiting human review)</sub> | `2025` · `2026` | Sourced answer with official links |
+| 🧪 | **Voorlopige aanslag 2027**<br/><sub>Same four routes with the 2027 rates, credits, Box 2, Box 3, own-home and Zvw figures; checks an automatically extended assessment, incl. expected ZZP profit</sub> | `2027` | Draft workpack + field map *(blockers only)* |
+| ✅ | **Dutch tax rule questions**<br/><sub>Reviewed rules + draft topics (clearly flagged as awaiting human review), incl. year-end deadlines</sub> | `2025` · `2026` · `2027` *(voorlopige aanslag only)* | Sourced answer with official links |
 | 🧪 | **btw-aangifte & suppletie**<br/><sub>Sales/purchase reconciliation, reverse charge, KOR screening, private use, pro-rata, herziening, BUA, margin</sub> | `2025` · `2026` | Draft workpack + field map *(blockers only)* |
 | 🧪 | **Opgaaf ICP & OSS / IOSS**<br/><sub>Separate per-period / per-scheme drafts; customer VAT IDs kept as aliases</sub> | `2025` · `2026` | Draft workpack + field map *(blockers only)* |
 | 🧪 | **M-biljet & C-biljet**<br/><sub>Migration year (emigration/immigration) and nonresident returns</sub> | `2025` *(2026 evidence)* | Draft workpack *(blockers only)* |
@@ -84,7 +84,10 @@ flowchart LR
 <sub>✅ **Reviewed** — sources reviewed; full workpack, field map, and optional manual-entry checklist. &nbsp;·&nbsp; 🧪 **Draft preview** — sources still await human tax review; never labeled filing-ready and checklists list blockers only.</sub>
 
 > [!NOTE]
-> **Box 3 & fiscal partners:** For the 2025 annual return, the workpack can compare *forfaitair* and *werkelijk rendement* side by side for your review—the Belastingdienst runs the binding comparison automatically. The 2026 *voorlopige aanslag* uses the *forfaitair* method only. Partner allocation splits are always shown neutrally; you and your partner choose.
+> **Box 3 & fiscal partners:** For the 2025 annual return, the workpack can compare *forfaitair* and *werkelijk rendement* side by side for your review—the Belastingdienst runs the binding comparison automatically. The 2026 and 2027 *voorlopige aanslag* use the *forfaitair* method only. Partner allocation splits are always shown neutrally; you and your partner choose.
+
+> [!NOTE]
+> **Voorlopige aanslag 2027 (draft preview):** The Belastingdienst opened the 2027 form on 1 December 2026 and extends an existing 2026 assessment automatically, so most people start by *checking* the 2027 assessment they received. The assistant keeps 2026 and 2027 in separate workpacks and asks which year you mean when you don't say. The 2027 rules were read from the official Belastingdienst pages on 11 December 2026 and have not yet been reviewed by a tax professional; where two official pages disagree, the workpack says so and marks the item for you to check in the portal.
 
 ## Install
 
@@ -180,6 +183,7 @@ Just ask in plain Dutch or English—attach your documents whenever you're ready
 | **Full 2025 annual return** | `Help me prepare my 2025 Dutch income-tax workpack. I have my jaaropgaaf, mortgage statement, and bank overview attached.` |
 | **2026 voorlopige aanslag** | `Help me change my 2026 voorlopige aanslag after a salary raise. Ask me for the full dataset estimates you need.` |
 | **2027 voorlopige aanslag** *(draft)* | `I just received my voorlopige aanslag 2027. Help me check it against what I expect for 2027.` |
+| **2027 rule question** | `What changes for a ZZP'er between the 2026 and 2027 voorlopige aanslag?` |
 | **Both workflows together** | `Prepare my 2025 annual return and then help me request a 2026 voorlopige aanslag.` *(Annual finishes first; 2025 and 2026 facts stay strictly isolated.)* |
 | **ZZP VAT draft** | `Prepare a draft btw-aangifte for Q3 2026 from my sales and purchase ledgers.` |
 

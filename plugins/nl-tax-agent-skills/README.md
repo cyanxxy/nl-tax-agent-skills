@@ -4,12 +4,13 @@ Prepare your Dutch income tax with an assistant that reads your documents,
 asks only the questions that matter, and builds a reviewable, source-cited
 workpack for manual entry in Mijn Belastingdienst. It covers the **annual
 return 2025** and the **voorlopige aanslag 2026** (request, change, review, or
-stopzetten), and answers rule questions for both years.
+stopzetten), and answers rule questions for both years and for the voorlopige
+aanslag 2027.
 
-It also prepares **draft-only previews**: the voorlopige aanslag 2027, ZZP VAT
-returns and corrections, ICP declarations, OSS and IOSS returns, M (migration) and C (nonresident)
-income-tax returns, and evidence collection for the resident annual return
-2026 (see [Draft-only previews](#draft-only-previews) below). Their official
+It also prepares **draft-only previews**: the **voorlopige aanslag 2027**, ZZP
+VAT returns and corrections, ICP declarations, OSS and IOSS returns, M
+(migration) and C (nonresident) income-tax returns, and evidence collection for
+the resident annual return 2026 (see [Draft-only previews](#draft-only-previews) below). Their official
 sources await human tax-content review, so these drafts are not filing-ready
 and no checklist with filing amounts is produced until that review clears.
 You, or someone you have authorized, file VAT, ICP, and OSS returns (for
@@ -31,6 +32,9 @@ example in Mijn Belastingdienst Zakelijk); the plugin never does.
   is prepared after a bron-van-inkomen check.
 - **Voorlopige aanslag 2026 (reviewed):** your sourced **expected 2026
   profit**.
+- **Voorlopige aanslag 2027 (draft):** your sourced **expected 2027 profit**,
+  with a check on whether the assessment you received still rests on an
+  earlier year's figures.
 - **Draft-only:** **btw-aangifte** with **KOR screening**, correction or
   suppletie, **opgaaf ICP**, and **OSS / IOSS**.
 - **Professional review** for VOF or maatschap profit shares, stakingswinst,
@@ -47,6 +51,10 @@ Help me prepare my 2025 Dutch income-tax workpack. I have my year statement and 
 
 ```text
 Help me request a 2026 voorlopige aanslag. Ask me for the estimates you still need.
+```
+
+```text
+I received my voorlopige aanslag 2027. Help me check it against what I expect for 2027.
 ```
 
 ```text
@@ -114,8 +122,8 @@ scheme) in a `workspace/` folder inside your working folder:
   return, where the form is `migration` or `nonresident`
 - `workspace/nl-tax-annual-2026-workpack.md` for the draft annual return 2026
 
-The year is 2025 or 2026. The period is the filing period the Belastingdienst
-assigned to you: a quarter (`Q1`–`Q4`), a month (`M01`–`M12`), or, for VAT and
+For VAT, ICP, OSS and M or C returns the year is 2025 or 2026. The period is
+the filing period the Belastingdienst assigned to you: a quarter (`Q1`–`Q4`), a month (`M01`–`M12`), or, for VAT and
 ICP only, `Y` for an assigned annual filing period. OSS Union and non-Union
 returns are quarterly and IOSS returns are monthly. A period's file never
 overwrites another period's file.
@@ -161,7 +169,7 @@ conversation you share under its own terms.
 | Winst uit onderneming for a straightforward eenmanszaak / ZZP | 2025 |
 | Voorlopige aanslag: request, change, review, stopzetten | 2026 |
 | Draft voorlopige aanslag: request, change, review, stopzetten (no checklist) | 2027 |
-| Rule questions, including the rules behind the draft-only previews | 2025 / 2026 |
+| Rule questions, including the rules behind the draft-only previews | 2025 / 2026, and 2027 for the voorlopige aanslag |
 | Rule questions only (draft notes): year-end 2026 deadlines, room rental in the own home, care at home for a disabled relative, and the basics of erfbelasting, schenkbelasting and the werkkostenregeling | 2025 / 2026 |
 | Draft ZZP VAT return, KOR screening, and correction or suppletie of one filed period (no checklist) | 2025 / 2026, exact assigned period |
 | Draft ICP declaration (no checklist) | 2025 / 2026, exact period |
@@ -183,7 +191,7 @@ review blockers.
 | Skill | Role |
 |---|---|
 | `nl-tax-intake` | Checks scope and starts the right workflow; writes nothing |
-| `nl-tax-knowledge` | Answers 2025 / 2026 rule questions; writes nothing |
+| `nl-tax-knowledge` | Answers 2025 / 2026 rule questions and voorlopige aanslag 2027 questions; writes nothing |
 | `nl-tax-annual-return` | Prepares the annual 2025 workpack and reads your documents |
 | `nl-tax-provisional-assessment` | Prepares the 2026 voorlopige aanslag workpack, or a draft 2027 one, and reads your documents |
 | `nl-tax-annual-return-2026` | Collects draft evidence for the resident annual return 2026 in its own workpack, without reusing the 2025 or provisional forms |
@@ -211,6 +219,15 @@ M/C returns are not final. Until that review is done, the assistant never calls
 these drafts complete or ready to file, and a requested manual-entry checklist
 lists only the blockers, without amounts.
 
+- **Voorlopige aanslag 2027.** The Belastingdienst opened the 2027 form on
+  1 December 2026 and extends an existing 2026 assessment automatically, so the
+  usual start is a review of the assessment you received, followed by a change
+  if it no longer fits. The workflow uses the 2027 rates, credits, Box 2,
+  Box 3, own-home and Zvw figures, keeps its own workpack next to the 2026 one,
+  and asks which year you mean when you do not say. Its rules were read from
+  the official pages on 11 December 2026. Where two official pages disagree, or
+  a 2027 figure is not published yet, the workpack says so and marks the item
+  for you to check in the portal.
 - **VAT.** VAT preparation assumes a Netherlands-established eenmanszaak and a
   confirmed accounting system, rate, and deduction treatment. Evidenced
   calculations for private use of a business car, mixed taxable and exempt
@@ -228,9 +245,10 @@ lists only the blockers, without amounts.
   tax professional.
 - **Annual 2026.** The year 2026 is still open, so the workflow collects actual
   evidence with its coverage dates and leaves year-end documents pending. For
-  an estimate of 2026, use the voorlopige aanslag workflow instead.
+  an estimate of 2026 or 2027, use the voorlopige aanslag workflow instead.
 
-Example requests: "Prepare a draft ZZP btw-aangifte for Q3 2026 from my sales
+Example requests: "Help me change my voorlopige aanslag 2027 after buying a
+home", "Prepare a draft ZZP btw-aangifte for Q3 2026 from my sales
 and purchase ledgers", "Prepare my Q3 2026 ICP draft", "Prepare my union OSS
 draft for Q3 2026", "Prepare my 2025 M-biljet", or "Start my annual 2026
 income-tax draft".
