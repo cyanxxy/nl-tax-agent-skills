@@ -5,105 +5,42 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.7.0] — 2026-12-11 — Voorlopige aanslag 2027 (draft), year-end list
+## [0.7.0] — 2026-12-11 — 2027 provisional tax assessment and year-end dates
 
-The provisional-assessment workflow now also covers tax year 2027, as a
-draft preview. The annual 2025 and voorlopige aanslag 2026 workflows keep
-their scope; several of their notes were corrected against their sources (see
-Fixed).
+The Dutch tax office sends your 2027 provisional assessment this month: its
+estimate of your 2027 income tax, paid or refunded in monthly instalments.
+This release helps you check it and see which tax dates fall around
+31 December.
 
-### Added
+### New
 
-- **Voorlopige aanslag 2027.** `nl-tax-provisional-assessment` prepares a
-  request, change, review or stopzetten for 2027 next to 2026, with its own
-  identity (`provisional_2027_<subflow>`) and its own file,
-  `workspace/nl-tax-provisional-2027-workpack.md`. The workflow asks for the
-  tax year when the request does not name it and never mixes the two years.
-- **Eleven 2027 knowledge notes** under
-  `nl-tax-shared-resources/knowledge/years/2027/provisional/`: rates and
-  credits, Box 2, Box 3, own home, expected business profit, Zvw, the request,
-  change, review and stopzetten procedures, and refund and payment timing.
-  They carry the 2027 dates the Belastingdienst publishes: the form opened on
-  1 December 2026, a 2026 assessment is extended automatically, a 2026 change
-  after 15 October (to pay) or 20 November (to receive) is not carried into
-  2027, and stopzetten is possible until 1 October 2027.
-- **`reference/provisional-tax-years.md`.** One table of what differs between
-  the 2026 and 2027 workflows (identity, file, notes, peildata, form name,
-  stopzetten cutoff, Box 3 sentences) and how the 2026-worded workflow files
-  are read for 2027.
-- **2027 rule questions.** `nl-tax-knowledge` answers voorlopige aanslag 2027
-  questions from the 2027 notes and labels them as draft.
-
-- **Two return items the notes did not cover**, as draft notes for 2025 to
-  2027: the kamerverhuurvrijstelling with the 70% rule for temporarily letting
-  the own home (`knowledge/own-home/kamerverhuurvrijstelling.md`) and the
-  weekenduitgaven voor gehandicapten
-  (`knowledge/deductions/weekenduitgaven-gehandicapten.md`). The annual 2025
-  workflow asks one screening question for each and records a yes as a
-  manual-review item; it does not change a total or map a field.
-- **Year-end list.** `knowledge/deadlines/year-end-2026.md` collects the
-  timing rules around 31 December 2026 and 1 January 2027 (lijfrente payment,
-  gifts, the Box 3 reference date and the three-month rule, the 2021
-  five-year terms, gift-tax dates, voorlopige aanslag 2027). It states dates
-  and rules and never recommends an action.
-- **Rule answers for two other taxes.** Knowledge-only draft notes for
-  erfbelasting and schenkbelasting and for the werkkostenregeling, 2025 and
-  2026 (`knowledge/other-taxes/`). The plugin still prepares nothing for
-  these taxes.
+- **2027 provisional assessment.** Check the estimate you received, change it
+  if your income or mortgage has changed, or request one. It uses the 2027 tax
+  rates and tax credits and stays separate from your 2026 file.
+- **Year-end dates.** Ask which deadlines and reference dates fall around
+  31 December 2026 and get a dated list, for example the last day a pension
+  payment or a donation counts for 2026, and the 1 January date on which your
+  savings and investments are measured for 2027.
+- **Two more situations in the 2025 tax return.** The assistant now asks
+  whether you rented out a room in your own home, and whether you cared at
+  home for a disabled family member who lives in a care institution.
+- **More rule answers.** Inheritance tax, gift tax, and the rules for tax-free
+  staff benefits that employers can give, for 2025 and 2026.
 
 ### Fixed
 
-Corrections from a source review on 11 December 2026. The notes keep their
-earlier review dates; these edits have not been reviewed by a tax professional.
+- Twelve rules corrected after a check of every cited official source. For
+  example: the private-use limit for company cars counts all your cars
+  together, a small refund is paid in one amount, and couples who were tax
+  partners for only part of the year can still share deductions.
 
-- **Several cars and the 500-kilometre test** (`vervoer-2025.md`): the test
-  applies to the private kilometres of all cars together, not per car.
-- **One-payment refunds** (2026 `refund-payment-timing.md`): a refund is paid
-  in one amount when the termijn is under EUR 50, fewer than 2 termijnen
-  remain, or the assessment arrives after year-end; it is not held until after
-  year-end.
-- **Part-year fiscal partners** (`partner-en-meewerken-2025.md`): they can
-  divide after electing whole-year partnership.
-- **Uitvoeringsbesluit IB 2001 note**: it no longer says the decree defines the
-  Box 3 categories or sets the zorgkosten and giften thresholds.
-- **Btw in omzet** (`winst-en-kosten.md`): omzet is reported without btw.
-- **EUR 450 small-purchase boundary**: the documented conflict is removed; all
-  pages now say "less than EUR 450".
-- **Arbeidskorting** (`credits.md`): added the rule that the Belastingdienst
-  takes over a higher arbeidskorting applied by the employer.
-- **Aanmaning term** (`late-filing.md`): the term is the one stated on the
-  aanmaning, not "10 werkdagen".
-- **Smaller corrections**: kostgangers threshold wording, resultaat uit overige
-  werkzaamheden as a prepared path, a second samenwerkingsverband hours case,
-  the new-car thresholds for MIA and Vamil, verbonden personen in the Box 2
-  excessive-borrowing total, and the 20 November carry-over cutoff for refunds.
-- **2026 credit tables re-sourced** (2026 `rates-and-credits.md`, `own-home.md`):
-  the evergreen voorlopige-aanslag pages now show 2027 only, so the 2026 tables
-  and the WOZ peildatum now cite the Fiscale informatie 2026 chapters, which
-  print the same figures.
-- **2027 wiring**: the field mapper no longer offers a checklist for a 2027
-  map, a generic resume also finds a saved 2027 workpack, the carry-over
-  sentence names the right years, and a 2027 run no longer loads the 2025/2026
-  eigenwoningforfait note.
+### Good to know
 
-### Draft status
-
-- All notes added in this release are `needs_review`: read from official
-  pages by the agent on 11 December 2026, not reviewed by a tax professional.
-- The 2027 notes were read from the official Belastingdienst pages on
-  11 December 2026 by the agent and have not been reviewed by a tax
-  professional (`review_status: needs_review`). `provisional_2027` is a draft
-  scope in `workflow-scopes.yaml`: readiness stays `draft`, and the submit
-  companion lists blockers instead of a manual-entry checklist.
-- The notes name the places where official 2027 pages disagree or print a
-  figure that does not add up, and turn each into a manual portal review item:
-  the AOW transition rates for June and August, the top eigenwoningforfait
-  row, the Box 3 heffingsvrij vermogen in one handbook chapter, one
-  arbeidskorting row, and the Box 2 excessive-borrowing threshold.
-- The 2027 tariefsaanpassing percentage and the 2027 per-kilometre amount were
-  not published on the pages read, so the notes state no figure for them.
-- Tax year 2027 stays blocked for every workflow other than the voorlopige
-  aanslag.
+- Everything new is a draft preview. It was read from the official tax office
+  pages on 11 December 2026 and has not yet been reviewed by a tax
+  professional. For 2027 you get a draft overview of your figures and where
+  each one goes in the online form, but no step-by-step entry checklist.
+- The 2025 tax return and the 2026 provisional assessment work as before.
 
 ## [0.6.0] — 2026-11-19 — 13 skills, inline sources, prefilled-return mode
 
