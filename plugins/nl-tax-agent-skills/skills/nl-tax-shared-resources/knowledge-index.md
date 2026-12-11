@@ -14,6 +14,8 @@ amount, percentage, threshold, and date.
 - Voorlopige aanslag 2027 (provisional assessment, draft)
 - VAT returns and corrections 2025/2026 (draft preparation)
 - Topics that span income-tax years
+- Deadlines and year-end (draft)
+- Other taxes, rule answers only (draft)
 - Legal basis (structural orientation only)
 - Not tax rules
 - Extended draft preparation
@@ -167,8 +169,32 @@ status when answering a VAT rule question and link the official source.
 | Fiscal partnership | fiscal partner, married, cohabitation, allocation, separation, death | `../nl-tax-shared-resources/knowledge/partners/fiscal-partnership.md` |
 | Eigenwoningforfait tables 2025 and 2026 | eigenwoningforfait, WOZ-waarde | `../nl-tax-shared-resources/knowledge/own-home/eigenwoningforfait.md` |
 | Mortgage interest and own-home costs | hypotheekrenteaftrek, mortgage interest, bijleenregeling, temporarily two homes | `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` |
+| Letting a room or the own home 2025 to 2027 (draft, `needs_review`) | kamerverhuurvrijstelling, kamerverhuur, room rental, tijdelijke verhuur, 70%, Airbnb, vakantieverhuur | `../nl-tax-shared-resources/knowledge/own-home/kamerverhuurvrijstelling.md` |
+| Care at home for a disabled relative 2025 to 2027 (draft, `needs_review`) | weekenduitgaven voor gehandicapten, tijdelijk verblijf thuis, ernstig gehandicapte, Wlz-instelling, mentor, curator | `../nl-tax-shared-resources/knowledge/deductions/weekenduitgaven-gehandicapten.md` |
 | State-pension age | AOW-leeftijd, AOW age, pension | `../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md` |
 | Authorization and representation | machtigen, authorization, representation | `../nl-tax-shared-resources/knowledge/security/machtigen.md` |
+
+## Deadlines and year-end (draft)
+
+A dated list of timing rules, read from official pages on 11 December 2026
+(`needs_review`). It states which date counts and for which tax year; it never
+recommends an action. Check each date against the current date.
+
+| Topic | Key terms | Note |
+|---|---|---|
+| Year-end 2026 and the start of 2027 | year-end, eindejaar, before 31 December, deadline, 1 January, peildatum, lijfrente betalen, giften, ambtshalve vermindering, 5 jaar terug, 1 maart, belastingrente | `../nl-tax-shared-resources/knowledge/deadlines/year-end-2026.md` |
+
+## Other taxes, rule answers only (draft)
+
+These notes answer rule questions about taxes the plugin does not prepare.
+There is no workflow, workpack, field map or checklist for them. They were
+read from official pages on 11 December 2026 (`needs_review`), cover 2025 and
+2026 only, and say what they did not read.
+
+| Topic | Key terms | Note |
+|---|---|---|
+| Inheritance and gift tax 2025/2026 | erfbelasting, schenkbelasting, erfenis, schenking, vrijstelling, tarief, pensioenimputatie, aangifte erfbelasting, 20 maanden, 1 maart | `../nl-tax-shared-resources/knowledge/other-taxes/erf-en-schenkbelasting.md` |
+| Werkkostenregeling 2025/2026 | werkkostenregeling, WKR, vrije ruimte, eindheffing, gerichte vrijstelling, nihilwaardering, reiskostenvergoeding | `../nl-tax-shared-resources/knowledge/other-taxes/werkkostenregeling.md` |
 
 ## Legal basis (structural orientation only)
 

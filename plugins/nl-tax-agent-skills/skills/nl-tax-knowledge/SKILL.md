@@ -1,6 +1,6 @@
 ---
 name: nl-tax-knowledge
-description: "Answers questions about how Dutch tax rules work in 2025 and 2026 from bundled, source-cited notes: Box 1 (wages, eigen woning, hypotheekrenteaftrek), Box 2 (aanmerkelijk belang), Box 3 (heffingsvrij vermogen, werkelijk rendement), heffingskortingen, fiscaal partner, voorlopige aanslag, ZZP and winst uit onderneming, btw/VAT, KOR, ICP, OSS, and emigration or nonresident rules. Names the year and official source, flags notes still awaiting review, and writes no files. Use when the user asks what a rule, rate, threshold, or deadline is rather than asking to prepare a return."
+description: "Answers questions about how Dutch tax rules work in 2025 and 2026 from bundled, source-cited notes: Box 1 (wages, eigen woning, hypotheekrenteaftrek), Box 2 (aanmerkelijk belang), Box 3 (heffingsvrij vermogen, werkelijk rendement), heffingskortingen, fiscaal partner, voorlopige aanslag, ZZP and winst uit onderneming, btw/VAT, KOR, ICP, OSS, emigration or nonresident rules, year-end deadlines, and the basics of erfbelasting, schenkbelasting and the werkkostenregeling. Names the year and official source, flags notes still awaiting review, and writes no files. Use when the user asks what a rule, rate, threshold, or deadline is rather than asking to prepare a return."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[tax-rule question]"
 allowed-tools: Read Glob Grep
@@ -41,8 +41,18 @@ subject, such as "You (the taxpayer)".
   OSS and IOSS, the 2025 M-biljet (migration year: emigratie or immigratie) and
   C-biljet (nonresident) returns with 2026 precollection, and the resident
   annual income-tax return for 2026 (aangifte inkomstenbelasting 2026).
-- Not covered: tax years other than 2025 and 2026, corporate tax, payroll tax,
-  and foreign tax rules. OSS destination-country rates come only from
+- Covered (draft notes, `needs_review`, rule answers only): letting a room in
+  the own home and the deduction for caring at home for a disabled relative
+  (2025 to 2027); a dated list of year-end 2026 timing rules; and, for 2025 and
+  2026, the basics of erfbelasting, schenkbelasting and the
+  werkkostenregeling. The plugin prepares nothing for those last three taxes:
+  answer the rule, name what the note did not read, and point to a notary,
+  payroll administrator or belastingadviseur for anything beyond it. Present
+  the year-end list as dates and rules, never as a recommendation to pay, give
+  or move anything.
+- Not covered: tax years other than 2025 and 2026 (apart from the 2027 notes
+  named above), corporate tax, payroll tax beyond the werkkostenregeling
+  overview, and foreign tax rules. OSS destination-country rates come only from
   evidence the user or an adviser supplies. Say that the bundled notes do not
   cover the question; do not fill the gap from model memory.
 - If the user asks to prepare, organize, request, change, review, or stop a

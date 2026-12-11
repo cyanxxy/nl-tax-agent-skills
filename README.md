@@ -175,6 +175,7 @@ Just ask in plain Dutch or English—attach your documents whenever you're ready
 | Goal | Example prompt |
 |---|---|
 | **Rule question** | `How did the Box 3 heffingsvrij vermogen and banktegoeden rate change between 2025 and the 2026 voorlopige aanslag?` |
+| **Year-end** | `Which tax deadlines and reference dates fall around 31 December 2026?` |
 | **VIA / single-section check** | `I have my pre-filled 2025 VIA open in Mijn Belastingdienst. Help me verify just my eigen woning (WOZ, mortgage interest, erfpacht) and check if tariefsaanpassing applies.` |
 | **Full 2025 annual return** | `Help me prepare my 2025 Dutch income-tax workpack. I have my jaaropgaaf, mortgage statement, and bank overview attached.` |
 | **2026 voorlopige aanslag** | `Help me change my 2026 voorlopige aanslag after a salary raise. Ask me for the full dataset estimates you need.` |

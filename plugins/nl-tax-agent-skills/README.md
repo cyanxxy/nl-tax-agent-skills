@@ -162,6 +162,7 @@ conversation you share under its own terms.
 | Voorlopige aanslag: request, change, review, stopzetten | 2026 |
 | Draft voorlopige aanslag: request, change, review, stopzetten (no checklist) | 2027 |
 | Rule questions, including the rules behind the draft-only previews | 2025 / 2026 |
+| Rule questions only (draft notes): year-end 2026 deadlines, room rental in the own home, care at home for a disabled relative, and the basics of erfbelasting, schenkbelasting and the werkkostenregeling | 2025 / 2026 |
 | Draft ZZP VAT return, KOR screening, and correction or suppletie of one filed period (no checklist) | 2025 / 2026, exact assigned period |
 | Draft ICP declaration (no checklist) | 2025 / 2026, exact period |
 | Draft OSS Union, OSS non-Union (quarter), or IOSS (month) return (no checklist) | 2025 / 2026, exact scheme and period |

@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.7.0] — 2026-12-11 — Voorlopige aanslag 2027 (draft)
+## [0.7.0] — 2026-12-11 — Voorlopige aanslag 2027 (draft), year-end list
 
 The provisional-assessment workflow now also covers tax year 2027, as a
 draft preview. Nothing changes for annual 2025 or the voorlopige aanslag 2026.
@@ -32,8 +32,27 @@ draft preview. Nothing changes for annual 2025 or the voorlopige aanslag 2026.
 - **2027 rule questions.** `nl-tax-knowledge` answers voorlopige aanslag 2027
   questions from the 2027 notes and labels them as draft.
 
+- **Two return items the notes did not cover**, as draft notes for 2025 to
+  2027: the kamerverhuurvrijstelling with the 70% rule for temporarily letting
+  the own home (`knowledge/own-home/kamerverhuurvrijstelling.md`) and the
+  weekenduitgaven voor gehandicapten
+  (`knowledge/deductions/weekenduitgaven-gehandicapten.md`). The annual 2025
+  workflow asks one screening question for each and records a yes as a
+  manual-review item; it does not change a total or map a field.
+- **Year-end list.** `knowledge/deadlines/year-end-2026.md` collects the
+  timing rules around 31 December 2026 and 1 January 2027 (lijfrente payment,
+  gifts, the Box 3 reference date and the three-month rule, the 2021
+  five-year terms, gift-tax dates, voorlopige aanslag 2027). It states dates
+  and rules and never recommends an action.
+- **Rule answers for two other taxes.** Knowledge-only draft notes for
+  erfbelasting and schenkbelasting and for the werkkostenregeling, 2025 and
+  2026 (`knowledge/other-taxes/`). The plugin still prepares nothing for
+  these taxes.
+
 ### Draft status
 
+- All notes added in this release are `needs_review`: read from official
+  pages by the agent on 11 December 2026, not reviewed by a tax professional.
 - The 2027 notes were read from the official Belastingdienst pages on
   11 December 2026 by the agent and have not been reviewed by a tax
   professional (`review_status: needs_review`). `provisional_2027` is a draft
