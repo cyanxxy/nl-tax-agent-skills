@@ -1,0 +1,253 @@
+# Rule note: Rates and credits for voorlopige aanslag 2027
+
+source_ids: bd_provisional_rates_2027, bd_fisin_2027_belastingberekening, bd_fisin_2027_heffingskortingen, bd_fisin_2027_premie_volksverzekeringen
+workflow: provisional_assessment
+tax_year: 2027
+status: preparation_only
+last_verified: "2026-12-11"
+review_status: needs_review
+
+The official pages below were read on 11 December 2026. No human content review
+has taken place, so this note supports draft preparation only. The live Mijn
+Belastingdienst calculation and the resulting beschikking are binding.
+
+## Rule
+
+The voorlopige aanslag 2027 is calculated using the tax rates and credits
+published by the Belastingdienst for provisional-assessment calculations.
+
+## Box 1 rates 2027 (provisional)
+
+Before selecting a table, use the reviewed profile state rather than a yes/no
+AOW flag:
+
+- `below_all_year`: the taxpayer remains below AOW age throughout 2027.
+- `reaches_during_year`: record the AOW transition month. The first-bracket
+  rate is in the published month table below; do not use either whole-year
+  table. Do not interpolate an affected credit: use the official online
+  `Verzoek of wijziging voorlopige aanslag 2027` credit result and mark it for
+  manual portal review.
+- `aow_all_year`: the taxpayer has AOW age for all of 2027.
+
+### Taxpayers below AOW age throughout 2027 (`below_all_year`)
+
+| Schijf | Taxable income | Rate |
+|---|---|---|
+| 1 | Up to and including EUR 39,337 | 35.84% |
+| 2 | More than EUR 39,337 up to and including EUR 80,819 | 38.02% |
+| 3 | More than EUR 80,819 | 49.50% |
+
+The 35.84% first-bracket rate consists of 8.19% income tax plus 27.65% premie
+volksverzekeringen (AOW 17.90%, Anw 0.10%, Wlz 9.65%). The maximum premium
+income is EUR 39,337 (EUR 41,763 for a taxpayer born before 1 January 1946).
+
+### Taxpayers who reach AOW age during 2027 (`reaches_during_year`)
+
+Use the row for the month in which the taxpayer reaches AOW age. These
+published percentages apply to the first bracket up to and including
+EUR 39,337; brackets 2 and 3 remain 38.02% and 49.50%.
+
+| AOW age reached in | First-bracket rate |
+|---|---:|
+| January | 17.94% |
+| February | 19.43% |
+| March | 20.92% |
+| April | 22.41% |
+| May | 23.90% |
+| June | 25.78% |
+| July | 26.89% |
+| August | 28.77% |
+| September | 29.87% |
+| October | 31.36% |
+| November | 32.85% |
+| December | 34.34% |
+
+**The June and August rows are irregular as published.** Every other step in
+the series is 1.49 percentage points (1.10 or 1.11 into July and September);
+June and August each sit 1.88 above the month before. Only the Fiscale
+informatie 2027 belastingberekening page (`bd_fisin_2027_belastingberekening`)
+prints this month table, so there is no second official page to compare with.
+The rows are reproduced exactly as published. For a taxpayer who reaches AOW
+age in June or August 2027, record the first-bracket rate as a manual portal
+review item instead of presenting it as settled. Do not present any row as
+exact to the cent: the official filing environment applies its own percentage
+and remains binding.
+
+### Taxpayers at AOW age throughout 2027, born on or after 1 January 1946
+
+| Schijf | Taxable income | Rate |
+|---|---|---|
+| 1 | Up to and including EUR 39,337 | 17.94% |
+| 2 | More than EUR 39,337 up to and including EUR 80,819 | 38.02% |
+| 3 | More than EUR 80,819 | 49.50% |
+
+### Taxpayers at AOW age throughout 2027, born before 1 January 1946
+
+| Schijf | Taxable income | Rate |
+|---|---|---|
+| 1 | Up to and including EUR 41,763 | 17.94% |
+| 2 | More than EUR 41,763 up to and including EUR 80,819 | 38.02% |
+| 3 | More than EUR 80,819 | 49.50% |
+
+## Box 3 rates 2027 (provisional)
+
+| Parameter | Without fiscal partner | With fiscal partner |
+|---|---:|---:|
+| Heffingsvrij vermogen | EUR 60,280 | EUR 120,560 |
+
+| Category | Return percentage |
+|---|---:|
+| Banktegoeden and cash | 1.27% |
+| Overige bezittingen | 6.38% |
+| Schulden | 2.85% |
+
+Over the calculated box 3 income, the provisional 2027 box 3 tax rate is 36%.
+Details, the debt threshold and a source conflict on the heffingsvrij vermogen
+are in `box3-provisional.md`.
+
+## Heffingskortingen 2027 (provisional)
+
+The tables below for algemene heffingskorting, arbeidskorting, and IACK are the
+published `below_all_year` tables unless a table says otherwise. For
+`reaches_during_year`, the transition month affects the credit; the official
+pages give only the two end-state tables, so the portal result remains a
+manual-review item.
+
+### Algemene heffingskorting (general tax credit)
+
+For taxpayers below AOW age throughout 2027 (`below_all_year`):
+
+| Verzamelinkomen | Algemene heffingskorting |
+|---|---:|
+| Up to EUR 30,910 | EUR 3,164 |
+| From EUR 30,910 up to EUR 80,819 | EUR 3,164 - 6.340% x (verzamelinkomen - EUR 30,910) |
+| From EUR 80,819 | EUR 0 |
+
+For taxpayers at AOW age throughout 2027 (`aow_all_year`):
+
+| Verzamelinkomen | Algemene heffingskorting |
+|---|---:|
+| Up to EUR 30,910 | EUR 1,585 |
+| From EUR 30,910 up to EUR 80,819 | EUR 1,585 - 3.174% x (verzamelinkomen - EUR 30,910) |
+| From EUR 80,819 | EUR 0 |
+
+### Arbeidskorting (employed person's tax credit)
+
+For taxpayers below AOW age throughout 2027 (`below_all_year`):
+
+| Arbeidsinkomen | Arbeidskorting |
+|---|---:|
+| Up to EUR 12,438 | 8.273% x arbeidsinkomen |
+| From EUR 12,438 up to EUR 26,865 | EUR 1,029 + 30.297% x (arbeidsinkomen - EUR 12,438) |
+| From EUR 26,865 up to EUR 47,784 | EUR 5,400 + 1.869% x (arbeidsinkomen - EUR 26,865) |
+| From EUR 47,784 up to EUR 136,740 | EUR 5,791 - 6.510% x (arbeidsinkomen - EUR 47,784) |
+| From EUR 136,740 | EUR 0 |
+
+The third row follows the voorlopige-aanslag rates page
+(`bd_provisional_rates_2027`), which prints EUR 5,400. The Fiscale informatie
+2027 heffingskortingen chapter prints EUR 5,500 in that row. EUR 5,400 is used
+because it is the page that states the rates the voorlopige aanslag 2027 uses
+and because it is the only value that connects the second row to the fourth.
+
+For taxpayers at AOW age throughout 2027 (`aow_all_year`):
+
+| Arbeidsinkomen | Arbeidskorting |
+|---|---:|
+| Up to EUR 12,438 | 4.142% x arbeidsinkomen |
+| From EUR 12,438 up to EUR 26,865 | EUR 516 + 15.165% x (arbeidsinkomen - EUR 12,438) |
+| From EUR 26,865 up to EUR 47,784 | EUR 2,705 + 0.935% x (arbeidsinkomen - EUR 26,865) |
+| From EUR 47,784 up to EUR 136,740 | EUR 2,900 - 3.259% x (arbeidsinkomen - EUR 47,784) |
+| From EUR 136,740 | EUR 0 |
+
+### Inkomensafhankelijke combinatiekorting
+
+For taxpayers below AOW age throughout 2027 (`below_all_year`):
+
+| Arbeidsinkomen | Inkomensafhankelijke combinatiekorting |
+|---|---:|
+| Up to EUR 6,336 | EUR 0 |
+| From EUR 6,336 up to EUR 31,899 | 11.45% x (arbeidsinkomen - EUR 6,336) |
+| From EUR 31,899 | EUR 2,927 |
+
+The upper boundary follows the voorlopige-aanslag rates page (EUR 31,899). The
+Fiscale informatie 2027 chapter prints EUR 31,891; the maximum of EUR 2,927 is
+the same on both pages.
+
+For taxpayers at AOW age throughout 2027 the same chapter gives 5.732% x
+(arbeidsinkomen - EUR 6,336) up to a maximum of EUR 1,465.
+
+The 2027 child condition is a child born after 31 December 2014 who is
+registered at the taxpayer's address for at least six months. Keep the other
+conditions (no fiscal partner, or the lower arbeidsinkomen of the two) as
+facts to confirm, not assumptions.
+
+### Ouderenkorting
+
+Review this credit when the taxpayer reaches AOW age no later than
+31 December 2027, including `reaches_during_year`. The portal calculates the
+affected provisional result.
+
+| Verzamelinkomen | Ouderenkorting |
+|---|---:|
+| Up to EUR 46,718 | EUR 2,100 |
+| From EUR 46,718 up to EUR 60,718 | EUR 2,100 - 15% x (verzamelinkomen - EUR 46,718) |
+| From EUR 60,718 | EUR 0 |
+
+### Other credits
+
+- Alleenstaandeouderenkorting: EUR 549. Despite its name, this is not a
+  single-parent credit. Review whether the taxpayer receives or is entitled to
+  an AOW pension for a single person for all or part of 2027; do not infer it
+  from children, household composition, or `single_parent_status`. If
+  entitlement is unresolved, check it with the SVB and keep the workpack item
+  under manual review.
+- Jonggehandicaptenkorting: EUR 938.
+
+## Other 2027 parameters on the consulted pages
+
+- Tariefsaanpassing aftrekposten applies when box 1 income before deductions
+  is more than EUR 80,819. The consulted 2027 pages do not print the 2027
+  tariefsaanpassing percentage; do not state one. The official form calculates
+  the correction.
+- Aanslaggrens 2027: a refund is paid when it is more than EUR 19 and tax is
+  collected when it is more than EUR 59. No aanslaggrens applies when a
+  voorlopige aanslag with an amount to pay or to receive was already issued.
+
+## Important caveats
+
+1. These are the rates the Belastingdienst applies when calculating the
+   provisional assessment.
+2. The 2027 percentages for banktegoeden and schulden are provisional and are
+   set definitively in early 2028 for the 2027 annual assessment. The
+   percentage for overige bezittingen is already fixed.
+3. The 2027 rates differ from the 2026 rates. Never reuse a 2026 value for a
+   2027 voorlopige aanslag, and never use a 2027 value for 2026.
+
+## Developer instruction
+
+When using these rates for provisional assessment calculations:
+
+1. Apply the bracket rates in order (progressive taxation).
+2. Calculate heffingskortingen based on the taxpayer's specific situation
+   (income level, employment status, age, family composition).
+3. Use `below_all_year`, `reaches_during_year`, or `aow_all_year`; for a
+   transition year use the published month-specific first-bracket rate and the
+   official portal result for affected credits rather than selecting a
+   whole-year table.
+4. Always mark outputs as a provisional-assessment calculation.
+5. Tell the taxpayer once that these 2027 figures were read from the official
+   pages by the agent and have not been reviewed by a tax professional.
+
+## Common failure
+
+Do not use 2026 rates for a 2027 provisional assessment. Do not treat a
+taxpayer who reaches AOW age during 2027 as if they were below AOW age or at
+AOW age for the whole year. Do not treat single-parent status as entitlement
+to alleenstaandeouderenkorting.
+
+## Official sources
+
+- `bd_provisional_rates_2027` — Voorlopige aanslag 2027: gebruikte tarieven en heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen
+- `bd_fisin_2027_belastingberekening` — Fiscale informatie 2027, hoofdstuk 29 -- Hoe wordt de belasting berekend?: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening
+- `bd_fisin_2027_heffingskortingen` — Fiscale informatie 2027, hoofdstuk 21 -- Heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen
+- `bd_fisin_2027_premie_volksverzekeringen` — Fiscale informatie 2027, hoofdstuk 27 -- Premie volksverzekeringen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/premie_volksverzekeringen

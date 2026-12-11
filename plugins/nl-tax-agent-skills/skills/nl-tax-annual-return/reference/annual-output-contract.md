@@ -168,7 +168,7 @@ workpack. First record exactly one evidence-backed route label:
 
 - `invited`: use the deadline on the aangiftebrief. If late, present EUR 469
   first / EUR 6,709 repeated maximum only as potential exposure and record the
-  herinnering, aanmaning, and **10 werkdagen** (10-workday) response-period facts.
+  herinnering, aanmaning, and whether the term stated on the aanmaning expired.
 - `no_letter_but_mandatory`: record which test applies—EUR 58 or more to pay, or
   entitlement to an income-dependent scheme with relevant assets above EUR
   37,395 (EUR 74,790 with a fiscal partner)—and the 14 July 2026 guardrail. If
@@ -569,7 +569,7 @@ checklist may reject an impossible `review_ready` declaration but never promotes
 
 Appendix A is one fenced `yaml` block with exactly these keys:
 `workpack_format: nl-tax-workpack`, `workpack_version: "2.0"`,
-`plugin_version: "0.6.0"`, `workflow: annual_2025`, `tax_year: 2025`,
+`plugin_version: "0.7.0"`, `workflow: annual_2025`, `tax_year: 2025`,
 `created_at`, `updated_at` (ISO 8601), `save_consent`, `readiness`,
 `generation_confirmed`, `queued_workflow`, `sections`, and `sources_loaded`.
 

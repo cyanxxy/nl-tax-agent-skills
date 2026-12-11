@@ -38,6 +38,8 @@ owning skill directory):
   - `../nl-tax-shared-resources/knowledge/years/2025/box3/examples.md` (optional worked-example parity check)
 - **Provisional 2026 (fictitious only):**
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/box3-provisional.md` (2026 peildatum, allowances, exemptions, provisional category rates, tax rate)
+- **Provisional 2027 (fictitious only, draft):** the hard rule above applies unchanged, with peildatum 1 January 2027, `workflow: "provisional_2027"`, the line `Werkelijk rendement is not part of provisional 2027.` and the redirect `Werkelijk rendement may become relevant when filing the annual 2027 return in 2028.`
+  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/box3-provisional.md` (2027 peildatum, allowances, debt threshold, category rates, tax rate, and the source conflict on the heffingsvrij vermogen)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.

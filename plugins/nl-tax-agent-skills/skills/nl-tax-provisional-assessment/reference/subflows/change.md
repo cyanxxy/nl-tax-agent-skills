@@ -1,5 +1,11 @@
 ## Change subflow
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For a
+> `provisional_2027_<subflow>` workflow apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
+> the skill directory): 2027 identity, file, notes, dates and figures replace the
+> 2026 ones, and readiness stays `draft`.
+
 Before the first user-facing change reply, state: "Prepare and verify the
 complete dataset; the change form requires all applicable categories, not only
 the changed item." Do this before baseline or intake follow-up questions, and

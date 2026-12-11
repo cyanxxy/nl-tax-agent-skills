@@ -52,10 +52,11 @@ These are reference notes for workpack preparation -- not final tax advice.
   investeringsaftrek.
 - For the KIA a bedrijfsmiddel does **not** have to be new; second-hand assets
   qualify. EIA, MIA and Vamil require an unused asset ("niet eerder gebruikt").
-  A milieuvriendelijke car can still count as unused for MIA and Vamil within a
-  short first-use window and a low mileage limit; those two thresholds are not
-  established in this knowledge pack, so ask the taxpayer for the first-use date
-  and the odometer reading at purchase and route the eligibility to manual review.
+  A milieuvriendelijke car can still count as unused for MIA and Vamil when, at
+  purchase, it was first put into use no more than 6 months earlier or has
+  driven no more than 6,000 kilometres (either one is enough per the cited
+  page). Ask the taxpayer for the first-use date and the odometer reading at
+  purchase, record both, and keep the eligibility as a review item.
 
 ## Kleinschaligheidsinvesteringsaftrek (KIA) -- art. 3.41
 

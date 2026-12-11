@@ -62,7 +62,7 @@ extension date, and filing date/planned date needed to support that result.
 - **Uitstel granted, return outstanding**: quote the uitsteldatum and note that belastingrente still accrues from 1 July 2026 if tax is owed. Use the rate from `late-filing.md` (5% from 1 January 2026).
 - **Invited and late (deadline passed, no uitstel)**: show EUR 469 first / EUR
   6,709 repeated maximum only as potential exposure. Record herinnering,
-  aanmaning, and the **10 werkdagen** (10-workday) response period.
+  aanmaning, and whether the term stated on the aanmaning expired.
 - **No letter but mandatory and late**: do not use the invited-return escalation
   as the explanation. Ask whether and when an aangifte was requested and show
   the separate potential EUR 3,354 failure-to-request exposure, the 6-month

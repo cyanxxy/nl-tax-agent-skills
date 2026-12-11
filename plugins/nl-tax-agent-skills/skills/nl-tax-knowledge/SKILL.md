@@ -1,6 +1,6 @@
 ---
 name: nl-tax-knowledge
-description: "Answers questions about how Dutch tax rules work in 2025 and 2026 from bundled, source-cited notes: Box 1 (wages, eigen woning, hypotheekrenteaftrek), Box 2 (aanmerkelijk belang), Box 3 (heffingsvrij vermogen, werkelijk rendement), heffingskortingen, fiscaal partner, voorlopige aanslag, ZZP and winst uit onderneming, btw/VAT, KOR, ICP, OSS, and emigration or nonresident rules. Names the year and official source, flags notes still awaiting review, and writes no files. Use when the user asks what a rule, rate, threshold, or deadline is rather than asking to prepare a return."
+description: "Answers questions about how Dutch tax rules work in 2025 and 2026, and for the 2027 voorlopige aanslag, from bundled, source-cited notes: Box 1 (wages, eigen woning, hypotheekrenteaftrek), Box 2 (aanmerkelijk belang), Box 3 (heffingsvrij vermogen, werkelijk rendement), heffingskortingen, fiscaal partner, voorlopige aanslag, ZZP and winst uit onderneming, btw/VAT, KOR, ICP, OSS, emigration or nonresident rules, year-end deadlines, and the basics of erfbelasting, schenkbelasting and the werkkostenregeling. Names the year and official source, flags notes still awaiting review, and writes no files. Use when the user asks what a rule, rate, threshold, or deadline is rather than asking to prepare a return."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[tax-rule question]"
 allowed-tools: Read Glob Grep
@@ -10,9 +10,9 @@ allowed-tools: Read Glob Grep
 
 Answer Dutch individual income-tax and VAT (btw) rule questions from the
 source-cited notes bundled with this plugin. The income-tax notes for the annual
-2025 return and the voorlopige aanslag 2026 are reviewed. The VAT, VAT
-adjustment, ICP, OSS/IOSS, international (M/C) and annual 2026 notes are draft
-notes with review status `needs_review`. This skill is a read-only lookup
+2025 return and the voorlopige aanslag 2026 are reviewed. The voorlopige
+aanslag 2027, VAT, VAT adjustment, ICP, OSS/IOSS, international (M/C) and
+annual 2026 notes are draft notes with review status `needs_review`. This skill is a read-only lookup
 that writes nothing: it never creates or updates `workspace/` files, workpacks,
 field maps, or checklists.
 
@@ -31,6 +31,9 @@ subject, such as "You (the taxpayer)".
 - Covered (reviewed notes): the annual income-tax return for 2025 and the
   voorlopige aanslag (provisional assessment) for 2026, including supported
   sole-trader topics.
+- Covered (draft notes, `needs_review`): the voorlopige aanslag for 2027
+  (rates, credits, Box 2, Box 3, own home, expected profit, Zvw, and the
+  request, change, review and stopzetten procedures).
 - Covered (draft notes with review status `needs_review`; disclose that status
   in every answer): the btw-aangifte (VAT return) and suppletie (VAT
   correction) for 2025 and 2026, VAT adjustments (private use, pro-rata
@@ -38,8 +41,18 @@ subject, such as "You (the taxpayer)".
   OSS and IOSS, the 2025 M-biljet (migration year: emigratie or immigratie) and
   C-biljet (nonresident) returns with 2026 precollection, and the resident
   annual income-tax return for 2026 (aangifte inkomstenbelasting 2026).
-- Not covered: tax years other than 2025 and 2026, corporate tax, payroll tax,
-  and foreign tax rules. OSS destination-country rates come only from
+- Covered (draft notes, `needs_review`, rule answers only): letting a room in
+  the own home and the deduction for caring at home for a disabled relative
+  (2025 to 2027); a dated list of year-end 2026 timing rules; and, for 2025 and
+  2026, the basics of erfbelasting, schenkbelasting and the
+  werkkostenregeling. The plugin prepares nothing for those last three taxes:
+  answer the rule, name what the note did not read, and point to a notary,
+  payroll administrator or belastingadviseur for anything beyond it. Present
+  the year-end list as dates and rules, never as a recommendation to pay, give
+  or move anything.
+- Not covered: tax years other than 2025 and 2026 (apart from the 2027 notes
+  named above), corporate tax, payroll tax beyond the werkkostenregeling
+  overview, and foreign tax rules. OSS destination-country rates come only from
   evidence the user or an adviser supplies. Say that the bundled notes do not
   cover the question; do not fill the gap from model memory.
 - If the user asks to prepare, organize, request, change, review, or stop a
@@ -87,6 +100,13 @@ or a partner allocation.
   question needs no income-tax workflow screening.
 - Apply each note's "Developer instruction" and "Common failure" sections as
   guidance, and state any manual-review or unsupported boundary the note sets.
+- Voorlopige aanslag 2027: answer from the `years/2027/provisional/` notes,
+  never from a 2026 note, and disclose their `needs_review` status. Where a
+  2027 note says a figure is not yet published or that two official pages
+  disagree, say exactly that. Box 3 is fictitious-only; for werkelijk
+  rendement say: "Werkelijk rendement may become relevant when filing the
+  annual 2027 return in 2028." When a voorlopige-aanslag question names no
+  year and the answer differs between 2026 and 2027, give both, labelled.
 - Box 3, voorlopige aanslag 2026 (not the annual 2026 return): fictitious
   method only. If the user asks about werkelijk rendement for the voorlopige
   aanslag 2026, say: "Werkelijk rendement may become relevant when filing the

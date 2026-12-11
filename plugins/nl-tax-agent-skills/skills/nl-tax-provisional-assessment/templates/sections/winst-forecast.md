@@ -27,8 +27,10 @@ A carried-over zelfstandigenaftrek above the 2026 amount overstates the
 deduction, so too little is paid through the year and the difference is owed
 when the final 2026 assessment is made up. Leave an unanswered row as `?` and
 list it under Missing information; never assume and never enter a zero. A change
-made to the voorlopige aanslag 2025 after the cut-off date stated in
-`winst-provisional-2026.md` is not carried into 2026 automatically.
+made to the previous year's voorlopige aanslag after the cut-off date stated in
+the tax year's winst note (`winst-provisional-2026.md`, or
+`winst-provisional-2027.md` for 2027) is not carried into the new year
+automatically.
 
 ### Zvw companion -- separate voorlopige aanslag Zorgverzekeringswet
 

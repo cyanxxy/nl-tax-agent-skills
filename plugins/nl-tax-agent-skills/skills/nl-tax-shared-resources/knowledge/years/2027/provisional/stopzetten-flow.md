@@ -1,0 +1,123 @@
+# Rule note: Stopping a voorlopige aanslag 2027 (stopzetten)
+
+source_ids: bd_provisional_stopzetten_2027
+workflow: provisional_assessment
+tax_year: 2027
+status: preparation_only
+last_verified: "2026-12-11"
+review_status: needs_review
+
+The official page below was read on 11 December 2026. No human content review
+has taken place, so this note supports draft preparation only.
+
+## Rule
+
+Stopzetten is available for a voorlopige aanslag where the taxpayer RECEIVES a
+monthly refund (teruggaaf) and wants to stop all or an eligible part of that
+refund. If the taxpayer pays a monthly amount, they cannot use stopzetten; they
+must change the voorlopige aanslag instead. Stopping a refund does not cancel
+the underlying 2027 tax position.
+
+The form is `Uitbetaling van mijn voorlopige aanslag stopzetten` in Mijn
+Belastingdienst. It becomes visible only after the taxpayer has received the
+voorlopige aanslag 2027.
+
+## When stopzetten is appropriate
+
+Moving abroad requires a residency review and is **not a categorical stopzetten reason**. Route migration or international-residency facts to the unsupported residency/migration path; do not generate stopzetten guidance solely because the taxpayer is moving abroad.
+
+### Current-date gates
+
+Before offering a stopzetten checklist:
+
+- If the taxpayer has not yet received the voorlopige aanslag 2027, say that
+  the form is not visible until it arrives and prepare the facts only.
+- Compare the current date to 2027-10-01. Stopzetten is possible until
+  1 October 2027. If the current date is on or after 2027-10-01, do not
+  generate a stopzetten checklist. Record that the cutoff has passed and route
+  the user to review/change if estimates are wrong.
+
+### Receiving a monthly refund (teruggaaf)
+
+Stopzetten can be available for review when the taxpayer receives a monthly
+amount, for example for hypotheekrenteaftrek or a heffingskorting, and:
+
+- the deductions that justified the refund no longer apply;
+- the taxpayer wants to avoid receiving money that must be repaid later; or
+- the taxpayer wants to stop only the payout of the algemene heffingskorting
+  or the inkomensafhankelijke combinatiekorting, which the form allows.
+
+The last page of the voorlopige aanslag shows which deductions and
+heffingskortingen it contains.
+
+To change only the amount of the payout, the route is the change form, not
+stopzetten. If a deduction applies for part of 2027 and the taxpayer wants
+that part-year amount kept, discuss the change form as the alternative to a
+deductions stop that is backdated to 1 January. Present both effects and
+record the taxpayer's choice.
+
+### Paying a monthly amount (betaling)
+
+If the taxpayer currently PAYS a monthly amount and the amount is wrong:
+
+- The correct path is to CHANGE the voorlopige aanslag (see `change-flow.md`).
+- Official guidance does not allow stopping a payment case.
+- Simply ceasing payments can create arrears under the current beschikking; it
+  does not correct the estimate.
+
+## Effect of stopzetten
+
+First identify what is being stopped; the effects are not interchangeable:
+
+- **Deductions / the refund based on deductions:** stopzetten works
+  retroactively from **1 January 2027**.
+- **Inkomensafhankelijke combinatiekorting (IACK):** also retroactively from
+  **1 January 2027**. The official 2027 page prints "1 januari 2026" in the
+  sentence that covers the IACK, next to "1 januari 2027" for deductions and
+  for repayment; the 2026 date is read as an unupdated year. Have the taxpayer
+  confirm the effective date shown in the form.
+- **Algemene heffingskorting:** can be stopped from the first day of any
+  month. Treat the effect as prospective, not as the 1 January rule.
+- When the payout of deductions or the IACK is stopped later than 1 January
+  2027, the taxpayer must repay what was already received in 2027. The
+  Belastingdienst sends a **separate notice** about that repayment; do not fold
+  it into a guessed monthly amount.
+- The Belastingdienst usually responds within 5 weeks and always within 8
+  weeks. Actual payment cessation and repayment timing are controlled by that
+  notice, not by the workpack estimate.
+- If the 2027 return later shows that the taxpayer was owed money, it is still
+  paid then. Stopping a refund does **not by itself** establish that every
+  taxpayer must file an annual return.
+
+## Warning
+
+Stopping a voorlopige aanslag does NOT mean that no tax is owed for 2027, that
+the Belastingdienst will not collect what is due, or that amounts already
+received in 2027 disappear.
+
+## Developer instruction
+
+1. Determine whether the user receives a refund or makes payments.
+2. If receiving a refund: apply the current-date gates, then ask whether the
+   refund is based on deductions, the IACK, or the general credit. Explain the
+   1 January 2027 retroactive or monthly prospective effect, and keep any
+   repayment of amounts already received separate from future cash flow.
+3. If making payments: route to CHANGING the voorlopige aanslag; do not offer
+   stopzetten. Record the redirect before the next question: switch the
+   subflow to change (`provisional_2027_change`), carry the payment baseline
+   into the `baseline` section, mark `stopzetten_direction` complete as routed
+   to change (payment case), and reset `confirm` to `not_started`.
+4. Warn that stopping a refund does not eliminate the tax obligation and does
+   not by itself decide the annual filing obligation.
+
+## Common failure
+
+Do not conflate stopzetten with cancelling the tax obligation. Never apply the
+general-credit monthly rule to deductions or the IACK. Do not apply the 2026
+cutoff of 1 October 2026 to a 2027 assessment, or the 2027 cutoff to a 2026
+one. Do not leave a payment case in `provisional_2027_stopzetten` after
+redirecting it.
+
+## Official sources
+
+- `bd_provisional_stopzetten_2027` — Ik wil mijn voorlopige aanslag 2027 stopzetten - kan dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-stoppen

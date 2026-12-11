@@ -1,5 +1,11 @@
 # Provisional Assessment Field Reference (Voorlopige Aanslag 2026)
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For a
+> `provisional_2027_<subflow>` workflow apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
+> the skill directory): the same field inventory is used with `tax_year: 2027`, the 2027
+> peildata and the 2027 notes, and the map stays `draft`.
+
 source_ids: bd_provisional_request_2026, bd_box3_2026_provisional, bd_provisional_rates_2026, bd_eigenwoningforfait_2025_2026, bd_hypotheekrenteaftrek_conditions
 workflow: provisional_assessment
 tax_year: 2026

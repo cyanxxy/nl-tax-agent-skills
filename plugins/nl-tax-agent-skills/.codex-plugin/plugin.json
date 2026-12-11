@@ -1,6 +1,6 @@
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Conversational, source-traceable Dutch tax workpacks for manual Mijn Belastingdienst entry.",
   "author": {
     "name": "Mansour Damanpak",
@@ -32,7 +32,7 @@
   "interface": {
     "displayName": "NL Tax Agent Skills",
     "shortDescription": "Conversational Dutch tax prep",
-    "longDescription": "Prepare Dutch individual income-tax information for manual entry in Mijn Belastingdienst, using ChatGPT Work, Codex, or Claude Cowork. Supports annual returns for 2025, provisional assessments for 2026, and questions about the bundled rules for those years. Organize the documents and figures you share, identify missing information, cite official sources, and prepare a workpack, field map, and optional manual-entry checklist. Also includes draft-only previews that are not filing-ready and await human source review: ZZP VAT returns and corrections, ICP declarations, OSS and IOSS returns, VAT adjustments, M (migration) and C (nonresident) income-tax returns, and resident annual 2026 evidence collection. A manual-entry checklist with amounts is available only for reviewed workflows. Nothing is saved unless you ask; then one workpack file per workflow (and per period or scheme for VAT, ICP and OSS) lets you resume later. Complex or unsupported situations are flagged for professional review. This is an informational preparation aid, not tax advice. It never logs in, files, signs, submits, or automates Mijn Belastingdienst.",
+    "longDescription": "Prepare Dutch individual income-tax information for manual entry in Mijn Belastingdienst, using ChatGPT Work, Codex, or Claude Cowork. Supports annual returns for 2025, provisional assessments for 2026 (plus a draft 2027 preview), and questions about the bundled rules for those years. Organize the documents and figures you share, identify missing information, cite official sources, and prepare a workpack, field map, and optional manual-entry checklist. Also includes draft-only previews that are not filing-ready and await human source review: ZZP VAT returns and corrections, ICP declarations, OSS and IOSS returns, VAT adjustments, M (migration) and C (nonresident) income-tax returns, and resident annual 2026 evidence collection. A manual-entry checklist with amounts is available only for reviewed workflows. Nothing is saved unless you ask; then one workpack file per workflow (and per period or scheme for VAT, ICP and OSS) lets you resume later. Complex or unsupported situations are flagged for professional review. This is an informational preparation aid, not tax advice. It never logs in, files, signs, submits, or automates Mijn Belastingdienst.",
     "developerName": "Mansour Damanpak",
     "category": "Productivity",
     "capabilities": [

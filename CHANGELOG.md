@@ -5,6 +5,43 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] — 2026-12-11 — 2027 provisional tax assessment and year-end dates
+
+The Dutch tax office sends your 2027 provisional assessment this month: its
+estimate of your 2027 income tax, paid or refunded in monthly instalments.
+This release helps you check it and see which tax dates fall around
+31 December.
+
+### New
+
+- **2027 provisional assessment.** Check the estimate you received, change it
+  if your income or mortgage has changed, or request one. It uses the 2027 tax
+  rates and tax credits and stays separate from your 2026 file.
+- **Year-end dates.** Ask which deadlines and reference dates fall around
+  31 December 2026 and get a dated list, for example the last day a pension
+  payment or a donation counts for 2026, and the 1 January date on which your
+  savings and investments are measured for 2027.
+- **Two more situations in the 2025 tax return.** The assistant now asks
+  whether you rented out a room in your own home, and whether you cared at
+  home for a disabled family member who lives in a care institution.
+- **More rule answers.** Inheritance tax, gift tax, and the rules for tax-free
+  staff benefits that employers can give, for 2025 and 2026.
+
+### Fixed
+
+- Twelve rules corrected after a check of every cited official source. For
+  example: the private-use limit for company cars counts all your cars
+  together, a small refund is paid in one amount, and couples who were tax
+  partners for only part of the year can still share deductions.
+
+### Good to know
+
+- Everything new is a draft preview. It was read from the official tax office
+  pages on 11 December 2026 and has not yet been reviewed by a tax
+  professional. For 2027 you get a draft overview of your figures and where
+  each one goes in the online form, but no step-by-step entry checklist.
+- The 2025 tax return and the 2026 provisional assessment work as before.
+
 ## [0.6.0] — 2026-11-19 — 13 skills, inline sources, prefilled-return mode
 
 The plugin drops from 19 skills to 13 and loads less text per conversation.

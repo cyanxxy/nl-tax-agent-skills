@@ -1,5 +1,12 @@
 # Intake Flow Contract
 
+> **Voorlopige aanslag 2027.** Where this contract says provisional 2026, the same
+> screening, resume check, anchors and routing apply to a
+> `provisional_2027_<subflow>` request, using
+> `workspace/nl-tax-provisional-2027-workpack.md` and the differences in
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md`. Ask the
+> tax year once when a voorlopige-aanslag request does not name it.
+
 For annual 2026, annual M or C (migration or nonresident 2025/2026), ICP or
 OSS/IOSS intent, use
 `reference/extended-routing.md` before this resident 2025/provisional 2026
@@ -37,9 +44,10 @@ preparation turn. Extended workpacks use `reference/extended-routing.md`.
 1. **Attached workpack.** If the user attached what looks like a saved
    workpack, read its `## Appendix A — Resume record`.
 2. **Fixed paths.** Otherwise check the selected working folder for
-   `workspace/nl-tax-annual-2025-workpack.md` and
-   `workspace/nl-tax-provisional-2026-workpack.md`: the one matching the
-   user's request, or both when the request names neither a year nor a
+   `workspace/nl-tax-annual-2025-workpack.md`,
+   `workspace/nl-tax-provisional-2026-workpack.md` and
+   `workspace/nl-tax-provisional-2027-workpack.md`: the one matching the
+   user's request, or all three when the request names neither a year nor a
    workflow. If the request names 2026 without saying whether it is the
    annual 2026 return or the voorlopige aanslag 2026, first ask that one
    question. For the voorlopige aanslag, check the provisional 2026 path. For

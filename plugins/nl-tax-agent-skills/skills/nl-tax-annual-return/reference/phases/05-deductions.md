@@ -79,6 +79,14 @@ question, stop workflow-resource loading for this turn.
   pre-1 July 2015 prestatiebeurs exception, requiring a final DUO notice that
   the grant was not converted into a gift after the diploma period expired
 - Restant persoonsgebonden aftrek from prior years; eligible whole-year fiscal partners may allocate this prior-year personal-deduction remainder, subject to traceable scenarios and taxpayer review
+- Weekenduitgaven voor gehandicapten (draft screen): ask once whether the
+  taxpayer cared at home, at weekends or in holidays, for a disabled child,
+  brother, sister or ward aged 21 or older who lives in an institution. If
+  yes, read `../nl-tax-shared-resources/knowledge/deductions/weekenduitgaven-gehandicapten.md`
+  (a draft note, `needs_review`), collect the facts its developer instruction
+  lists, and record the item under `Open questions` as a manual-review item
+  with the 2025 amounts; tell the taxpayer the rule is agent-read and not
+  reviewed. Do not add it to the deduction total or map a field for it.
 - Any other qualifying deductions from the conversation or documents
 
 ### 5.6 Deduction summary

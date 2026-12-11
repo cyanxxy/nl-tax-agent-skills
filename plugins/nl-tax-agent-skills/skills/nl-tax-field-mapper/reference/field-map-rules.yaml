@@ -99,9 +99,10 @@ prohibitions:
       - actueel rendement
       - echt rendement
     message: >-
-      Provisional 2026 uses the fictitious (forfaitair) method only. Werkelijk
-      rendement may become relevant when filing the annual 2026 return in
-      2027.
+      A provisional map uses the fictitious (forfaitair) method only. For
+      2026: werkelijk rendement may become relevant when filing the annual
+      2026 return in 2027. For 2027: when filing the annual 2027 return in
+      2028.
 
   - id: provisional_entrepreneur_deduction
     applies_to: [provisional_assessment]

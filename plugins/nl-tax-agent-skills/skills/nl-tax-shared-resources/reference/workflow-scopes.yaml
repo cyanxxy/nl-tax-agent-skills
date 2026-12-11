@@ -58,6 +58,37 @@ workflows:
       - stopzetten_direction
       - confirm
 
+  provisional_2027:
+    owner: nl-tax-provisional-assessment
+    maturity: draft
+    maximum_readiness: draft
+    checklist_allowed: false
+    human_source_review_required: true
+    manual_entry_schema_review_required: false
+    map_workflow: provisional_assessment
+    subflows: [request, change, review, stopzetten]
+    mapped_subflows: [request, change]
+    tax_years: [2027]
+    resume_pattern: '^provisional_(?P<tax_year>2027)_(?P<subflow>request|change|review|stopzetten)$'
+    identity_keys: []
+    path: workspace/nl-tax-provisional-2027-workpack.md
+    title: Dutch Provisional Assessment Workpack
+    template: skills/nl-tax-provisional-assessment/templates/provisional-workpack.md
+    year_overlay: skills/nl-tax-shared-resources/reference/provisional-tax-years.md
+    sections:
+      - baseline
+      - income_employment
+      - income_pension_benefit
+      - income_other
+      - winst_forecast
+      - deductions
+      - box2
+      - box3_peildatum
+      - partner_allocation
+      - stopzetten_direction
+      - confirm
+    review_blocker: Provisional 2027 source-content review
+
   annual_2026:
     owner: nl-tax-annual-return-2026
     maturity: draft
@@ -205,4 +236,8 @@ workflows:
     internal_only: true
     review_blocker: International source-content and form schema review
 
+# Tax year 2027 is open only for provisional_2027 (voorlopige aanslag 2027).
+# Every other workflow stays blocked for 2027.
 blocked_tax_years: [2027]
+blocked_tax_year_exceptions:
+  2027: [provisional_2027]

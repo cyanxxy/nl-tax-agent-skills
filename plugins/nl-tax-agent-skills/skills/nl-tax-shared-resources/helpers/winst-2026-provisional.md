@@ -1,5 +1,11 @@
 # Winst uit onderneming -- Provisional 2026 Expected-Profit Forecast
 
+> **Tax year.** Written for the 2026 forecast. The same output contract, questions
+> and exclusions apply to a 2027 voorlopige aanslag: the field is the full-year
+> 2027 forecast, and every figure comes from
+> `../nl-tax-shared-resources/knowledge/years/2027/provisional/winst-provisional-2027.md`
+> and `zvw-provisional-2027.md` in the same folder, never from the 2026 notes.
+
 source_ids: bd_provisional_request_2026, bd_provisional_change_2026
 workflow: provisional_assessment
 tax_year: 2026

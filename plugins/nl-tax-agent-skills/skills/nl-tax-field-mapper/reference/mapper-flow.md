@@ -40,7 +40,8 @@ Read, in order:
 1. The reviewed workpack facts. Normally they are in this conversation. If the
    taxpayer attached a saved workpack, read it. If one sits at the fixed path
    (`workspace/nl-tax-annual-2025-workpack.md` or
-   `workspace/nl-tax-provisional-2026-workpack.md`, or the owner's exact
+   `workspace/nl-tax-provisional-2026-workpack.md`, the 2027 equivalent
+   `workspace/nl-tax-provisional-2027-workpack.md`, or the owner's exact
    extended path from `../nl-tax-shared-resources/reference/workflow-scopes.yaml`
    or the VAT period path) and the user has not
    confirmed it in this conversation through the owning workflow's
@@ -255,6 +256,7 @@ Edit only these parts of the one workflow file. Choose that file by the
 owner's Appendix A `workflow` identity, never by the map's `workflow` enum:
 `annual_2025` uses `workspace/nl-tax-annual-2025-workpack.md`;
 `provisional_2026_*` uses `workspace/nl-tax-provisional-2026-workpack.md`;
+`provisional_2027_*` uses `workspace/nl-tax-provisional-2027-workpack.md`;
 `annual_2026` uses `workspace/nl-tax-annual-2026-workpack.md`; VAT, ICP,
 OSS/IOSS and international identities use the exact path that
 `../nl-tax-shared-resources/reference/workflow-scopes.yaml` or the runtime
@@ -275,7 +277,8 @@ rows. Regeneration after a changed fact rebuilds the map the same way.
 
 ## 9. Report and offer the checklist
 
-For a draft VAT, ICP, OSS, international or annual 2026 map with
+For a provisional 2027 map (always draft), and for a draft VAT, ICP, OSS,
+international or annual 2026 map with
 source-review, schema or scope blockers, report the draft status and the
 precise blocker. Do not offer a checklist with entry values; the checklist
 offer below applies only after those gates clear.

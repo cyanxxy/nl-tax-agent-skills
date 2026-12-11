@@ -1,5 +1,11 @@
 # Delta Rules — Workpack Baseline and Estimate Comparison
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For a
+> `provisional_2027_<subflow>` workflow apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
+> the skill directory): 2027 identity, file, notes, dates and figures replace the
+> 2026 ones, and readiness stays `draft`.
+
 ## Contents
 
 - Purpose

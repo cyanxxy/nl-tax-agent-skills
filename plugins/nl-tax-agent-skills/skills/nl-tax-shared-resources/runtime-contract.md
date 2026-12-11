@@ -315,9 +315,10 @@ written, and do not announce each routine update after that.
 When the user explicitly asks for both supported workflows, keep exactly one
 owning workflow active at a time:
 
-- During intake, establish the 2026 provisional subflow, then start annual
-  2025. Record the provisional request in the conversation and, if the annual
-  workpack is saved, as `queued_workflow: provisional_2026_<subflow>` in its
+- During intake, establish the provisional tax year (2026 or 2027) and
+  subflow, then start annual 2025. Record the provisional request in the
+  conversation and, if the annual workpack is saved, as
+  `queued_workflow: provisional_<2026|2027>_<subflow>` in its
   resume record. A queued workflow is intent, not a second active owner: do not
   load provisional resources or collect provisional figures while annual is
   active.

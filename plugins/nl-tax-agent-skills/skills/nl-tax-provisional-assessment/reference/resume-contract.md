@@ -1,5 +1,11 @@
 # Provisional resume contract
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For a
+> `provisional_2027_<subflow>` workflow apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
+> the skill directory): 2027 identity, file, notes, dates and figures replace the
+> 2026 ones, and readiness stays `draft`.
+
 Load this reference when the user attaches a saved provisional workpack or
 `workspace/nl-tax-provisional-2026-workpack.md` exists in the working folder.
 It is a conversational resume guide, not a script or tax-decision engine.
@@ -23,7 +29,11 @@ It is a conversational resume guide, not a script or tax-decision engine.
 Continue only when Appendix A shows `workpack_format: nl-tax-workpack`, a
 `workpack_version` of "2.x", `tax_year: 2026`, and `workflow:
 provisional_2026_request`, `provisional_2026_change`,
-`provisional_2026_review`, or `provisional_2026_stopzetten`.
+`provisional_2026_review`, or `provisional_2026_stopzetten`; or `tax_year:
+2027` with the matching `provisional_2027_<subflow>`. The `tax_year` and the
+year inside `workflow` must agree, and must be the year the user asked about:
+never continue a 2026 workpack as 2027 or the reverse. A saved workpack of the
+other year is an ordinary source document.
 
 - A workpack with `workflow: annual_2025` belongs to the annual workflow; hand
   it to `nl-tax-annual-return` and do not use its figures as provisional facts.

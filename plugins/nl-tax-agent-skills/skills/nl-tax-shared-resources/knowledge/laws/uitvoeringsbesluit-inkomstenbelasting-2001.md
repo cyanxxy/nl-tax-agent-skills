@@ -13,30 +13,37 @@ The Uitvoeringsbesluit inkomstenbelasting 2001 is the government decree (Algemen
 
 ## Scope of the decree
 
-The Uitvoeringsbesluit specifies detailed rules on:
+The Uitvoeringsbesluit holds implementing rules on a limited set of topics.
+Among them:
 
-- **Box 3 category definitions** -- precise definitions of what constitutes banktegoeden, overige bezittingen, and schulden for box 3 purposes
-- **Specific deduction thresholds** -- threshold amounts and caps for certain deductions that are set by government decree rather than by law or ministerial regulation
+- rules for kiezende and kwalificerende buitenlandse belastingplichtigen;
+- implementing rules for lijfrenten and other income provisions;
+- the correction of the WOZ value for an investment in a let home (art. 17a);
+- when expenses count as "drukkende" uitgaven for the persoonsgebonden aftrek
+  (art. 19a);
+- who counts as ernstig gehandicapt for the weekenduitgaven deduction
+  (art. 20).
 
-## Relevance to this project
+This list is orientation only and is not complete.
 
-### Box 3 asset classification
+## What the decree does NOT contain
 
-The decree provides the formal definitions for assigning assets and debts to box 3 categories (Categorie I, II, III). The box3 skill relies on these definitions to correctly categorize a taxpayer's holdings.
-
-### Deduction thresholds
-
-Certain deduction thresholds (e.g., drempel for specific care costs, threshold for gifts) are set at decree level. These are extracted into year-specific knowledge files for use by the relevant skills.
+- **Box 3 categories.** The split into banktegoeden, overige bezittingen and
+  schulden, and the fictitious return on each, are in chapter 5 of the Wet
+  IB 2001, not in this decree.
+- **Deduction thresholds.** The drempel for specifieke zorgkosten is in
+  art. 6.20 Wet IB 2001 and the drempel and maximum for giften in art. 6.39
+  Wet IB 2001.
 
 ## Developer instruction
 
-When building own-home or box 3 calculations:
-
 1. Attribute the eigenwoningforfait and its table to article 3.112 Wet IB 2001,
-   then use year-specific knowledge files for the applicable year
-2. Use the box 3 category definitions from this decree (via the year-specific box3 knowledge files) to classify assets
-3. Do not hard-code thresholds from this decree -- they are year-dependent
-4. When a classification is ambiguous (e.g., crypto-assets, rights to periodic payments), flag for human review
+   then use year-specific knowledge files for the applicable year.
+2. Do not cite this decree for box 3 categories or for the zorgkosten or giften
+   thresholds; cite the Wet IB 2001 articles above and take the amounts from
+   the year-specific knowledge files.
+3. When a classification is ambiguous (e.g., crypto-assets, rights to periodic
+   payments), flag for human review.
 
 ## Common failure
 

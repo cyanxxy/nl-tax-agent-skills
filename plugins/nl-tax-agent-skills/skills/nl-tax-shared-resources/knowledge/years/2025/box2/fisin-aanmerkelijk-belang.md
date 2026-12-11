@@ -25,8 +25,11 @@ as long as the total allocation is 100%.
 ## Excessive borrowing
 
 Excessive borrowing above EUR 500,000 from the taxpayer's own BV can create a
-fictitious regular benefit. Flag this as a manual review item and collect loan
-balance evidence before using any amount in the workpack.
+fictitious regular benefit. The total counts the debts of the taxpayer, the
+fiscal partner and their verbonden personen, and the threshold is raised by
+fictitious regular benefits taken into account in earlier years. Flag this as a
+manual review item and collect loan balance evidence for each of those persons
+before using any amount in the workpack.
 
 ## Developer instruction
 

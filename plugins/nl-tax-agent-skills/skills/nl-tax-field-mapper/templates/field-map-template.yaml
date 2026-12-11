@@ -10,7 +10,7 @@ workflow: ""          # annual_return | provisional_assessment | vat_return | va
                       # Appendix A of the workpack and fail FM-WORKFLOW-YEAR here.
 tax_year: ""          # REQUIRED: set explicitly to one pair from FM-WORKFLOW-YEAR: annual_return 2025 (resident
                       # 2025 schema) or 2026 (annual 2026 draft, annual2026.* rows only);
-                      # provisional_assessment 2026; VAT, ICP, OSS or international 2025 or 2026.
+                      # provisional_assessment 2026 or 2027 (2027 draft only); VAT, ICP, OSS or international 2025 or 2026.
 # VAT/ICP/OSS add period: Q1..Q4 | M01..M12 | Y for VAT and ICP; Q1..Q4 for OSS union and
 # non_union, M01..M12 for OSS ioss. OSS also adds scheme: union | non_union | ioss.
 # International adds return_form: migration | nonresident. Every key equals Appendix A.

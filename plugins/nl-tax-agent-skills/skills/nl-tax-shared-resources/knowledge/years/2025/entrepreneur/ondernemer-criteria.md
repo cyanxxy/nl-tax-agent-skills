@@ -150,7 +150,10 @@ work is hoofdzakelijk (70% or more) of a supporting nature and such a
 samenwerkingsverband between non-related persons would be unusual. Both limbs
 must be met. `samenwerkingsverband-2025.md` carries the two-part test and its
 all-or-nothing consequence -- recognise and record the form there, then route the
-decision itself to manual review.
+decision itself to manual review. The source names a second situation in which
+hours in a samenwerkingsverband do not count: work done for an onderneming from
+which the taxpayer receives no winst. Record that fact as well and route it to
+manual review.
 
 ## Developer instruction
 

@@ -33,6 +33,10 @@ owning skill directory):
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md` (2026 provisional brackets, AOW transition rates, credits)
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/own-home.md` (2026 WOZ peildatum 1 Jan 2025, 2026 forfait, cap rate, Hillen percentage)
   - `../nl-tax-shared-resources/knowledge/own-home/eigenwoningforfait.md` and `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply)
+- **Provisional 2027 (draft):** everything this module says about provisional 2026 applies with 2027 values.
+  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` (2027 provisional brackets, AOW transition rates, credits)
+  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/own-home.md` (WOZ peildatum 1 Jan 2026, 2027 forfait table, Hillen percentage; the 2027 tariefsaanpassing percentage is not published)
+  - `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply). Do not use `eigenwoningforfait.md` for 2027: it carries the 2025 and 2026 tables only.
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.

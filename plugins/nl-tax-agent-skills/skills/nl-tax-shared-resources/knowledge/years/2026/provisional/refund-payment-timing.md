@@ -16,7 +16,7 @@ When a 2026 voorlopige aanslag results in a refund (teruggaaf), the Belastingdie
 - The amount on the voorlopige aanslag is a **yearly amount**, paid in **equal monthly termijnen**, automatically — the taxpayer does not need to do anything.
 - The **first payment** arrives about **8 weeks** after the request.
 - **Subsequent payments** fall on the **15th of each month**. If the 15th is a weekend or public holiday, payment moves to the next working day.
-- If **fewer than 2 termijnen** remain in the calendar year, the assessment is paid **after year-end** — within about **1 week** of the date stated on the voorlopige aanslag.
+- The refund is paid **in one amount** only when the termijn amount is less than **EUR 50**, when **fewer than 2 termijnen** remain in the calendar year, or when the assessment is received after the year has ended. This happens automatically and the taxpayer cannot arrange it; the money then arrives within about **1 week** of the date stated on the voorlopige aanslag.
 - If the refund must be set off (verrekend) against an outstanding amount, payout can take longer.
 - If the Belastingdienst lacks the taxpayer's rekeningnummer, it sends a letter and payment can take a few weeks longer (the account is checked against the taxpayer's name first).
 
@@ -39,7 +39,7 @@ and do not convert a workpack estimate into a payment promise.
 
 ## Common failure
 
-Do not promise a lump-sum refund for a mid-year request — a refund is paid in monthly termijnen across the remaining year, not all at once.
+Do not promise a lump-sum refund for a mid-year request — a refund is paid in monthly termijnen across the remaining year unless one of the three published one-payment situations applies (termijn under EUR 50, fewer than 2 termijnen left, or an assessment received after year-end).
 
 ## Official sources
 

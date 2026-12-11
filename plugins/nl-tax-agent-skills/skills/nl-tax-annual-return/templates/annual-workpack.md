@@ -181,10 +181,10 @@ route is not classified as late.
   `invited`:
   - Herinnering received: [yes / no / unknown] -- Src: [F/U/?]
   - Aanmaning received: [yes / no / unknown] -- Src: [F/U/?]
-  - 10 werkdagen after aanmaning expired while still unfiled: [yes / no / unknown] -- Src: [F/U/C/?]
+  - Term stated on the aanmaning expired while still unfiled: [yes / no / unknown] -- Src: [F/U/C/?]
   - Potential first-time amount after the full escalation: EUR [amount from `late-filing.md`] -- Src: bd_verzuimboete
   - Potential repeated amount after the full escalation: up to EUR [maximum from `late-filing.md`] -- Src: bd_verzuimboete
-  - Missing the filing deadline alone does not impose the boete; exposure is conditional on the herinnering, aanmaning, and 10 werkdagen sequence.
+  - Missing the filing deadline alone does not impose the boete; exposure is conditional on the herinnering, the aanmaning, and the term the aanmaning states.
 - No-letter failure-to-request exposure — **potential exposure**, render only
   for `no_letter_but_mandatory`:
   - Aangifte requested: [yes / no / unknown] -- Src: [F/U/?]
@@ -723,7 +723,7 @@ equals the Sources used list.]
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.6.0"
+plugin_version: "0.7.0"
 workflow: annual_2025
 tax_year: 2025
 created_at: ""

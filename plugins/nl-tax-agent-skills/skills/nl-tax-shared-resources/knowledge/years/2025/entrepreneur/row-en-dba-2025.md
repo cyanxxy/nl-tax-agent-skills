@@ -204,8 +204,8 @@ over.
 - **Goed koopmansgebruik** as the timing framework.
 - **Afschrijving.** Costs above the small-purchase boundary for something used
   longer than one year are spread over the years of use, taking the residual
-  value into account. The official pages conflict at **exactly EUR 450**;
-  `afschrijving-en-bedrijfsmiddelen-2025.md` keeps that endpoint in manual review.
+  value into account. The small-purchase exception covers amounts **below
+  EUR 450**; `afschrijving-en-bedrijfsmiddelen-2025.md` is canonical.
   The Belastingdienst's own worked example: a professional camera bought for
   EUR 6,000, expected residual value EUR 1,500, used 5 years, gives
   (EUR 6,000 - EUR 1,500) / 5 = **EUR 900 per year**. Read
@@ -302,7 +302,7 @@ beyond normal management. The 2025 figures the reviewed material establishes:
 
 | Item | 2025 |
 |------|------|
-| Kostgangers -- exempt part of the rent received | EUR 6,324 per year |
+| Kostgangers / room rental -- threshold: rent received not above this amount (all-or-nothing, with further conditions; see `../../../own-home/kamerverhuurvrijstelling.md`) | EUR 6,324 per year |
 | Vrijwilligersregeling -- rate, 21 and older | EUR 5.60 per hour |
 | Vrijwilligersregeling -- rate, under 21 | EUR 3.30 per hour |
 | Vrijwilligersregeling -- ceiling per month | EUR 210 |

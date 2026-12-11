@@ -1,5 +1,7 @@
 # Voorlopige Aanslag Workpack — 2026
 
+<!-- Fill note, never rendered: for a provisional_2027_<subflow> workflow write 2027 in this title, in every tax-year heading, path, peildatum and Appendix A identity below, per ../nl-tax-shared-resources/reference/provisional-tax-years.md. Readiness stays draft for 2027. -->
+
 > **STATUS: {DRAFT — N open section(s) | COMPLETE DRAFT FOR REVIEW} — not for filing.** Replace `N` with the number of applicable sections not yet `complete` or `chat_only`; use "COMPLETE DRAFT FOR REVIEW" only when Appendix A `readiness` is `review_ready`. This workpack is never submission advice; you (the taxpayer) or an authorized human make every request, change, or stop manually in Mijn Belastingdienst.
 
 > **Provenance convention.** Every numeric line in this workpack records its source in a `Src` column or inline `Src:` note.
@@ -526,7 +528,7 @@ appendices.]
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.6.0"
+plugin_version: "0.7.0"
 workflow: provisional_2026_request   # provisional_2026_request | provisional_2026_change | provisional_2026_review | provisional_2026_stopzetten
 tax_year: 2026
 created_at: ""                       # ISO 8601

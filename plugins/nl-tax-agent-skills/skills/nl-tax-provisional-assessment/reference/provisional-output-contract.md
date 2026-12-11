@@ -1,5 +1,11 @@
 # Provisional Output Contract — Required Sections and Validation Rules
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For a
+> `provisional_2027_<subflow>` workflow apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
+> the skill directory): 2027 identity, file, notes, dates and figures replace the
+> 2026 ones, and readiness stays `draft`.
+
 ## Contents
 
 - Purpose
@@ -280,9 +286,10 @@ amount in `winst-provisional-2026.md`, and put the finding in words the taxpayer
 can act on. An unanswered question stays an open row in Missing information;
 never fill the gap with an assumption and never enter a zero.
 
-A change made to the voorlopige aanslag 2025 after the cut-off date stated in
-`winst-provisional-2026.md` is not carried into 2026 automatically. Where the
-taxpayer made such a late correction, re-derive the 2026 estimate from their own
+A change made to the previous year's voorlopige aanslag (2025 for a 2026
+workpack, 2026 for a 2027 workpack) after the cut-off date stated in the tax
+year's winst note is not carried into the new year automatically. Where the
+taxpayer made such a late correction, re-derive the estimate from their own
 current forecast rather than assuming it followed.
 
 ---
@@ -514,7 +521,7 @@ Do not expand it into generic credential boilerplate.
 
 `Appendix A — Resume record` is one fenced `yaml` block with
 `workpack_format: nl-tax-workpack`, `workpack_version: "2.0"`,
-`plugin_version: "0.6.0"`, `workflow: provisional_2026_<subflow>`,
+`plugin_version: "0.7.0"`, `workflow: provisional_2026_<subflow>`,
 `tax_year: 2026`, `created_at`, `updated_at`, `save_consent`, `readiness`,
 `generation_confirmed`, `queued_workflow: null`, `sections`, and
 `sources_loaded`. `save_consent` defaults to `not_given` in the template and is

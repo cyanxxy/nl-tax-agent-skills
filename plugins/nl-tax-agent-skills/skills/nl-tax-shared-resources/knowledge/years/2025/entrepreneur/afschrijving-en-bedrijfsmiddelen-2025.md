@@ -127,12 +127,9 @@ Statutory and published maxima that cap the outcome of that formula:
   EUR 450 test to the price excluding btw. If there is no right to btw deduction
   -- for example because the ondernemer only performs exempt services -- apply
   the test to the price including btw.
-- **Exactly EUR 450 is not established.** The Belastingdienst wording differs
-  between pages: two pages describe assets costing "minder dan EUR 450" while the
-  vermogensetikettering page describes an aanschafwaarde of "EUR 450 of minder".
-  A purchase at exactly EUR 450 therefore has no settled treatment in the
-  sources -- route it to manual review and recheck the wording before the next
-  filing season.
+- **The boundary is "less than EUR 450".** The Belastingdienst pages, including
+  the vermogensetikettering page, now all describe assets costing "minder dan
+  EUR 450". A purchase of exactly EUR 450 is not below the threshold.
 - **Price alone does not decide.** The EUR 450 rule is an exception for
   low-value items, not the test for whether something is a bedrijfsmiddel. Costs
   paid for something that benefits several years are spread over those years even
@@ -312,8 +309,8 @@ paid during the investment year.
 4. For every purchase, ask both the cost basis and how long the enterprise
    expects to benefit from it. Confirm whether the btw on it is reclaimable
    before applying the EUR 450 test, and apply the test to the price excluding
-   btw when it is and including btw when it is not. A purchase at exactly
-   EUR 450 goes to manual review. If several items were bought together and work
+   btw when it is and including btw when it is not. The exception covers
+   amounts below EUR 450; exactly EUR 450 is not below it. If several items were bought together and work
    as one whole, ask whether the taxpayer treats them as one bedrijfsmiddel and
    route the classification to manual review when the combined cost crosses the
    EUR 450 line.
