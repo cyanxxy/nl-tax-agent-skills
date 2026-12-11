@@ -21,8 +21,8 @@ For employees, homeowners, ZZP'ers and freelancers.
 <table>
 <tr>
 <td align="center" width="25%"><b>13 skills</b><br /><sub>installed as one plugin</sub></td>
-<td align="center" width="25%"><b>Every figure sourced</b><br /><sub>to your document or an official page</sub></td>
-<td align="center" width="25%"><b>Nothing saved</b><br /><sub>until you say yes</sub></td>
+<td align="center" width="25%"><b>Fully sourced</b><br /><sub>every figure traced to its origin</sub></td>
+<td align="center" width="25%"><b>Consent first</b><br /><sub>nothing saved until you say yes</sub></td>
 <td align="center" width="25%"><b>You file</b><br /><sub>the plugin never logs in</sub></td>
 </tr>
 </table>
@@ -67,14 +67,15 @@ Works in **Claude**, **Claude Code**, **Codex**, **ChatGPT**, **Antigravity** an
 
 ### How it works
 
-```mermaid
-flowchart LR
-    Q["Your question<br/>or documents"] --> M1["Rule lookup<br/>bundled notes with official links"]
-    Q --> M2["Guided preparation<br/>full return, prefilled check, one section"]
-    M2 --> W["Workpack<br/>every value traced to its source"]
-    W --> F["Field map and checklist<br/>marked STALE if a figure changes"]
-    F --> P["You, in Mijn Belastingdienst<br/>review, enter, sign, submit"]
-```
+<table>
+<tr>
+<td align="center" width="20%" valign="top"><b>1 · Share</b><br /><sub>Ask a question or attach your documents</sub></td>
+<td align="center" width="20%" valign="top"><b>2 · Prepare</b><br /><sub>The assistant reads them and asks only what is missing</sub></td>
+<td align="center" width="20%" valign="top"><b>3 · Review</b><br /><sub>A workpack with every value traced to its source</sub></td>
+<td align="center" width="20%" valign="top"><b>4 · Map</b><br /><sub>A field map and an optional manual-entry checklist</sub></td>
+<td align="center" width="20%" valign="top"><b>5 · File</b><br /><sub>You enter, sign and submit in Mijn Belastingdienst</sub></td>
+</tr>
+</table>
 
 <table>
 <tr>
@@ -98,9 +99,7 @@ Sources reviewed. You get a workpack, a field map and an optional manual-entry c
 | **Annual income-tax return** (*aangifte inkomstenbelasting*)<br /><sub>Box 1 (wages, eigen woning), Box 2, Box 3, deductions, credits, fiscal-partner allocation</sub> | `2025` |
 | **Winst uit onderneming** (*eenmanszaak / ZZP*)<br /><sub>Ondernemer test, urencriterium, KIA, zelfstandigen- and startersaftrek, MKB-winstvrijstelling, Zvw reminder, resultaat uit overige werkzaamheden</sub> | `2025` |
 | **Voorlopige aanslag**<br /><sub>Request, change (full re-entry), review, or stopzetten (refunds only), including expected ZZP profit</sub> | `2026` |
-| **Dutch tax rule questions**<br /><sub>Sourced answers with official links; draft topics are flagged as awaiting review</sub> | `2025` · `2026` · `2027`<sup>1</sup> |
-
-<sup>1</sup> <sub>2027 covers the voorlopige aanslag only.</sub>
+| **Dutch tax rule questions**<br /><sub>Sourced answers with official links; draft topics are flagged as awaiting review</sub> | `2025` · `2026`<br /><sub>and the 2027 voorlopige aanslag</sub> |
 
 ### Draft previews
 
@@ -111,10 +110,8 @@ Sources still await human tax review. These are never labeled filing-ready, and 
 | **Voorlopige aanslag 2027**<br /><sub>The same four routes with the 2027 rates, credits, Box 2, Box 3, own-home and Zvw figures; checks an automatically extended assessment</sub> | `2027` | Draft workpack and field map |
 | **Btw-aangifte and suppletie**<br /><sub>Sales and purchase reconciliation, reverse charge, KOR screening, private use, pro-rata, herziening, BUA, margin</sub> | `2025` · `2026` | Draft workpack and field map |
 | **Opgaaf ICP and OSS / IOSS**<br /><sub>Separate drafts per period and scheme; customer VAT IDs kept as aliases</sub> | `2025` · `2026` | Draft workpack and field map |
-| **M-biljet and C-biljet**<br /><sub>Migration year (emigration or immigration) and nonresident returns</sub> | `2025`<sup>2</sup> | Draft workpack |
+| **M-biljet and C-biljet**<br /><sub>Migration year (emigration or immigration) and nonresident returns</sub> | `2025`<br /><sub>2026: evidence only</sub> | Draft workpack |
 | **Annual return 2026, pre-collection**<br /><sub>Gathers actual year-to-date evidence, separate from provisional forecasts</sub> | `2026` | Draft workpack |
-
-<sup>2</sup> <sub>2026 is evidence collection only until the forms are published.</sub>
 
 ### Not covered
 
