@@ -98,7 +98,7 @@ Sources reviewed. You get a workpack, a field map and an optional manual-entry c
 |---|:---:|
 | **Annual income-tax return** (*aangifte inkomstenbelasting*)<br /><sub>Box 1 (wages, eigen woning), Box 2, Box 3, deductions, credits, fiscal-partner allocation</sub> | `2025` |
 | **Winst uit onderneming** (*eenmanszaak / ZZP*)<br /><sub>Ondernemer test, urencriterium, KIA, zelfstandigen- and startersaftrek, MKB-winstvrijstelling, Zvw reminder, resultaat uit overige werkzaamheden</sub> | `2025` |
-| **Voorlopige aanslag**<br /><sub>Request, change (full re-entry), review, or stopzetten (refunds only), including expected ZZP profit</sub> | `2026` |
+| **Voorlopige aanslag**<br /><sub>Request, change (full re-entry) or review, including expected ZZP profit. Stopzetten for 2026 closed on 1 October 2026</sub> | `2026` |
 | **Dutch tax rule questions**<br /><sub>Sourced answers with official links; draft topics are flagged as awaiting review</sub> | `2025` · `2026`<br /><sub>and the 2027 voorlopige aanslag</sub> |
 
 ### Draft previews
@@ -107,7 +107,7 @@ Sources still await human tax review. These are never labeled filing-ready, and 
 
 | Workflow | Tax year | Output |
 |---|:---:|---|
-| **Voorlopige aanslag 2027**<br /><sub>The same four routes with the 2027 rates, credits, Box 2, Box 3, own-home and Zvw figures; checks an automatically extended assessment</sub> | `2027` | Draft workpack and field map |
+| **Voorlopige aanslag 2027**<br /><sub>Request, change, review, or stopzetten (refunds only, until 1 October 2027) with the 2027 rates, credits, Box 2, Box 3, own-home and Zvw figures; checks an automatically extended assessment</sub> | `2027` | Draft workpack and field map |
 | **Btw-aangifte and suppletie**<br /><sub>Sales and purchase reconciliation, reverse charge, KOR screening, private use, pro-rata, herziening, BUA, margin</sub> | `2025` · `2026` | Draft workpack and field map |
 | **Opgaaf ICP and OSS / IOSS**<br /><sub>Separate drafts per period and scheme; customer VAT IDs kept as aliases</sub> | `2025` · `2026` | Draft workpack and field map |
 | **M-biljet and C-biljet**<br /><sub>Migration year (emigration or immigration) and nonresident returns</sub> | `2025`<br /><sub>2026: evidence only</sub> | Draft workpack |
