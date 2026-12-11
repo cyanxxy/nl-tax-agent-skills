@@ -286,9 +286,10 @@ amount in `winst-provisional-2026.md`, and put the finding in words the taxpayer
 can act on. An unanswered question stays an open row in Missing information;
 never fill the gap with an assumption and never enter a zero.
 
-A change made to the voorlopige aanslag 2025 after the cut-off date stated in
-`winst-provisional-2026.md` is not carried into 2026 automatically. Where the
-taxpayer made such a late correction, re-derive the 2026 estimate from their own
+A change made to the previous year's voorlopige aanslag (2025 for a 2026
+workpack, 2026 for a 2027 workpack) after the cut-off date stated in the tax
+year's winst note is not carried into the new year automatically. Where the
+taxpayer made such a late correction, re-derive the estimate from their own
 current forecast rather than assuming it followed.
 
 ---

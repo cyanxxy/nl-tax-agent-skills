@@ -1,6 +1,6 @@
 # Rule note: Own home for voorlopige aanslag 2026
 
-source_ids: bd_eigenwoningforfait_2025_2026, bd_eigenwoningforfait_multiple_homes, bd_own_home_deduction_cap_2026, bd_woz_value_provisional_2026, bd_hypotheekrenteaftrek_conditions, bd_own_home_deductible_costs, bd_temporary_two_homes_interest
+source_ids: bd_fisin_2026_eigen_woning, bd_eigenwoningforfait_2025_2026, bd_eigenwoningforfait_multiple_homes, bd_own_home_deduction_cap_2026, bd_woz_value_provisional_2026, bd_hypotheekrenteaftrek_conditions, bd_own_home_deductible_costs, bd_temporary_two_homes_interest
 workflow: provisional_assessment
 tax_year: 2026
 status: active
@@ -35,7 +35,9 @@ Use the 2026 eigenwoningforfait table from `nl-tax-shared-resources/knowledge/ow
 | More than EUR 1,350,000 | EUR 4,725 + 2.35% of the WOZ value above EUR 1,350,000 |
 
 Use the own home's **WOZ value with peildatum 1 January 2025** for the 2026
-provisional assessment. This is normally on the WOZ-beschikking issued by the
+provisional assessment. The voorlopige-aanslag help page now describes 2027
+only; the live source for this 2026 date is the Fiscale informatie 2026
+own-home chapter (`bd_fisin_2026_eigen_woning`). This is normally on the WOZ-beschikking issued by the
 municipality in early 2026. If the taxpayer buys the home during 2026 and that
 value is unavailable, collect a user-reviewed estimate based on comparable
 homes at 1 January 2025 or a recent appraisal, label it as an estimate, and
@@ -79,6 +81,7 @@ Also inventory expected qualifying financing costs and periodic erfpacht/opstal/
 
 ## Official sources
 
+- `bd_fisin_2026_eigen_woning` — Fiscale informatie 2026, hoofdstuk 10 -- Eigen woning en restschuld vroegere eigen woning: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/eigen_woning_en_restschuld_vroegere
 - `bd_eigenwoningforfait_2025_2026` — Eigenwoningforfait - wat is het en hoe bereken ik het?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait
 - `bd_eigenwoningforfait_multiple_homes` — Verschillende woningen in het jaar: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/eigenwoningforfait/verschillende_woningen_in_het_jaar/
 - `bd_own_home_deduction_cap_2026` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning

@@ -277,7 +277,8 @@ rows. Regeneration after a changed fact rebuilds the map the same way.
 
 ## 9. Report and offer the checklist
 
-For a draft VAT, ICP, OSS, international or annual 2026 map with
+For a provisional 2027 map (always draft), and for a draft VAT, ICP, OSS,
+international or annual 2026 map with
 source-review, schema or scope blockers, report the draft status and the
 precise blocker. Do not offer a checklist with entry values; the checklist
 offer below applies only after those gates clear.

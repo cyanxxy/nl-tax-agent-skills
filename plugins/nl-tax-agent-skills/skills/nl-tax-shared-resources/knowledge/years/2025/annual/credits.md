@@ -71,6 +71,16 @@ For taxpayers who have the AOW age for the whole of 2025:
 
 For taxpayers who reach AOW age during 2025, mark the exact amount as a manual-review item in the official form.
 
+### When the employer applied a higher arbeidskorting
+
+The table is not always the last word. Where the employer applied a higher
+arbeidskorting in the payroll than the table gives and the arbeidsinkomen is
+not above EUR 43,072, the Belastingdienst takes over the employer's amount, up
+to EUR 5,599 (EUR 2,802 at AOW age). So collect the arbeidskorting shown on
+each jaaropgaaf, compare it with the table result, and where the jaaropgaaf
+amount is higher record both figures as a portal review item instead of
+presenting the table result as final.
+
 ### Phase-in and phase-out mechanism
 
 The arbeidskorting has a multi-step calculation:

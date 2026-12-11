@@ -44,9 +44,10 @@ preparation turn. Extended workpacks use `reference/extended-routing.md`.
 1. **Attached workpack.** If the user attached what looks like a saved
    workpack, read its `## Appendix A — Resume record`.
 2. **Fixed paths.** Otherwise check the selected working folder for
-   `workspace/nl-tax-annual-2025-workpack.md` and
-   `workspace/nl-tax-provisional-2026-workpack.md`: the one matching the
-   user's request, or both when the request names neither a year nor a
+   `workspace/nl-tax-annual-2025-workpack.md`,
+   `workspace/nl-tax-provisional-2026-workpack.md` and
+   `workspace/nl-tax-provisional-2027-workpack.md`: the one matching the
+   user's request, or all three when the request names neither a year nor a
    workflow. If the request names 2026 without saying whether it is the
    annual 2026 return or the voorlopige aanslag 2026, first ask that one
    question. For the voorlopige aanslag, check the provisional 2026 path. For

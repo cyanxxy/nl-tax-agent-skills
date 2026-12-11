@@ -25,8 +25,9 @@ These are reference notes for workpack preparation -- not final tax advice.
 - Jaaropgaaf (annual salary statement) from each employer: copy the amount
   labelled **loon** or **fiscaal loon** exactly and collect the loonheffing.
   Never subtract employee-insurance premiums or other year-statement lines.
-  Any arbeidskorting shown is informational (already considered in payroll
-  withholding), not the taxable-loon basis or a separate workpack field.
+  Any arbeidskorting shown is not the taxable-loon basis or a separate
+  workpack field, but record it: `credits.md` explains when the Belastingdienst
+  takes over a higher arbeidskorting applied by the employer.
 - For pension received in 2025, request the **payment-year pension statement**
   (pensioenuitkering jaaroverzicht) showing gross taxable pension and tax
   withheld. A UPO is **accrual or projection context only**; it is not evidence

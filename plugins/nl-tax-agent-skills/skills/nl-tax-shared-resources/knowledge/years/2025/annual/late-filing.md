@@ -38,7 +38,7 @@ the Belastingdienst determines fault, applicability, and the amount.
 
 - Potential first-time exposure after the full escalation sequence: **EUR 469**.
 - Potential repeated-filing exposure after the full escalation sequence: up to **EUR 6,709**.
-- Escalation: missing the deadline does not trigger the boete immediately. The Belastingdienst first sends a **herinnering** (reminder), then an **aanmaning** (formal demand). After the aanmaning the taxpayer must file within **10 werkdagen** (working days) from the aanmaning date; only if the return is still not filed by then is the EUR 469 verzuimboete imposed. Requesting an aangifteformulier does not avoid the boete.
+- Escalation: missing the deadline does not trigger the boete immediately. The Belastingdienst first sends a **herinnering** (reminder), then an **aanmaning** (formal demand). After the aanmaning the taxpayer must file within **the term stated on the aanmaning**; only if the return is still not filed by then is the EUR 469 verzuimboete imposed. Do not state a fixed number of days. Requesting an aangifteformulier does not avoid the boete.
 - Waiver: no boete is imposed if the taxpayer bears no fault for the late or missing filing ("geen enkele schuld"). This is decided by the Belastingdienst on the facts; the workpack never asserts the waiver applies.
 
 ## No letter but mandatory: separate failure-to-request regime
@@ -87,7 +87,7 @@ When building the workpack for box 1 / overall filing status:
    - Include a "Filing status and late-filing exposure" section at the top of the workpack, before income notes.
    - For `invited`, quote EUR 469 / up to EUR 6,709 only as potential
      exposure and record whether a **herinnering** and **aanmaning** were
-     received and whether the **10 werkdagen** period expired.
+     received and whether **the term stated on the aanmaning** expired.
    - For `no_letter_but_mandatory`, ask whether and when an aangifte was
      requested and quote EUR 3,354, the 6-month period, and 2-week grace only as
      potential official exposure. Do not substitute the invited-return
@@ -110,7 +110,7 @@ Do not pad the workpack with a rente calculation. The base rate is fixed but the
 
 Do not advise the user to skip filing because a boete might apply. Filing late is
 materially better than not filing. On the invited route, if the return remains
-missing through the herinnering, aanmaning, and 10-workday period, the
+missing through the herinnering, the aanmaning, and the term it states, the
 Belastingdienst may make an **estimated (ambtshalve) assessment** and impose a
 verzuimboete; the estimate can differ from the true tax. A **vergrijpboete** is
 separate: it applies only when the Belastingdienst establishes intent (opzet) or

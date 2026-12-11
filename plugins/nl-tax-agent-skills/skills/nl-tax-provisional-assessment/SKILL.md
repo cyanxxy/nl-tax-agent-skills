@@ -188,7 +188,9 @@ instead, never the 2026 one:
 - AOW status, only when the `Taxpayer profile summary` does not establish it:
   `../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md`
 - shared own-home details, only when applicable:
-  `../nl-tax-shared-resources/knowledge/own-home/eigenwoningforfait.md` and
+  `../nl-tax-shared-resources/knowledge/own-home/eigenwoningforfait.md` (2026
+  only: it carries the 2025 and 2026 tables, so never load it for 2027; the
+  2027 table is in the 2027 `own-home.md`) and
   `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md`
 - fiscal-partner details, only when applicable:
   `../nl-tax-shared-resources/knowledge/partners/fiscal-partnership.md`

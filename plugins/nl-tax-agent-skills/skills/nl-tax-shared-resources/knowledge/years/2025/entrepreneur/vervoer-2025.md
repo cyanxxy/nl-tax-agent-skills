@@ -157,10 +157,13 @@ percentage to manual review.
 - **Part of a year.** Apportion the bijtelling over the period the car was
   available, and convert the private kilometres actually driven to a full-year
   figure before applying the 500-kilometre test.
-- **More than one car.** Compute per car and settle the total. For cars held at
-  the same time the 500-kilometre test is applied per car. Where cars replace one
-  another during the year, private kilometres are assessed together on an annual
-  basis.
+- **More than one car.** Compute the bijtelling per car and settle the total.
+  The 500-kilometre test is applied to the private kilometres of all the cars
+  together: the bijtelling stays out only when the taxpayer drives no more than
+  500 private kilometres in total with the cars. Two cars with 400 private
+  kilometres each therefore fail the test. Where cars replace one another
+  during the year, private kilometres are likewise assessed together on an
+  annual basis.
 - **Actual private-use costs above the forfait.** The Belastingdienst states that
   where the actual costs of the private use exceed the normal bijtelling, the
   actual costs are settled against the car costs instead. Record the facts and

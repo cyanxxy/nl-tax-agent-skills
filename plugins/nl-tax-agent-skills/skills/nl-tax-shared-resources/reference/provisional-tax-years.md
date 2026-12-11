@@ -69,7 +69,17 @@ modules were written with 2026 as the provisional tax year. For a
    notes. A figure printed in a 2026 note or a 2026-worded example is never a
    2027 figure. Where a 2027 note says a figure is not published or is a manual
    portal review item, record it that way; never fall back to the 2026 figure.
-4. The 2027 notes for expected business profit and Zvw state that their method
+4. Do not load `knowledge/own-home/eigenwoningforfait.md` for 2027: it holds
+   the 2025 and 2026 tables only. The 2027 eigenwoningforfait table and Hillen
+   percentage are in the 2027 `own-home.md`.
+5. The template snippets under `templates/sections/` carry 2026 dates and
+   source IDs, including the stopzetten cutoff `2026-10-01` and
+   `bd_provisional_stopzetten_2026`. For 2027 write `2027-10-01`, the 2027
+   source IDs and 2027 in every tax-year reference.
+6. When annual 2025 and a voorlopige aanslag are requested together, the queued
+   workflow recorded in the annual workpack is `provisional_2026_<subflow>` or
+   `provisional_2027_<subflow>`, matching the year the taxpayer named.
+7. The 2027 notes for expected business profit and Zvw state that their method
    is in the matching 2026 note. Reading that 2026 note for the method is
    allowed; taking an amount from it is not.
 

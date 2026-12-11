@@ -60,7 +60,7 @@ See `years/2027/provisional/review-flow.md` and `change-flow.md`.
 |---|---|
 | Before 1 March 2027 | Aangifte schenkbelasting for a gift made in 2026 |
 | Before 1 March 2027 | First instalment of a voorlopige aanslag 2027 received in December 2026 |
-| 1 July 2027 | Belastingrente on 2026 income tax starts to run, also when extension to file was granted; the rate is 5% from 1 January 2026 and no 2027 rate was published on the page read |
+| 1 July 2027 | Where belastingrente is due on 2026 income tax, it runs from this date, also when extension to file was granted. It is due when the return is received on or after 1 May 2027 or when the Belastingdienst deviates from the return; none is charged on a return received before 1 May 2027 that is followed unchanged. The rate is 5% from 1 January 2026 and no 2027 rate was published on the page read |
 
 The filing window and deadline for the aangifte inkomstenbelasting 2026 were
 not published on the pages read. The general rule on the official page is that

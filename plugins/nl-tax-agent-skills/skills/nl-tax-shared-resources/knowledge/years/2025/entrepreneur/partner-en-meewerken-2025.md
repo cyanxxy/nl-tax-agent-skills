@@ -255,8 +255,11 @@ This is the point the agent must protect against a natural but wrong assumption.
 - Filing a joint aangifte remains possible and useful -- some other items **are**
   divisible -- but the divisible and non-divisible lists live in
   `../../../partners/fiscal-partnership.md`, which stays canonical for them.
-- If the partners were **not** fiscal partners for the whole of 2025, nothing may
-  be divided at all: each reports only their own income and deductions.
+- If the partners were **not** fiscal partners for the whole of 2025, they may
+  divide only after they elect to be treated as fiscal partners for the whole
+  year; `../../../partners/fiscal-partnership.md` is canonical for that
+  election and its conditions. Without the election nothing may be divided:
+  each reports only their own income and deductions.
 
 The practical consequence: routes 1 and 2 are not two ways of allocating one
 income figure. Route 1 gives the ondernemer a deduction and leaves the partner
@@ -277,8 +280,9 @@ Record the facts, do not compute, and route to manual review:
    stakingswinst is carved out of the meewerkaftrek base.
 5. Any part of the winst enjoyed as **medegerechtigde**, which is outside the
    meewerkaftrek.
-6. **Part-year fiscal partnership.** The retrieved guidance states that partners
-   for only part of the year may divide nothing, but it does not state how the
+6. **Part-year fiscal partnership.** Partners for only part of the year may
+   divide only after electing whole-year partnership. The retrieved guidance
+   does not state how the
    525-hour test and the EUR 5,000 threshold work across a part year. That
    mapping is not established here -- ask for the dates and route it to a human.
 7. A partner who works in **more than one** of the taxpayer's ondernemingen, or

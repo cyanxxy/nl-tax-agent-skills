@@ -1,6 +1,6 @@
 ---
 name: nl-tax-specialist-reviewer
-description: "Use when an owning NL Tax Agent Skills workflow delegates a bounded specialist review of collected facts in a bundled 2025/2026 income-tax, VAT, ICP, OSS or international draft workflow. Return findings to the owner without taking over the taxpayer conversation or readiness decision."
+description: "Use when an owning NL Tax Agent Skills workflow delegates a bounded specialist review of collected facts in a bundled 2025/2026 income-tax (including the draft voorlopige aanslag 2027), VAT, ICP, OSS or international draft workflow. Return findings to the owner without taking over the taxpayer conversation or readiness decision."
 model: inherit
 effort: high
 maxTurns: 12

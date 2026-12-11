@@ -8,7 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.7.0] — 2026-12-11 — Voorlopige aanslag 2027 (draft), year-end list
 
 The provisional-assessment workflow now also covers tax year 2027, as a
-draft preview. Nothing changes for annual 2025 or the voorlopige aanslag 2026.
+draft preview. The annual 2025 and voorlopige aanslag 2026 workflows keep
+their scope; several of their notes were corrected against their sources (see
+Fixed).
 
 ### Added
 
@@ -48,6 +50,41 @@ draft preview. Nothing changes for annual 2025 or the voorlopige aanslag 2026.
   erfbelasting and schenkbelasting and for the werkkostenregeling, 2025 and
   2026 (`knowledge/other-taxes/`). The plugin still prepares nothing for
   these taxes.
+
+### Fixed
+
+Corrections from a source review on 11 December 2026. The notes keep their
+earlier review dates; these edits have not been reviewed by a tax professional.
+
+- **Several cars and the 500-kilometre test** (`vervoer-2025.md`): the test
+  applies to the private kilometres of all cars together, not per car.
+- **One-payment refunds** (2026 `refund-payment-timing.md`): a refund is paid
+  in one amount when the termijn is under EUR 50, fewer than 2 termijnen
+  remain, or the assessment arrives after year-end; it is not held until after
+  year-end.
+- **Part-year fiscal partners** (`partner-en-meewerken-2025.md`): they can
+  divide after electing whole-year partnership.
+- **Uitvoeringsbesluit IB 2001 note**: it no longer says the decree defines the
+  Box 3 categories or sets the zorgkosten and giften thresholds.
+- **Btw in omzet** (`winst-en-kosten.md`): omzet is reported without btw.
+- **EUR 450 small-purchase boundary**: the documented conflict is removed; all
+  pages now say "less than EUR 450".
+- **Arbeidskorting** (`credits.md`): added the rule that the Belastingdienst
+  takes over a higher arbeidskorting applied by the employer.
+- **Aanmaning term** (`late-filing.md`): the term is the one stated on the
+  aanmaning, not "10 werkdagen".
+- **Smaller corrections**: kostgangers threshold wording, resultaat uit overige
+  werkzaamheden as a prepared path, a second samenwerkingsverband hours case,
+  the new-car thresholds for MIA and Vamil, verbonden personen in the Box 2
+  excessive-borrowing total, and the 20 November carry-over cutoff for refunds.
+- **2026 credit tables re-sourced** (2026 `rates-and-credits.md`, `own-home.md`):
+  the evergreen voorlopige-aanslag pages now show 2027 only, so the 2026 tables
+  and the WOZ peildatum now cite the Fiscale informatie 2026 chapters, which
+  print the same figures.
+- **2027 wiring**: the field mapper no longer offers a checklist for a 2027
+  map, a generic resume also finds a saved 2027 workpack, the carry-over
+  sentence names the right years, and a 2027 run no longer loads the 2025/2026
+  eigenwoningforfait note.
 
 ### Draft status
 

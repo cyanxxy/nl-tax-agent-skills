@@ -58,8 +58,9 @@ The Fiscale informatie 2027 aanmerkelijk-belang chapter contradicts itself on
 the 2027 threshold for excessive borrowing from the own BV: its text refers to
 having borrowed more than EUR 500,000 on 31 December 2027, and its threshold
 paragraph states EUR 420,000. Do not present either amount as the 2027
-threshold. When the taxpayer and fiscal partner together owe the own BV more
-than EUR 420,000 at year-end, record the facts (loans, earlier fictitious
+threshold. The total counts the debts of the taxpayer, the fiscal partner and
+their verbonden personen to the own BV. When that total is more than
+EUR 420,000 at year-end, record the facts (who owes what, earlier fictitious
 regular benefits, repayments, own-home loans) and route the item to manual
 review.
 

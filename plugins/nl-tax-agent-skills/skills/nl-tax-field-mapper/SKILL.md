@@ -232,8 +232,9 @@ After the map is composed or updated:
   in the current request. Say, as a non-question, that the annual checklist
   remains available on request, then return to the annual workflow for the
   provisional handoff. A later bare "yes" is never acceptance of that notice.
-- Otherwise, unless this is a VAT, ICP, OSS/IOSS, international or annual 2026
-  map whose source-content, form, scheme or annual schema review is still
+- Otherwise, unless this is a provisional 2027 map (draft: say that the 2027
+  preview stops at the draft map and make no offer) or a VAT, ICP, OSS/IOSS,
+  international or annual 2026 map whose source-content, form, scheme or annual schema review is still
   pending (then name that blocker and make no offer), offer to create the
   human-only manual-entry checklist. A resident annual 2025 or provisional 2026
   map-level blocker such as `business-section schema review` does not suppress

@@ -180,7 +180,9 @@ so in the workpack as an open question -- never fill the gap with an assumption
 and never enter a zero.
 
 **One further carry-over rule.** A change made to the voorlopige aanslag 2025
-after 15 October 2025 is not carried into 2026 automatically. If the taxpayer
+after 15 October 2025 is not carried into 2026 automatically. That date is for
+an amount to pay; the official page gives 20 November for an amount to receive.
+If the taxpayer
 made a late 2025 correction, the 2026 estimate must be re-derived from the
 taxpayer's own current forecast rather than assumed to have followed.
 
@@ -275,7 +277,8 @@ flow:
    on a zelfstandigenaftrek above EUR 1,200 (above EUR 600 at AOW-leeftijd). Put
    the finding in the workpack in words the taxpayer can act on.
 7. If the taxpayer made a change to the voorlopige aanslag 2025 after
-   15 October 2025, ask for the current 2026 figures rather than treating the
+   15 October 2025 (amount to pay; 20 November for an amount to receive), ask
+   for the current 2026 figures rather than treating the
    2025 change as carried over.
 8. When the taxpayer asks whether a voorlopige aanslag stops belastingrente on
    the income tax, answer no, and explain the 1 July start date and the 5% rate

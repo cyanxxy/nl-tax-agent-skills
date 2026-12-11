@@ -55,18 +55,16 @@ the price:
   prestaties. Ask which of the two applies before testing an invoice against
   EUR 450: the same invoice can fall on either side of the threshold depending
   on the answer.
-- **Exactly EUR 450 is the one boundary case.** The bullets above give the
-  ordinary treatment on either side of the threshold. The boundary itself is not
-  settled: the official pages describe the low-value exception both as an item
-  costing "minder dan EUR 450" and as an aanschafwaarde of "EUR 450 of minder".
-  A purchase at exactly EUR 450 therefore has no settled treatment in the sources
-  -- route that one case to manual review instead of picking a side, and recheck
-  the wording before the next filing season.
-- **Cost side only.** This btw rule is about the deductible cost. No official
-  page states how btw is treated inside the omzet reported in the aangifte, so
-  the agent must not assert one. Take the omzet from the taxpayer's own
-  bookkeeping as the accounts present it, and route any question about btw inside
-  the omzet to manual review.
+- **The boundary is "less than EUR 450".** The official pages now all describe
+  the low-value exception as an item costing "minder dan EUR 450". A purchase
+  of exactly EUR 450 is therefore not below the threshold.
+- **Omzet is reported without btw.** For an ondernemer who charges btw, the
+  cited Belastingdienst page says to start from the omzet without btw ("Ga dan
+  uit van uw omzet zonder btw"), which matches the netto-omzet definition in
+  `zakelijke-schema-2025.md`. Take the figure from the taxpayer's own
+  bookkeeping and confirm it excludes the btw charged. For an ondernemer who
+  charges no btw (KOR or only exempt services), record that fact and keep any
+  remaining btw-in-omzet question as manual review.
 - Once a purchase sits above the threshold,
   `afschrijving-en-bedrijfsmiddelen-2025.md` is canonical for what happens next:
   the depreciation method and annual maximum, residual value, the
@@ -227,8 +225,9 @@ run-down conditions and for the lijfrente that can absorb a release.
 If the taxpayer is not an ondernemer for the inkomstenbelasting and not in
 employment, the income is resultaat uit overige werkzaamheden (art. 3.90). Costs
 follow the same rules, but there is no ondernemersaftrek, no
-MKB-winstvrijstelling, and no investeringsaftrek. Keep it as manual-review data;
-do not calculate it as a standard entrepreneur case.
+MKB-winstvrijstelling, and no investeringsaftrek. It is a prepared path:
+`row-en-dba-2025.md` (Part 2) is canonical for it. Do not calculate it as a
+standard entrepreneur case.
 
 ## Developer instruction
 
@@ -243,12 +242,12 @@ do not calculate it as a standard entrepreneur case.
    complex mixed-use assets are manual-review items.
 4. Before testing a purchase against EUR 450, ask whether the taxpayer reclaims
    the btw on that invoice. Reclaimable btw -> test the amount excluding btw. No
-   right to deduct the btw -> test the amount including btw. A purchase at
-   exactly EUR 450 goes to manual review.
-5. State the btw rule for the cost side only. Do not tell the taxpayer how btw is
-   treated inside the omzet -- no official page states it. Take the omzet from
-   the taxpayer's bookkeeping as the accounts present it and route any
-   btw-in-omzet question to manual review.
+   right to deduct the btw -> test the amount including btw. The exception
+   covers amounts below EUR 450; exactly EUR 450 is not below it.
+5. Report the omzet without the btw charged, as the cited page and
+   `zakelijke-schema-2025.md` state, and confirm the bookkeeping figure
+   excludes it. Keep manual review for an ondernemer who charges no btw and
+   still has a btw-in-omzet question.
 6. For clothing, ask two things: whether the garment is exclusively or almost
    exclusively suitable to be worn in the enterprise, and the combined surface of
    the beeldmerken. Apply artikel 7 Uitvoeringsregeling inkomstenbelasting 2001

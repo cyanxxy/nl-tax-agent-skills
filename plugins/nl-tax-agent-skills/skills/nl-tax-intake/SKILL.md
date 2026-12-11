@@ -126,8 +126,8 @@ workflow; never search the folder.
   return or the voorlopige aanslag 2026, first ask that one question, then
   check only the matching 2026 path.
 - If the request names neither a year nor a workflow, check only the annual
-  2025 and provisional 2026 paths, and ask which one to continue when both
-  exist.
+  2025, provisional 2026 and provisional 2027 paths, and ask which one to
+  continue when more than one exists.
 - Every other extended identity (VAT, VAT correction, ICP, OSS, international)
   uses its exact contract path from `reference/extended-routing.md` or
   `reference/vat-routing.md`, checked only after the necessary dimensions are
