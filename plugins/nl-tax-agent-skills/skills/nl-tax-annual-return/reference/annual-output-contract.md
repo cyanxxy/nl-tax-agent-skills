@@ -168,7 +168,7 @@ workpack. First record exactly one evidence-backed route label:
 
 - `invited`: use the deadline on the aangiftebrief. If late, present EUR 469
   first / EUR 6,709 repeated maximum only as potential exposure and record the
-  herinnering, aanmaning, and **10 werkdagen** (10-workday) response-period facts.
+  herinnering, aanmaning, and whether the term stated on the aanmaning expired.
 - `no_letter_but_mandatory`: record which test applies—EUR 58 or more to pay, or
   entitlement to an income-dependent scheme with relevant assets above EUR
   37,395 (EUR 74,790 with a fiscal partner)—and the 14 July 2026 guardrail. If
