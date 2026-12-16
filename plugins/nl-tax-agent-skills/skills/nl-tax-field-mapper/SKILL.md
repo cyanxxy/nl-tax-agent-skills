@@ -67,11 +67,12 @@ boundaries below, and each one has its own identity-keyed path.
   consent, found-file confirmation, and stale-output rules apply.
 - **Each map pairs with exactly one workflow identity.** The reviewed resident
   schemas pair `annual_return` with `2025` and `provisional_assessment` with
-  `2026`. The draft extended identities come from `workflow-scopes.yaml`:
-  `provisional_assessment` with `2027` for the `provisional_2027_*` identities
-  (the provisional field inventory with the 2027 peildata and notes from
-  `../nl-tax-shared-resources/reference/provisional-tax-years.md`; the map
-  stays `draft`),
+  `2026`. The agent-verified `provisional_2027_*` identities pair
+  `provisional_assessment` with `2027` (the provisional field inventory with
+  the 2027 peildata and notes from
+  `../nl-tax-shared-resources/reference/provisional-tax-years.md`; readiness
+  follows the same rules as 2026). The draft extended identities come from
+  `workflow-scopes.yaml`:
   `annual_return` with `2026` for the `annual_2026` identity (conceptual
   `annual2026.*` internal_routing rows only, never the 2025 screen fields),
   `international_return` with its year and `return_form`, `icp_declaration`
@@ -227,16 +228,16 @@ those rows as `MISSING - enter manually`.
 
 After the map is composed or updated:
 
-- If this is the annual map and provisional 2026 is `queued`, do not ask
+- If this is the annual map and a provisional workflow (2026 or 2027) is
+  `queued`, do not ask
   whether to create the annual checklist unless the user already asked for it
   in the current request. Say, as a non-question, that the annual checklist
   remains available on request, then return to the annual workflow for the
   provisional handoff. A later bare "yes" is never acceptance of that notice.
-- Otherwise, unless this is a provisional 2027 map (draft: say that the 2027
-  preview stops at the draft map and make no offer) or a VAT, ICP, OSS/IOSS,
+- Otherwise, unless this is a VAT, ICP, OSS/IOSS,
   international or annual 2026 map whose source-content, form, scheme or annual schema review is still
   pending (then name that blocker and make no offer), offer to create the
-  human-only manual-entry checklist. A resident annual 2025 or provisional 2026
+  human-only manual-entry checklist. A resident annual 2025 or provisional 2026 or 2027
   map-level blocker such as `business-section schema review` does not suppress
   the offer, because the checklist lists it under Blockers. Ask one
   yes/no question per reply. When the owning workflow's save offer is still

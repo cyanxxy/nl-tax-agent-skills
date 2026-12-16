@@ -31,9 +31,9 @@ Contents:
 - Confirm the chosen workflow is annual 2025
 - If the workflow is provisional, stopzetten, or unsupported: stop and explain the mismatch
 - If no workflow was chosen: hand back to intake for that one question
-- If the user also asked for the 2026 voorlopige aanslag, note the queued
-  subflow for Appendix A `queued_workflow` and keep annual as the only active
-  workflow
+- If the user also asked for a 2026 or 2027 voorlopige aanslag, note the queued
+  subflow with its year for Appendix A `queued_workflow` and keep annual as the
+  only active workflow
 
 ### 1.3 Residency confirmed
 

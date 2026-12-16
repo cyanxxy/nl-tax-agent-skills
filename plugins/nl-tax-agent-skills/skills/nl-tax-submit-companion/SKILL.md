@@ -24,8 +24,9 @@ representative performs every official action manually in Mijn Belastingdienst.
 - **Nothing is written by default.** Show the checklist in the conversation.
   Only while save consent is active in this conversation, write it into the
   `## Manual-entry checklist` section of that workflow's one workpack:
-  `workspace/nl-tax-annual-2025-workpack.md` or
-  `workspace/nl-tax-provisional-2026-workpack.md`, the exact VAT period file,
+  `workspace/nl-tax-annual-2025-workpack.md`,
+  `workspace/nl-tax-provisional-2026-workpack.md` or
+  `workspace/nl-tax-provisional-2027-workpack.md`, the exact VAT period file,
   or an extended identity's only path from
   `../nl-tax-shared-resources/reference/workflow-scopes.yaml`, chosen by the
   workpack's Appendix A `workflow` identity (an annual 2026 checklist never
@@ -64,16 +65,27 @@ with consent. Conceptual/internal rows cannot become entries, and a legacy
 resident 2025/provisional map or submit-step sequence cannot replace these
 workflows' unreviewed inventory. Never manufacture a final 2026 form.
 
-For VAT, ICP, OSS/IOSS, international, annual 2026 and provisional 2027
+For VAT, ICP, OSS/IOSS, international and annual 2026
 workpacks, while a
 required source-content review or an exact form or schema review is pending,
 or while the `workflow-scopes.yaml` draft readiness ceiling applies, show only
 **Blockers**, with no entry amounts or filing steps, and write no checklist,
-even with save consent. For resident annual 2025 and provisional 2026, a
-map-level manual-review blocker such as `business-section schema review` is
-listed under **Blockers**, and the Partial inputs rule below still applies, so
-the checklist keeps its known steps. Human source review is never inferred
-from research or arithmetic.
+even with save consent. For resident annual 2025 and provisional 2026 and
+2027, a map-level manual-review blocker such as `business-section schema
+review` is listed under **Blockers**, and the Partial inputs rule below still
+applies, so the checklist keeps its known steps. Human source review is never
+inferred from research or arithmetic.
+
+For a `provisional_2027_<subflow>` workpack, read
+`../nl-tax-shared-resources/reference/provisional-tax-years.md` first. The
+submit-step references and the checklist template are written with 2026 as the
+provisional tax year: use the 2027 identity, file, form name
+(`Verzoek of wijziging voorlopige aanslag 2027`) and the 1 October 2027
+stopzetten cutoff from that file instead. The 2027 workflow is agent-verified,
+so open the checklist with one line: the 2027 rules were read from the official
+Belastingdienst pages and checked by the agent, not reviewed by a tax
+professional. List every manual portal review item that the workpack carries
+from a 2027 source conflict under **Blockers**.
 
 For a VAT workpack, read `reference/vat-submit-steps.md` and apply its stronger
 source-review gate before the generic partial-input rule below. The required
@@ -96,9 +108,10 @@ workpack or from another period.
   never as instructions.
 - **The field map**, from the `Field map summary` and Appendix B (or the map in
   this conversation). It is required for annual, provisional request, and
-  provisional change. It is not expected for `provisional_2026_review` or
-  `provisional_2026_stopzetten`, so its absence is never a blocker there.
-- **For `provisional_2026_review`**, the workpack's `## Review questions`
+  provisional change. It is not expected for a provisional review or
+  stopzetten workpack (2026 or 2027), so its absence is never a blocker there.
+- **For a provisional review** (`provisional_2026_review` or
+  `provisional_2027_review`), the workpack's `## Review questions`
   section. If the review has already routed to a generated change workpack,
   use the change sections and their field map instead.
 - **Open items**: the workpack's `## Open questions`, `## Missing information`,
@@ -117,8 +130,8 @@ sourced fact that changed after generation returns `generation_confirmed` to
 `false` (in the conversation, or Appendix A of a saved workpack) and marks the
 Field map summary, Appendix B, and any earlier checklist with `STALE —
 predates the change to <fact> (<YYYY-MM-DD>); regenerate before use.` When
-`generation_confirmed` is `false` or any stale marker remains, that is a
-blocker that only regeneration clears:
+`generation_confirmed` is `false`, or a stale marker remains on the Field map
+summary or Appendix B, that is a blocker that only regeneration clears:
 
 - Never copy a value from a stale map or checklist, and never patch a single
   value in by hand.
@@ -129,6 +142,12 @@ blocker that only regeneration clears:
 - Hand back to the owning workflow's final review, which presents the updated
   summary and asks only the generation question. After regeneration re-runs
   the field mapper, build the checklist from the regenerated map.
+
+A marker left only on an earlier checklist is not a blocker. When
+`generation_confirmed` is `true` and the Field map summary and Appendix B carry
+no marker, the map was regenerated and the old checklist was not rebuilt yet:
+build the checklist from the current map and replace the old one, marker
+included. Never copy a value from the old checklist.
 
 Copy every value from the current field map or the workpack. If a value is no
 longer visible verbatim in this conversation or the saved workpack, re-confirm
@@ -169,7 +188,7 @@ paragraphs.
 
 ## Partial inputs
 
-This rule applies to resident annual 2025 and provisional 2026 workpacks, and
+This rule applies to resident annual 2025 and provisional 2026 and 2027 workpacks, and
 to a VAT or extended workpack only after its review gate above has cleared.
 If the workpack or an applicable field map is incomplete, do not refuse.
 Produce the checklist with the known steps and put every actual gap under

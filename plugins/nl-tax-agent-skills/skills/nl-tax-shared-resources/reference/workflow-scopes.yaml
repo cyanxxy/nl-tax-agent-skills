@@ -3,6 +3,9 @@
 # and section keys. Field-map prohibitions remain canonical in
 # nl-tax-field-mapper/reference/field-map-rules.yaml. This file never chooses
 # the next question or decides tax treatment.
+# maturity: reviewed (human-reviewed sources), agent_verified (the agent read
+# and checked every cited official source; no human or tax-professional
+# review; the owner tells the taxpayer so once), or draft.
 version: 2
 
 workflows:
@@ -60,10 +63,12 @@ workflows:
 
   provisional_2027:
     owner: nl-tax-provisional-assessment
-    maturity: draft
-    maximum_readiness: draft
-    checklist_allowed: false
-    human_source_review_required: true
+    maturity: agent_verified
+    review_basis: agent_verified
+    last_agent_verified: "2026-12-11"
+    maximum_readiness: review_ready
+    checklist_allowed: true
+    human_source_review_required: false
     manual_entry_schema_review_required: false
     map_workflow: provisional_assessment
     subflows: [request, change, review, stopzetten]
@@ -87,7 +92,6 @@ workflows:
       - partner_allocation
       - stopzetten_direction
       - confirm
-    review_blocker: Provisional 2027 source-content review
 
   annual_2026:
     owner: nl-tax-annual-return-2026

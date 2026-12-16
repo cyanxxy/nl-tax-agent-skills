@@ -220,7 +220,7 @@ Route to exactly one owner at a time:
   workflow.
 - `provisional_2027_request`, `provisional_2027_change`,
   `provisional_2027_review`, or `provisional_2027_stopzetten`: the same
-  provisional workflow for tax year 2027, as a draft preview. Everything this
+  provisional workflow for tax year 2027 (agent-verified rules). Everything this
   skill and its references say about provisional 2026 screening, anchors,
   stopzetten routing and boundaries applies to 2027 with the differences in
   `../nl-tax-shared-resources/reference/provisional-tax-years.md`.

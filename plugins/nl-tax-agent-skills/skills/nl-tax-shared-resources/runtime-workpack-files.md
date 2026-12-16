@@ -117,17 +117,21 @@ return-capable structured control presents clearly separate choices).
   sections (in Appendix B, above the `yaml` block). Adding that line is the
   only edit the owning workflow makes in the mapper's and the companion's
   sections; it never changes their values.
-- A stale map or checklist is a blocker. The submit companion treats
-  `generation_confirmed: false` or any stale marker as a blocker that only
-  regeneration clears, and never copies a value from a stale map or checklist.
+- A stale map is a blocker. The submit companion treats
+  `generation_confirmed: false`, or a stale marker on `Field map summary` or
+  Appendix B, as a blocker that only regeneration clears, and never copies a
+  value from a stale map or checklist.
 - Regeneration clears it: after fresh contextual confirmation, the owning
   workflow regenerates the workpack and re-runs the field mapper, which
   rebuilds the map from the recorded facts and replaces the stale summary and
   Appendix B without the marker. A stale checklist keeps its marker until the
-  user asks for the checklist again and the submit companion rebuilds it.
-- A stale marker is valid only while `generation_confirmed` is `false`. On
-  resume it stays until regeneration; answered questions are not re-asked to
-  clear it.
+  user asks for the checklist again and the submit companion rebuilds it. That
+  leftover marker never blocks the rebuild: once `generation_confirmed` is
+  `true` and the map carries no marker, the companion builds the checklist
+  from the current map and replaces the old one, marker included.
+- A stale marker on the map is valid only while `generation_confirmed` is
+  `false`. On resume it stays until regeneration; answered questions are not
+  re-asked to clear it.
 - Once mapping has run, `Field map summary` is the checked surface, in the
   saved file and in the conversation: every `manual_entry` field in Appendix B
   appears in it with the same value, and every `missing_fields` entry for a
@@ -153,7 +157,7 @@ questions or tax treatment:
 | ICP, confirmed year and coverage | `workspace/nl-tax-icp-<year>-<period>-workpack.md` |
 | OSS/IOSS, confirmed scheme and period | `workspace/nl-tax-oss-<scheme>-<year>-<period>-workpack.md` |
 | provisional 2026 (any subflow) | `workspace/nl-tax-provisional-2026-workpack.md` |
-| provisional 2027 (any subflow, draft) | `workspace/nl-tax-provisional-2027-workpack.md` |
+| provisional 2027 (any subflow) | `workspace/nl-tax-provisional-2027-workpack.md` |
 | VAT return, confirmed year and period | `workspace/nl-tax-vat-<year>-<period>-workpack.md` |
 | VAT correction, confirmed year and period | `workspace/nl-tax-vat-correction-<year>-<period>-workpack.md` |
 
@@ -190,8 +194,10 @@ Appendix A, map and filename before resuming or writing.
   owning workflow adds it to the mapper's and companion's sections after a
   changed fact, without touching their content. Every skill's
   `allowed-tools` lists only `Read Glob Grep`; no skill pre-approves `Edit`,
-  `Write`, or `Bash`. Every save therefore shows the host's normal permission
-  prompt. That prompt is expected and is the user's to approve.
+  `Write`, or `Bash`. The plugin therefore never approves a write itself.
+  Whether a save shows a permission prompt depends on the host and on the
+  permission mode the user chose, so never promise that a prompt will or will
+  not appear. When one appears it is expected and is the user's to approve.
 - `nl-tax-intake`, `nl-tax-knowledge`, and the internal helpers under
   `../nl-tax-shared-resources/helpers/` (`box1-home.md`, `box2.md`, `box3.md`,
   `partner-deductions.md`, `winst.md`, `vat-adjustments.md`) write nothing.

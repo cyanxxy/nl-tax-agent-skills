@@ -6,6 +6,8 @@ tax_year: all
 status: active
 last_reviewed: "2026-07-11"
 review_status: reviewed
+review_basis: agent_verified
+last_agent_verified: "2026-12-11"
 
 ## Rule
 

@@ -11,7 +11,9 @@ allowed-tools: Read Glob Grep
 Answer Dutch individual income-tax and VAT (btw) rule questions from the
 source-cited notes bundled with this plugin. The income-tax notes for the annual
 2025 return and the voorlopige aanslag 2026 are reviewed. The voorlopige
-aanslag 2027, VAT, VAT adjustment, ICP, OSS/IOSS, international (M/C) and
+aanslag 2027 notes are agent-verified: checked by the agent against the
+official pages, not reviewed by a tax professional. The VAT, VAT adjustment,
+ICP, OSS/IOSS, international (M/C) and
 annual 2026 notes are draft notes with review status `needs_review`. This skill is a read-only lookup
 that writes nothing: it never creates or updates `workspace/` files, workpacks,
 field maps, or checklists.
@@ -31,7 +33,9 @@ subject, such as "You (the taxpayer)".
 - Covered (reviewed notes): the annual income-tax return for 2025 and the
   voorlopige aanslag (provisional assessment) for 2026, including supported
   sole-trader topics.
-- Covered (draft notes, `needs_review`): the voorlopige aanslag for 2027
+- Covered (agent-verified notes; say once that the agent checked them against
+  the official pages and no tax professional reviewed them): the voorlopige
+  aanslag for 2027
   (rates, credits, Box 2, Box 3, own home, expected profit, Zvw, and the
   request, change, review and stopzetten procedures).
 - Covered (draft notes with review status `needs_review`; disclose that status

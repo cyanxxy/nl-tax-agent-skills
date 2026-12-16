@@ -11,7 +11,7 @@ amount, percentage, threshold, and date.
 - How to use this index
 - Annual return 2025 (aangifte inkomstenbelasting 2025)
 - Voorlopige aanslag 2026 (provisional assessment)
-- Voorlopige aanslag 2027 (provisional assessment, draft)
+- Voorlopige aanslag 2027 (provisional assessment, agent-verified)
 - VAT returns and corrections 2025/2026 (draft preparation)
 - Topics that span income-tax years
 - Deadlines and year-end (draft)
@@ -49,8 +49,10 @@ amount, percentage, threshold, and date.
   2025 vs provisional 2026 vs draft annual 2026), and disclose `needs_review` on
   any draft note.
 - Covered: the reviewed notes for the annual return 2025 and the voorlopige
-  aanslag 2026, and the draft notes (review status `needs_review`) for the
-  voorlopige aanslag 2027, VAT
+  aanslag 2026, the agent-verified notes for the voorlopige aanslag 2027
+  (`review_basis: agent_verified`: say once that the agent checked them
+  against the official pages and no tax professional reviewed them), and the
+  draft notes (review status `needs_review`) for VAT
   returns and corrections, VAT adjustments, ICP, OSS/IOSS, the international
   M and C returns (2025, with 2026 precollection) and the resident annual
   return 2026. Tax years, taxes and scopes not listed in a section below are
@@ -125,10 +127,11 @@ when filing the annual 2026 return in 2027.
 | Refund payment timing | teruggaaf, refund, monthly, payment | `../nl-tax-shared-resources/knowledge/years/2026/provisional/refund-payment-timing.md` |
 | Prefilled estimate and baseline | VVA, EVA, algorithm register, weegmodule | `../nl-tax-shared-resources/knowledge/years/2026/provisional/vva-eva-baseline-delta.md` |
 
-## Voorlopige aanslag 2027 (provisional assessment, draft)
+## Voorlopige aanslag 2027 (provisional assessment, agent-verified)
 
-These notes were read from the official Belastingdienst pages on 11 December
-2026 and await human review (`needs_review`). Disclose that status. Box 3 in
+These notes were read from the official Belastingdienst pages and checked by
+the agent on 11 December 2026 (`review_basis: agent_verified`). No tax
+professional reviewed them; say so once in an answer that uses them. Box 3 in
 the voorlopige aanslag 2027 uses the fictitious method only; werkelijk
 rendement may become relevant when filing the annual 2027 return in 2028. For
 the differences between the 2026 and 2027 workflows, see

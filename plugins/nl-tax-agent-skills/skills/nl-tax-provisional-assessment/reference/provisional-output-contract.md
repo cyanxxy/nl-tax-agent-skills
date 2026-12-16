@@ -73,7 +73,8 @@ This document defines the mandatory sections, labeling requirements, and validat
   block), and of a requested `Manual-entry checklist`, and shows it in the
   conversation. A stale marker is valid only while `generation_confirmed` is
   `false`; regeneration re-runs the mapper, which replaces the stale summary
-  and Appendix B.
+  and Appendix B. A marker left on an earlier checklist does not block the
+  submit companion from rebuilding that checklist from the regenerated map.
 - For request and change, once mapping has run `Field map summary` is the
   checked surface, in the saved file and in the conversation: every
   `manual_entry` field in Appendix B appears in it with the same value, and

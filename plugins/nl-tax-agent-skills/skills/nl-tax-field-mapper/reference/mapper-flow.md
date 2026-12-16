@@ -277,7 +277,7 @@ rows. Regeneration after a changed fact rebuilds the map the same way.
 
 ## 9. Report and offer the checklist
 
-For a provisional 2027 map (always draft), and for a draft VAT, ICP, OSS,
+For a draft VAT, ICP, OSS,
 international or annual 2026 map with
 source-review, schema or scope blockers, report the draft status and the
 precise blocker. Do not offer a checklist with entry values; the checklist
@@ -292,7 +292,8 @@ End the turn in two to four sentences with:
 Then check the workflow state before offering the human-only manual-entry
 checklist:
 
-- If this is the annual map and provisional 2026 is `queued`, suppress the
+- If this is the annual map and a provisional workflow (2026 or 2027) is
+  `queued`, suppress the
   checklist question unless the user explicitly requested that checklist in
   the current request. Say only, as a non-question, that the annual checklist
   remains available on request, then return to the annual workflow for the

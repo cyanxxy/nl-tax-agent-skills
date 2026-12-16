@@ -28,7 +28,9 @@ choose the clearest conversational order.
   opens or operates the authenticated portal. The official result gives one of
   these labels: `no_letter_but_mandatory` (EUR 58 or more to pay, or the
   separate income-dependent-scheme/assets test), `refund_claim_only` (EUR 19 or
-  more back, with no mandatory test), or `filing_obligation_unresolved`. The
+  more back, with no mandatory test), `no_letter_below_thresholds` (less than
+  EUR 58 to pay and less than EUR 19 back, with the scheme/assets test answered
+  and not applicable), or `filing_obligation_unresolved` (a fact still open). The
   first no-letter route carries the **14 July 2026** guardrail. These are
   review labels based on the official result, not an automated eligibility
   decision.

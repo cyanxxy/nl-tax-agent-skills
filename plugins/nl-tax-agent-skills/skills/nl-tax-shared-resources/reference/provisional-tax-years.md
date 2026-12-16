@@ -21,9 +21,9 @@ two workflows and two files, handled one at a time.
 | `tax_year` | `2026` | `2027` |
 | The only file the workflow may write | `workspace/nl-tax-provisional-2026-workpack.md` | `workspace/nl-tax-provisional-2027-workpack.md` |
 | Knowledge directory | `knowledge/years/2026/provisional/` | `knowledge/years/2027/provisional/` |
-| Maturity | reviewed | draft: sources read by the agent on 11 December 2026, no human review |
-| Maximum readiness | `review_ready` | `draft` |
-| Manual-entry checklist | allowed | not allowed until the 2027 notes are human-reviewed |
+| Maturity | reviewed | agent-verified: sources read and checked by the agent on 11 December 2026, open conflicts rechecked on 16 December 2026; no human or tax-professional review |
+| Maximum readiness | `review_ready` | `review_ready` |
+| Manual-entry checklist | allowed | allowed, opening with the agent-verified notice |
 | Online form | `Verzoek of wijziging voorlopige aanslag 2026` | `Verzoek of wijziging voorlopige aanslag 2027`, available from 1 December 2026 |
 | Box 3 peildatum | 1 January 2026 | 1 January 2027 |
 | Own-home WOZ peildatum | 1 January 2025 | 1 January 2026 |
@@ -85,24 +85,30 @@ modules were written with 2026 as the provisional tax year. For a
 
 Never mix the two years in one workpack, one field map or one calculation.
 
-## Draft status of 2027
+## Agent-verified status of 2027
 
-`provisional_2027` is a draft workflow in
-`reference/workflow-scopes.yaml`. The owner:
+`provisional_2027` is an agent-verified workflow in
+`reference/workflow-scopes.yaml`: the agent read every cited official page and
+checked the notes against it. No human or tax professional reviewed them, and
+nothing may say or imply that one did. The owner:
 
 - tells the taxpayer once, at the start: "The 2027 rules I use were read from
-  the official Belastingdienst pages by the agent on 11 December 2026 and have
-  not been reviewed by a tax professional. Where two official pages disagree I
-  will say so."
+  the official Belastingdienst pages and checked by the agent on 11 December
+  2026. They have not been reviewed by a tax professional. Where two official
+  pages disagree I will say so."
 - collects facts, prepares the workpack and, for request or change, a field
-  map, all at `draft` readiness;
+  map, under the same readiness rules as 2026;
 - carries every source conflict a 2027 note names (for example an AOW
   transition in June or August, a WOZ value above the top eigenwoningforfait
   threshold, excessive borrowing in Box 2) into the workpack as a manual
-  portal review item.
+  portal review item, and never computes with either conflicting figure
+  without saying which page it comes from. These conflicts were still present
+  on the official pages on 16 December 2026.
 
-The submit companion shows only blockers for a 2027 provisional workpack, as it
-does for every draft workflow.
+The submit companion builds the manual-entry checklist for a 2027 provisional
+workpack as it does for 2026, using the 2027 form name, dates and file from the
+year table. The checklist opens with the agent-verified notice above, and every
+manual portal review item is listed under **Blockers**.
 
 ## Carry-over between the years
 

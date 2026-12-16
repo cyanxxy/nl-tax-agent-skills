@@ -36,6 +36,12 @@ It reads only what you provide for your own tax preparation. It never asks for
 a BSN, an IBAN, DigiD details, passwords, verification codes, or portal
 sessions, and never opens Mijn Belastingdienst.
 
+A jaaropgaaf and many other tax documents show your BSN. The plugin does not
+copy it into the workpack, but it cannot stop your AI host from reading a
+document you share. You may cover or remove the BSN and other identifiers
+before sharing, or type the figures into the conversation instead of sharing
+the document.
+
 ## What the plugin stores
 
 Nothing, unless you ask. By default the whole preparation (your facts, the

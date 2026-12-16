@@ -142,17 +142,18 @@ source IDs.]
 ## Filing status and late-filing exposure
 
 [From the filing-status answers given in the conversation. First emit one route
-label: `invited`, `no_letter_but_mandatory`, `refund_claim_only`, or
-`filing_obligation_unresolved`. These labels report reviewed facts; they do not
+label: `invited`, `no_letter_but_mandatory`, `refund_claim_only`,
+`no_letter_below_thresholds`, or `filing_obligation_unresolved`. These labels
+report reviewed facts; they do not
 automatically decide a filing obligation. Then render only the applicable
 timing/exposure lines below.]
 
-- Filing-route label: [one of the four labels] -- Src: [F/U/C]
+- Filing-route label: [one of the five labels] -- Src: [F/U/C]
 - Official result before submission: [EUR amount to pay; mandatory no-letter
   threshold EUR 58 / EUR amount back; refund-claim threshold EUR 19 /
-  unresolved] -- Src: [official portal result / U/?]
+  below both thresholds / unresolved] -- Src: [official portal result / U/?]
 - No-letter asset/scheme test: [not applicable / mandatory because both
-  elements confirmed / unresolved] -- Src: [U/F/?]
+  elements confirmed / answered and does not apply / unresolved] -- Src: [U/F/?]
 
 ### On time
 
@@ -175,8 +176,8 @@ zero belastingrente: it can still apply if the return was received on or after
 
 Render this late-exposure subsection only when an applicable deadline is
 established and has passed without granted uitstel. With no invitation, use
-14 July 2026 only for `no_letter_but_mandatory`. A refund-only or unresolved
-route is not classified as late.
+14 July 2026 only for `no_letter_but_mandatory`. A refund-only,
+below-thresholds, or unresolved route is not classified as late.
 - Invited-return verzuimboete — **potential exposure**, render only for
   `invited`:
   - Herinnering received: [yes / no / unknown] -- Src: [F/U/?]
@@ -695,9 +696,10 @@ submit.
 - [ ] Mortgage interest matches the jaaroverzicht hypotheek
 - [ ] Loonheffing withheld matches jaaropgaven total
 - [ ] Filing-route label verified: `invited`, `no_letter_but_mandatory`,
-  `refund_claim_only`, or `filing_obligation_unresolved`; 14 July 2026 used only
-  for the mandatory no-letter route and no deadline invented for unresolved
-  facts
+  `refund_claim_only`, `no_letter_below_thresholds`, or
+  `filing_obligation_unresolved`; 14 July 2026 used only for the mandatory
+  no-letter route and no deadline invented for a below-thresholds result or
+  unresolved facts
 
 ## Not submission advice
 
@@ -716,7 +718,8 @@ listing that section's open Q-IDs. `readiness` follows the STATUS banner.
 taxpayer's decision in the conversation, never an authorization to write. `generation_confirmed` becomes `true`
 after the final-review confirmation and returns to `false` when a sourced fact
 changes afterwards; the Field map summary, Appendix B, and any checklist then
-carry the stale line until regeneration. `queued_workflow` holds the queued 2026 subflow value when
+carry the stale line until regeneration. `queued_workflow` holds the queued provisional subflow value
+(`provisional_2026_<subflow>` or `provisional_2027_<subflow>`) when
 the taxpayer asked for both workflows, otherwise `null`. `sources_loaded`
 equals the Sources used list.]
 

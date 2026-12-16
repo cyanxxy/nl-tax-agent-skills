@@ -90,6 +90,20 @@ variables are optional implementation details, not workflow requirements.
   text tool. Record what was taken from it as a row in the workpack's
   `## Documents and sources` table (see
   `../nl-tax-shared-resources/reference/extraction-boundaries.md`).
+- The first time a workflow asks for documents, or the user offers one, say
+  once in one or two sentences: the workflow needs only amounts, dates, payer
+  or provider names and the tax year; the user may cover or remove the BSN and
+  other identifiers (IBAN, policy, contract or aanslag numbers, medical
+  details) before sharing; and typing the figures instead of sharing the
+  document is always accepted. The plugin cannot remove anything from a
+  document after the host has read it, so do not suggest otherwise. Do not
+  repeat this notice, and never make redaction a condition for continuing.
+- Typed figures are ordinary `U:` values. Ask only for the figures the active
+  phase needs, and name the document and field where the user finds each one.
+- Never repeat an identifier from a shared document, its filename, or a pasted
+  text in a reply, recap, evidence quote, or workpack row. Name a document by
+  provider and tax year when its filename contains an identifier, and cut the
+  identifier out of any quote kept for provenance.
 
 ### Nothing is written by default
 
@@ -332,7 +346,7 @@ owning workflow active at a time:
   again, the handoff reply's only question is the save offer, covering both
   files. It is the annual generation-point offer and also counts as the
   provisional first-checkpoint offer, so provisional does not repeat it.
-  Otherwise the handoff reply asks the first 2026 question. Either way,
+  Otherwise the handoff reply asks the first provisional question. Either way,
   continue into provisional collection without a new activation phrase, and
   mention the available annual manual-entry checklist only as a non-question
   sentence, so a bare "yes" answers only the question just asked.

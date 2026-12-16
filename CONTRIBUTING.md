@@ -369,10 +369,20 @@ the skill-relative path), then run `claude plugin validate --strict plugins/nl-t
 on the uniform `source_ids:` and `tax_year:` keys.
 
 When a rule, amount, percentage, threshold, date, condition, example or cited source
-changes in a reviewed note, set its `review_status: needs_review`. Only a human who
-compared the note with the cited official source may set it back to `reviewed` and
-update `last_reviewed` and the register's `last_checked`. Re-verify the sources of each
-active workflow before its filing season.
+changes in a reviewed note, compare the changed passage with the cited official source
+in the same change. Record the result in the note header as it happened:
+
+- an agent check: keep `review_status: reviewed` and set `review_basis: agent_verified`
+  and `last_agent_verified: "<date>"`. Leave `last_reviewed` as the date of the last
+  human review, or omit it when there was none. Never write a human-review date for an
+  agent check, and never describe one as a human or tax-professional review.
+- a human review: set `last_reviewed: "<date>"` and remove `review_basis`.
+- no check against the source: set `review_status: needs_review`.
+
+A human review is not required to ship a note or to promote a workflow. A workflow
+whose notes rest on an agent check tells the taxpayer so once (`maturity:
+agent_verified` in `workflow-scopes.yaml`). Re-verify the sources of each active
+workflow before its filing season.
 
 Active supported pairs are
 **annual return 2025** and **provisional assessment 2026**; annual and provisional **2027 are

@@ -91,7 +91,7 @@ it names:
 - `../nl-tax-shared-resources/knowledge/years/2026/provisional/winst-provisional-2026.md`
 - `../nl-tax-shared-resources/knowledge/years/2026/provisional/zvw-provisional-2026.md`
 
-For a **provisional 2027 expected-profit forecast** (draft), load the same
+For a **provisional 2027 expected-profit forecast**, load the same
 `winst-2026-provisional.md` module for the output contract and questions, and
 read every figure from the two 2027 notes instead:
 

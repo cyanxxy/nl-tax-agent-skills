@@ -139,39 +139,46 @@ or omitted classification forces `draft`; no later check can waive this gate.
 ### 10.5 Dual-workflow handoff
 
 When the user asked for both workflows, `queued_workflow` records the queued
-2026 subflow. Hand off only after the annual rollup is complete, the workpack
+provisional subflow: `provisional_2026_<subflow>` or
+`provisional_2027_<subflow>`, matching the year the taxpayer named. Below, "the
+provisional year" is that year; never substitute the other one. Hand off only
+after the annual rollup is complete, the workpack
 is generated, and the field map was composed and checked successfully. A map
 that is `draft` solely because a declared workflow-specific manual-review
 blocker applies still counts as successful after a complete rollup.
 
 - If the rollup is not complete, or the field map fails its checks, do not
-  partially hand off: annual stays the active workflow and 2026 stays queued.
+  partially hand off: annual stays the active workflow and the provisional
+  workflow stays queued.
   Tell the user which annual items remain open. A deferred annual question
   remains open and is never also answered.
 - On a successful handoff, leave the annual workpack unchanged apart from
-  clearing `queued_workflow`, and continue into 2026 collection under
-  `nl-tax-provisional-assessment` without asking for a new activation phrase.
-  Do not load 2026 resources before this point. The original request for both
-  workflows authorizes starting collection; it does not satisfy the 2026
-  final-generation confirmation.
-- When 2026 collection starts, `queued_workflow` is cleared: if the annual
+  clearing `queued_workflow`, and continue into collection for the provisional
+  year under `nl-tax-provisional-assessment` without asking for a new
+  activation phrase. Do not load provisional resources before this point. The
+  original request for both workflows authorizes starting collection; it does
+  not satisfy the provisional final-generation confirmation.
+- When provisional collection starts, `queued_workflow` is cleared: if the annual
   workpack is saved, set it to `null` in Appendix A as the last annual write.
   An unsaved annual workpack records the handoff in the conversation only.
-- Never copy an annual amount into 2026 facts. An annual actual may inform a
-  2026 estimate only after the taxpayer reviews or states that estimate.
+- Never copy an annual amount into provisional facts. An annual actual may
+  inform a provisional estimate only after the taxpayer reviews or states that
+  estimate.
 - If the taxpayer has not opted in to saving and has not said not to ask
   again (an earlier "no" does not suppress this point), the handoff reply's
   only question is the save offer, covering both files: "Want me to keep this
   2025 workpack as a file in your working folder so you can pick up later, and
-  the 2026 one too once we start it? Otherwise everything stays in this
-  conversation." This is the annual generation-point offer and also counts as
-  the 2026 first-checkpoint offer, so the 2026 workflow does not repeat it; the
-  first 2026 question comes in the next reply. A consent given earlier for the
-  annual file extends to the 2026 file only if the user said so; otherwise the
-  2026 workflow asks once, as its first-checkpoint offer.
+  the <2026 or 2027> one too once we start it? Otherwise everything stays in
+  this conversation." This is the annual generation-point offer and also counts
+  as the provisional first-checkpoint offer, so the provisional workflow does
+  not repeat it; the first provisional question comes in the next reply. A
+  consent given earlier for the annual file extends to the provisional file
+  only if the user said so; otherwise the provisional workflow asks once, as
+  its first-checkpoint offer.
 - Do not ask an annual-checklist question at the handoff. State only that the
   annual checklist remains available on request, then make the next actual
-  question a 2026-subflow question (after the save offer, when one is due). A
+  question a provisional-subflow question (after the save offer, when one is
+  due). A
   bare "yes" can answer only the immediately preceding question; never
   reinterpret it as annual-checklist authorization.
 
@@ -185,7 +192,7 @@ After generating:
 - Remind the user to review the human review checklist
 - Remind the user that you (the taxpayer) or an authorized human file through
   Mijn Belastingdienst
-- Ask one yes/no question per reply. When no 2026 workflow is queued and the
+- Ask one yes/no question per reply. When no provisional workflow is queued and the
   save offer is still due (not opted in, no "don't ask again"), the reply after
   generation and mapping asks only the save offer. The human-only manual-entry
   checklist offer comes in the reply after that, or in this reply when no save
@@ -195,5 +202,5 @@ After generating:
 - When consent is active but the working folder may not outlast the session,
   or the host has no writable working folder, deliver the download now, after
   mapping, and tell the taxpayer to keep it to resume.
-- When a 2026 workflow is queued, follow 10.5 instead of asking the checklist
+- When a provisional workflow is queued, follow 10.5 instead of asking the checklist
   question.
