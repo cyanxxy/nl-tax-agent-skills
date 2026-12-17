@@ -2,6 +2,8 @@
 
 > **STATUS: DRAFT — N deferred section(s) — not for filing.**
 > Source/treatment review blockers: [none / named blockers].
+> Rules basis: read from the official Belastingdienst pages and checked by the
+> agent; not reviewed by a tax professional.
 
 > **Provenance:** `F:ev_NNN` document; `U:"quote" (YYYY-MM-DD)` chat;
 > `A:ID` explicitly accepted assumption; `?` missing; `C:formula` from sourced
@@ -140,8 +142,10 @@ not requested
 - [ ] I checked invoice/cash timing, all sales, credit notes and purchase groups.
 - [ ] I checked deduction entitlement and each foreign/reverse-charge treatment.
 - [ ] I checked all rubric totals, official rounding and the reconciliation.
-- [ ] I resolved source-content review, special-case and missing-fact blockers;
+- [ ] I resolved every named source, special-case and missing-fact blocker;
   any unresolved item keeps this workpack draft.
+- [ ] I understand the VAT rules used here were checked by the agent against
+  the official pages and were not reviewed by a tax professional.
 - [ ] I checked all user-stated values and accepted assumptions.
 - [ ] I will personally check the current form and filing/payment instructions
   in Mijn Belastingdienst Zakelijk and use its genuine payment reference.

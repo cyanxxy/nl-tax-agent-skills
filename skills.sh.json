@@ -9,8 +9,8 @@
       "skills": ["nl-tax-intake", "nl-tax-knowledge"]
     },
     {
-      "title": "Reviewed workflows",
-      "description": "Annual 2025 and voorlopige aanslag 2026 workpacks (plus a draft voorlopige aanslag 2027), the field map, and the manual-entry checklist.",
+      "title": "Income-tax workflows",
+      "description": "Annual 2025 and voorlopige aanslag 2026 workpacks (reviewed) and voorlopige aanslag 2027 (agent-verified), the field map, and the manual-entry checklist.",
       "skills": [
         "nl-tax-annual-return",
         "nl-tax-provisional-assessment",
@@ -19,8 +19,8 @@
       ]
     },
     {
-      "title": "Draft-only previews",
-      "description": "VAT, ICP, OSS, M/C-biljet and annual 2026 drafts whose sources still await human review.",
+      "title": "VAT, cross-border and M/C workflows",
+      "description": "Btw-aangifte, suppletie, ICP, OSS/IOSS and 2025 M/C-biljet workpacks from rules the agent checked against official sources (not by a tax professional), plus annual 2026 and 2026 M/C evidence collection until those forms are published.",
       "skills": [
         "nl-tax-vat-return",
         "nl-tax-vat-correction",

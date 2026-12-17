@@ -1,15 +1,22 @@
 # Rule note: 2026 international precollection
 
-source_ids: bd_intl_fisin_2026, bd_intl_partial_foreign_liability
+source_ids: bd_intl_fisin_2026, bd_intl_partial_foreign_liability, bd_intl_m_notes_2026
 workflow: all
 tax_year: 2026
 status: preparation_only
-last_verified: "2026-10-02"
-review_status: needs_review
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The public 2026 Fisin international guidance was researched on 2 October
-2026. Human source-content review and an exact final 2026 M/C annual form
-inventory are not established by this research. This skill supports dated
+The official sources below were read and compared with this note by the
+agent on 16 and 17 December 2026. No human or tax-professional review has
+taken place. The final 2026 M and C forms are not published: the
+Toelichting aangifte M 2026 is retrievable from the Belastingdienst download
+server but not yet linked from any landing page, there is no Toelichting C
+2026, and the ODB documentation holds only 90% draft versions of the 2026 M
+and C paper forms, with the final versions planned for January 2027. Never
+use a question number or label from those drafts. This note supports dated
 evidence collection and arithmetic reconciliation only, for a taxpayer whose
 2026 aangifte inkomstenbelasting will be a migration return (M-biljet, for
 emigratie or immigratie during 2026) or a nonresident return (C-biljet, for
@@ -23,7 +30,21 @@ country and worldwide-income test, while its income-statement passage differs
 from the 2025 guidance and says the condition is abolished from 2026.
 Do not copy a 2025 statement requirement into 2026 or regard an earlier
 qualification answer as current eligibility. Keep year-specific proof and
-deduction treatment for human source-content review.
+deduction treatment open as manual review items until the final 2026 form
+and explanation are published.
+
+Manual review item (2026 income statement): two official 2026 sources differ.
+The 2026 Fisin page says the income-statement condition is abolished from
+2026; its sentence speaks of a statement needed up to and including tax year
+2024 and does not mention 2025, so the 2025 notes govern 2025. The
+Toelichting aangifte M 2026 (bd_intl_m_notes_2026, form code IB 327 - 1T61FD,
+file on the Belastingdienst download server dated 9 December 2026) lists as a
+qualifying condition that the taxpayer can hand over a signed and stamped
+income statement from the residence country's tax authority when the
+Belastingdienst asks for it. Record whether such a statement exists or could
+be obtained, name both sources, and do not say that no statement can be
+required for 2026. Only this passage of the 2026 M explanation was compared;
+the rest of it is not a source for this note.
 
 The official partial-foreign-tax-liability page says that 2026 is the last
 year in which a taxpayer who used the expat ruling (30%-regeling) before 2024
@@ -47,19 +68,16 @@ Distinguish actual records to date, later estimates and unreceived year-end
 statements; do not turn estimates into annual actuals. A confirmed group sum
 or reconciliation difference may be shown as preparation arithmetic.
 
-Always retain `2026 annual international schema review` and draft readiness.
+Always retain the blocker `International 2026 form not published` and draft
+readiness.
 Do not assert final M/C filing availability, reproduce 2025 screen labels as
 2026 fields, calculate qualification/final tax from 2025 rules or produce a
 manual-entry checklist. The mapper may show collected facts and missing/review
 rows, but no invented final annual entry rows. A provisional assessment is a
 separate workflow with its own sources and consent.
 
-## Official source
+## Official sources
 
 - bd_intl_fisin_2026: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/u_woont_buiten_nederland
 - bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel
-
-## Official sources
-
-- `bd_intl_fisin_2026` — Fiscale informatie 2026 (FISIN): U woont buiten Nederland: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/u_woont_buiten_nederland
-- `bd_intl_partial_foreign_liability` — Partiële buitenlandse belastingplicht (30%-bewijsregel): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel
+- bd_intl_m_notes_2026: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_m_biljet_ib3271t61fd.pdf

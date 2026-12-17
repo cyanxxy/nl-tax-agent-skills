@@ -13,22 +13,34 @@ domestic VAT steps or suppletie threshold.
 
 ## Gate before entry values
 
-If the workpack is unconfirmed/stale, a note has `review_status: needs_review`,
-an exact rubric schema lacks review, or VAT period, special-case, KOR,
-deduction, or reconciliation blockers remain,
+If the workpack is unconfirmed/stale, the map is `draft`, a note it uses has
+`review_status: needs_review`, or VAT period, special-case, KOR, deduction,
+or reconciliation blockers remain,
 show only **Blockers**, with no entry amounts or filing steps, and write no
-checklist. `VAT source-content review` is a concrete blocker, not cleared by
-the agent's checks. This rule takes precedence over the generic instruction
-to show known steps for partial inputs. Return to the VAT owner for resolution.
+checklist. `VAT source-content review` is the blocker for a `needs_review`
+note; checks made in the conversation never clear it. A note with
+`review_status: reviewed` passes, including one whose header says
+`review_basis: agent_verified`. This rule takes precedence over the generic
+instruction to show known steps for partial inputs. Return to the VAT owner
+for resolution.
+
+The VAT notes are agent-verified. Open the checklist with one line: the VAT
+rules were read from the official Belastingdienst pages and checked by the
+agent, not reviewed by a tax professional.
 
 ## Return, once the gate clears
 
 1. **You (the taxpayer):** check the assigned year and period and your filing
    invitation personally in Mijn Belastingdienst Zakelijk. Keep this period's
    workpack and evidence alongside it.
-2. **You (the taxpayer):** compare each applicable current rubric with the
-   checked field-map summary. Verify unfamiliar screen labels personally;
-   do not enter internal calculation records or invent a total field.
+2. **You (the taxpayer):** enter each applicable rubric from the table below,
+   built from the map's `manual_entry` rows only (whole euros, both the
+   turnover and the VAT column where the rubric has both). Verify unfamiliar
+   screen labels personally; do not enter internal calculation records or
+   invent a total field.
+
+   | Step | Portal label (rubric) | Value to enter | Source | field_id |
+   |---|---|---|---|---|
 3. **You (the taxpayer):** verify deduction eligibility, reverse-charge VAT,
    credit notes, established adjustments and source/entry rounding. Compare
    the official form's computed 5a and unnumbered net result with the
@@ -48,6 +60,10 @@ discovery, each original-rubric adjustment, and that it has not already been
 included. Continue with that destination return's owner;
 this correction workpack never replaces the full destination return.
 
+For the `letter` and `human_review` routes, which map no entry rows, produce
+a steps-only checklist from the workpack's Correction route section; never
+invent entry values.
+
 For a suppletie, **you (the taxpayer)** confirm the correction scope and the
 discovery deadline, verify every corrected full rubric total (including
 unchanged rubrics), and enter the earlier-declared net amount shown in the
@@ -66,6 +82,7 @@ An already incorrect suppletie (corrected by objection after its decision,
 or by a new suppletie only when the earlier one produced no payment or
 refund, per `corrections.md`), a margin-globalisation or double-declared
 intra-Community acquisition refund (a letter route), an ICP-only adjustment
-or a special scheme goes to the reviewed route/manual review; never
+or a special scheme goes to the route `corrections.md` names or to manual
+review; never
 automatically prepare another submission. Every authenticated action belongs
 to the human.

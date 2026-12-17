@@ -1,6 +1,6 @@
 ---
 name: nl-tax-submit-companion
-description: "Turns a mapped Dutch tax workpack into a human-only manual-entry checklist for Mijn Belastingdienst or Mijn Belastingdienst Zakelijk: which screens to open, which values to type, and what to check before the user signs and submits themselves. Covers income tax (annual, voorlopige aanslag, M- or C-biljet), btw-aangifte and suppletie, ICP, and OSS. Use when the user asks for a step-by-step entry checklist or accepts the checklist offer after mapping. For a general question about how to fill in a portal screen, use nl-tax-knowledge. A stale map or unreviewed sources block amounts."
+description: "Turns a mapped Dutch tax workpack into a human-only manual-entry checklist for Mijn Belastingdienst or Mijn Belastingdienst Zakelijk: which screens to open, which values to type, and what to check before the user signs and submits themselves. Covers income tax (annual, voorlopige aanslag, M- or C-biljet), btw-aangifte and suppletie, ICP, and OSS. Use when the user asks for a step-by-step entry checklist or accepts the checklist offer after mapping. For a general question about how to fill in a portal screen, use nl-tax-knowledge. A stale map, an unverified source note or an unpublished form blocks amounts."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[annual|provisional|international|vat|vat-correction|icp|oss] [2025|2026] [identity]"
 allowed-tools: Read Glob Grep
@@ -59,22 +59,29 @@ relative to this skill directory with the host's skill-resource or file tools.
 For annual 2026, international migration/nonresident 2025/2026, ICP or OSS/IOSS,
 read `reference/extended-submit-steps.md` before any generic partial-input
 instruction. Confirm the shared scope contract's exact identity/path and its
-current draft policy. Source/schema review or draft-policy blockers mean only
-**Blockers**, with no amounts, filing steps, checklist or file write, even
-with consent. Conceptual/internal rows cannot become entries, and a legacy
-resident 2025/provisional map or submit-step sequence cannot replace these
-workflows' unreviewed inventory. Never manufacture a final 2026 form.
+readiness ceiling for the workpack's tax year. Conceptual/internal rows cannot
+become entries, and a legacy resident 2025/provisional map or submit-step
+sequence cannot replace these workflows' own inventory. Never manufacture a
+final 2026 form.
 
-For VAT, ICP, OSS/IOSS, international and annual 2026
-workpacks, while a
-required source-content review or an exact form or schema review is pending,
-or while the `workflow-scopes.yaml` draft readiness ceiling applies, show only
-**Blockers**, with no entry amounts or filing steps, and write no checklist,
-even with save consent. For resident annual 2025 and provisional 2026 and
-2027, a map-level manual-review blocker such as `business-section schema
-review` is listed under **Blockers**, and the Partial inputs rule below still
-applies, so the checklist keeps its known steps. Human source review is never
-inferred from research or arithmetic.
+VAT returns and corrections, ICP, OSS/IOSS and the 2025 M- and C-biljet are
+agent-verified workflows in `workflow-scopes.yaml`: a confirmed, current
+workpack with a `review_ready` map gets a checklist with entry amounts. Open
+that checklist with one line: the rules were read from the official sources
+and checked by the agent, not reviewed by a tax professional. Never describe
+that check as a human review.
+
+Annual 2026 and international 2026 stay draft because their official forms
+are not published: for those workpacks show only **Blockers**, with no entry
+amounts or filing steps, and write no checklist, even with save consent. Show
+only **Blockers** for a VAT, ICP, OSS/IOSS or 2025 M/C workpack as well while
+its map is `draft`, a note it uses has `review_status: needs_review`, or a
+named treatment, reconciliation or identity-verification blocker is open. For
+resident annual 2025 and provisional 2026 and 2027, a map-level manual-review
+blocker such as `business-section schema review` is listed under
+**Blockers**, and the Partial inputs rule below still applies, so the
+checklist keeps its known steps. A note's review status comes from its
+header; research or arithmetic in the conversation never changes it.
 
 For a `provisional_2027_<subflow>` workpack, read
 `../nl-tax-shared-resources/reference/provisional-tax-years.md` first. The
@@ -87,8 +94,8 @@ Belastingdienst pages and checked by the agent, not reviewed by a tax
 professional. List every manual portal review item that the workpack carries
 from a 2027 source conflict under **Blockers**.
 
-For a VAT workpack, read `reference/vat-submit-steps.md` and apply its stronger
-source-review gate before the generic partial-input rule below. The required
+For a VAT workpack, read `reference/vat-submit-steps.md` and apply its gate
+before the generic partial-input rule below. The required
 map is `vat_return`/`vat_correction`, with the same year and confirmed period
 as the workpack. The only saved checklist section is in
 `workspace/nl-tax-vat-<year>-<period>-workpack.md` or
@@ -120,7 +127,7 @@ workpack or from another period.
   `reference/provisional-submit-steps.md`, or
   `reference/stopzetten-submit-steps.md`; for VAT, the gate and steps in
   `reference/vat-submit-steps.md`; for ICP, OSS/IOSS, international and annual
-  2026, the gate in `reference/extended-submit-steps.md`.
+  2026, the gate and steps in `reference/extended-submit-steps.md`.
 - **The section spec**: `templates/manual-entry-checklist.md`.
 
 ## Stale map: blocker first
@@ -181,7 +188,8 @@ it with the taxpayer; never reconstruct an amount from memory or a summary.
 (low-confidence rows and assumptions the user already accepted), After sending, and the Authorization
 check. Keep them where the template places them; they never replace a blocker.
 Omit all three whenever only **Blockers** may be shown (a stale or unconfirmed
-map, and the draft-only workflows above).
+map, and a draft workpack of the VAT, ICP, OSS/IOSS, international or annual
+2026 workflows above).
 
 Keep checklist wording task-focused. Do not add generic credential warning
 paragraphs.
@@ -189,7 +197,7 @@ paragraphs.
 ## Partial inputs
 
 This rule applies to resident annual 2025 and provisional 2026 and 2027 workpacks, and
-to a VAT or extended workpack only after its review gate above has cleared.
+to a VAT or extended workpack only after its gate above has cleared.
 If the workpack or an applicable field map is incomplete, do not refuse.
 Produce the checklist with the known steps and put every actual gap under
 **Blockers** so the user resolves it before filing. A field map remains

@@ -44,8 +44,8 @@ Contents:
   (C-biljet) is prepared separately. Continue in the same conversation with
   `../nl-tax-international-return/SKILL.md` as `international_2025_migration`
   (part-year residence) or `international_2025_nonresident` (no Dutch
-  residence in 2025). That owner prepares a draft only, and its source and
-  form review blockers apply. Do not reuse the resident 2025 field map,
+  residence in 2025). That owner prepares the 2025 M or C workpack from
+  agent-verified rules and the 2025 paper-form question numbers. Do not reuse the resident 2025 field map,
   helpers or workpack file for it. This path resolves relative to this skill
   directory, as the runtime contract requires.
 - If the taxpayer lived in the Netherlands all year, already used the expat
@@ -57,10 +57,10 @@ Contents:
   workflow. While that question is open, keep foreign Box 2 and Box 3 items
   as evidence linked to the question rather than as Dutch-reportable amounts,
   and do not treat Box 2 or Box 3 as review-ready. The rule text and its
-  draft source are in the international scope note
+  agent-verified source are in the international scope note
   (`../nl-tax-shared-resources/knowledge/international/scope-and-forms-2025.md`);
-  for this reviewed resident workflow they stay a human-review item, not a
-  reviewed source to cite in Sources used.
+  in this human-reviewed resident workflow the choice stays a manual-review
+  item, and that note is not cited in Sources used.
 
 ### 1.4 Taxpayer type confirmed
 

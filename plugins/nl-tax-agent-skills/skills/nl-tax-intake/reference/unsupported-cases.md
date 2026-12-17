@@ -8,8 +8,9 @@ settle whether a Netherlands-established business owes VAT.
 Check the applicable owner before declaring a case outside preparation scope.
 Migration/nonresident 2025/2026 now uses
 `../nl-tax-international-return/SKILL.md`; annual 2026 uses
-`../nl-tax-annual-return-2026/SKILL.md`. Both support draft evidence collection
-with specific review blockers. Sections 1, 2, 4 and 5 are preparation routes
+`../nl-tax-annual-return-2026/SKILL.md`. The 2025 M and C returns are prepared
+with agent-verified rules; 2026 M/C and annual 2026 support draft evidence
+collection until their forms are published. Sections 1, 2, 4 and 5 are preparation routes
 for the annual M or C return (sections 1, 2 and 5) or the annual business section
 (section 4), not terminal outcomes. The provisional 2026 boundary at the end of
 section 1 stays terminal. Only genuinely terminal cases follow these steps:
@@ -46,8 +47,9 @@ section 1 stays terminal. Only genuinely terminal cases follow these steps:
   qualification, social-insurance and treaty questions. Calculate only
   established bounded lines. Unknown allocation/treaty treatment stays a
   specific blocker while unaffected preparation continues.
-- **Review:** 2026 is precollection pending final annual M-form review; 2025
-  also keeps new source/form review visible. Never reuse the resident map.
+- **Review:** 2026 is precollection until the 2026 M form is published; 2025
+  uses agent-verified rules and the 2025 paper-form question numbers, and the
+  owner says so once. Never reuse the resident map.
 - **Provisional 2026 boundary:** A request, change, review or stopzetten of
   the voorlopige aanslag 2026 for a taxpayer who emigrates or immigrates in
   2026, or who lives abroad, is the unsupported residency/migration path for
@@ -69,8 +71,9 @@ section 1 stays terminal. Only genuinely terminal cases follow these steps:
 - **Preparation:** Collect Dutch-source and world-income evidence separately,
   qualifying foreign-taxpayer evidence, residence/insurance and treaty review.
   No automatic qualifying status, resident deductions or withholding credit.
-- **Review:** 2026 is precollection; pending source/form review blocks entry
-  guidance. The human supplies any required identifiers personally.
+- **Review:** 2026 is precollection until the 2026 C form is published, with
+  no entry guidance; 2025 uses agent-verified rules. The human supplies any
+  required identifiers personally.
 
 ## 3. Deceased Taxpayer (F-biljet)
 
@@ -132,7 +135,7 @@ the top of this file to a business case before checking the lists here.
 - **Route label:** `annual_2025_foreign_treaty_heavy` only for a resident
   2025 case outside the international migration/nonresident owner.
 - **Boundary:** Treaty residence/tie-breaker disputes within a migration or
-  nonresident return remain explicit blockers inside its draft workpack;
+  nonresident return remain explicit blockers inside its workpack;
   nationality alone does not establish residence or a terminal outcome.
 - **Advice:** Consult an international tax adviser
 

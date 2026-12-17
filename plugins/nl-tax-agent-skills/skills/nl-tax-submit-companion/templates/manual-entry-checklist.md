@@ -15,7 +15,8 @@ drop subsections that do not apply. -->
 > open or operate Mijn Belastingdienst, enter values, click controls, sign,
 > send, or submit.
 
-Workflow: [annual_2025 / provisional_2026_request / provisional_2026_change / provisional_2026_review / provisional_2026_stopzetten]
+Workflow: [annual_2025 / provisional_2026_request / provisional_2026_change / provisional_2026_review / provisional_2026_stopzetten / vat_<year>_<period> / vat_correction_<year>_<period> / icp_<year>_<period> / oss_<scheme>_<year>_<period> / international_2025_<migration|nonresident>]
+[For vat_*, vat_correction_*, icp_*, oss_* and international_2025_* workflows only, add the line: "The rules were read from the official sources and checked by the agent, not reviewed by a tax professional." Omit it for annual_2025 and provisional_2026_*.]
 Prepared: [date]
 Based on: [workpack STATUS; field map readiness, or "no field map for this subflow"]
 
@@ -37,8 +38,9 @@ Otherwise list every item that must be resolved first, each with its ID:
   requires all applicable categories, not only the changed item.";
 - for stopzetten: a passed 1 October 2026 cutoff.]
 [If there are none, write "No blockers."]
-[A field map is expected for annual, provisional request, and provisional
-change only. Do not list a missing field map as a blocker for provisional
+[A field map is expected for annual, provisional request, provisional
+change, the VAT return or correction, ICP, OSS/IOSS, and the 2025 M/C return
+only. Do not list a missing field map as a blocker for provisional
 review or stopzetten.]
 
 ### 2. Warnings
@@ -57,8 +59,12 @@ while entering values.]
 
 [Workflow-specific human steps from the matching submit-step reference, every
 portal action with an explicit human subject such as "**You (the taxpayer):**".
-Cross-reference field-map rows only for annual, provisional request, or
-provisional change, printing a double-entry fact once per screen path:
+Cross-reference field-map rows only for annual, provisional request,
+provisional change, the VAT return or correction, ICP, OSS/IOSS, or the 2025
+M/C return, printing a double-entry fact once per screen path. For a VAT
+return or correction, list only `manual_entry` rubric rows; the internal rows
+`vat.5a.vat`, `vat.total.balance` and `vat.correction.delta` are check
+amounts to compare with the form's own totals, never values to enter:
 
 | Step | Portal label | Value to enter | Source | field_id |
 |---|---|---|---|---|

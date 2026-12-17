@@ -126,7 +126,12 @@ enter a zero.
 **Carry-over rule.** A change to the voorlopige aanslag 2026 made after
 15 October 2026 (amount to pay) or after 20 November 2026 (amount to receive)
 is not carried into 2027. After such a late change, re-derive the 2027
-estimate from the taxpayer's own current forecast.
+estimate from the taxpayer's own current forecast. The two official pages word this differently: `bd_provisional_change_2027`
+gives the 15 October and 20 November dates, while `bd_provisional_carryover_2027`
+names only 15 October, without the pay/receive split, and says the change will
+"probably" not be carried (checked by the agent on 17 December 2026). Treat any
+2026 change made after 15 October 2026 as a manual review item: check whether it
+shows on the 2027 assessment.
 
 ## Where a profit change is entered
 

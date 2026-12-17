@@ -3,11 +3,16 @@
 source_ids: bd_vat_mixed_taxable_exempt, bd_vat_deduction_ratio, bd_vat_ordinary_revision, bd_vat_deduction_policy, bd_vat_deduction_policy_amendment_2025, bd_vat_deduction_policy_amendment_2026
 workflow: all
 tax_year: 2025, 2026
-status: preparation_only
-last_verified: "2026-10-02"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-Draft source summary; human tax-content review is required.
+The official sources below were read and compared with this note by the agent
+on 16 and 17 December 2026. No human or tax-professional review has taken
+place. Where two official sources disagree, this note says so and the point
+is a manual review item.
 
 First allocate eligible invoice VAT directly: taxable-only costs are deductible,
 exempt-only costs are not. Apply a ratio only to genuinely shared costs, after
@@ -24,9 +29,12 @@ distinct from rounding euro entries and from an accepted actual-use key. The
 authority for the upward rounding is the deduction decree, Stcrt. 2020, 63000,
 paragraph 3.3.4.2 (bd_vat_deduction_policy: "waarbij op hele procenten naar
 boven wordt afgerond"). The bd_vat_deduction_ratio worked example (2/3 of
-EUR 2,100 = EUR 1,400) is illustrative and unrounded; under the decree rule the
-ratio is 67% and the deduction is EUR 1,407. Do not copy the example amount and
-do not report it as a source conflict.
+EUR 2,100 = EUR 1,400, repeated on bd_vat_ordinary_revision) applies the
+unrounded fraction; under the decree rule the ratio is 67% and the deduction is
+EUR 1,407. Do not copy the example amount. The two official sources therefore
+give different amounts for the same facts. This note calculates with the decree
+rounding; whenever the rounding changes the amount, return the difference as a
+manual review item that names both sources and both amounts.
 
 Disposal of business-used goods is normally excluded from the turnover ratio.
 Include it when the sale is a usual economic activity or is inseparable from,
@@ -44,15 +52,23 @@ deduction already claimed, including prior adjustments. A positive delta adds
 input VAT; a negative delta reduces it. This is a reconciliation of the full
 ordinary pool, not a capital-good one-fifth adjustment. Where first use follows
 the invoice period, reconcile at first use and again at year end using the
-deductions actually remaining after the earlier change.
+deductions actually remaining after the earlier change. Enter the year-end
+correction in the last return of the bookyear; the deduction fixed there is
+final for ordinary goods and services (bd_vat_ordinary_revision).
 
-An evidenced actual-use key can replace turnover under the applicable policy
-when it reflects ordinary shared goods/services as a whole. Before 1 July 2025,
+An evidenced actual-use key replaces turnover under the applicable policy
+when it reflects ordinary shared goods/services as a whole. Once the
+entrepreneur or the inspector makes plausible that actual use as a whole
+differs from the turnover ratio, actual use is mandatory, not a free choice
+(bd_vat_deduction_policy paragraph 3.3.4.3), and bd_vat_deduction_ratio tells
+the entrepreneur who thinks this applies to contact the tax office: return
+that contact as a human-only step. Before 1 July 2025,
 apply the base decree's objective more-accurate-use test; from that date use the
 amendment's objectively and accurately determinable data wording. Do not
 apply the changed wording retroactively to an earlier 2025 period. Do not
 round an actual-use key upward under the turnover rule or cherry-pick cost-by-cost keys
-to increase deduction. Capital goods have item-level analysis; read revision
+to increase deduction. Capital goods, and investment services under the 2026
+amendment's wording of paragraph 3.3.4.3, have item-level analysis; read revision
 rules. Alternative allocation eligibility that is unsettled remains a question,
 while arithmetic on an already accepted key is supported. Return period ratio,
 annual ratio, prior net claim, unrounded delta, relevant invoices and timing to

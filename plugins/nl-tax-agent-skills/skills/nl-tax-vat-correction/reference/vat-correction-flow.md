@@ -33,11 +33,16 @@ Read directly from this skill directory as each topic needs it:
   correction owner when the error belongs to that reporting scheme.
 
 Record only consulted `source_ids` in Sources used / `sources_loaded`;
-confirm applicability, content-review status and freshness in the source
-register. Missing resources block that topic. An unreviewed required note or
-schema is a named `VAT source-content review` blocker. Apply stale-source
-warnings once and retain them in human review. No network fetch, hash check,
-taxpayer approval or arithmetic test can turn `needs_review` into reviewed.
+confirm applicability, `review_status` and freshness from each note's header
+and its inline `## Official sources` section. Missing resources block that
+topic. The VAT notes are agent-verified (`review_status: reviewed`,
+`review_basis: agent_verified`): the agent compared them with the cited
+official pages and no tax professional reviewed them; say so once, before
+the first figures, as `SKILL.md` words it. A required note marked
+`needs_review` is a named `VAT source-content review` blocker. Apply
+stale-source warnings once and retain them in human review. No network fetch,
+taxpayer approval or arithmetic test in the conversation changes a note's
+status.
 
 Read shared evidence where provided, using
 `../nl-tax-shared-resources/reference/evidence-types.md` and
@@ -178,7 +183,7 @@ and `generation_confirmed: true`; load the template/output contract and run
 its checks. Unresolved facts may be shown only in an explicitly marked draft.
 
 Recompute readiness before mapping. `review_ready` needs all applicable
-sections complete/chat_only, reviewed required source content and schema,
+sections complete/chat_only, every used note `review_status: reviewed`,
 confirmed original/revised values, clear route, reconciliation and no
 blocker. Send the mapper `vat_correction`, year, original period, corrected
 full rubric figures, baseline, signed delta, source metadata, owner
@@ -191,8 +196,8 @@ present suppletie totals as target-period entries; map only the supported
 route-specific records, keeping comparisons internal.
 
 After mapping, offer saving if due, then a human-only checklist in a later
-reply only when its gates pass. A source-review or unresolved reporting
-route blocker prevents checklist creation. First saving after mapping or
+reply only when the map is `review_ready`. A `needs_review` note or an
+unresolved reporting route blocker prevents checklist creation. First saving after mapping or
 regenerating requires rebuilding the map from recorded facts and every FM-*
 check. The owner alone changes facts/rollup, the mapper alone map content,
 and the submit companion alone a requested checklist.

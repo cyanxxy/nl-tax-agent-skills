@@ -58,11 +58,11 @@ plugins/nl-tax-agent-skills/
     nl-tax-annual-return/           # annual 2025 workflow; owns the annual workpack
     nl-tax-provisional-assessment/  # provisional 2026 subflows; owns the provisional workpack
     nl-tax-annual-return-2026/      # draft-only annual 2026 evidence collection; owns its workpack
-    nl-tax-vat-return/              # draft-only VAT return; one workpack per period
-    nl-tax-vat-correction/          # draft-only VAT correction/suppletie; one workpack per filed period
-    nl-tax-icp/                     # draft-only opgaaf ICP; one workpack per period
-    nl-tax-oss/                     # draft-only OSS/IOSS; one workpack per scheme and period
-    nl-tax-international-return/    # draft-only M/C return; one workpack per year and form
+    nl-tax-vat-return/              # agent-verified VAT return; one workpack per period
+    nl-tax-vat-correction/          # agent-verified VAT correction/suppletie; one workpack per filed period
+    nl-tax-icp/                     # agent-verified opgaaf ICP; one workpack per period
+    nl-tax-oss/                     # agent-verified OSS/IOSS; one workpack per scheme and period
+    nl-tax-international-return/    # M/C return (2025 agent-verified, 2026 draft); one workpack per year and form
     nl-tax-field-mapper/            # field map summary + Appendix B of the workpack
     nl-tax-submit-companion/        # manual-entry checklist section of the workpack
 evals/claude-plugin/                # Claude eval cases (cowork-*/prompt.md + graders), staged into a plugin copy for runs
@@ -245,14 +245,14 @@ workspace/
   nl-tax-annual-2025-workpack.md        # annual 2025, only after save consent
   nl-tax-provisional-2026-workpack.md   # provisional 2026 (any subflow), only after save consent
   nl-tax-annual-2026-workpack.md        # draft annual 2026
-  nl-tax-vat-<year>-<period>-workpack.md            # draft VAT return, one per period
-  nl-tax-vat-correction-<year>-<period>-workpack.md # draft VAT correction, one per filed period
-  nl-tax-icp-<year>-<period>-workpack.md            # draft ICP, one per period
-  nl-tax-oss-<scheme>-<year>-<period>-workpack.md   # draft OSS/IOSS, one per scheme and period
-  nl-tax-international-<year>-<form>-workpack.md    # draft M or C return, one per year and form
+  nl-tax-vat-<year>-<period>-workpack.md            # VAT return, one per period
+  nl-tax-vat-correction-<year>-<period>-workpack.md # VAT correction, one per filed period
+  nl-tax-icp-<year>-<period>-workpack.md            # ICP, one per period
+  nl-tax-oss-<scheme>-<year>-<period>-workpack.md   # OSS/IOSS, one per scheme and period
+  nl-tax-international-<year>-<form>-workpack.md    # M or C return, one per year and form
 ```
 
-For the draft workflows, the workflow identity includes the period, scheme, or
+For the VAT, ICP, OSS and M/C workflows, the workflow identity includes the period, scheme, or
 form, so "one file per workflow" means one file per identity; a second period
 never overwrites the first. `skills/nl-tax-shared-resources/reference/workflow-scopes.yaml`
 declares each identity, path, and template.
@@ -384,9 +384,11 @@ whose notes rest on an agent check tells the taxpayer so once (`maturity:
 agent_verified` in `workflow-scopes.yaml`). Re-verify the sources of each active
 workflow before its filing season.
 
-Active supported pairs are
-**annual return 2025** and **provisional assessment 2026**; annual and provisional **2027 are
-blocked** until official 2027 sources are registered and validated. Never reuse 2025/2026
+Human-reviewed pairs are **annual return 2025** and **provisional assessment 2026**.
+Agent-verified pairs are **provisional assessment 2027**, the **VAT return and VAT
+correction**, **ICP** and **OSS/IOSS** for 2025 and 2026, and the **2025 M and C
+returns**. **Annual 2026** and the **2026 M and C returns** stay draft until their official
+forms are published; every other 2027 workflow is blocked. Never reuse 2025/2026
 rates, thresholds, field maps, or box 3 logic for a future year.
 
 ---

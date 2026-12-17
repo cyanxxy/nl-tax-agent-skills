@@ -61,10 +61,11 @@ One ordinary main residence may receive a review estimate. Two homes, sale/purch
 - Ask once whether a room or other part of the home was let in 2025, or the
   whole home was let temporarily.
 - If yes, read `../nl-tax-shared-resources/knowledge/own-home/kamerverhuurvrijstelling.md`
-  (a draft note, `needs_review`) and collect the facts its developer
+  (an agent-verified note) and collect the facts its developer
   instruction lists. Record the case under `Open questions` as a
   manual-review item with the 2025 maximum and the facts; tell the taxpayer the
-  rule is agent-read and not reviewed. Do not change `box1_own_home_balance`,
+  rule was checked by the agent against the official pages and not reviewed
+  by a tax professional. Do not change `box1_own_home_balance`,
   move value to box 3, or map a field for it.
 - If no, record the answer and continue.
 

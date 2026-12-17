@@ -1,6 +1,6 @@
 ---
 name: nl-tax-knowledge
-description: "Answers questions about how Dutch tax rules work in 2025 and 2026, and for the 2027 voorlopige aanslag, from bundled, source-cited notes: Box 1 (wages, eigen woning, hypotheekrenteaftrek), Box 2 (aanmerkelijk belang), Box 3 (heffingsvrij vermogen, werkelijk rendement), heffingskortingen, fiscaal partner, voorlopige aanslag, ZZP and winst uit onderneming, btw/VAT, KOR, ICP, OSS, emigration or nonresident rules, year-end deadlines, and the basics of erfbelasting, schenkbelasting and the werkkostenregeling. Names the year and official source, flags notes still awaiting review, and writes no files. Use when the user asks what a rule, rate, threshold, or deadline is rather than asking to prepare a return."
+description: "Answers questions about how Dutch tax rules work in 2025 and 2026, and for the 2027 voorlopige aanslag, from bundled, source-cited notes: Box 1 (wages, eigen woning, hypotheekrenteaftrek), Box 2 (aanmerkelijk belang), Box 3 (heffingsvrij vermogen, werkelijk rendement), heffingskortingen, fiscaal partner, voorlopige aanslag, ZZP and winst uit onderneming, btw/VAT, KOR, ICP, OSS, emigration or nonresident rules, year-end deadlines, and the basics of erfbelasting, schenkbelasting and the werkkostenregeling. Names the year and official source, says when a note was checked by the agent rather than a tax professional, and writes no files. Use when the user asks what a rule, rate, threshold, or deadline is rather than asking to prepare a return."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[tax-rule question]"
 allowed-tools: Read Glob Grep
@@ -11,10 +11,11 @@ allowed-tools: Read Glob Grep
 Answer Dutch individual income-tax and VAT (btw) rule questions from the
 source-cited notes bundled with this plugin. The income-tax notes for the annual
 2025 return and the voorlopige aanslag 2026 are reviewed. The voorlopige
-aanslag 2027 notes are agent-verified: checked by the agent against the
-official pages, not reviewed by a tax professional. The VAT, VAT adjustment,
-ICP, OSS/IOSS, international (M/C) and
-annual 2026 notes are draft notes with review status `needs_review`. This skill is a read-only lookup
+aanslag 2027, VAT, VAT adjustment, ICP, OSS/IOSS and international (M/C)
+notes, and the knowledge-only notes named below, are agent-verified: checked
+by the agent against the official pages, not reviewed by a tax professional.
+The annual 2026 note is a draft note with review status `needs_review`. This
+skill is a read-only lookup
 that writes nothing: it never creates or updates `workspace/` files, workpacks,
 field maps, or checklists.
 
@@ -33,19 +34,20 @@ subject, such as "You (the taxpayer)".
 - Covered (reviewed notes): the annual income-tax return for 2025 and the
   voorlopige aanslag (provisional assessment) for 2026, including supported
   sole-trader topics.
-- Covered (agent-verified notes; say once that the agent checked them against
-  the official pages and no tax professional reviewed them): the voorlopige
-  aanslag for 2027
+- Covered (agent-verified notes; say once per conversation that the agent
+  checked them against the official pages and no tax professional reviewed
+  them): the voorlopige aanslag for 2027
   (rates, credits, Box 2, Box 3, own home, expected profit, Zvw, and the
-  request, change, review and stopzetten procedures).
-- Covered (draft notes with review status `needs_review`; disclose that status
-  in every answer): the btw-aangifte (VAT return) and suppletie (VAT
-  correction) for 2025 and 2026, VAT adjustments (private use, pro-rata
-  deduction, herziening, property, BUA and the margeregeling), the opgaaf ICP,
-  OSS and IOSS, the 2025 M-biljet (migration year: emigratie or immigratie) and
-  C-biljet (nonresident) returns with 2026 precollection, and the resident
-  annual income-tax return for 2026 (aangifte inkomstenbelasting 2026).
-- Covered (draft notes, `needs_review`, rule answers only): letting a room in
+  request, change, review and stopzetten procedures); the btw-aangifte (VAT
+  return) and suppletie (VAT correction) for 2025 and 2026; VAT adjustments
+  (private use, pro-rata deduction, herziening, property, BUA and the
+  margeregeling); the opgaaf ICP; OSS and IOSS; and the 2025 M-biljet
+  (migration year: emigratie or immigratie) and C-biljet (nonresident)
+  returns, with 2026 precollection (the 2026 M and C forms are not published).
+- Covered (draft note with review status `needs_review`; disclose that status
+  in every answer): the resident annual income-tax return for 2026 (aangifte
+  inkomstenbelasting 2026), whose form is not published.
+- Covered (agent-verified notes, rule answers only): letting a room in
   the own home and the deduction for caring at home for a disabled relative
   (2025 to 2027); a dated list of year-end 2026 timing rules; and, for 2025 and
   2026, the basics of erfbelasting, schenkbelasting and the
@@ -87,11 +89,16 @@ or a partner allocation.
 
 ## Answer
 
-- VAT notes marked `needs_review` are draft source summaries: disclose their
-  review status, link the official source, and do not present them as reviewed
-  filing positions. No VAT return preparation starts for an informational
-  question. Keep the year and accounting system explicit; KOR is separate
-  from IB entrepreneur status.
+- A note's review basis is in its header. For a note with
+  `review_basis: agent_verified`, say once per conversation that the agent
+  checked it against the official pages and no tax professional reviewed it,
+  and link the official source. For a note marked `needs_review`, disclose
+  that status in every answer and do not present it as a filing position.
+  Never describe an agent check as a human review. Where a note records that
+  two official pages disagree, say exactly that and name both.
+- No VAT return preparation starts for an informational question. Keep the
+  year and accounting system explicit; KOR is separate from IB entrepreneur
+  status.
 
 - Answer from the note and its matched source entries, not model memory. State
   which tax year every amount, percentage, or threshold belongs to, and name the
@@ -105,7 +112,7 @@ or a partner allocation.
 - Apply each note's "Developer instruction" and "Common failure" sections as
   guidance, and state any manual-review or unsupported boundary the note sets.
 - Voorlopige aanslag 2027: answer from the `years/2027/provisional/` notes,
-  never from a 2026 note, and disclose their `needs_review` status. Where a
+  never from a 2026 note, with the agent-verified notice above. Where a
   2027 note says a figure is not yet published or that two official pages
   disagree, say exactly that. Box 3 is fictitious-only; for werkelijk
   rendement say: "Werkelijk rendement may become relevant when filing the
@@ -131,9 +138,10 @@ or a partner allocation.
   or the index unless the user asks where the information comes from.
 
 For VAT, VAT adjustment, ICP, OSS/IOSS, international (M/C) and annual 2026
-questions, use the draft notes the knowledge index lists for that topic and the
-exact tax year of the source. Disclose that the note awaits human review
-(`needs_review`), link the official source, and never describe a draft note as
-a reviewed filing position or as ready for filing. A general rule question does
-not start a workpack. The source and schema gates for preparation remain in the
-owning workflow skill.
+questions, use the notes the knowledge index lists for that topic and the
+exact tax year of the source. Give the agent-verified notice once, or for the
+annual 2026 note its `needs_review` status in every answer, link the official
+source, and never describe a note as reviewed by a tax professional or as
+ready for filing. For 2026 M/C and annual 2026 say that the official form is
+not published yet. A general rule question does not start a workpack. The
+readiness gates for preparation remain in the owning workflow skill.

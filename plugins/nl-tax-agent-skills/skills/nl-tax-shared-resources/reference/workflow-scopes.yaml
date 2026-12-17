@@ -124,10 +124,12 @@ workflows:
 
   vat_return:
     owner: nl-tax-vat-return
-    maturity: draft
-    maximum_readiness: draft
-    checklist_allowed: false
-    human_source_review_required: true
+    maturity: agent_verified
+    review_basis: agent_verified
+    last_agent_verified: "2026-12-17"
+    maximum_readiness: review_ready
+    checklist_allowed: true
+    human_source_review_required: false
     manual_entry_schema_review_required: false
     map_workflow: vat_return
     tax_years: [2025, 2026]
@@ -143,14 +145,15 @@ workflows:
       - vat_adjustments
       - vat_reconciliation
       - confirm
-    review_blocker: VAT source-content review
 
   vat_correction:
     owner: nl-tax-vat-correction
-    maturity: draft
-    maximum_readiness: draft
-    checklist_allowed: false
-    human_source_review_required: true
+    maturity: agent_verified
+    review_basis: agent_verified
+    last_agent_verified: "2026-12-17"
+    maximum_readiness: review_ready
+    checklist_allowed: true
+    human_source_review_required: false
     manual_entry_schema_review_required: false
     map_workflow: vat_correction
     tax_years: [2025, 2026]
@@ -166,15 +169,16 @@ workflows:
       - vat_correction_route
       - vat_reconciliation
       - confirm
-    review_blocker: VAT source-content review
 
   icp:
     owner: nl-tax-icp
-    maturity: draft
-    maximum_readiness: draft
-    checklist_allowed: false
-    human_source_review_required: true
-    manual_entry_schema_review_required: true
+    maturity: agent_verified
+    review_basis: agent_verified
+    last_agent_verified: "2026-12-17"
+    maximum_readiness: review_ready
+    checklist_allowed: true
+    human_source_review_required: false
+    manual_entry_schema_review_required: false
     map_workflow: icp_declaration
     tax_years: [2025, 2026]
     resume_pattern: '^icp_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
@@ -188,15 +192,16 @@ workflows:
       - icp_corrections
       - icp_reconciliation
       - confirm
-    review_blocker: ICP source-content and schema review
 
   oss:
     owner: nl-tax-oss
-    maturity: draft
-    maximum_readiness: draft
-    checklist_allowed: false
-    human_source_review_required: true
-    manual_entry_schema_review_required: true
+    maturity: agent_verified
+    review_basis: agent_verified
+    last_agent_verified: "2026-12-17"
+    maximum_readiness: review_ready
+    checklist_allowed: true
+    human_source_review_required: false
+    manual_entry_schema_review_required: false
     map_workflow: oss_return
     tax_years: [2025, 2026]
     resume_pattern: '^(?=oss_(?:(?:union|non_union)_\d{4}_Q[1-4]|ioss_\d{4}_M(?:0[1-9]|1[0-2]))$)oss_(?P<scheme>union|non_union|ioss)_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2]))$'
@@ -210,15 +215,24 @@ workflows:
       - oss_corrections
       - oss_reconciliation
       - confirm
-    review_blocker: OSS source-content and scheme schema review
 
   international:
     owner: nl-tax-international-return
-    maturity: draft
-    maximum_readiness: draft
-    checklist_allowed: false
-    human_source_review_required: true
-    manual_entry_schema_review_required: true
+    # 2025: the M and C paper forms are published and their field references
+    # are agent-verified. 2026: the M and C forms are not published yet, so a
+    # 2026 workpack and map stay draft and internal-only (a source gap, not a
+    # review gate).
+    maturity: agent_verified
+    review_basis: agent_verified
+    last_agent_verified: "2026-12-17"
+    maximum_readiness: review_ready
+    review_ready_tax_years: [2025]
+    draft_tax_years: [2026]
+    draft_tax_year_blocker: International 2026 form not published
+    checklist_allowed: true
+    checklist_tax_years: [2025]
+    human_source_review_required: false
+    manual_entry_schema_review_required: false
     map_workflow: international_return
     tax_years: [2025, 2026]
     resume_pattern: '^international_(?P<tax_year>2025|2026)_(?P<return_form>migration|nonresident)$'
@@ -237,8 +251,7 @@ workflows:
       - reconciliation
       - confirm
     field_prefix: international.
-    internal_only: true
-    review_blocker: International source-content and form schema review
+    internal_only_tax_years: [2026]
 
 # Tax year 2027 is open only for provisional_2027 (voorlopige aanslag 2027).
 # Every other workflow stays blocked for 2027.

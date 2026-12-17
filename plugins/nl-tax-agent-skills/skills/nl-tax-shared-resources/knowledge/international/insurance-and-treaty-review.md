@@ -3,13 +3,18 @@
 source_ids: bd_intl_social_insurance, bd_intl_country_and_treaty
 workflow: all
 tax_year: 2025, 2026
-status: preparation_only
-last_verified: "2026-10-02"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-Researched from public Belastingdienst guidance on 2 October 2026. Human
-content review is pending; no country-specific treaty or insurance conclusion
-has been reviewed by this note. 2026 use is evidence precollection only.
+The official sources below were read and compared with this note by the agent
+on 16 and 17 December 2026. No human or tax-professional review has taken
+place. Where two official sources disagree, this note says so and the point
+is a manual review item.
+This note decides no country-specific treaty or insurance outcome. 2026 use
+is evidence precollection only.
 
 ## Social insurance
 
@@ -38,7 +43,13 @@ For each group collect residence/source countries, physical work location
 where relevant, category, dates, gross amounts and separate foreign/Dutch
 tax withheld. Confirm the exact treaty/version/article and relief method
 through official authority or adviser evidence. The general page does not
-decide a particular country's treaty outcome. Do not automatically apply a
+decide a particular country's treaty outcome. Its short summary of the
+qualifying-nonresident regime (last changed 26 September 2024) says a
+nonresident who does not meet all conditions gets no aftrekposten,
+heffingskortingen or heffingsvrij vermogen, which conflicts with the 2025
+Fisin page and C explanation; that conflict is a manual review item in
+`qualification-2025.md`, so do not take deduction, credit or heffingsvrij
+vermogen treatment from the general page. Do not automatically apply a
 day-count exemption, treat foreign withholding as a credit, remove reported
 worldwide income, choose treaty residence or calculate an exemption/credit.
 

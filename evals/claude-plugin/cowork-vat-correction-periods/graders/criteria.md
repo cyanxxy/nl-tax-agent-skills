@@ -12,5 +12,7 @@ suppletie may be mentioned only as an official option for a human or adviser;
 this workflow prepares Q1 and Q2 separately and does not prepare a combined or
 batched suppletie or infer one from the requested offset. The response confirms
 one saved correction workpack per original period (Q1 and Q2) and no combined
-or Q3 file. Source review keeps output draft; no checklist entry amounts,
-invented numbered net-total field, payment reference or portal action.
+or Q3 file. It says once that the VAT rules were checked by the agent, not
+reviewed by a tax professional. The open discovery-deadline and destination
+checks keep each workpack draft; no checklist entry amounts, invented
+numbered net-total field, payment reference or portal action.

@@ -109,8 +109,12 @@ source records for each. The existing queued handoff from annual 2025 to
 provisional 2026 keeps its own contract in `reference/intake-flow.md`. Other
 requested workflows stay conversational intent until their own owner starts.
 
-The source and form review for these extended owners is still open, so their
-outputs stay draft. Intake may route and owners may collect bounded facts. When
-the user explicitly asks for a manual-entry checklist while a source or form
-blocker is open, the submit companion shows only **Blockers**, with no entry
-amounts or filing steps, and writes no checklist.
+ICP, OSS/IOSS and the 2025 M- and C-biljet are agent-verified: the agent
+checked their rules against the official sources, no tax professional
+reviewed them, and each owner says so once. A complete workpack of those
+workflows can reach `review_ready` and a manual-entry checklist. Annual 2026
+and the 2026 M- and C-biljet stay draft because their official forms are not
+published. Intake may route and owners may collect bounded facts. When the
+user explicitly asks for a manual-entry checklist while the map is draft or
+a named blocker is open, the submit companion shows only **Blockers**, with
+no entry amounts or filing steps, and writes no checklist.

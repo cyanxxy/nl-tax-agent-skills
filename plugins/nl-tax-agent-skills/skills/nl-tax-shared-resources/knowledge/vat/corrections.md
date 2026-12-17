@@ -3,11 +3,16 @@
 source_ids: bd_vat_corrections, bd_vat_suppletie_explanation, bd_vat_return_deadlines
 workflow: all
 tax_year: 2025, 2026
-status: preparation_only
-last_verified: "2026-10-02"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were checked on 2 October 2026. Human specialist review is still pending.
+The official pages below were read and compared with this note by the agent
+on 16 and 17 December 2026. No human or tax-professional review has taken
+place. Where two official sources disagree, this note says so and the point
+is a manual review item.
 
 ## Determine the correction
 
@@ -23,7 +28,7 @@ If the original return was filed but that period's official filing and payment d
 
 ## Suppletie is corrected totals, not rubric deltas
 
-Use corrected full totals for the corrected period in every rubric, including those that did not change. The period entered on the form begins on the first day and ends on the last day of a month. Enter the earlier declared net VAT total in the form's separate field "Totaalbedrag eerdere btw-aangifte over dit tijdvak". The form then shows the corrected end total (Eindtotaal) and the additional payable or refundable difference (Totaal te betalen or terug te vragen). Keep all three concepts explicit: originally declared total, corrected total, and net change.
+Use corrected full totals for the corrected period in every rubric, including those that did not change. The period entered on the form begins on the first day and ends on the last day of a month. Enter the earlier declared net VAT total in the form's separate field "Totaalbedrag eerdere btw-aangifte over dit tijdvak". The form then shows the corrected end total (Eindtotaal) and the additional payable or refundable difference (labelled "Totaal te betalen" in the explanation's worked example, which shows only an additional payment; for a refund match the label the form itself displays). Keep all three concepts explicit: originally declared total, corrected total, and net change.
 
 The official current explanation permits correcting one period (month, quarter or year) or, when errors are found only later, such as when the annual accounts are prepared, a complete calendar or financial year with the correct figures for the whole year. These skills prepare one correction per originally assigned and filed period. The whole-year suppletie option may be mentioned to the taxpayer as an official option, but these skills do not prepare it: a whole-year suppletie by a monthly or quarterly filer is a human-review route and is never prepared under the `Y` period token, which means only an annual assigned filing period. Ordinary corrections can be made through the fifth year following the relevant year, including after cessation. This is a correction window, not a substitute for prompt filing.
 

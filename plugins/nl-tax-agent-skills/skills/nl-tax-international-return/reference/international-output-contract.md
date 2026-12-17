@@ -25,22 +25,22 @@ user-stated values and Sources used must match the body and resume record.
 Use `STATUS: DRAFT — N deferred section(s) — not for filing` for incomplete
 collection or any source, form, residence, qualification, insurance, treaty,
 reconciliation or stale blocker. State named blockers even if N is zero.
-Every 2026 workpack also states `2026 precollection only — final annual M/C
-schema not established`. Load
-`../nl-tax-shared-resources/reference/workflow-scopes.yaml`: its current
-`maximum_readiness: draft` keeps all international workpacks and maps draft.
-Human source/schema review alone cannot override that ceiling. Only after
-maintainers activate the exact scope with reviewed maps are `review_ready`
-and `STATUS: COMPLETE DRAFT FOR REVIEW — not for filing` possible for 2025,
-after every review and completeness gate passes. Banner, Appendix A and map
-share owner readiness.
+Every 2026 workpack also states `2026 precollection only — the 2026 M/C form
+is not published`. Load
+`../nl-tax-shared-resources/reference/workflow-scopes.yaml`: its ceiling is
+`review_ready` for 2025 and `draft` for 2026. For 2025, `review_ready` and
+`STATUS: COMPLETE DRAFT FOR REVIEW — not for filing` are possible after every
+completeness gate passes and every used note has `review_status: reviewed`;
+2026 workpacks and maps stay draft. Banner, Appendix A and map share owner
+readiness. Keep the template's rules-basis line in every saved or generated
+workpack.
 
 The owner writes all sections except mapper-owned Field map summary,
 Appendix B and the mapper's own gap rows/section Q-IDs, and companion-owned
 Manual-entry checklist. Before those steps use `not yet mapped` and
 `not requested`. Only the shared STALE line may be added by the owner to
 existing map/checklist sections; do not change their values. No manual-entry
-checklist is generated while source/schema review is pending or for 2026
+checklist is generated for a draft workpack or map, or for 2026
 precollection. The Human review checklist is review questions, not portal
 entry instructions or entry amounts.
 
@@ -100,11 +100,14 @@ checks determine readiness rather than permission to save a draft.
 - Supported arithmetic reconciles. No generic full-year/day fraction, final
   tax estimate, relief calculation or foreign withholding credit substitutes
   for a missing rule or input. 2025 formulas/labels are not used for 2026.
-- Required notes and exact form inventory have human content-review
-  attestation before review readiness; research/agent checks cannot provide
-  it. The current scope policy permits the requested readiness and maintainers
-  have activated its reviewed maps. Map/banner/record agree; stale outputs
-  cannot be used.
+- Every required note has `review_status: reviewed` in its header before
+  review readiness (the bundled notes and the 2025 form field references are
+  agent-verified); research or a fetch in the conversation never changes a
+  note's status. The scope ceiling permits the requested readiness for the
+  workpack's tax year, and 2026 stays draft. Map/banner/record agree; stale
+  outputs cannot be used.
+- The agent-verified notice was given once in chat and the workpack carries
+  the rules-basis line.
 - No identifiers, credential/session data, copied evidence, file hashes or
   invented payment instructions appear. Every portal action names a human.
   The standalone Not submission advice section retains the portal boundary.

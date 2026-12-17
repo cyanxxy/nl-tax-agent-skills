@@ -161,24 +161,53 @@ Resident annual 2026 uses actual evidence under `nl-tax-annual-return-2026`,
 separate from provisional forecasts and annual 2025. Before year-end, retain
 year-to-date actuals and forecasts as distinct rows; do not mark final annual
 statements or year-end balances complete. A final annual schema, portal opening
-date or deadline is never inferred from provisional sources. New annual 2026
-source-content and exact annual-schema reviews keep the owner/map draft.
+date or deadline is never inferred from provisional sources. The 2026 annual
+return form is not published, so the annual 2026 owner and map stay draft.
 
 Migration/nonresident 2025/2026 uses `nl-tax-international-return`, with exact
 residence/insurance intervals, source income, world-income/qualification
-evidence and treaty questions. The 2026 route is precollection pending its
-final annual form. New source/form review blocks manual-entry output. Old
+evidence and treaty questions. The 2025 route is agent-verified and maps to
+the question numbers of the published 2025 paper M- and C-biljet. The 2026
+route is precollection until the 2026 M and C forms are published; it has no
+manual-entry output. Old
 resident 2025 box-helper computations and provisional 2026 field maps do not
 govern either extended owner; use their named notes and separate inventories.
 Bounded calculations require accepted classification and complete sourced
 inputs; unresolved treaty, qualification, valuation or insurance facts remain
 named blockers while unaffected preparation continues.
 
-For any extended manual-entry request with source/schema review, draft-policy
-ceiling or stale/unconfirmed output still open, the companion shows only
+For any extended manual-entry request with a draft map, a `needs_review`
+note, a draft ceiling for the tax year (annual 2026, international 2026) or
+stale/unconfirmed output still open, the companion shows only
 **Blockers**, without amounts, steps, checklist generation or file writes.
 Draft owners can continue collecting sourced facts with session save consent;
 the checklist gate does not suppress ordinary draft preparation.
+
+### Agent-verified workflows
+
+`workflow-scopes.yaml` marks a workflow `maturity: agent_verified` when the
+agent read every official source its notes cite and compared the notes with
+them, and no tax professional reviewed them. That is the status of the
+voorlopige aanslag 2027, the VAT return and VAT correction, ICP, OSS/IOSS and
+the 2025 M- and C-biljet. For such a workflow:
+
+- the owner tells the taxpayer once, before the first figures, that the rules
+  were read from the official sources and checked by the agent, and were not
+  reviewed by a tax professional; the workpack and the manual-entry checklist
+  each carry the same one-line notice;
+- nothing may say or imply that a human or tax professional reviewed the
+  rules;
+- readiness, mapping and the manual-entry checklist follow the same rules as
+  a reviewed workflow: a complete workpack can reach `review_ready`;
+- a source conflict that a note records (two official pages that disagree)
+  is carried into the workpack as a manual review item and listed under
+  **Blockers** in the checklist; the agent never picks one page silently.
+
+A note's `review_status` comes from its header. `reviewed` passes the source
+gate with a human `last_reviewed` date or with `review_basis: agent_verified`
+and `last_agent_verified`. `needs_review` is a named source blocker for the
+topic that uses the note. Fetching a page, rechecking arithmetic or taxpayer
+approval in a conversation never changes a note's status.
 
 ## VAT preparation and review boundary
 
@@ -192,14 +221,16 @@ income tax; no browser or connector operates it.
   IB-ondernemerschap are separate questions.
 - The VAT owners load applicable named notes in `knowledge/vat/`,
   `knowledge/vat-adjustments/`, or `knowledge/vat-cross-border/`. Those notes state
-  the exact years covered. New VAT notes carry `review_status: needs_review`
-  until a human tax-content reviewer compares them with the cited authority.
-  Draft collection, reconciliation, and mapping are available, but the
-  `VAT source-content review` blocker prevents `review_ready` and any
-  manual-entry checklist. If a source or schema blocker remains when an entry
-  checklist is requested, show only **Blockers**, with no amounts, steps or
-  checklist write, even with save consent. Do not interpret agent arithmetic checks
-  or source browsing as a human review attestation.
+  the exact years covered. The bundled VAT notes are agent-verified
+  (`review_status: reviewed`, `review_basis: agent_verified`), so a complete
+  VAT workpack can reach `review_ready` and a manual-entry checklist. A VAT
+  note that carries `review_status: needs_review` raises the
+  `VAT source-content review` blocker, which prevents both. If a source or
+  treatment blocker remains when an entry checklist is requested, show only
+  **Blockers**, with no amounts, steps or checklist write, even with save
+  consent. Arithmetic checks or source browsing in a conversation never change
+  a note's status, and agent verification is never described as a human
+  review.
 - The domestic VAT owner may read and apply the read-only
   `../nl-tax-shared-resources/helpers/vat-adjustments.md` helper for complete
   bounded car/private-use, pro-rata, capital-goods/services revision, property,

@@ -47,7 +47,12 @@ business forecast this plugin prepares; record it as a manual-review item.
 A change to the voorlopige aanslag 2026 made after 15 October 2026 (amount to
 pay) or after 20 November 2026 (amount to receive) is not carried into the 2027
 assessment. Ask whether such a late change was made and whether it shows on the
-2027 assessment.
+2027 assessment. The two official pages word this differently: the change page named in `change-flow.md`
+gives the 15 October and 20 November dates, while `bd_provisional_carryover_2027`
+names only 15 October, without the pay/receive split, and says the change will
+"probably" not be carried (checked by the agent on 17 December 2026). Treat any
+2026 change made after 15 October 2026 as a manual review item: check whether it
+shows on the 2027 assessment.
 
 ## Unsolicited assessment
 

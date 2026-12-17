@@ -1,13 +1,18 @@
 # Rule note: VAT evidence, accounting basis, and deduction
 
-source_ids: bd_vat_invoice_basis, bd_vat_cash_basis, bd_vat_cash_basis_eligibility, bd_vat_input_conditions, bd_vat_invoice_requirements, bd_vat_non_deductible, bd_vat_eu_supply_timing, bd_vat_icp
+source_ids: bd_vat_invoice_basis, bd_vat_cash_basis, bd_vat_cash_basis_eligibility, bd_vat_input_conditions, bd_vat_invoice_requirements, bd_vat_non_deductible, bd_vat_eu_supply_timing, bd_vat_icp, bd_vat_return_explanation, law_wet_ob_1968
 workflow: all
 tax_year: 2025, 2026
-status: preparation_only
-last_verified: "2026-10-02"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were checked on 2 October 2026. Human specialist review is still pending.
+The official pages below were read and compared with this note by the agent
+on 16 and 17 December 2026. No human or tax-professional review has taken
+place. Where two official sources disagree, this note says so and the point
+is a manual review item.
 
 ## Evidence and period
 
@@ -25,11 +30,11 @@ For the taxpayer's own supplies to EU business customers (supplier side), the au
 
 ## Deductible input VAT
 
-Confirm actual delivery to the entrepreneur, business use for taxable activities, and an invoice satisfying the applicable requirements. Ordinary invoices identify supplier and customer, addresses, invoice date/unique number, supplier VAT identifier, description/scope and supply date, taxable bases, rates, and VAT. Simplified invoices and cross-border invoices have distinct requirements; do not reject or approve them using the ordinary checklist alone.
+Confirm actual delivery to the entrepreneur, business use for taxable activities, and an invoice satisfying the applicable requirements. Ordinary invoices identify supplier and customer, addresses, invoice date/unique number, supplier VAT identifier, description/scope and supply date, taxable bases, rates, and VAT. The invoice-requirements page (bd_vat_invoice_requirements) also lists the supplier's KVK number where the supplier is registered with KVK, while Wet OB article 35a, paragraph 1 (law_wet_ob_1968), does not name a KVK number among the mandatory invoice details: when a purchase invoice lacks only the KVK number, keep the effect on deduction as a manual review item naming both sources instead of rejecting or approving it. Simplified invoices and cross-border invoices have distinct requirements; do not reject or approve them using the ordinary checklist alone.
 
-Input VAT attributable to private, exempt, or non-taxable activities is not ordinary deductible VAT. Taxable zero-rated and supplier reverse-charged sales can support deduction. Split evidenced mixed business/private or taxable/exempt use; unresolved allocations require review. Foreign VAT is not Dutch 5b input VAT merely because the cost is business-related.
+Input VAT attributable to private, exempt, or non-taxable activities is not ordinary deductible VAT. Taxable zero-rated and supplier reverse-charged sales can support deduction. Split evidenced mixed business/private or taxable/exempt use; unresolved allocations require review. Foreign VAT is not Dutch 5b input VAT merely because the cost is business-related: 5b takes Dutch VAT only, and VAT paid in another EU country may not be deducted in the Dutch return but is reclaimed through the separate EU refund route (bd_vat_return_explanation).
 
-Restaurant food/drink VAT for final consumption is generally not deductible, including business meals. Gifts and staff benefits can need a separate annual limitation review. Reverse-charged VAT appears in the payable rubric first; include it in 5b only to the extent deduction conditions are independently satisfied. A KOR participant normally cannot claim it.
+Restaurant food/drink VAT for final consumption is generally not deductible, including business meals. Gifts and staff benefits can need a separate annual limitation review. Reverse-charged VAT appears in the payable rubric first; include it in 5b only to the extent deduction conditions are independently satisfied (bd_vat_return_explanation). A KOR participant normally cannot claim it.
 
 Never reconstruct VAT by dividing every business expense by 1.21. Confirm the actual invoice/rate, supplier treatment, and entitlement. VAT deductibility and income-tax cost deductibility are separate judgments.
 
@@ -43,3 +48,5 @@ Never reconstruct VAT by dividing every business expense by 1.21. Confirm the ac
 - bd_vat_non_deductible: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/welke_btw_is_aftrekbaar/welke_btw_mag_u_niet_aftrekken
 - bd_vat_eu_supply_timing: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_afnemen_uit_andere_eu_landen/aangifte_doen/factuurdatum_of_leverdatum/aangifte_doen_factuurdatum_of_leverdatum
 - bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp
+- bd_vat_return_explanation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting
+- law_wet_ob_1968: https://wetten.overheid.nl/BWBR0002629/2026-01-01

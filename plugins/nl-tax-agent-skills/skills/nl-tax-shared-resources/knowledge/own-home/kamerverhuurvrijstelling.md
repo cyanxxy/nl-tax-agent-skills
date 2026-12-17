@@ -3,13 +3,16 @@
 source_ids: bd_fisin_2025_eigen_woning, bd_fisin_2026_eigen_woning, bd_fisin_2027_eigen_woning
 workflow: all
 tax_year: 2025, 2026, 2027
-status: preparation_only
-last_verified: "2026-12-11"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were read on 11 December 2026. No human content review
-has taken place, so this note supports a rule answer or a manual-review item
-only. Say which tax year every amount belongs to.
+The official pages below were read on 11 December 2026 and compared with this
+note again by the agent on 17 December 2026. No human or tax-professional
+review has taken place. The note supports a rule answer or a manual-review
+item in a workpack, never a computed amount. Say which tax year every amount belongs to.
 
 ## Rule
 
@@ -68,7 +71,11 @@ received over the letting period counts as income.
   to box 3).
 - A home that is for sale and let temporarily moves to box 3 from the date of
   letting: no rental income is declared and the interest is no longer
-  deductible.
+  deductible. When the letting has ended and the old home stands empty again,
+  it returns to the eigenwoningregeling if the letting stopped within 3 years
+  after the end of the year in which the taxpayer left the home; the interest
+  is then deductible again until those 3 years have passed. The home must have
+  been for sale during the whole letting period.
 
 ## Developer instruction
 

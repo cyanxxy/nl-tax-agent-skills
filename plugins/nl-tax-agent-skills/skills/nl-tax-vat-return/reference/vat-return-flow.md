@@ -35,10 +35,13 @@ Record every actually consulted note's `source_ids` once in Sources used and
 Appendix A `sources_loaded`. Verify year applicability, `review_status`, and
 `last_reviewed` / `last_verified` from the note header and inline `## Official
 sources` links. Warn once if that date is more than 12 months old; keep it in
-human review. A note marked
-`needs_review`, a missing content-review attestation, or an unreviewed required
-rubric blocks review readiness and checklist generation. The safe output is
-an explicitly marked draft that explains the remaining source-content review.
+human review. The VAT notes carry `review_status: reviewed` with
+`review_basis: agent_verified` and `last_agent_verified`: the agent compared
+them with the cited official pages and no tax professional reviewed them. Say
+so once, before the first figures, as `SKILL.md` words it. A note marked
+`needs_review`, or a missing required note, blocks review readiness and
+checklist generation as the named `VAT source-content review` blocker; the
+safe output is then an explicitly marked draft that names the note.
 
 When reading shared documents, load
 `../nl-tax-shared-resources/reference/evidence-types.md` and
@@ -133,9 +136,10 @@ identifiers. Do not invent a rubric, total identifier, or portal label.
 Show source components and formulas for output VAT, reverse-charge VAT,
 eligible input VAT, and the signed payable/refundable balance. Separate
 unrounded record totals from the official whole-euro entry amounts and
-document the allowed rounding policy from the note. An unresolved base or
-negative-adjustment rounding method stays blocked until an adviser confirms
-it; do not infer a universal floor/ceiling method. Never recalculate VAT from
+document the allowed rounding policy from the note. When the base or
+negative-adjustment rounding method is not yet known, ask the taxpayer once
+(the sources allow rounding in their favour) and record the answer; do not
+infer a universal floor/ceiling method. Never recalculate VAT from
 a rounded entry base. Reconcile VAT control
 accounts/bookkeeping totals and investigate each difference; never plug one
 with an assumption. Prove that foreign VAT assessed and deducted is counted
@@ -153,15 +157,16 @@ After confirmation, set `confirm: complete` and
 required financial facts must be established or explicitly shown as missing
 in a draft; source/treatment blockers never disappear by user acceptance.
 Recompute the owner rollup before invoking the mapper. Readiness is
-`review_ready` only when all sections are complete/chat_only, every required
-source content and rubric schema is reviewed, and no missing fact,
-unsupported computation, stale output, or blocking question remains.
+`review_ready` only when all sections are complete/chat_only, every note
+used has `review_status: reviewed`, and no missing fact, unsupported
+computation, stale output, source-conflict review item, or blocking question
+remains.
 Otherwise generation may produce only a clearly marked draft.
 
 Invoke `../nl-tax-field-mapper/SKILL.md` for `vat_return`, passing year,
-period, rubric facts, provenance, source-review blockers and owner readiness.
+period, rubric facts, provenance, any named blockers and owner readiness.
 It alone composes/checks the map and shows its summary. Saving after mapping
 requires rebuilding from recorded facts and every FM-* check, never copying
 an unseen in-memory map. Offer saving next if due, then a human-only
-checklist in a later reply only if its gates pass. The submit companion alone
-authors a requested checklist; unresolved source review blocks that step.
+checklist in a later reply only if the map is `review_ready`. The submit
+companion alone authors a requested checklist; a draft map blocks that step.

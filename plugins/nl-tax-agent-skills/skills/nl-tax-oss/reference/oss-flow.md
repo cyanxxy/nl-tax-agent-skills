@@ -26,8 +26,9 @@ eu_ioss_explanatory_notes. Consult eu_ioss_customs_addendum_2026 only for
 relevant 2026 IOSS taxable-base questions. Record only applicable sources
 actually relied upon once in Sources used and sources_loaded. Future 2027
 rules and 2026 customs treatment never establish a 2025 filing amount.
-Required stale/unreviewed sources and form coverage stay visible blockers;
-no successful fetch creates a human review attestation.
+A required note marked `needs_review` and missing form coverage stay visible
+blockers; a successful fetch in the conversation never changes a note's
+review status.
 
 For shared documents use
 `../nl-tax-shared-resources/reference/evidence-types.md` and
@@ -136,8 +137,8 @@ After acceptance set confirm complete and generation_confirmed true, run
 `reference/oss-output-contract.md` and invoke
 `../nl-tax-field-mapper/SKILL.md` with oss_return, year/scheme/period, current
 row facts/dimensions, original-period correction facts, provenance and owner
-readiness. Only it creates the checked map. Pending source/form review cannot
-be cleared by arithmetic or taxpayer acceptance. Follow due save and permitted
+readiness. Only it creates the checked map. A `needs_review` note or missing
+form coverage cannot be cleared by arithmetic or taxpayer acceptance. Follow due save and permitted
 checklist offers in separate replies under the shared contract.
 
 ## Historical correction facts

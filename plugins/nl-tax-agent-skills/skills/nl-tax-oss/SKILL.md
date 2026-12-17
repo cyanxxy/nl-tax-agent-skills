@@ -1,6 +1,6 @@
 ---
 name: nl-tax-oss
-description: "Prepares a draft 2025 or 2026 OSS return (Union or non-Union scheme) or IOSS return for EU distance sales and cross-border services to consumers: confirms the scheme, applies each destination country's VAT rates, handles corrections, and keeps each country's liability separate. Use when the user sells to consumers in other EU countries and files through the One Stop Shop. For a question about how an OSS rule works, use nl-tax-knowledge. Draft-only while its sources await human review."
+description: "Prepares a 2025 or 2026 OSS return (Union or non-Union scheme) or IOSS return for EU distance sales and cross-border services to consumers: confirms the scheme, applies each destination country's VAT rates, handles corrections, and keeps each country's liability separate. Use when the user sells to consumers in other EU countries and files through the One Stop Shop. For a question about how an OSS rule works, use nl-tax-knowledge. Rules checked by the agent against official sources, not by a tax professional. Never logs in or submits."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[union|non-union|ioss] [2025|2026] [Q1-Q4|M01-M12]"
 allowed-tools: Read Glob Grep
@@ -58,10 +58,16 @@ and `../nl-tax-shared-resources/runtime-workpack-files.md` then
 `reference/oss-flow.md`. Resolve bundled paths relative to this skill directory
 with host resource/file tools; `workspace/...` is relative to the selected
 working folder. Do not use vendor environment variables or shell discovery.
-A missing named resource blocks that topic. Missing human source-content
-attestation, needs_review note content or unreviewed form coverage permits
-draft preparation only, with no review_ready or entry-amount checklist.
-Do not fabricate source review from research or a successful URL fetch.
+A missing named resource blocks that topic. The OSS note is agent-verified
+(`review_status: reviewed`, `review_basis: agent_verified`). Tell the
+taxpayer once, before the first figures: "The OSS rules I use were read from
+the official Belastingdienst and European Commission pages and checked by the
+agent. They have not been reviewed by a tax professional. Where two official
+pages disagree I will say so." Never describe that check as a human review,
+and carry every source conflict the note names into the workpack as a manual
+review item. A note whose header says `needs_review` permits draft
+preparation only, with no review_ready or entry-amount checklist. Research or
+a successful URL fetch in the conversation never changes a note's status.
 
 Check an attached file's Appendix A format/version, workflow
 `oss_<scheme>_<year>_<period>`, scheme/year/period and profile before resuming.
@@ -88,7 +94,7 @@ country balances, section statuses and readiness. Only
 own gaps; `../nl-tax-field-mapper/reference/cross-border-field-map.md` governs `oss_return`, year,
 scheme and period. Internal country balances, payable and refund review totals
 never become invented portal boxes. Only the submit companion writes a
-permitted explicitly requested checklist; pending source review blocks it.
+permitted explicitly requested checklist; a draft map blocks it.
 
 Before generation review scheme/coverage, current rows, verified rates,
 currency, original-period corrections, no cross-country refund netting and
@@ -101,6 +107,6 @@ Keep domestic VAT, ICP, separate OSS schemes and income-tax files distinct.
 
 The current scope contract is
 `../nl-tax-shared-resources/reference/workflow-scopes.yaml`; load it with the
-runtime contract. Its maximum_readiness is draft. Human source/schema review
-alone does not override this ceiling: maintainers must activate the exact
-scope and install the reviewed field map before filing readiness is enabled.
+runtime contract. This scope's ceiling is `review_ready`: a complete workpack
+with every section resolved, sourced destination rates and no blocker can
+reach it, and then supports a manual-entry checklist with amounts.

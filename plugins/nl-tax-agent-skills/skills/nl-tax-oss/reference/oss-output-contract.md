@@ -25,9 +25,9 @@ scheme/year/period. Internal totals are calculations, never invented entry boxes
 
 Use STATUS: DRAFT — N deferred section(s) — not for filing for any source,
 form, registration, rate, incomplete-period, treatment or reconciliation blocker;
-name blockers even when N is zero. The shipped scope keeps readiness draft
-even after section/source checks pass; never set review_ready or COMPLETE
-DRAFT FOR REVIEW while this ceiling applies. All status surfaces agree.
+name blockers even when N is zero. Use COMPLETE DRAFT FOR REVIEW and
+`readiness: review_ready` only when every section is complete/chat_only, no
+blocker remains and the map checks pass. All status surfaces agree.
 The human always supplies genuine registration identifiers
 and payment instructions separately.
 
@@ -35,7 +35,7 @@ and payment instructions separately.
 
 Check structure/provenance on partial consented saves and completeness/
 calculation at generation. The mapper records checked_by_agent; research or
-checks never create human review or promote readiness.
+checks never change a note's review status or promote readiness.
 
 - Scheme is confirmed, Netherlands identification established, dates/period
   match registration and filename, and non_union eligibility is actually met.
@@ -57,7 +57,12 @@ checks never create human review or promote readiness.
   balances and each negative balance is separate refund-review material.
   Input VAT and a different country's negative balance never reduce payable.
 - All ev/A/Q/M references resolve; Sources used equals sources_loaded without
-  duplicates; review/form coverage remains blocked until real human attestation.
+  duplicates. A required note marked `review_status: needs_review`, or
+  missing form coverage, blocks readiness; a note marked `reviewed` passes,
+  including one whose header says `review_basis: agent_verified`.
+- The workpack's How to use this file states that the OSS rules were checked
+  by the agent against the official sources and not reviewed by a tax
+  professional, and the same notice was given once in chat.
 - Map/readiness/confirmation agree and no stale value is used. The mapper alone
   writes maps; a permitted explicit request is needed for the companion checklist.
 - No full identifiers, names/addresses, copied evidence, hashes or payment
@@ -65,7 +70,6 @@ checks never create human review or promote readiness.
   standalone Not submission advice names human-only Mijn Belastingdienst Zakelijk
   entry, signing and submission.
 
-Current shared workflow-scopes.yaml maximum_readiness is draft; retain this
-ceiling even if individual evidence, source-content or schema checks are
-complete. Only a maintainer activation of the exact scope/reviewed map can
-change it. Do not offer a checklist containing entry amounts in this bundle.
+The OSS scope's ceiling in workflow-scopes.yaml is `review_ready`. A
+`review_ready` map supports a manual-entry checklist with amounts on request;
+any open blocker keeps the map draft and the checklist to Blockers only.

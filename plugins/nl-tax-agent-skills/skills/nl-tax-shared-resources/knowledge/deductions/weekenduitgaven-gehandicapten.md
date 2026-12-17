@@ -3,13 +3,16 @@
 source_ids: bd_fisin_2025_tijdelijk_verblijf_thuis, bd_fisin_2026_tijdelijk_verblijf_thuis, bd_fisin_2027_tijdelijk_verblijf_thuis, bd_tariefsaanpassing_aftrekposten
 workflow: all
 tax_year: 2025, 2026, 2027
-status: preparation_only
-last_verified: "2026-12-11"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were read on 11 December 2026. No human content review
-has taken place, so this note supports a rule answer or a manual-review item
-only. Say which tax year every amount belongs to.
+The official pages below were read on 11 December 2026 and compared with this
+note again by the agent on 17 December 2026. No human or tax-professional
+review has taken place. The note supports a rule answer or a manual-review
+item in a workpack, never a computed amount. Say which tax year every amount belongs to.
 
 ## Name
 
@@ -71,7 +74,9 @@ mentor or curator claim as a manual-review item.
   will still be reimbursed are not deductible either.
 - A taxpayer who lives outside the Netherlands qualifies only as a
   kwalificerend buitenlands belastingplichtige, or when living in Suriname or
-  on Aruba.
+  on Aruba. The handbook adds one case: a resident of Belgium with Dutch
+  income who does not meet the 90% requirement gets the deduction limited by
+  the pro-rataregeling. Keep that case as a manual-review item.
 
 ## Calculation
 

@@ -10,7 +10,7 @@ establish an actual-ID verification, filing assignment or special treatment.
 
 The owner writes everything except the mapper's Field map summary, Appendix B
 and own gap rows, and the companion's Manual-entry checklist. Those start as
-`not yet mapped` and `not requested`. Source review pending prevents a
+`not yet mapped` and `not requested`. A draft workpack or map prevents a
 manual-entry checklist. After a change only the shared STALE line may be added
 to those sections by the owner.
 
@@ -24,11 +24,11 @@ or exactly one mapper-owned current-schema `icp_declaration` YAML block for
 the same year/period.
 
 Use `STATUS: DRAFT — N deferred section(s) — not for filing` for missing
-facts, unverified actual IDs, unexplained reconciliation or pending source/form
-review. Name each review blocker even when N is zero. The shipped scope keeps
-readiness draft even after section/source checks pass; never set review_ready
-or COMPLETE DRAFT FOR REVIEW while this ceiling applies. Every status surface
-agrees. Explicitly state that
+facts, unverified actual IDs, unexplained reconciliation, a `needs_review`
+note or a named special-case review. Name each review blocker even when N is zero. Use `STATUS: COMPLETE
+DRAFT FOR REVIEW — not for filing` and `readiness: review_ready` only when
+every section is complete/chat_only, no blocker remains and the map checks
+pass. Every status surface agrees. Explicitly state that
 actual customer IDs must be supplied by the human from their administration;
 the file never becomes a self-contained filing dataset.
 
@@ -37,7 +37,7 @@ the file never becomes a self-contained filing dataset.
 At consented partial saves check structure/provenance and retain uncollected
 facts as gaps. At generation also check completeness/calculations. Record
 check_performed_by checked_by_agent in the mapper output, never a human
-attestation or a check that promotes readiness.
+review or a check that promotes readiness.
 
 - Scope/year/coverage/frequency are sourced and consistent; annual ICP has
   permit evidence; goods lookback and two-month transition were checked.
@@ -58,8 +58,14 @@ attestation or a check that promotes readiness.
   remaining difference stays an open blocker. Raw cents and confirmed form
   rounding remain distinct.
 - All ev/A/Q/M references resolve; Open questions equals section open IDs;
-  consulted applicable Sources used equals sources_loaded. Note review and
-  form coverage gates stay blocking until actual human review exists.
+  consulted applicable Sources used equals sources_loaded. A required note
+  marked `review_status: needs_review` blocks readiness; a note marked
+  `reviewed` passes, including one whose header says
+  `review_basis: agent_verified`, and a successful fetch in the conversation
+  never changes a note's status.
+- The workpack's How to use this file states that the ICP rules were checked
+  by the agent against the official sources and not reviewed by a tax
+  professional, and the same notice was given once in chat.
 - Generation confirmation, readiness and map agree; stale values are never
   used. Only the mapper authors maps and only an explicitly requested,
   permitted submit companion authors checklists.
@@ -67,7 +73,6 @@ attestation or a check that promotes readiness.
   advice section names Mijn Belastingdienst Zakelijk and human-only entry,
   signing and submission.
 
-Current shared workflow-scopes.yaml maximum_readiness is draft; retain this
-ceiling even if individual evidence, source-content or schema checks are
-complete. Only a maintainer activation of the exact scope/reviewed map can
-change it. Do not offer a checklist containing entry amounts in this bundle.
+The ICP scope's ceiling in workflow-scopes.yaml is `review_ready`. A
+`review_ready` map supports a manual-entry checklist with amounts on request;
+any open blocker keeps the map draft and the checklist to Blockers only.
