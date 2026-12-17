@@ -1,17 +1,31 @@
-# OpenAI Plugin Directory release 0.7.0
+# OpenAI Plugin Directory release 0.8.0
 
 NL Tax Agent Skills is a skills-only plugin for preparing source-traceable Dutch
 individual income-tax workpacks for manual Mijn Belastingdienst entry. It
 supports annual 2025 preparation, the 2026 voorlopige aanslag request, change,
 review, and stopzetten workflows, and read-only rule questions for both years.
 
-It also includes draft-only VAT, ICP, OSS/IOSS, international and annual 2026
-preparation. Since 0.5.3 skills pre-approve only read tools, so the host asks
-for permission on every consented save. Skills guide the agent's use of the user's evidence and the
-bundled references. Preparation remains conversation-first: nothing is
-written by default, and saving requires consent. Each saved workpack holds
-the evidence, questions, resume record and field map for its workflow and
-period, scheme or form.
+It also prepares VAT returns and corrections, the opgaaf ICP, OSS and IOSS
+returns, the 2025 M- and C-biljet, and the voorlopige aanslag 2027. Their
+rules were read from the official sources and checked by the agent, not
+reviewed by a tax professional, and each workflow tells the taxpayer so once.
+Skills pre-approve only read tools; whether the host asks before a consented
+save depends on its own permission settings. Skills guide the agent's use of
+the user's evidence and the bundled references. Preparation remains
+conversation-first: nothing is written by default, and saving requires
+consent. Each saved workpack holds the evidence, questions, resume record and
+field map for its workflow and period, scheme or form.
+
+Release 0.8.0 promotes the VAT return, VAT correction, ICP, OSS/IOSS, 2025
+M/C and voorlopige aanslag 2027 workflows from draft previews to
+agent-verified workflows with manual-entry checklists. Every changed rule was
+compared line by line with its official sources on 16 and 17 December 2026,
+and the errors found were corrected. Where two official pages disagree, the
+point is raised only when it affects the taxpayer and is listed for them to
+check in the portal. The release also adds a filing status for people with no
+letter whose return falls below both thresholds, lets a checklist be rebuilt
+after a corrected figure, and asks taxpayers to cover identifiers such as the
+BSN before sharing a document, or to type the figures instead.
 
 Release 0.7.0 adds a draft-only voorlopige aanslag 2027 preview to the
 provisional workflow, with its own workpack file and 2027 knowledge notes read
@@ -43,24 +57,11 @@ or an authorized human performs every authenticated portal action.
 
 ## Draft-only previews in this package
 
-The package also contains draft-only previews of further workflows. They are
-not filing-ready: their official sources await human tax-content review, so
-they never claim to be complete or ready to file and produce no manual-entry
-checklist with amounts. The previews are:
+Two workflows stay draft until the Belastingdienst publishes their 2026 forms
+(expected early 2027): evidence collection for the resident annual income-tax
+return 2026, and the 2026 M-biljet and C-biljet. They never claim to be
+complete or ready to file and produce no manual-entry checklist with amounts.
 
-- a ZZP btw-aangifte (VAT return) and a correction or suppletie for one already
-  filed period, for 2025 and 2026;
-- an opgaaf ICP (EU sales listing) for one confirmed 2025 or 2026 period;
-- an OSS Union, OSS non-Union, or IOSS return for one confirmed scheme and
-  period, for 2025 and 2026;
-- evidenced VAT adjustments (private use of a business car, mixed use,
-  revision of investment goods and property, BUA, and the margin scheme),
-  prepared by a read-only helper inside the VAT workflow;
-- an M-biljet (migration year) or C-biljet (nonresident) income-tax draft for
-  2025, and evidence collection for 2026; and
-- evidence collection for the resident annual income-tax return 2026, which
-  stays incomplete until the year has ended.
-
-Each preview keeps its own workpack file per period, scheme, or form, saved
+Each workflow keeps its own workpack file per period, scheme, or form, saved
 only with the user's consent. VAT, ICP, and OSS filings are made by the
 taxpayer or an authorized human, never by the plugin.

@@ -201,7 +201,7 @@ yourself in Mijn Belastingdienst. The assistant must not access or operate it.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.7.0"
+plugin_version: "0.8.0"
 workflow: international_<year>_<form>
 tax_year: null
 return_form: ""
