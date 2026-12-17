@@ -52,6 +52,8 @@ evals/*/benchmark-usage.jsonl
 CLAUDE.md
 claude.md
 CLAUDE.local.md
+AGENTS.md
+agents.md
 docs/
 *.session.log
 *.local.md
