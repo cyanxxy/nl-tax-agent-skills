@@ -1,0 +1,63 @@
+name: Assistant behaved wrongly
+description: The assistant routed to the wrong workflow, asked the wrong question, saved without consent, or produced an incorrect workpack or checklist.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe what happened in general terms. Do not paste personal data: no BSN, IBAN, names, addresses, or figures from your own documents. Replace real amounts with made-up ones if they matter.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where you used the plugin
+      options:
+        - Claude desktop app (Cowork task)
+        - claude.ai
+        - Claude Code
+        - Codex
+        - ChatGPT
+        - Other (via the skills CLI)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: "For example: 0.8.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Workflow
+      options:
+        - Rule question
+        - Annual return 2025
+        - Annual return 2026 (evidence collection)
+        - Voorlopige aanslag 2026
+        - Voorlopige aanslag 2027
+        - Btw-aangifte or suppletie
+        - Opgaaf ICP
+        - OSS or IOSS
+        - M-biljet or C-biljet
+        - Field map or entry checklist
+        - Not sure
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What you asked and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This report contains no personal data or figures from my own tax documents.
+          required: true

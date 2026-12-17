@@ -1,0 +1,48 @@
+name: Wrong or outdated tax rule
+description: A rate, threshold, date, condition or source in the plugin does not match the official source.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the rules correct. Please do not paste personal data: no BSN, IBAN, names, addresses, or figures from your own documents.
+  - type: dropdown
+    id: tax_year
+    attributes:
+      label: Tax year
+      options: ["2025", "2026", "2027", "Not year-specific"]
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: "For example: Box 3 heffingsvrij vermogen, KOR, zelfstandigenaftrek"
+    validations:
+      required: true
+  - type: textarea
+    id: plugin_says
+    attributes:
+      label: What the plugin says
+      description: The answer you got, or the file and line under plugins/nl-tax-agent-skills/ if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: source_says
+    attributes:
+      label: What the official source says
+      description: Quote the relevant line and give the link (belastingdienst.nl, wetten.overheid.nl, EU sources).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: "For example: 0.8.0"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This report contains no personal data or figures from my own tax documents.
+          required: true
