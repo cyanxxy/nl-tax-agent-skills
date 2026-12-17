@@ -75,16 +75,28 @@ field references are agent-verified (`review_status: reviewed`,
 figures: "The rules I use for the M- and C-biljet were read from the official
 Belastingdienst pages and forms and checked by the agent. They have not been
 reviewed by a tax professional. Where two official pages disagree I will say
-so." Never describe that check as a human review, and carry every source
-conflict a note names into the workpack as a manual review item. A note whose
-header says `needs_review` keeps workpack and map `draft` and blocks a
+so." Never describe that check as a human review. A source conflict that a
+note records (two official pages that disagree) becomes a manual review item
+only when it affects a fact, figure, date or route in this taxpayer's case;
+otherwise leave it out. Record both pages and their figures. The item is
+cleared when the taxpayer records, with provenance, the figure the official
+form or the portal calculation shows, or when a sourced answer shows it does
+not apply. While it is open, the affected field is
+`manual_review_required`, and the checklist lists it under **Blockers** with
+the instruction to compare the portal's figure with both pages; the rest of
+the checklist is still produced. An open source-conflict item does not by
+itself keep a workpack or field map at `draft`. Never compute silently with
+one of two conflicting figures: name the page used and mark the result as an
+estimate. A note whose header says `needs_review` keeps workpack and map `draft` and blocks a
 manual-entry checklist; browsing, arithmetic and taxpayer approval in the
 conversation never change a note's status.
 
-The scope ceiling in `workflow-scopes.yaml` is `review_ready` for 2025 and
-`draft` for 2026. The 2026 M and C forms are not published, so a 2026
-workpack and map stay draft: keep `International 2026 form not published`
-visible throughout precollection. That is a missing source, not a review
+The scope ceiling in `workflow-scopes.yaml` is per tax year:
+`review_ready_tax_years: [2025]` and `checklist_tax_years: [2025]`, while
+`draft_tax_years: [2026]` caps 2026 at `draft` with no checklist. The 2026
+M and C forms are not published, so a 2026 workpack and map stay draft:
+keep `International 2026 form not published` visible throughout
+precollection. That is a missing source, not a review
 that anyone can complete.
 
 For an attached workpack, verify Appendix A format/version,

@@ -131,7 +131,9 @@ return-capable structured control presents clearly separate choices).
   from the current map and replaces the old one, marker included.
 - A stale marker on the map is valid only while `generation_confirmed` is
   `false`. On resume it stays until regeneration; answered questions are not
-  re-asked to clear it.
+  re-asked to clear it. A marker left on an earlier checklist after
+  regeneration is expected: it is not a failed check, and the owning workflow
+  never removes it itself.
 - Once mapping has run, `Field map summary` is the checked surface, in the
   saved file and in the conversation: every `manual_entry` field in Appendix B
   appears in it with the same value, and every `missing_fields` entry for a

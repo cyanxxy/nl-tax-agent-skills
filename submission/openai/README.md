@@ -59,14 +59,13 @@ directory review and publication steps below.
 
 ## Reviewer material
 
-- The VAT, ICP, OSS/IOSS, VAT-adjustment, M/C and annual 2026 workflows are
-  draft-only previews. This bundle must not claim filing readiness or final
-  future forms for them. Before enabling filing readiness, a human reviewer
-  compares the maintainers' local review records (`vat-support-2026-10-02.md`
-  and `extended-workflows-2026-10-02.md`, kept outside the repository), the four
-  `knowledge/vat/` notes, the seven `knowledge/vat-adjustments/` notes, and the
-  `knowledge/vat-cross-border/`, `knowledge/international/` and
-  `knowledge/years/2026/annual/` notes with their official sources.
+- The VAT, VAT correction, ICP, OSS/IOSS and 2025 M/C workflows and the 2027
+  voorlopige aanslag are agent-verified: the agent compared every note with
+  its official sources (16 and 17 December 2026); no tax professional
+  reviewed them, and each workflow tells the taxpayer so once. They produce
+  manual-entry checklists with amounts. The annual 2026 and 2026 M/C
+  workflows stay draft-only until the Belastingdienst publishes those forms,
+  and this bundle must not claim filing readiness or final forms for them.
 - Real-host smoke scenarios for these previews live in
   `evals/claude-plugin/`: `cowork-vat-return-draft`,
   `cowork-vat-correction-periods`, `cowork-vat-adjustments-first-use-2026`,

@@ -13,9 +13,7 @@ The Belastingdienst and European Commission sources below were read and compared
 on 16 and 17 December 2026. No human or tax-professional review has taken
 place. Where two official sources disagree, this note says so and the point
 is a manual review item.
-Keep the schemes and years separate. The July 2026 revised
-Commission guides include changes taking effect in 2027; those later rules
-must not be applied to a 2025/2026 period. The 2026 customs addendum below is
+Keep the schemes and years separate. The 2026 customs addendum below is
 applicable to the stated 2026 IOSS transactions, not 2025 supplies.
 
 ## Select an established scheme
@@ -57,8 +55,11 @@ The combined annual EUR 10,000 threshold concerns qualifying cross-border
 digital/TBE services and intracommunity distance sales, excluding VAT.
 Confirm both current and preceding calendar-year amounts and any effective
 election for destination taxation. It is not a per-country allowance, and
-does not cover every B2C service or IOSS imports. Overseas fixed
-establishments require review before applying the domestic threshold.
+does not cover every B2C service or IOSS imports. With a fixed
+establishment in another EU member state (a shop, workshop or factory; a
+warehouse alone is not one) the EUR 10,000 threshold does not apply, and a
+business established outside the EU with EU fixed establishments cannot use
+it (eu_oss_scope); record such an establishment for specialist review.
 Exceeding it changes treatment; a small turnover figure alone proves neither
 Dutch VAT nor OSS enrollment. Source: bd_oss_distance_threshold.
 
@@ -90,9 +91,11 @@ The return content is set by Annex III of Implementing Regulation (EU)
 number, tax period and currency. Part 2 is completed per consumption state
 with the taxable amount and VAT amount at the standard rate and at the reduced
 rate, each rate on its own line. In the Union scheme Part 2 separates services
-supplied from the Netherlands and goods dispatched from the Netherlands
-(2a/2b) from services supplied from fixed establishments in other member
-states (2c) and goods dispatched from other member states (2d); 2c and 2d also
+supplied from the member state of identification (the Netherlands) and from
+fixed establishments outside the Union (2a) and goods dispatched from the
+member state of identification (2b) from services supplied from fixed
+establishments in other member states (2c) and goods dispatched from other
+member states (2d); 2c and 2d also
 need the other state's VAT identification or tax reference number. 2c/2d rows
 stay under specialist review and their identifiers stay with the human. Part 3
 gives, per corrected tax period and consumption state, only the total VAT

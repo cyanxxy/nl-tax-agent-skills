@@ -9,7 +9,8 @@ legal eligibility, registration or destination rates.
 
 The owner writes all sections except mapper-owned Field map summary, Appendix
 B and own gaps, and companion-owned Manual-entry checklist. They start not
-yet mapped/not requested. No source clearance means no entry-amount checklist.
+yet mapped/not requested. A draft workpack or map prevents a manual-entry
+checklist.
 The owner only adds the shared STALE line to existing map/checklist sections
 after a changed fact; their owners rebuild values.
 
@@ -27,7 +28,10 @@ Use STATUS: DRAFT — N deferred section(s) — not for filing for any source,
 form, registration, rate, incomplete-period, treatment or reconciliation blocker;
 name blockers even when N is zero. Use COMPLETE DRAFT FOR REVIEW and
 `readiness: review_ready` only when every section is complete/chat_only, no
-blocker remains and the map checks pass. All status surfaces agree.
+blocker remains and the map checks pass. An open source-conflict item
+follows the source-conflict rule in `SKILL.md`: it is not a draft blocker by
+itself; it marks the affected field `manual_review_required` and the
+checklist lists it under **Blockers**. All status surfaces agree.
 The human always supplies genuine registration identifiers
 and payment instructions separately.
 

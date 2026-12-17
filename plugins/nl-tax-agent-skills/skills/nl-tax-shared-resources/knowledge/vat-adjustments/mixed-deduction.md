@@ -23,8 +23,11 @@ For ordinary shared goods/services, the initial ratio is eligible taxable
 turnover excluding VAT divided by relevant total taxable plus exempt turnover
 excluding VAT for the invoice's filing period. Convert that fraction to a
 percentage and round upward to a whole percentage before applying it to VAT:
-69.4% becomes 70%, so a EUR 1,000 shared-VAT pool gives EUR 700. Apply the same
-turnover-percentage rule when determining the final annual ratio. This is
+69.4% becomes 70%, so a EUR 1,000 shared-VAT pool gives EUR 700. The decree
+states the upward rounding only for the ratio of the purchase or first-use
+period; no cited source extends it to the year-end annual ratio, so when
+rounding the annual ratio would change the amount, return it as a manual
+review item showing both the rounded and unrounded amounts. This is
 distinct from rounding euro entries and from an accepted actual-use key. The
 authority for the upward rounding is the deduction decree, Stcrt. 2020, 63000,
 paragraph 3.3.4.2 (bd_vat_deduction_policy: "waarbij op hele procenten naar

@@ -73,8 +73,9 @@ than the VAT already paid, the same page says the difference can be reclaimed
 channel as a question rather than assuming the letter or a return entry.
 
 A negative annual balance can be offset against a positive annual balance of
-the next year (the page speaks of the annual balance, "positief jaarsaldo in
-het volgende jaar"; it does not name a single filing period, so offsetting
+the next year (bd_vat_margin_next_year speaks of "positieve winstmarge in het
+volgende jaar" and bd_vat_margin_year_balance of "positief jaarsaldo in het
+volgende jaar"; neither names a single filing period, so offsetting
 against one period is a manual review item), and only after the Belastingdienst has determined (vastgesteld) that negative
 balance at the taxpayer's request (bd_vat_margin_next_year). The taxpayer asks
 for that determination by sending a letter to the tax office at the same time

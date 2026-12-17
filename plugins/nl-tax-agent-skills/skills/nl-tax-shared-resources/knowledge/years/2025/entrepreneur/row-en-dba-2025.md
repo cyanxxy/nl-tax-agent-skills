@@ -1,13 +1,13 @@
 # Rule note: Bron van inkomen, resultaat uit overige werkzaamheden en Wet DBA 2025
 
-source_ids: bd_bron_van_inkomen, bd_ondernemer_criteria_2025, bd_ondernemerscheck_2025, bd_weet_wanneer_ondernemer, bd_fisin2025_h6_winst_uit_onderneming, bd_wat_zijn_inkomsten_overig_werk, bd_niet_in_loondienst_werken, bd_welke_kosten_bijverdiensten, bd_fisin2025_row, fisin2025_fiscaal_partnerschap, bd_beperkt_aftrekbare_kosten_2025, bd_zvw_resultaat_overig_werk, bd_wanneer_loondienst, bd_beoordeel_samen, bd_handhaving_arbeidsrelaties, bd_handhavingsplan_landing, bd_geen_nieuwe_modelovereenkomsten, bd_werken_met_modelovereenkomsten, bd_gevolgen_opdrachtnemer, law_wet_inkomstenbelasting_2001
+source_ids: bd_bron_van_inkomen, bd_ondernemer_criteria_2025, bd_ondernemerscheck_2025, bd_weet_wanneer_ondernemer, bd_fisin2025_h6_winst_uit_onderneming, bd_wat_zijn_inkomsten_overig_werk, bd_niet_in_loondienst_werken, bd_welke_kosten_bijverdiensten, bd_fisin2025_row, fisin2025_fiscaal_partnerschap, bd_beperkt_aftrekbare_kosten_2025, bd_zvw_resultaat_overig_werk, bd_wanneer_loondienst, bd_beoordeel_samen, bd_handhaving_arbeidsrelaties, bd_handhavingsplan_landing, bd_geen_nieuwe_modelovereenkomsten, bd_werken_met_modelovereenkomsten, bd_gevolgen_opdrachtnemer, law_wet_inkomstenbelasting_2001, bd_vermogensetikettering
 workflow: annual_return
 tax_year: 2025
 status: active
 last_reviewed: "2026-08-15"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -129,12 +129,12 @@ question:
 The full list of factors and their weights is in `ondernemer-criteria.md`. Three
 properties of this test are load-bearing for the agent:
 
-- The criteria are weighed **in onderlinge samenhang** -- as a whole, not one at
-  a time.
-- The list is **not exhaustive**. The Belastingdienst does not present it as a
-  closed set.
-- **No single criterion is decisive**, and no scoring rule, weighting or
-  threshold is published.
+- The Belastingdienst assesses ondernemerschap "op basis van uw omstandigheden"
+  (Fisin 2025 hoofdstuk 6); collect facts against every criterion rather than
+  deciding on one.
+- The list is **not exhaustive**. The Belastingdienst introduces it with "Wij
+  letten bijvoorbeeld op" and does not present it as a closed set.
+- The cited pages publish no scoring rule, weighting or threshold.
 
 **Therefore: deciding a borderline case is MANUAL REVIEW.** The agent's job is to
 surface the eight criteria, collect the taxpayer's facts against each of them,
@@ -214,18 +214,23 @@ over.
   `afschrijving-en-bedrijfsmiddelen-2025.md` for the depreciation maxima, the
   gebouwen restrictions and the EUR 450 boundary; that note is canonical.
 - **Vermogensetikettering.** The same labelling logic applies before anything is
-  depreciated: **10% or less** business use makes the asset compulsorily private,
-  **90% or more** makes it compulsorily business, and more than 10% but less than
-  90% leaves a choice within reasonable limits.
+  depreciated: low business use makes the asset compulsorily private, high
+  business use makes it compulsorily business, and in between there is a choice
+  within reasonable limits. The two official pages word the boundaries
+  differently: Fisin 2025 hoofdstuk 5 (§5.4.1) says **less than 10%** business
+  use is private and **more than 90%** is business; the Belastingdienst page
+  bd_vermogensetikettering says **10% or less** and **90% or more**. Only an
+  asset at exactly 10% or exactly 90% business use is affected: record both
+  pages and their wording and make that asset a manual-review item.
 - **Voorbereidingskosten / aanloopkosten.** Costs made to prepare the work --
   market exploration, obtaining advice -- are deductible where they are business
   costs. `aanloopfase-en-starters-2025.md` covers the mechanics, but note that
   the **starter reliefs** in that note (startersaftrek, startersaftrek bij
   arbeidsongeschiktheid, willekeurige afschrijving voor startende ondernemers)
   all require ondernemerschap or the urencriterium and therefore do **not** apply
-  here. Whether any willekeurige afschrijving is available to a taxpayer with
-  resultaat uit overige werkzaamheden is not established in the reviewed
-  material -- route it to manual review rather than answering it.
+  here. Willekeurige afschrijving (art. 3.31 to 3.36 Wet IB 2001) is also not
+  among the articles that art. 3.95 lid 1 declares applicable to the resultaat,
+  so do not apply it to resultaat uit overige werkzaamheden.
 - **The drempel for beperkt aftrekbare kosten and the 80% election.** The 2025
   drempel of EUR 5,700 for limited-deductible costs such as representatiekosten
   and certain relatiegeschenken, and the alternative of deducting 80% of those
@@ -243,7 +248,7 @@ over.
 | Ondernemersaftrek (zelfstandigenaftrek, startersaftrek, S&O-aftrek, meewerkaftrek, startersaftrek bij arbeidsongeschiktheid, stakingsaftrek) | yes, subject to the urencriterium | **no** |
 | MKB-winstvrijstelling | yes, no urencriterium needed | **no** |
 | Investeringsaftrek (KIA, EIA, MIA) | yes | **no** |
-| Fiscale reserves (herinvesteringsreserve, kostenegalisatiereserve, oudedagsreserve overgangsrecht) | yes | **no** |
+| Fiscale reserves (herinvesteringsreserve, kostenegalisatiereserve, oudedagsreserve overgangsrecht) | yes | **no**, except that art. 3.95 lid 2 allows the kostenegalisatiereserve and the herinvesteringsreserve for terbeschikkingstelling (art. 3.91 and 3.92, not art. 3.91 lid 1 onderdeel c) -- out of scope here, manual review |
 | Cost deduction, afschrijving, goed koopmansgebruik | yes | **yes** |
 
 **This is the material consequence of failing the ondernemer test, and it should
@@ -355,8 +360,21 @@ restate a percentage from memory. The points specific to this category:
 
 - The resultaat is reported in the **private part of the aangifte
   inkomstenbelasting**, under inkomsten uit overig werk. It does **not** go in
-  the zakelijk deel: there is no winst-en-verliesrekening and no balans to
-  complete, so `zakelijke-schema-2025.md` does not apply to this category.
+  the ondernemers' zakelijk deel, so `zakelijke-schema-2025.md` does not apply
+  to this category. But where the taxpayer uses bezittingen to earn the income,
+  Fisin 2025 hoofdstuk 5 (§5.4) requires their value, and the book value of the
+  related debts, on the **resultaatbalans**. Per §5.4.2 the book value on
+  1 January 2025 equals that on 31 December 2024; a taxpayer who starts in 2025
+  enters the waarde in het economisch verkeer at the start date; at the end date
+  (usually 31 December 2025) the book value is the opening value minus the
+  year's depreciation. When the work stops during the year, §5.4.3 uses the
+  waarde in het economisch verkeer at the end date.
+- **Woning used for overig werk.** Where the taxpayer lives in a home that is
+  (partly) used for the work and treated as business, Fisin 2025 hoofdstuk 5
+  (§5.2.9) adds the woningforfait to the inkomsten uit overig werk: the WOZ-waarde
+  of the woongedeelte (waardepeildatum 1 January 2024) times the percentage in
+  that table. Ask whether this applies; route the forfait computation to manual
+  review if the woongedeelte or the business treatment is unclear.
 - The field mapper's identifier for the row is
   `box1.resultaat_overige_werkzaamheden`. The field-map reference under
   `nl-tax-field-mapper/reference/annual-field-map.md` is canonical for the row
@@ -375,8 +393,11 @@ restate a percentage from memory. The points specific to this category:
   can still apply where the taxpayer is a btw-ondernemer.
 - Evidence to ask the taxpayer for: every invoice or payment statement for the
   income; receipts and invoices for the costs; for each asset used, the purchase
-  invoice, the expected useful life, the expected residual value and the share of
-  business use; and each 2025 jaaropgaaf if there was also loon.
+  invoice, the expected useful life, the expected residual value, the share of
+  business use, and the book value on 1 January 2025 (or the waarde in het
+  economisch verkeer at the 2025 start date) and on 31 December 2025, with the
+  book value of any related debts; and each 2025 jaaropgaaf if there was also
+  loon.
 
 ## Fiscal-partner allocation
 
@@ -612,7 +633,9 @@ Current status of the scheme:
    `afschrijving-en-bedrijfsmiddelen-2025.md`, and produce the resultaat. Report
    it in the private part of the return under inkomsten uit overig werk, field
    `box1.resultaat_overige_werkzaamheden`. Do not open the zakelijke schema for
-   this category and do not print a portal click path.
+   this category and do not print a portal click path. Where bezittingen are
+   used, collect the opening and closing book values for the resultaatbalans,
+   and ask whether the woningforfait of Fisin 2025 §5.2.9 applies.
 6. **Quantify the loss of the ondernemersfaciliteiten from the taxpayer's own
    figures.** Read the zelfstandigenaftrek amount from `ondernemersaftrek.md`,
    the 12.7% from `mkb-winstvrijstelling.md` and any investeringsaftrek from
@@ -631,8 +654,9 @@ Current status of the scheme:
    assessments follow the one return.
 9. **Route these to manual review without calculating:** terbeschikkingstelling
    van bezittingen; gastouder, artiest, beroepssporter, pgb-zorg and
-   vermogensbeheer cases; medegerechtigdheid; partnerships; and willekeurige
-   afschrijving for a resultaat uit overige werkzaamheden taxpayer. For
+   vermogensbeheer cases; medegerechtigdheid; partnerships; and an asset at
+   exactly 10% or 90% business use. Do not apply willekeurige afschrijving to
+   resultaat uit overige werkzaamheden (art. 3.95 lid 1). For
    lijfrente, do not shelve the ruimte: follow `inkomensvoorzieningen-2025.md`,
    where the belastbaar resultaat uit overige werkzaamheden is a named
    premiegrondslag component and only the pension-accrual reduction goes to
@@ -682,3 +706,4 @@ Current status of the scheme:
 - `bd_werken_met_modelovereenkomsten` — Werken met modelovereenkomsten: https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/werken-met-modelovereenkomsten
 - `bd_gevolgen_opdrachtnemer` — Werken in loondienst - gevolgen voor de opdrachtnemer: https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/werken-in-loondienst-gevolgen-opdrachtnemer
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0011353/
+- `bd_vermogensetikettering` — Vermogensetikettering bedrijfsmiddel | Belastingdienst: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/vermogensetikettering-bedrijfsmiddel

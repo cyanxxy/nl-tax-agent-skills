@@ -37,8 +37,19 @@ VAT preparation is separate from the annual income-tax return and its profit.
   "The VAT rules I use were read from the official Belastingdienst pages and
   checked by the agent. They have not been reviewed by a tax professional.
   Where two official pages disagree I will say so." Never describe that check
-  as a human review. Carry every source conflict a note names into the
-  workpack as a manual review item.
+  as a human review. A source conflict that a note records (two official
+  pages that disagree) becomes a manual review item only when it affects a
+  fact, figure, date or route in this taxpayer's case; otherwise leave it
+  out. Record both pages and their figures. The item is cleared when the
+  taxpayer records, with provenance, the figure the official form or the
+  portal calculation shows, or when a sourced answer shows it does not
+  apply. While it is open, the affected field is `manual_review_required`,
+  and the checklist lists it under **Blockers** with the instruction to
+  compare the portal's figure with both pages; the rest of the checklist is
+  still produced. An open source-conflict item does not by itself keep a
+  workpack or field map at `draft`. Never compute silently with one of two
+  conflicting figures: name the page used and mark the result as an
+  estimate.
 - **Source-governed VAT treatment.** Use the knowledge notes for rates,
   timing, rounding, deduction and rubrics; never recall them from memory.
   Standard transactions and confirmed foreign-supplier services are supported.

@@ -30,5 +30,6 @@ carry each of them into this map's own gap rows when mapping.
 No provisional werkelijk-rendement field is created by this workflow.
 
 Never map identifiers/credentials. The source model/provenance/unknown rules
-still apply. All maps stay draft, including after year-end until a maintainer
-records real human source and exact annual schema review. No entry checklist.
+still apply. All maps stay draft with the named blocker `Annual 2026 source
+and annual schema review` (the `review_blocker` in `workflow-scopes.yaml`),
+including after year-end. No entry checklist.

@@ -29,7 +29,13 @@ the 2025 M- and C-biljet are agent-verified and can reach `review_ready`: ICP
 and OSS rows follow the published return layout, and 2025 M/C rows follow the
 question numbers of the published 2025 paper forms. Annual 2026 and the 2026
 M- and C-biljet stay draft because their official forms are not published;
-their rows are conceptual `internal_routing` records. Never reuse the
+their rows are conceptual `internal_routing` records. For the
+`international` entry read the per-year keys (its `maximum_readiness` and
+`checklist_allowed` are keyed by tax year): only years in
+`review_ready_tax_years` and `checklist_tax_years` (2025) can be
+`review_ready` or get a checklist; years in `draft_tax_years` (2026) stay
+draft with the `draft_tax_year_blocker`.
+Annual 2026 keeps the `review_blocker` named in its entry. Never reuse the
 resident 2025 screen fields for any of them. Keep the ICP customer dimension
 and the OSS country and rate dimensions. These saved files use the same
 consent and section ownership boundaries below, and each one has its own
@@ -245,8 +251,9 @@ After the map is composed or updated:
   in the current request. Say, as a non-question, that the annual checklist
   remains available on request, then return to the annual workflow for the
   provisional handoff. A later bare "yes" is never acceptance of that notice.
-- Otherwise, unless this is an annual 2026 or international 2026 map (their
-  forms are not published: name that blocker and make no offer) or a VAT, ICP,
+- Otherwise, unless this is an annual 2026 map (name `Annual 2026 source and
+  annual schema review` and make no offer), an international 2026 map (name
+  `International 2026 form not published` and make no offer) or a VAT, ICP,
   OSS/IOSS or 2025 M/C map that is still `draft` (name its blocker and make no
   offer), offer to create the human-only manual-entry checklist. A resident annual 2025 or provisional 2026 or 2027
   map-level blocker such as `business-section schema review` does not suppress

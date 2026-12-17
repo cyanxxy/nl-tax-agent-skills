@@ -5,7 +5,7 @@ plugin: nl-tax-agent-skills
 # consent the plugin keeps exactly one workpack file per workflow, for example:
 #   workspace/nl-tax-annual-2025-workpack.md
 #   workspace/nl-tax-provisional-2026-workpack.md
-# The draft-only VAT, ICP and OSS previews keep one file per confirmed period
+# The agent-verified VAT, ICP and OSS workflows keep one file per confirmed period
 # (and OSS also per scheme), at the path the owning SKILL.md declares.
 # The field map is Appendix B and the manual-entry checklist is a section of
 # that same file; there are no ledger, evidence-index, or separate map files.

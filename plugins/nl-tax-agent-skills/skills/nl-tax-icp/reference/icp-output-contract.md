@@ -28,7 +28,10 @@ facts, unverified actual IDs, unexplained reconciliation, a `needs_review`
 note or a named special-case review. Name each review blocker even when N is zero. Use `STATUS: COMPLETE
 DRAFT FOR REVIEW — not for filing` and `readiness: review_ready` only when
 every section is complete/chat_only, no blocker remains and the map checks
-pass. Every status surface agrees. Explicitly state that
+pass. An open source-conflict item follows the source-conflict rule in
+`SKILL.md`: it is not a draft blocker by itself; it marks the affected field
+`manual_review_required` and the checklist lists it under **Blockers**.
+Every status surface agrees. Explicitly state that
 actual customer IDs must be supplied by the human from their administration;
 the file never becomes a self-contained filing dataset.
 

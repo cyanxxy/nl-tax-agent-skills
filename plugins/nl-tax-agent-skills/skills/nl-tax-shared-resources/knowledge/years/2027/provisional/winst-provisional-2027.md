@@ -1,11 +1,11 @@
 # Rule note: Winst uit onderneming in the voorlopige aanslag 2027
 
-source_ids: ola_va2027_schatting_winst, ola_va2027_winst_als_ondernemer, bd_fisin2027_h8, bd_fisin_2027_belastingberekening, bd_provisional_review_2027, bd_provisional_change_2027, bd_provisional_carryover_2027, bd_provisional_annual_renewal
+source_ids: ola_va2027_schatting_winst, ola_va2027_winst_als_ondernemer, bd_fisin2027_h8, bd_fisin_2027_belastingberekening, bd_provisional_review_2027, bd_provisional_change_2027, bd_provisional_carryover_2027, bd_provisional_annual_renewal, bd_tariefsaanpassing_aftrekposten, bd_own_home_deduction_cap_2027
 workflow: provisional_assessment
 tax_year: 2027
 status: active
 last_verified: "2026-12-11"
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -60,21 +60,24 @@ from `onderneming.geschatte_winst`.**
 | Startersaftrek (an increase of the zelfstandigenaftrek) | EUR 10 (EUR 5 at AOW-leeftijd) |
 | Mkb-winstvrijstelling | 12.7% of the winst after the ondernemersaftrek |
 | Income threshold above which the tariefsaanpassing applies | EUR 80,819 |
+| Tariefsaanpassing percentage (maximum relief rate in the highest bracket) | 11.48% (38.02%) |
 | Urencriterium | at least 1,225 hours |
-| Verlaagd urencriterium | at least 800 hours |
+| Verlaagd urencriterium (startersaftrek bij arbeidsongeschiktheid) | at least 800 hours, but not more than 1,225 |
 
 Notes on these rows:
 
 - The startersaftrek is not abolished for 2027 but is reduced to a token
   amount: the official chapter says it is "sterk afgebouwd naar EUR 10". A
-  starter who reasons from the 2026 amount of EUR 2,123 overstates the 2027
-  deduction by more than EUR 2,100.
+  starter who reasons from the 2026 amount of EUR 2,123 (see the 2026 note)
+  overstates the 2027 deduction by more than EUR 2,100.
 - The zelfstandigenaftrek cannot exceed the winst before ondernemersaftrek,
   unless the taxpayer is entitled to the startersaftrek. An unused part can be
   settled in the following 9 years.
-- The consulted 2027 pages do not print the 2027 tariefsaanpassing percentage
-  or the resulting maximum relief rate. Do not state them and do not reuse the
-  2026 figures. The Belastingdienst calculates the reduction itself.
+- The 2027 tariefsaanpassing percentage is 11.48%, so deductions in the
+  highest bracket give at most 38.02% relief (2026: 11.94% and 37.56%), per
+  `bd_tariefsaanpassing_aftrekposten` and `bd_own_home_deduction_cap_2027`. Do
+  not reuse the 2026 figures. The Belastingdienst calculates the reduction
+  itself.
 - The consulted 2027 pages do not print a 2027 per-kilometre amount for
   business use of a private vehicle; the "Veranderingen inkomstenbelasting
   2027" pages did not exist on 11 December 2026. Do not state a 2027 amount.
@@ -101,9 +104,12 @@ The zelfstandigenaftrek has kept falling:
 | 2026 | EUR 1,200 | EUR 2,123 |
 | 2027 | EUR 900 | EUR 10 |
 
-All amounts are official. The reviewed sources do **not** establish which
-year's deductions an automatically generated 2027 assessment applies, so do
-not tell the taxpayer their assessment carries an old deduction. The
+The zelfstandigenaftrek amounts are in the worked example of the Fiscale
+informatie 2027 chapter. The 2025 and 2026 startersaftrek amounts are not on
+the pages this note cites; they come from the 2025 and 2026 notes and their
+sources. The cited sources do **not** establish which year's deductions an
+automatically generated 2027 assessment applies, so do not tell the taxpayer
+their assessment carries an old deduction. The
 supportable risk is the input: a 2027 assessment resting on a 2025 profit can
 be wrong for 2027 on its own, and the lower 2027 deductions mean the tax on a
 given profit is higher in 2027 than the same profit produced in 2025 or 2026.
@@ -160,3 +166,5 @@ stops. Stopping with stakingswinst is a manual-review item.
 - `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
 - `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt
 - `bd_provisional_annual_renewal` — Moet ik ieder jaar opnieuw een voorlopige aanslag aanvragen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/moet-ik-ieder-jaar-opnieuw-een-maandelijkse-voorlopige-aanslag-aanvragen
+- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
+- `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning

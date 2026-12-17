@@ -1,11 +1,11 @@
 # Rule note: When to review and check your voorlopige aanslag 2027
 
-source_ids: bd_provisional_review_2027, bd_provisional_carryover_2027, bd_provisional_unsolicited_2027
+source_ids: bd_provisional_review_2027, bd_provisional_carryover_2027, bd_provisional_unsolicited_2027, bd_provisional_change_2027
 workflow: provisional_assessment
 tax_year: 2027
 status: active
 last_verified: "2026-12-11"
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -16,9 +16,10 @@ The official pages below were read and compared with this note by the agent on
 
 The Belastingdienst advises always checking a voorlopige aanslag 2027 after
 receiving it. It is an estimate built from data the Belastingdienst already
-had, such as an earlier return; a 2027 assessment that was sent automatically
-and never changed rests on 2025 data. Changing it is not mandatory, but an
-inaccurate estimate is settled later through the 2027 return and can lead to a
+had, such as an earlier return; the change page (`bd_provisional_change_2027`)
+says a 2027 assessment that was sent and never changed rests on 2025 data.
+Changing it is not mandatory, but the amounts paid or received through it are
+settled with the 2027 return, so an inaccurate estimate can lead to a later
 payment or repayment.
 
 ## Situations the official page names
@@ -47,9 +48,10 @@ business forecast this plugin prepares; record it as a manual-review item.
 A change to the voorlopige aanslag 2026 made after 15 October 2026 (amount to
 pay) or after 20 November 2026 (amount to receive) is not carried into the 2027
 assessment. Ask whether such a late change was made and whether it shows on the
-2027 assessment. The two official pages word this differently: the change page named in `change-flow.md`
-gives the 15 October and 20 November dates, while `bd_provisional_carryover_2027`
-names only 15 October, without the pay/receive split, and says the change will
+2027 assessment. The two official pages word this differently: the change page
+(`bd_provisional_change_2027`) gives the 15 October and 20 November dates,
+while `bd_provisional_carryover_2027` names only 15 October, without the
+pay/receive split, and says the change will
 "probably" not be carried (checked by the agent on 17 December 2026). Treat any
 2026 change made after 15 October 2026 as a manual review item: check whether it
 shows on the 2027 assessment.
@@ -59,9 +61,7 @@ shows on the 2027 assessment.
 The Belastingdienst may send a voorlopige aanslag 2027 that was not requested
 when it expects, from the 2025 return, that tax will be due. It must be paid
 (at most 11 instalments, the first received before 1 March 2027, or one
-payment). A later unsolicited assessment based on earlier data **may be
-issued**, but is **not guaranteed**. If its data are wrong, the route is a
-change.
+payment). If its data are wrong, the route is a change.
 
 ## How to check
 
@@ -100,3 +100,4 @@ late-2026 change. Do not compare a 2027 assessment against 2026 rates.
 - `bd_provisional_review_2027` — Hoe controleer ik mijn voorlopige aanslag en in welke situaties moet ik hem wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen
 - `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt
 - `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag
+- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen

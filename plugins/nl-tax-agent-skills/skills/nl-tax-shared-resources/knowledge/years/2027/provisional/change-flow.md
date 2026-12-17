@@ -1,11 +1,11 @@
 # Rule note: How to change an existing voorlopige aanslag 2027
 
-source_ids: bd_provisional_change_2027, bd_provisional_carryover_2027
+source_ids: bd_provisional_change_2027, bd_provisional_carryover_2027, bd_provisional_review_2027
 workflow: provisional_assessment
 tax_year: 2027
 status: active
 last_verified: "2026-12-11"
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -55,20 +55,24 @@ workpack prepares, and the taxpayer verifies, the COMPLETE dataset:
 
 ## Common reasons to change
 
-- Salary increase or decrease
-- New mortgage, mortgage change, or mortgage payoff
-- Partner situation change (marriage, registered partnership, separation, divorce)
-- Changed deductions (started or stopped alimony, new insurance premiums)
-- Started or stopped self-employment
-- Significant change in box 3 assets or debts
-- Retirement or loss of employment
+The official situations page (`bd_provisional_review_2027`, detailed in
+`review-flow.md`) names:
+
+- Buying a home, or a change in mortgage interest
+- Earning more or less
+- The business making more or less profit, or stopping the business
+- Retiring, or new pension or lijfrente payments
+- More or fewer deductions, such as healthcare costs, partner alimony or gifts
+- Marrying, a samenlevingscontract or moving in together; divorcing or
+  separating; the death of the fiscal partner
+
+Other changes, such as a large change in box 3 assets or debts, are discussion
+prompts, not items from that page.
 
 ## Effect of a change
 
-- A new beschikking is issued after the change is processed, usually within 4
-  to 5 weeks; sometimes longer, but always within 8 weeks.
-- The replacement beschikking may adjust future payments or refunds for the
-  remaining part of the year.
+- The Belastingdienst responds after the change is processed, usually within
+  4 to 5 weeks; sometimes longer, but always within 8 weeks.
 - The portal preview is only an estimate. Only the replacement beschikking
   determines the actual amount, the treatment of earlier provisional amounts,
   and the payment or refund timing.
@@ -106,3 +110,4 @@ carried into 2027. Do not use 2026 rates or peildata for a 2027 change.
 
 - `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
 - `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt
+- `bd_provisional_review_2027` — Hoe controleer ik mijn voorlopige aanslag en in welke situaties moet ik hem wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen

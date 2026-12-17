@@ -197,11 +197,22 @@ the 2025 M- and C-biljet. For such a workflow:
   each carry the same one-line notice;
 - nothing may say or imply that a human or tax professional reviewed the
   rules;
-- readiness, mapping and the manual-entry checklist follow the same rules as
-  a reviewed workflow: a complete workpack can reach `review_ready`;
-- a source conflict that a note records (two official pages that disagree)
-  is carried into the workpack as a manual review item and listed under
-  **Blockers** in the checklist; the agent never picks one page silently.
+- readiness and mapping follow the same rules as a reviewed workflow: a
+  complete workpack can reach `review_ready`. The manual-entry checklist
+  follows its workflow's own gate in the submit companion (VAT and the
+  extended workflows need a `review_ready` map);
+- A source conflict that a note records (two official pages that disagree)
+  becomes a manual review item only when it affects a fact, figure, date or
+  route in this taxpayer's case; otherwise leave it out. Record both pages and
+  their figures. The item is cleared when the taxpayer records, with
+  provenance, the figure the official form or the portal calculation shows, or
+  when a sourced answer shows it does not apply. While it is open, the
+  affected field is `manual_review_required`, and the checklist lists it under
+  **Blockers** with the instruction to compare the portal's figure with both
+  pages; the rest of the checklist is still produced. An open source-conflict
+  item does not by itself keep a workpack or field map at `draft`. Never
+  compute silently with one of two conflicting figures: name the page used and
+  mark the result as an estimate.
 
 A note's `review_status` comes from its header. `reviewed` passes the source
 gate with a human `last_reviewed` date or with `review_basis: agent_verified`

@@ -32,9 +32,11 @@ annual 2025 and provisional 2026. Never substitute their rates or field maps.
   final annual statements remain open until received. No final annual form,
   opening date, deadline or 2026 final Box 3 deposit/debt percentages are
   established by this bundle. Preparation can continue after year-end, but
-  `review_ready` and manual-entry instructions remain blocked until human
-  source-content review and exact annual schema review are recorded by a
-  maintainer. A public source fetch does not constitute either review.
+  `review_ready` and manual-entry instructions remain blocked by the
+  `Annual 2026 source and annual schema review` blocker until the
+  Belastingdienst publishes the 2026 annual form and its sources and field
+  schema are checked (an agent check is accepted). A source fetch during this
+  conversation does not clear it.
 - **Separate form.** Migration or nonresident facts route to
   `../nl-tax-international-return/SKILL.md`; a deceased return remains outside
   this owner. VAT/ICP/OSS are separate returns and files. Unresolved treaties,
@@ -94,6 +96,6 @@ user and end with a sourced recap and the next useful topic.
 
 The current scope contract is
 `../nl-tax-shared-resources/reference/workflow-scopes.yaml`; load it with the
-runtime contract. Its maximum_readiness is draft. Human source/schema review
-alone does not override this ceiling: maintainers must activate the exact
-scope and install the reviewed field map before filing readiness is enabled.
+runtime contract. Its maximum_readiness is draft. Only a plugin release that
+activates the exact scope and installs a field map built from the published
+2026 form lifts this ceiling.

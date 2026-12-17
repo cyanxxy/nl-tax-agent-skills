@@ -68,5 +68,8 @@ notes: []
 # Extended scopes also use scheme: union|non_union|ioss (OSS), or
 # return_form: migration|nonresident (international), matching Appendix A.
 # ICP/OSS rows preserve dimensions per cross-border-field-map.md; no genuine IDs.
-# All annual 2026/international rows are conceptual entry_mode: internal_routing.
-# Extensions stay draft while source and exact schema review are pending.
+# Annual 2026 and international 2026 rows are conceptual entry_mode: internal_routing.
+# International 2025 rows follow reference/international-field-map.md: entered
+# paper-form boxes are manual_entry; calculated/worksheet rows are internal_routing.
+# Readiness never exceeds the per-tax-year ceiling in workflow-scopes.yaml
+# (international: review_ready_tax_years / draft_tax_years / checklist_tax_years).

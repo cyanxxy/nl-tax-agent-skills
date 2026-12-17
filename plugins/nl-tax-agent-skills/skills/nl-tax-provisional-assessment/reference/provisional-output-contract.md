@@ -4,7 +4,8 @@
 > `provisional_2027_<subflow>` workflow apply
 > `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
 > the skill directory): 2027 identity, file, notes, dates and figures replace the
-> 2026 ones, and readiness stays `draft`.
+> 2026 ones. The 2027 notes are agent-verified; readiness follows the same
+> rules as 2026.
 
 ## Contents
 
@@ -71,10 +72,12 @@ This document defines the mandatory sections, labeling requirements, and validat
   `STALE — predates the change to <fact> (<YYYY-MM-DD>); regenerate before
   use.` at the top of `Field map summary`, of Appendix B (above the `yaml`
   block), and of a requested `Manual-entry checklist`, and shows it in the
-  conversation. A stale marker is valid only while `generation_confirmed` is
-  `false`; regeneration re-runs the mapper, which replaces the stale summary
-  and Appendix B. A marker left on an earlier checklist does not block the
-  submit companion from rebuilding that checklist from the regenerated map.
+  conversation. A stale marker on `Field map summary` or Appendix B is valid
+  only while `generation_confirmed` is `false`; regeneration re-runs the
+  mapper, which replaces the stale summary and Appendix B. A marker left on an
+  earlier checklist stays until the submit companion rebuilds that checklist
+  from the regenerated map; it does not block that rebuild, it is not a failed
+  check, and this skill never removes it.
 - For request and change, once mapping has run `Field map summary` is the
   checked surface, in the saved file and in the conversation: every
   `manual_entry` field in Appendix B appears in it with the same value, and
@@ -133,7 +136,8 @@ Sections not applicable to the current subflow must be explicitly marked as "N/A
 and transition month (taxpayer and partner), fiscal partner, household,
 Box 2 screening, and business screening, each with provenance, and no BSN,
 IBAN, or names. `Documents and sources` holds one row per document or chat
-value used: `ev_NNN`, document as the user named it, type, tax year, owner,
+value used: `ev_NNN`, document as the user named it (by provider and tax
+year instead when the name contains an identifier), type, tax year, owner,
 location, values taken, and status (`extracted` / `needs review`); no file
 hashes and no copied content beyond the short quote needed for provenance.
 A chat value's row is named `chat YYYY-MM-DD` with type `user_chat`; no row
@@ -160,6 +164,15 @@ Appendix A `readiness` (`draft` / `review_ready`) and the field-map
 `readiness` come from the same rollup. This skill is the single readiness
 authority; the mapper's checklist may reject an impossible `review_ready` but never
 promotes `draft`.
+
+For a `provisional_2027_<subflow>` workpack only, the line directly below the
+STATUS banner reads: "The 2027 rules were read from the official
+Belastingdienst pages and checked by the agent, not reviewed by a tax
+professional." A 2026 workpack has no such line. A 2027 source conflict
+follows the source-conflict rule in
+`../nl-tax-shared-resources/runtime-contract.md` (section "Agent-verified
+workflows"): an open item is listed in Open questions with its field
+`manual_review_required`, and it does not by itself force a draft.
 
 ---
 

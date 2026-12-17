@@ -159,8 +159,10 @@ in a draft; source/treatment blockers never disappear by user acceptance.
 Recompute the owner rollup before invoking the mapper. Readiness is
 `review_ready` only when all sections are complete/chat_only, every note
 used has `review_status: reviewed`, and no missing fact, unsupported
-computation, stale output, source-conflict review item, or blocking question
-remains.
+computation, stale output, or blocking question remains. An open
+source-conflict item follows the source-conflict rule in `SKILL.md`: it is
+raised only when it affects this case, marks the affected field
+`manual_review_required`, and does not by itself keep the workpack draft.
 Otherwise generation may produce only a clearly marked draft.
 
 Invoke `../nl-tax-field-mapper/SKILL.md` for `vat_return`, passing year,

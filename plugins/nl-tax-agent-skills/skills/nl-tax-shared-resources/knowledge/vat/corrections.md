@@ -24,7 +24,7 @@ For a correction exceeding EUR 1,000, prepare a suppletie (Suppletie btw, correc
 
 ## When the original period's deadline has not yet passed
 
-If the original return was filed but that period's official filing and payment deadline (the deadline table in return-and-rubrics.md, source bd_vat_return_deadlines, or the taxpayer's own notice) has not yet passed, the suppletie explanation directs use of the Suppletie btw form. Any additional VAT is then paid before that period's final payment date using that period's own payment reference (betalingskenmerk) from the genuine return or notice; no naheffingsaanslag is awaited in this case. The explanation does not say whether a correction of EUR 1,000 or less made while the original deadline is still open may instead go into the next return; keep that point as a named human-review question. Source: bd_vat_suppletie_explanation.
+If the original return was filed but that period's official filing and payment deadline (the deadline table in return-and-rubrics.md, source bd_vat_return_deadlines, or the taxpayer's own notice) has not yet passed, the suppletie explanation directs use of the Suppletie btw form. Any additional VAT is then paid before that period's final payment date using that period's own payment reference (betalingskenmerk) from the genuine return or notice. The explanation does not say whether a correction of EUR 1,000 or less made while the original deadline is still open may instead go into the next return; keep that point as a named human-review question. Source: bd_vat_suppletie_explanation.
 
 ## Suppletie is corrected totals, not rubric deltas
 

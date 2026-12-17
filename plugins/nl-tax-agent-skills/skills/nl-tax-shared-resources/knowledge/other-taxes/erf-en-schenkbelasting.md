@@ -47,7 +47,7 @@ is received; the filing pages go by the year of death.
 | Grandchild | EUR 26,230 | EUR 25,490 |
 | Great-grandchild | EUR 2,769 | EUR 2,690 |
 | Child with a disability (conditions apply) | EUR 78,671 | EUR 76,453 |
-| Parent (one amount for both parents together when both inherit) | EUR 62,110 | EUR 60,359 |
+| Parent (one amount for the parent and the parent's partner together when both inherit) | EUR 62,110 | EUR 60,359 |
 | Any other heir, for example a sister or friend | EUR 2,769 | EUR 2,690 |
 
 The disabled-child exemption requires that the child will probably earn less
@@ -73,9 +73,12 @@ effect. The 2025 minimum is not stated on the page read.
   death or when the Belastingdienst deviates from it.
 - **Death in 2026 or later:** the term is 20 months after the date of death.
   A one-off, reasoned extension is possible only in exceptional situations and
-  can be requested only from May 2027. Belastingrente runs from 20 months after
-  death, even with an extension.
-- Who files: a person invited by letter always files. With an executor the
+  can be requested only from May 2027. Belastingrente is charged when the
+  return arrives later than 20 months after death or when the Belastingdienst
+  deviates from it; it then runs from 20 months after death, even with an
+  extension.
+- Who files: a person who receives a letter inviting a return within 4 months
+  after the death always files. With an executor the
   letter goes to the executor, who files for all acquirers; otherwise to the
   heirs. When the official tool shows that anyone owes erfbelasting, all heirs
   must file; when nobody owes, no return is needed.

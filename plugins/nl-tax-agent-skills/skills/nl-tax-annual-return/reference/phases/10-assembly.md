@@ -51,13 +51,14 @@ the changed fact in its section right away with a DRAFT banner, and put the
 same line at the top of `Field map summary`, of Appendix B (above its `yaml`
 block), and of a requested `Manual-entry checklist`. Adding that line is the
 only edit this skill makes in the mapper's and the companion's sections; never
-change their values. A stale map or checklist is a blocker: the submit
-companion never copies a value from it. Only regeneration clears the marker:
-after the fresh confirmation, regenerate the workpack and re-run
+change their values. A stale map is a blocker, and the submit companion never
+copies a value from a stale map or checklist. Only regeneration clears the
+map's marker: after the fresh confirmation, regenerate the workpack and re-run
 `nl-tax-field-mapper` (10.4), which rebuilds the map from the recorded facts
 and replaces the stale summary and Appendix B. A stale checklist keeps its
 marker until the taxpayer asks for the checklist again and the submit
-companion rebuilds it from the regenerated map.
+companion rebuilds it from the regenerated map; that leftover marker does not
+block the rebuild and is not a failed check.
 
 ### 10.2 Use the template and output contract
 

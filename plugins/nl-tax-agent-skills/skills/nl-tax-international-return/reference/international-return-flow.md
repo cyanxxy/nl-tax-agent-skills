@@ -18,9 +18,11 @@ Use `not_started | in_progress | complete | chat_only | deferred` with open
 Q-IDs. Fully sourced document inputs are complete; complete chat inputs are
 chat_only. Neither clears source-content or legal-treatment blockers.
 Load `../nl-tax-shared-resources/reference/workflow-scopes.yaml` for the exact
-year/form identity, section inventory and readiness ceiling: `review_ready`
-for 2025 (mapped to the question numbers of the published paper M- and
-C-biljet) and `draft` for 2026, whose forms are not published.
+year/form identity, section inventory and per-year readiness ceiling:
+`review_ready_tax_years: [2025]` and `checklist_tax_years: [2025]` (mapped to
+the question numbers of the published paper M- and C-biljet), and
+`draft_tax_years: [2026]`, whose forms are not published, so 2026 stays draft
+with no checklist.
 
 Load only the active topic's named resource, relative to this skill directory:
 
@@ -206,8 +208,11 @@ owner checks. Missing inputs may appear only in a clearly marked draft.
 
 Readiness can become `review_ready` for 2025 when all applicable sections
 are complete/chat_only, every used note has `review_status: reviewed`,
-figures reconcile and no legal/treatment/missing/stale blocker or
-source-conflict review item remains. All 2026 precollection remains draft. The owner passes
+figures reconcile and no legal/treatment/missing/stale blocker remains. An
+open source-conflict item follows the source-conflict rule in `SKILL.md`: it
+is raised only when it affects this case, marks the affected field
+`manual_review_required`, and does not by itself keep the workpack draft.
+All 2026 precollection remains draft. The owner passes
 `international_return`, year, `return_form`, sourced facts, calculations and
 blockers to `../nl-tax-field-mapper/SKILL.md`; it alone maps exact supported
 fields. Offer saving if due after mapping. Offer a human-only checklist only

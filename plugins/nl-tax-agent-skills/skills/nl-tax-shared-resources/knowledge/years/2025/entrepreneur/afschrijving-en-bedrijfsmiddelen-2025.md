@@ -7,7 +7,7 @@ status: active
 last_reviewed: "2026-08-15"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -90,7 +90,8 @@ the enterprise uses it. The Belastingdienst states the annual amount as:
     afschrijving per jaar = (aanschafkosten - restwaarde) : vermoedelijke gebruiksduur
 
 - **Aanschafkosten** are the purchase price plus the costs of acquiring the asset
-  and making it ready for use.
+  and making it ready for use, minus kortingen and subsidies -- also when these
+  are received afterwards.
 - **Restwaarde** is the value the bedrijfsmiddel is expected to still have at the
   moment it can no longer be used.
 - **Vermoedelijke gebruiksduur** is in principle the technical life of the asset.
@@ -115,8 +116,12 @@ Statutory and published maxima that cap the outcome of that formula:
   productierechten, and overige materiele vaste activa. Willekeurige
   afschrijvingen are reported inside those same lines. The full rubriek
   inventory is in `zakelijke-schema-2025.md`.
-- Bedrijfsmiddelen that were already on the balance sheet on 1 January 2007 fall
-  under a separate transitional depreciation regime (art. 10a.3 Wet IB 2001).
+- Goodwill and other bedrijfsmiddelen for which the obligations were entered
+  into, or the voortbrengingskosten made, before 1 January 2007 follow a
+  transitional formula for the annual maximum (art. 10a.3 lid 1 Wet IB 2001).
+  For a gebouw that already belonged to the ondernemingsvermogen before
+  1 January 2007 and had then been depreciated for fewer than three years, the
+  bodemwaarde rule only starts after those three years (art. 10a.3 lid 3).
   Route such a schedule to manual review rather than applying the ordinary
   maxima to it.
 
@@ -147,8 +152,15 @@ A gebouw may be depreciated only down to its bodemwaarde (art. 3.30a Wet IB
 - **Bodemwaarde now in force:** since 2024 the bodemwaarde for all bedrijfspanden
   is **100% of the WOZ-waarde**. The bodemwaarde is a fiscal concept: it is not
   the value of the land and it is not the restwaarde.
-- **WOZ basis for the 2025 return:** use the WOZ-beschikking 2025, which carries
-  waardepeildatum **1 January 2024**.
+- **WOZ basis for the 2025 return -- source conflict, manual review.** Art. 3.30a
+  lid 4 Wet IB 2001 takes the WOZ-waarde "voor het kalenderjaar van de
+  afschrijving", and the Belastingdienst page Afschrijving bedrijfspand takes the
+  WOZ-waarde at 1 January of the year before the aangiftejaar: for 2025 that is
+  the WOZ-beschikking 2025 with waardepeildatum **1 January 2024**. Hoofdstuk 7
+  of Fiscale informatie 2025 instead states the WOZ-waarde 2024 with peildatum
+  **1 January 2023**. Where the bodemwaarde affects the taxpayer's depreciation,
+  record both pages and both WOZ figures and make it a manual-review item; never
+  compute silently with one of them.
 - **Transitional rule:** for a gebouw taken into own use before 1 January 2024 on
   which fewer than three years of depreciation have been taken, 50% of the
   WOZ-waarde may still be used as the bodemwaarde until three years after the
@@ -265,9 +277,12 @@ paid during the investment year.
   and tunnels, immateriele activa such as goodwill, octrooien and vergunningen,
   and assets made available to third parties -- with short-term successive rental
   items excepted.
-- **Terugname:** where the asset is rented out within five years of the start of
-  the investment calendar year, the willekeurige afschrijving must be reversed;
-  the difference between the old and the new boekwaarde is winst. For zeeschepen
+- **Terugname:** where, within five years of the start of the investment
+  calendar year, the asset is rented out, the profit made with it falls under a
+  regeling ter voorkoming van dubbele belasting, or it is used for the
+  bosbedrijf, the willekeurige afschrijving must be reversed: the boekwaarde is
+  reset to what it would have been without willekeurige afschrijving, and the
+  difference between the old and the new boekwaarde is winst. For zeeschepen
   the window is ten years.
 - **Variants other than the starters scheme are manual review.** The Vamil
   variant for milieubedrijfsmiddelen (its free-depreciation percentage sits in
@@ -283,11 +298,15 @@ paid during the investment year.
   an eenmanszaak, maatschap, commanditaire vennootschap or vennootschap onder
   firma that meets the startersaftrek conditions, and applies to assets bought in
   a year in which the startersaftrek could be claimed or in the aanloopjaar
-  before it. The Belastingdienst describes the annual ceiling only as the maximum
-  amount of the kleinschaligheidsinvesteringsaftrek; the mapping of that wording
-  to a specific euro amount is **not established** in the sources. State the
-  ceiling qualitatively, never as a number, and route the sizing to manual
-  review.
+  before it. The ceiling applies to the investments, not to the aftrek: per
+  calendar year, willekeurige afschrijving is allowed on aanschaffings- or
+  voortbrengingskosten up to the maximum investment amount in the KIA table of
+  art. 3.41 lid 2 Wet IB 2001 (art. 8 Uitvoeringsregeling willekeurige
+  afschrijving 2001) -- for 2025 **EUR 392,230** of investments. Where the total
+  investments exceed it, the taxpayer chooses the assets. Assets that do not
+  qualify for investeringsaftrek cannot be written off at will, but the KIA
+  minimum total investment does not apply. Route the depreciation schedule
+  itself to manual review.
 
 ## Developer instruction
 
@@ -317,16 +336,18 @@ paid during the investment year.
    route the classification to manual review when the combined cost crosses the
    EUR 450 line.
 5. To review a depreciation schedule, collect: aanschafkosten, the costs of
-   making the asset ready for use, expected restwaarde, expected gebruiksduur,
-   and the date the asset entered use. Pro-rate the first year over the part of
-   the year in which the asset was in use. If any of those inputs is unresolved,
-   keep the finalized accounts' treatment and flag the schedule for manual review
-   instead of inventing one.
+   making the asset ready for use, any kortingen or subsidies, expected
+   restwaarde, expected gebruiksduur, and the date the asset entered use.
+   Pro-rate the first year over the part of the year in which the asset was in
+   use. If any of those inputs is unresolved, keep the finalized accounts'
+   treatment and flag the schedule for manual review instead of inventing one.
 6. Gebouwen are explain-only. State that depreciation stops at the bodemwaarde,
    that the bodemwaarde is 100% of the WOZ-waarde, that grond is never
-   depreciated, and that the WOZ-beschikking 2025 with waardepeildatum
-   1 January 2024 is the one to use for this return. Then route the schedule
-   itself to manual review.
+   depreciated, and that the law and the Afschrijving bedrijfspand page point to
+   the WOZ-beschikking 2025 (waardepeildatum 1 January 2024) while Fiscale
+   informatie 2025 hoofdstuk 7 names the WOZ-waarde 2024 (peildatum 1 January
+   2023). Record both pages and both figures as a manual-review item where the
+   bodemwaarde matters, and route the schedule itself to manual review.
 7. Apply the woningforfait only after confirming that the pand is the taxpayer's
    hoofdverblijf and belongs to the ondernemingsvermogen, and after obtaining the
    WOZ-waarde of the woongedeelte. Apportion for part-year availability. Where a
@@ -338,8 +359,9 @@ paid during the investment year.
    conditions from this note so the taxpayer can see why the item matters, and
    compute no dotatie and no afboeking.
 9. Willekeurige afschrijving other than the startende-ondernemer variant is
-   manual review. Do not compute a starters ceiling either -- the euro mapping is
-   not established here.
+   manual review. For the starters variant, state the 2025 investment ceiling of
+   EUR 392,230 from this note, record which assets the taxpayer chose, and route
+   the schedule itself to manual review.
 10. Record every manual-review item as an explicit line in the workpack with the
     facts collected and the reason it was routed. You (the taxpayer) enter and
     check all final figures yourself in Mijn Belastingdienst; this workpack never

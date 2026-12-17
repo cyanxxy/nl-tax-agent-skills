@@ -4,7 +4,8 @@
 > `provisional_2027_<subflow>` workflow apply
 > `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
 > the skill directory): 2027 identity, file, notes, dates and figures replace the
-> 2026 ones, and readiness stays `draft`.
+> 2026 ones. The 2027 notes are agent-verified; readiness follows the same
+> rules as 2026.
 
 Before the first user-facing change reply, state: "Prepare and verify the
 complete dataset; the change form requires all applicable categories, not only

@@ -1,8 +1,11 @@
 # Voorlopige Aanslag Workpack — 2026
 
-<!-- Fill note, never rendered: for a provisional_2027_<subflow> workflow write 2027 in this title, in every tax-year heading, path, peildatum and Appendix A identity below, per ../nl-tax-shared-resources/reference/provisional-tax-years.md. Readiness stays draft for 2027. -->
+<!-- Fill note, never rendered: for a provisional_2027_<subflow> workflow write 2027 in this title, in every tax-year heading, path, peildatum and Appendix A identity below, per ../nl-tax-shared-resources/reference/provisional-tax-years.md. The 2027 notes are agent-verified; readiness follows the same rules as 2026. -->
 
 > **STATUS: {DRAFT — N open section(s) | COMPLETE DRAFT FOR REVIEW} — not for filing.** Replace `N` with the number of applicable sections not yet `complete` or `chat_only`; use "COMPLETE DRAFT FOR REVIEW" only when Appendix A `readiness` is `review_ready`. This workpack is never submission advice; you (the taxpayer) or an authorized human make every request, change, or stop manually in Mijn Belastingdienst.
+
+[For a provisional_2027_<subflow> workflow only, add this line; omit it for 2026:]
+> The 2027 rules were read from the official Belastingdienst pages and checked by the agent, not reviewed by a tax professional.
 
 > **Provenance convention.** Every numeric line in this workpack records its source in a `Src` column or inline `Src:` note.
 > Source codes:
@@ -117,7 +120,8 @@ can point to a row. No name, BSN, or IBAN is needed; do not record them.]
 ## Documents and sources
 
 [One row per document or chat value used. Assign the next unused `ev_NNN` and
-never renumber. Name each document as you named it and use a canonical type
+never renumber. Name each document as you named it (by provider and tax year
+instead when that name contains an identifier) and use a canonical type
 from the shared evidence-types reference. A chat value is named
 `chat YYYY-MM-DD`, has type `user_chat`, and carries its short quote under
 "Values taken". Take only the values needed plus the short quote required for

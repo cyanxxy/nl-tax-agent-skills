@@ -14,7 +14,12 @@ the `review_status` in the header of every note it uses, mapper readiness,
 open facts and stale markers. The scope ceiling in `workflow-scopes.yaml` is
 `review_ready` for ICP, OSS/IOSS and the 2025 M- and C-biljet (agent-verified
 notes and field references), and `draft` for annual 2026 and the 2026 M- and
-C-biljet, whose official forms are not published. Annual 2026 and
+C-biljet, whose official forms are not published. For the `international`
+entry read the per-year keys (`maximum_readiness` and `checklist_allowed` are
+keyed by tax year): only a year in `checklist_tax_years` (2025) can get a
+checklist; a year in `draft_tax_years` (2026) gets Blockers only, naming its
+`draft_tax_year_blocker`. Annual 2026 names its `review_blocker`
+(`Annual 2026 source and annual schema review`). Annual 2026 and
 international 2026 need year-end actual evidence and their published final
 form before any entry output; a provisional 2026 map is never a substitute.
 
@@ -30,6 +35,12 @@ the owning workflow for preparation. The generic partial-input rule never
 overrides this gate. Taxpayer acceptance, browser research, arithmetic tests
 and agent self-checks in the conversation cannot change a note's review
 status or publish a form.
+
+An open source-conflict item (two official pages that disagree, raised by the
+owner because it affects this case) does not trigger this gate. On a
+`review_ready` map, list it under **Blockers** with the instruction to compare
+the portal's figure with both pages, keep its row marked for manual review,
+and still produce the rest of the checklist.
 
 ICP customer IDs and OSS/IOSS registration/payment identifiers are supplied
 by the human separately. A dated human identity-verification fact must be

@@ -89,9 +89,11 @@ the total between them in any split that totals 100%.
 
 The Belastingdienst page on the tariefsaanpassing lists "weekenduitgaven voor
 gehandicapten" among the persoonsgebonden aftrek items that the
-tariefsaanpassing covers. For a taxpayer with box 1 income above the top
-bracket threshold, the relief is therefore limited; read the year's threshold
-and rate from that year's rates note. The handbook chapter itself does not
+tariefsaanpassing covers. When the taxpayer's income from work and home
+(inkomen uit werk en woning) before these deductions is above the threshold
+the page gives (2026: EUR 78,426; 2027: EUR 80,819), the relief is therefore
+limited. The page gives no 2025 figures; read the 2025 threshold and rate from
+the 2025 rates note. The handbook chapter itself does not
 mention it.
 
 ## Developer instruction
@@ -104,7 +106,7 @@ mention it.
   days, the home-to-institution distance and number of return trips by car,
   and any reimbursement received.
 - Record the result as a manual-review item with those facts. Do not add a
-  field-map row for it: this note is not reviewed.
+  field-map row for it: the deduction stays a manual-review item.
 
 ## Common failure
 

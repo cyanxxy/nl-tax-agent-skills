@@ -1,18 +1,18 @@
 # Rule note: Winstbepaling, kosten en administratie 2025
 
-source_ids: bd_zakelijke_kosten_2025, bd_zakelijke_kosten_een_jaar_2025, bd_zakelijke_kosten_meerdere_jaren_2025, bd_beperkt_aftrekbare_kosten_2025, bd_overzicht_aftrekbare_zakelijke_kosten, bd_werkruimte_2025, bd_privevervoermiddel_2025, bd_oudedagsreserve_2025, bd_aov_voor_ondernemers, bd_administratie_bewaren_2025, bd_bijtelling_auto_2025, urib_2001_art_7_werkkleding, law_uitvoeringsregeling_ib_2001, law_wet_inkomstenbelasting_2001, law_awr_artikel_52
+source_ids: bd_zakelijke_kosten_2025, bd_zakelijke_kosten_een_jaar_2025, bd_zakelijke_kosten_meerdere_jaren_2025, bd_beperkt_aftrekbare_kosten_2025, bd_overzicht_aftrekbare_zakelijke_kosten, bd_werkruimte_2025, bd_privevervoermiddel_2025, bd_oudedagsreserve_2025, bd_aov_voor_ondernemers, bd_administratie_bewaren_2025, bd_bijtelling_auto_2025, urib_2001_art_7_werkkleding, law_uitvoeringsregeling_ib_2001, law_wet_inkomstenbelasting_2001, law_awr_artikel_52, bd_ondernemer_cijfers_aangifte_2025
 workflow: annual_return
 tax_year: 2025
 status: active
 last_reviewed: "2026-08-15"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
 Winst uit onderneming is turnover minus deductible business costs, computed under
-goed koopmansgebruik (art. 3.8 Wet IB 2001). Only costs made within reasonable
+goed koopmansgebruik (art. 3.8 and art. 3.25 Wet IB 2001). Only costs made within reasonable
 limits for the enterprise are deductible; for mixed (business + private) costs
 only the business part is deductible. This note is canonical for the 2025 cost
 limits, the werkruimte tests, and the bewaarplicht. Investeringsaftrek,
@@ -60,13 +60,13 @@ the price:
 - **The boundary is "less than EUR 450".** The official pages now all describe
   the low-value exception as an item costing "minder dan EUR 450". A purchase
   of exactly EUR 450 is therefore not below the threshold.
-- **Omzet is reported without btw.** For an ondernemer who charges btw, the
-  cited Belastingdienst page says to start from the omzet without btw ("Ga dan
-  uit van uw omzet zonder btw"), which matches the netto-omzet definition in
-  `zakelijke-schema-2025.md`. Take the figure from the taxpayer's own
-  bookkeeping and confirm it excludes the btw charged. For an ondernemer who
-  charges no btw (KOR or only exempt services), record that fact and keep any
-  remaining btw-in-omzet question as manual review.
+- **Omzet is reported without btw.** For an ondernemer who charges btw,
+  bd_ondernemer_cijfers_aangifte_2025 says to start from the omzet without btw
+  ("Ga dan uit van uw omzet zonder btw"), which matches the netto-omzet
+  definition in `zakelijke-schema-2025.md`. Take the figure from the taxpayer's
+  own bookkeeping and confirm it excludes the btw charged. The same page says
+  that an ondernemer who charges no btw (for example under the KOR or with only
+  exempt services) uses the total omzet; record that fact.
 - Once a purchase sits above the threshold,
   `afschrijving-en-bedrijfsmiddelen-2025.md` is canonical for what happens next:
   the depreciation method and annual maximum, residual value, the
@@ -106,14 +106,17 @@ Costs of a workspace in a home that belongs to private assets are deductible onl
 when BOTH tests are met:
 
 - **Zelfstandigheidscriterium:** the workspace is a "naar verkeersopvatting
-  zelfstandig gedeelte van de woning" -- own entrance and own sanitary
-  facilities, rentable to a third party. A desk in the living room or a converted
-  bedroom does not qualify.
+  zelfstandig gedeelte van de woning". The Belastingdienst names factors such as
+  an own entrance, own sanitary facilities, and whether the space could be
+  rented to a third party; these are examples, not a closed list. A desk in the
+  living room or a converted bedroom does not qualify. Where the outcome is in
+  doubt, record the facts as a manual-review item.
 - **Inkomenscriterium (relevant income = winst + belastbaar loon + resultaat uit
-  overige werkzaamheden):** with a workspace available elsewhere, at least 70%
-  ("hoofdzakelijk") of that income must be earned in the home workspace; without
-  a workspace elsewhere, at least 70% in or from the home workspace AND at least
-  30% ("in belangrijke mate") in it.
+  overige werkzaamheden, art. 3.16 lid 1):** with a workspace available
+  elsewhere, that income must be earned "hoofdzakelijk" in the home workspace;
+  without a workspace elsewhere, "hoofdzakelijk in of vanuit" the home workspace
+  AND "in belangrijke mate" in it. The cited sources give no percentage for
+  either term, so do not state one.
 
 ## Privegebruik auto van de zaak (art. 3.20)
 
@@ -126,7 +129,9 @@ needs while working through the cost sections; read the sibling note before
 answering a vehicle question.
 
 When a car in the ondernemingsvermogen is also available privately, add a
-bijtelling to the winst unless a rittenregistratie shows **500 private kilometres or fewer** in the year; commuting counts as business. Before the
+bijtelling to the winst unless a rittenregistratie or other evidence
+("rittenregistratie of anderszins", art. 3.20 lid 3) shows **500 private
+kilometres or fewer** in the year; commuting counts as business. Before the
 agent presents any company-car rate, confirm the date of first admission,
 vehicle regime, emissions/fuel facts, catalogue value, and private-use
 evidence. If those facts are not known, withhold the rate and mark the outcome
@@ -136,16 +141,16 @@ of EUR 30,000 (22% above that; no cap for hydrogen or solar-cell cars); see
 bd_bijtelling_auto_2025 for those rates and `vervoer-2025.md` for the full
 vehicle rules.
 
-An old car and a claimed zonnecelauto are both **manual review**. A car first
-put into use more than 15 years before any day in 2025 is a **screening trigger
-only**: route the whole car position to manual review. For such a car the base
-switches from the cataloguswaarde to the waarde in het economisch verkeer and a
-different percentage applies, but neither the age boundary nor that percentage
-is settled across the sources -- article 3.20 lid 1 and article 3.20 lid 5 do
-not use the same age, and the Belastingdienst applies a transitional rule on
-top -- so neither figure is stated here. The Belastingdienst and the statute
-also state the solar-cell condition differently. Do not compute either
-outcome -- record the facts and route them, as `vervoer-2025.md` sets out.
+For a car more than 15 years past its first use, the 2025 rule is settled:
+the bijtelling is **35%** of the **waarde in het economisch verkeer** from the
+moment the car is older than 15 years (art. 3.20 lid 1 onderdeel b and lid 5
+onderdeel b, both 15 years in the version in force on 1 January 2025;
+bd_bijtelling_auto_2025). The 16-year age applies only from 2026. Ask for the
+date of first use and the substantiated waarde in het economisch verkeer;
+`vervoer-2025.md` sets out the switch during the year. A claimed zonnecelauto
+stays **manual review**: the Belastingdienst and the statute state the
+solar-cell condition differently. Record the facts and route it, as
+`vervoer-2025.md` sets out.
 
 ## Inkomensafhankelijke bijdrage Zvw is not a business cost
 
@@ -205,10 +210,14 @@ fiets.
 Adding to the oudedagsreserve (FOR) has not been possible since 1 January 2023
 (paragraaf 3.2.3, art. 3.67-3.73, vervallen). A reserve that existed on
 31 December 2022 may remain on the balance sheet and is wound down under the old
-rules (overgangsrecht art. 10a.29): it decreases when a lijfrente is purchased,
-when it exceeds the ondernemingsvermogen at staking or AOW-leeftijd, when the
-ondernemer fails the urencriterium in both the current and the preceding calendar
-year, at cessation of the enterprise, or at death. Treat any FOR movement as a
+rules (overgangsrecht art. 10a.29, keeping art. 3.70 as it read on
+31 December 2022): it decreases by the lijfrente premiums the ondernemer chooses
+to set against it, and by the amount by which it exceeds the
+ondernemingsvermogen at the end of the year when, in that year, the enterprise
+or part of it was gestaakt, the ondernemer had reached the AOW-leeftijd at the
+start of the year, or the ondernemer failed the urencriterium in both that year
+and the preceding year. At death the reserve is released unless a partner who
+continues the enterprise takes it over on request. Treat any FOR movement as a
 manual-review item. `inkomensvoorzieningen-2025.md` is canonical for the
 run-down conditions and for the lijfrente that can absorb a release.
 
@@ -246,10 +255,10 @@ standard entrepreneur case.
    the btw on that invoice. Reclaimable btw -> test the amount excluding btw. No
    right to deduct the btw -> test the amount including btw. The exception
    covers amounts below EUR 450; exactly EUR 450 is not below it.
-5. Report the omzet without the btw charged, as the cited page and
-   `zakelijke-schema-2025.md` state, and confirm the bookkeeping figure
-   excludes it. Keep manual review for an ondernemer who charges no btw and
-   still has a btw-in-omzet question.
+5. Report the omzet without the btw charged, as
+   bd_ondernemer_cijfers_aangifte_2025 and `zakelijke-schema-2025.md` state,
+   and confirm the bookkeeping figure excludes it. For an ondernemer who charges
+   no btw, report the total omzet, as the same page states.
 6. For clothing, ask two things: whether the garment is exclusively or almost
    exclusively suitable to be worn in the enterprise, and the combined surface of
    the beeldmerken. Apply artikel 7 Uitvoeringsregeling inkomstenbelasting 2001
@@ -267,7 +276,9 @@ standard entrepreneur case.
 9. Route every vehicle question to `vervoer-2025.md` and every depreciation,
    bedrijfsmiddel or fiscale-reserve question to
    `afschrijving-en-bedrijfsmiddelen-2025.md`. Do not answer either subject from
-   this note alone, and do not compute a youngtimer or zonnecelauto outcome.
+   this note alone, and do not compute a zonnecelauto outcome; compute a
+   youngtimer only with a substantiated date of first use and waarde in het
+   economisch verkeer, as `vervoer-2025.md` sets out.
 
 ## Official sources
 
@@ -286,3 +297,4 @@ standard entrepreneur case.
 - `law_uitvoeringsregeling_ib_2001` — Uitvoeringsregeling inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0012031/
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0011353/
 - `law_awr_artikel_52` — Algemene wet inzake rijksbelastingen — artikel 52: https://wetten.overheid.nl/jci1.3:c:BWBR0002320&artikel=52
+- `bd_ondernemer_cijfers_aangifte_2025` — Ondernemer: welke cijfers voor uw aangifte inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/ondernemer-bekijk-welke-cijfers-u-nodig-hebt-voor-uw-aangifte-inkomstenbelasting

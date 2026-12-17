@@ -22,8 +22,9 @@ search result is not its replacement.
 The opgaaf ICP (opgaaf intracommunautaire prestaties) specifies
 intracommunautaire goods and services supplied to business customers
 reporting VAT in another EU country. It is additional to the Dutch VAT return
-(btw-aangifte). Own-goods movements and call-off stock (voorraad op afroep)
-may also require ICP; they need their own classification and records.
+(btw-aangifte). Transfers of own goods to another EU country and call-off
+stock transfers (voorraad op afroep) must also be reported in the ICP; they
+need their own classification and records.
 Ordinary consumer sales are not automatically ICP. Services exempt or
 zero-rated in the customer's country are excluded. No supplies in a period
 normally means no ICP declaration, unlike an active OSS scheme's nil-return

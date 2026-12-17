@@ -1,6 +1,6 @@
 # Rule note: VAT business/private use beyond cars
 
-source_ids: bd_vat_private_use, bd_vat_mixed_investment_allocation, bd_vat_movable_private_use, bd_vat_computer_private_use, bd_vat_free_services, bd_vat_mixed_other_goods_services, bd_vat_computer_partial_allocation, bd_vat_private_only_use, bd_vat_year_end_adjustments
+source_ids: bd_vat_private_use, bd_vat_mixed_investment_allocation, bd_vat_movable_private_use, bd_vat_computer_private_use, bd_vat_free_services, bd_vat_mixed_other_goods_services, bd_vat_computer_partial_allocation, bd_vat_private_only_use, bd_vat_year_end_adjustments, bd_vat_return_explanation
 workflow: all
 tax_year: 2025, 2026
 status: active
@@ -69,11 +69,18 @@ include materials, staff labour and other costs without previously deducted
 VAT. Do not use only claimed input VAT as the free-service output-tax base.
 The cited page says such free services count as turnover in the return ("gelden
 dan gewoon als omzet") and that the related input VAT is deductible, but names
-no rubric; return the rubric as a question.
+no rubric; the explanation of the btw-aangifte (bd_vat_return_explanation)
+places such fictitious services (fictieve diensten) in rubriek 1d.
 For a confirmed withdrawal of business goods to private-only use where
-purchase VAT was deducted, VAT is due in the period in which the private use
-starts, in rubriek 1 'Prestaties binnenland' (bd_vat_private_only_use; the page
-names no sub-rubric, so return the sub-rubric as a question). The base
+purchase VAT was deducted, VAT is due in rubriek 1 'Prestaties binnenland'
+(bd_vat_private_only_use), and bd_vat_return_explanation names rubriek 1d for
+this fictitious supply (fictieve levering). Manual review item, timing:
+bd_vat_private_only_use says to declare the VAT in the period in which the
+private use starts, while bd_vat_return_explanation says to fill 1d only in
+the last return of the year (except goods kept after the business ends, which
+go in the return for the period they pass to private assets). When this
+affects the taxpayer's case, name both pages and both periods; do not choose
+one. The base
 excluding VAT is: the original purchase price for unused goods withdrawn
 within a year of purchase; the current purchase price of comparable goods for
 unused goods withdrawn later; the current price of a comparable good in the
@@ -101,3 +108,4 @@ output effects for the owner and mapper.
 - bd_vat_computer_partial_allocation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/gemengd_gebruik/investeringsgoederen/roerende_investeringsgoederen/voorbeeld_computer_gedeeltelijk_bedrijfsvermogen
 - bd_vat_private_only_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/uitsluitend_privegebruik
 - bd_vat_year_end_adjustments: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/btw-aangifte-waar-moet-u-aan-denken/laatste-btw-aangifte-van-het-jaar
+- bd_vat_return_explanation (Toelichting bij de btw-aangifte, 2025 and 2026 editions): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting

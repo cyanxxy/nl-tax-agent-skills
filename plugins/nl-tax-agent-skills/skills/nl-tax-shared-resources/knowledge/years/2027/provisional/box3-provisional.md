@@ -5,14 +5,14 @@ workflow: provisional_assessment
 tax_year: 2027
 status: active
 last_verified: "2026-12-11"
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
 The official pages below were read and compared with this note by the agent on
 11 December 2026. No human or tax-professional review has taken place.
-The source conflicts and unpublished figures this note names were rechecked on
-16 December 2026 and were unchanged on the official pages.
+The source conflicts this note names were rechecked on 17 December 2026 and
+were unchanged on the official pages.
 
 ## Rule
 
@@ -49,8 +49,9 @@ chapter all use EUR 60,280. The Fiscale informatie 2027 box 3 chapter
 (`bd_fisin_box3_assets_debts_2027`) prints EUR 60,098 and EUR 120,196. This
 note uses EUR 60,280 because it is the figure on the pages that describe how
 the voorlopige aanslag 2027 is calculated. The difference is EUR 182 of
-exempt capital per person; do not present either figure as exact to the euro,
-and let the live portal calculation control.
+exempt capital per person. When the difference affects the taxpayer's box 3
+result, name both pages and figures, make it a manual portal review item, and
+let the live portal calculation control.
 
 The heffingsvrij vermogen is deducted from the rendementsgrondslag to determine
 the grondslag sparen en beleggen.
@@ -78,11 +79,10 @@ treated as aftrekbare schulden.
   estate (not being own home), receivables, rights to periodic payments, other
   assets.
 - Green investments: the Fiscale informatie 2027 box 3 chapter states a 2027
-  exemption of at most EUR 200 per person (EUR 400 for fiscal partners) and
-  says the exemption was lowered for 2027. Worked example 5 on the box 3
-  voorlopige aanslag 2027 page still uses EUR 26,715 per person together with
-  2026 percentages, so that example is not a source for 2027 parameters. Treat
-  any green-investment exemption as a manual portal review item.
+  exemption of at most EUR 200 (EUR 400 with a fiscal partner for the whole
+  year), and worked example 5 on the box 3 voorlopige aanslag 2027 page uses
+  EUR 200 per person and EUR 400 for fiscal partners. Only the value above the
+  exemption counts as a box 3 asset.
 - Fictitious return percentage for 2027 provisional: **6.38%** (already fixed).
 
 ### Categorie III -- Schulden (debts)
@@ -117,7 +117,9 @@ overige bezittingen is already fixed.
    - Rendementsgrondslag = banktegoeden + overige bezittingen - aftrekbare schulden
 3. **Bereken de grondslag sparen en beleggen**
    - Grondslag sparen en beleggen = rendementsgrondslag - heffingsvrij vermogen
-   - If the result is negative or zero, use EUR 0 and no box 3 tax is due
+   - The consulted pages give no example with a result of zero or less; if
+     that happens, record it as a manual portal review item rather than
+     computing box 3 tax
 4. **Bereken het aandeel in de rendementsgrondslag**
    - Aandeel = taxpayer's share of the grondslag sparen en beleggen divided by
      the rendementsgrondslag, times 100. The 2027 page rounds this percentage
@@ -136,9 +138,9 @@ arithmetic: EUR 150,000 savings without a partner gives EUR 1,905 return, a
 59.81% share, EUR 1,139 box 3 income and EUR 410 tax. EUR 150,000 savings,
 EUR 275,000 other assets and a EUR 100,000 debt without a partner gives
 EUR 16,711 return, an 81.67% share, EUR 13,647 box 3 income and EUR 4,913 tax.
-The same page prints "EUR 150,000 - EUR 120,560 = EUR 31,286" in its partner
-example; the correct difference is EUR 29,440 and the page's later figures use
-EUR 29,440. Do not copy the printed subtotal.
+With a fiscal partner, EUR 150,000 savings gives a EUR 29,440 grondslag sparen
+en beleggen (EUR 14,720 each), a 9.81% share, EUR 186 box 3 income and EUR 66
+tax per partner.
 
 ## Partner allocation
 

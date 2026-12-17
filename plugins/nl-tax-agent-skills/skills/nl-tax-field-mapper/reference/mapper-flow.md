@@ -20,9 +20,14 @@ The existing reviewed resident 2025 and provisional 2026 instructions below
 apply only to those schemas. Each extended scope keeps the readiness ceiling
 `workflow-scopes.yaml` gives its tax year: `review_ready` for ICP, OSS/IOSS
 and the 2025 M- and C-biljet (agent-verified), `draft` for annual 2026 and
-the 2026 M- and C-biljet (forms not published). Taxpayer confirmation never
-publishes a form or changes a note's `review_status`. Their only
-save path is the one `../nl-tax-shared-resources/reference/workflow-scopes.yaml`
+the 2026 M- and C-biljet (forms not published). For `international`, read
+the per-year keys (`maximum_readiness` and `checklist_allowed` are keyed by
+tax year): `review_ready_tax_years` and `checklist_tax_years` hold 2025
+only, and `draft_tax_years` holds 2026, which stays draft with its
+`draft_tax_year_blocker`. Annual 2026 keeps the `review_blocker` named
+there. Taxpayer confirmation never publishes a form or changes a note's
+`review_status`. Their only save path is the one
+`../nl-tax-shared-resources/reference/workflow-scopes.yaml`
 gives for the confirmed identity (section 8).
 
 ## Contents
@@ -108,9 +113,10 @@ false answer, or non-applicability.
 Do not merge annual and provisional data, cross-reference one map as a source
 for the other, or create an alternate output. An annual 2026 map records
 actual year-end evidence under its own conceptual `annual2026.` prefix and
-keeps its unpublished-form blocker. An international M-biljet or C-biljet
-map never inherits the resident 2025 schema or a resident entitlement.
-Annual 2025 may map supplied
+keeps its blocker `Annual 2026 source and annual schema review` (the
+`review_blocker` that `workflow-scopes.yaml` names). An international
+M-biljet or C-biljet map never inherits the resident 2025 schema or a
+resident entitlement. Annual 2025 may map supplied
 actual-return inputs; provisional 2026 must contain only estimates or explicit
 baselines and the explanatory note that werkelijk rendement is not part of the
 provisional workflow.

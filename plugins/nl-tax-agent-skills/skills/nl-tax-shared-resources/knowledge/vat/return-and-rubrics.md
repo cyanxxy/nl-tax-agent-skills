@@ -1,6 +1,6 @@
 # Rule note: VAT return preparation and rubric mapping
 
-source_ids: bd_vat_return_walkthrough, bd_vat_rubric_structure, bd_vat_return_obligation, bd_vat_return_deadlines, bd_vat_rounding, bd_vat_domestic_reverse_charge, bd_vat_eu_acquisitions, bd_vat_non_eu_services, bd_vat_icp, bd_zakelijk_login_machtigen, bd_vat_return_explanation, law_awr
+source_ids: bd_vat_return_walkthrough, bd_vat_rubric_structure, bd_vat_return_obligation, bd_vat_return_deadlines, bd_vat_rounding, bd_vat_domestic_reverse_charge, bd_vat_eu_acquisitions, bd_vat_non_eu_services, bd_vat_icp, bd_zakelijk_login_machtigen, bd_vat_return_explanation, bd_vat_private_only_use, law_awr
 workflow: all
 tax_year: 2025, 2026
 status: active
@@ -42,7 +42,7 @@ The Belastingdienst explanation of the btw-aangifte for entrepreneurs in the Net
 | --- | --- |
 | 1a | Domestic net sales and output VAT at an already confirmed 21% rate. |
 | 1b | Domestic net sales and output VAT at an already confirmed 9% rate. The plugin does not decide an unfamiliar activity's rate. |
-| 1d | An evidenced private-use adjustment from the bounded VAT-adjustments helper or confirmed adviser amount; unresolved classification/inputs stay blocked. Fill 1d only in the last return of the year (bd_vat_return_explanation: "Vul deze vraag alleen in de laatste aangifte van het jaar in"); exception: goods kept for private use after the business ends are reported in the return for the period in which they pass to private assets. |
+| 1d | An evidenced private-use adjustment from the bounded VAT-adjustments helper or confirmed adviser amount; unresolved classification/inputs stay blocked. Fill 1d only in the last return of the year (bd_vat_return_explanation: "Vul deze vraag alleen in de laatste aangifte van het jaar in"); exception: goods kept for private use after the business ends are reported in the return for the period in which they pass to private assets. Manual review item, timing: for goods withdrawn wholly to private use while the business continues, bd_vat_private_only_use says the VAT is declared in rubriek 1 in the period in which the private use starts, not in the last return; when this affects the taxpayer's case, name both pages and both periods and do not choose one. |
 | 1e | 'Leveringen/diensten belast met 0% of niet bij u belast': confirmed domestic supplies and services taxed at 0% or not taxed with the supplier, including domestic reverse charge to a Dutch business customer; net amount only. Exports (3a), supplies to or services in other EU member states (3b) and exempt supplies never go here. |
 | 2a | Confirmed domestic purchases subject to reverse charge: taxable base and Dutch VAT payable by the recipient. |
 | 3b | 'Leveringen naar/diensten in landen binnen de EU': net amount of confirmed intra-Community supplies of goods and services to business customers in other EU member states, the amount that the opgaaf ICP specifies (bd_vat_icp); a single amount, no VAT column. The explanation lists services that may not be included in the return or the opgaaf ICP, among them services that are exempt or taxed at 0% in the customer's country (bd_vat_return_explanation, bd_vat_icp); check that list before including a service. Reconcile it with the separate ICP workflow; never place it in 1e. |
@@ -87,6 +87,7 @@ A ZZP'er or eenmanszaak logs in to Mijn Belastingdienst Zakelijk with DigiD or e
 - bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp
 - bd_zakelijk_login_machtigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/hulp-inloggen-belastingdienst-zakelijk
 - bd_vat_return_explanation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting
+- bd_vat_private_only_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/uitsluitend_privegebruik
 - law_awr: https://wetten.overheid.nl/BWBR0002320/2026-10-01
 
 ## Extended preparation links

@@ -54,7 +54,8 @@ your working folder:
 
 - `workspace/nl-tax-annual-2025-workpack.md` for the annual 2025 return;
 - `workspace/nl-tax-provisional-2026-workpack.md` for the 2026 voorlopige
-  aanslag;
+  aanslag, and `workspace/nl-tax-provisional-2027-workpack.md` for the 2027
+  voorlopige aanslag;
 - `workspace/nl-tax-annual-2026-workpack.md` for the draft annual return 2026;
 - `workspace/nl-tax-vat-<year>-<period>-workpack.md` for a 2025/2026 VAT
   return, and `workspace/nl-tax-vat-correction-<year>-<period>-workpack.md`
@@ -119,6 +120,7 @@ period, scheme, or form:
 
 - `workspace/nl-tax-annual-2025-workpack.md`
 - `workspace/nl-tax-provisional-2026-workpack.md`
+- `workspace/nl-tax-provisional-2027-workpack.md`
 - `workspace/nl-tax-annual-2026-workpack.md`
 - `workspace/nl-tax-vat-<year>-<period>-workpack.md`
 - `workspace/nl-tax-vat-correction-<year>-<period>-workpack.md`

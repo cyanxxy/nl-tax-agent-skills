@@ -1,6 +1,6 @@
 ---
 name: nl-tax-provisional-assessment
-description: "Prepares a 2026 or 2027 Dutch voorlopige aanslag (provisional assessment) workpack for manual entry: request a new one, change an existing one, review it against current circumstances, or stop it (stopzetten). Works from expected wages, mortgage, Box 2, Box 3 (fictitious method only), ZZP expected profit, and partner facts for that tax year; a change re-enters the complete data set. Use when the user wants monthly 2026 or 2027 tax refunds or payments set, adjusted, checked, or stopped, for example after buying a home, a salary change, starting as ZZP, or receiving the automatic 2027 assessment. 2027 is a draft preview. For a question about how a rule works, use nl-tax-knowledge."
+description: "Prepares a 2026 or 2027 Dutch voorlopige aanslag (provisional assessment) workpack for manual entry: request a new one, change an existing one, review it against current circumstances, or stop it (stopzetten). Works from expected wages, mortgage, Box 2, Box 3 (fictitious method only), ZZP expected profit, and partner facts for that tax year; a change re-enters the complete data set. Use when the user wants monthly 2026 or 2027 tax refunds or payments set, adjusted, checked, or stopped, for example after buying a home, a salary change, starting as ZZP, or receiving the automatic 2027 assessment. The 2027 rules are agent-verified, not reviewed by a tax professional. For a question about how a rule works, use nl-tax-knowledge."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[2026|2027] [request|change|review|stopzetten|confirm]"
 allowed-tools: Read Glob Grep
@@ -33,8 +33,13 @@ comes from the 2027 notes. For 2027, also:
   reviewed by a tax professional; never describe that check as a human review;
 - derive readiness, map the fields, and offer the manual-entry checklist under
   the same rules as 2026;
-- carry every source conflict a 2027 note names into the workpack as a manual
-  portal review item.
+- put the one-line notice "The 2027 rules were read from the official
+  Belastingdienst pages and checked by the agent, not reviewed by a tax
+  professional." in the workpack, below the STATUS banner;
+- apply the source-conflict rule in
+  `../nl-tax-shared-resources/runtime-contract.md` (section "Agent-verified
+  workflows") to every conflict a 2027 note names: it becomes a manual review
+  item only when it affects this taxpayer's case.
 
 Never mix the two years in one workpack, field map, or calculation. When the
 taxpayer wants both years, finish or pause one before starting the other.
@@ -248,8 +253,11 @@ produce the final workpack while any applicable section is `not_started` or
 `Missing information`, and no blocking item may remain. `box2` and
 `winst_forecast` are gate members wherever they apply and are complete as not
 applicable only from a `Taxpayer profile summary` fact or a user answer, never
-from a blank field. For 2027 an open manual portal review item from a source
-conflict is listed with the review items; it never becomes a computed value.
+from a blank field. For 2027 an open source-conflict item is not a blocking
+item: it is listed with the review items, its field is
+`manual_review_required`, and it does not by itself keep the workpack or map
+at `draft`. Never compute silently with one of the two conflicting figures:
+name the page used and mark the result as an estimate.
 
 Then summarize readiness and what the workpack will contain, and ask only
 whether to produce it now. Keep that the only question in the reply: never add

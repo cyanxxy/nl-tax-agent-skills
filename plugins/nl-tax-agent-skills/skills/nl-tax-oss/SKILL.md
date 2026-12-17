@@ -63,9 +63,19 @@ A missing named resource blocks that topic. The OSS note is agent-verified
 taxpayer once, before the first figures: "The OSS rules I use were read from
 the official Belastingdienst and European Commission pages and checked by the
 agent. They have not been reviewed by a tax professional. Where two official
-pages disagree I will say so." Never describe that check as a human review,
-and carry every source conflict the note names into the workpack as a manual
-review item. A note whose header says `needs_review` permits draft
+pages disagree I will say so." Never describe that check as a human review.
+A source conflict that a note records (two official pages that disagree)
+becomes a manual review item only when it affects a fact, figure, date or
+route in this taxpayer's case; otherwise leave it out. Record both pages and
+their figures. The item is cleared when the taxpayer records, with
+provenance, the figure the official form or the portal calculation shows, or
+when a sourced answer shows it does not apply. While it is open, the affected
+field is `manual_review_required`, and the checklist lists it under
+**Blockers** with the instruction to compare the portal's figure with both
+pages; the rest of the checklist is still produced. An open source-conflict
+item does not by itself keep a workpack or field map at `draft`. Never
+compute silently with one of two conflicting figures: name the page used and
+mark the result as an estimate. A note whose header says `needs_review` permits draft
 preparation only, with no review_ready or entry-amount checklist. Research or
 a successful URL fetch in the conversation never changes a note's status.
 

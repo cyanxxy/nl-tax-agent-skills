@@ -24,5 +24,5 @@ of authenticated portals is required.
 
 The current shared workflow-scopes.yaml maximum_readiness is draft; retain this
 ceiling even if individual evidence, source-content or schema checks are
-complete. Only a maintainer activation of the exact scope and reviewed map can
+complete. Only a plugin release that activates the exact scope and a map built from the published form can
 change it. Do not offer a checklist containing entry amounts in this bundle.

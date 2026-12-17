@@ -116,7 +116,8 @@ not record them.]
 ## Documents and sources
 
 [Every document or chat value used, one row each. Assign the next unused
-`ev_NNN` and never renumber. Name each document as the taxpayer named it and use
+`ev_NNN` and never renumber. Name each document as the taxpayer named it (by
+provider and tax year instead when that name contains an identifier) and use
 a canonical type from the shared evidence-types reference. A chat value is
 named `chat YYYY-MM-DD`, has type `user_chat`, and carries its short quote
 under "Values taken". Record no file hashes, no full BSN, IBAN, policy,

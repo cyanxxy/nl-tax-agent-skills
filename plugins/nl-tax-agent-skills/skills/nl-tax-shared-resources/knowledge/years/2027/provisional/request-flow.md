@@ -1,11 +1,11 @@
 # Rule note: How to request a voorlopige aanslag 2027
 
-source_ids: bd_provisional_landing_2027, bd_provisional_request_2027, bd_provisional_availability_2027, bd_provisional_annual_renewal, bd_provisional_unsolicited_2027
+source_ids: bd_provisional_landing_2027, bd_provisional_request_2027, bd_provisional_availability_2027, bd_provisional_annual_renewal, bd_provisional_unsolicited_2027, bd_provisional_carryover_2027
 workflow: provisional_assessment
 tax_year: 2027
 status: active
 last_verified: "2026-12-11"
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -22,14 +22,16 @@ amount and timing. All amounts entered are ESTIMATES for the year 2027.
 ## Availability and automatic renewal
 
 - The form `Voorlopige aanslag 2027` is available from 1 December 2026. A
-  request or change is possible from that date and throughout the year.
+  request or change is possible from that date.
 - A taxpayer who had a voorlopige aanslag for 2026 does not request a new one:
   the Belastingdienst extends it automatically for 2027. That taxpayer checks
   the 2027 assessment (review subflow) and changes it if needed.
 - The official pages give three different dispatch moments for the
-  automatically extended 2027 assessment: from the beginning of December 2026,
-  from mid-December 2026, and the second half of December. Say "during
-  December 2026" and do not promise a date.
+  automatically extended 2027 assessment: from the beginning of December 2026
+  (`bd_provisional_annual_renewal`), from mid-December 2026
+  (`bd_provisional_availability_2027`), and the second half of December
+  (`bd_provisional_carryover_2027`). Say "during December 2026" and do not
+  promise a date.
 - The Belastingdienst may also send a voorlopige aanslag 2027 that nobody
   requested, when it expects from the 2025 return that tax will be due for
   2027. It must be paid, in at most 11 instalments (the first must be received
@@ -38,6 +40,9 @@ amount and timing. All amounts entered are ESTIMATES for the year 2027.
   2027`.
 
 ## When a request may be useful to discuss
+
+These are discussion prompts, not official criteria; the cited pages do not
+list reasons to request:
 
 - The taxpayer expects to owe tax (income from multiple sources, no or
   insufficient payroll tax withheld).
@@ -102,12 +107,11 @@ list; unresolved debts do not enter accepted totals -- see
 
 - Processing time: usually within 4 weeks; sometimes longer, but always within
   8 weeks.
-- The Belastingdienst issues a beschikking with the payment or refund amount.
-  It states whether and when payments or refunds start; do not turn the portal
-  preview into a payment promise.
-- If the taxpayer has a 2027 filing obligation or otherwise files, the annual
-  assessment reconciles the provisional amounts. A provisional assessment does
-  not by itself make annual filing mandatory for everyone.
+- The Belastingdienst then responds; the beschikking, not the portal preview,
+  controls the payment or refund. Do not turn the portal preview into a
+  payment promise.
+- Whether the request creates an annual filing obligation is not stated on
+  the cited pages; do not tell the taxpayer either way.
 
 ## Developer instruction
 
@@ -132,3 +136,4 @@ Do not use 2026 rates, peildata or the 2026 form name for a 2027 request.
 - `bd_provisional_availability_2027` — Vanaf wanneer kan ik een voorlopige aanslag aanvragen of wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/vanaf-wanneer-een-voorlopige-aanslag-aanvragen-of-wijzigen
 - `bd_provisional_annual_renewal` — Moet ik ieder jaar opnieuw een voorlopige aanslag aanvragen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/moet-ik-ieder-jaar-opnieuw-een-maandelijkse-voorlopige-aanslag-aanvragen
 - `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag
+- `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt

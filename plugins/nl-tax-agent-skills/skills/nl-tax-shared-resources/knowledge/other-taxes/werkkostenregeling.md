@@ -87,7 +87,11 @@ Amounts stated on the page:
 Read in the income-tax handbook (Fiscale informatie) for 2025 and 2026:
 
 - Reisaftrek openbaar vervoer: a travel allowance from the employer is
-  subtracted from the fixed reisaftrek amount.
+  subtracted from the fixed reisaftrek amount. When the employer provides the
+  transport or the tickets, there is no reisaftrek, unless the employee pays
+  the employer a contribution of at least 70% of the cost price of the public
+  transport card the employee would otherwise be entitled to, and meets the
+  other reisaftrek conditions.
 - Employee without Dutch wage withholding: an employee who works outside the
   Netherlands, or who works in the Netherlands for an employer abroad that has
   no establishment or permanent representative in the Netherlands, has no
@@ -109,7 +113,7 @@ Read in the income-tax handbook (Fiscale informatie) for 2025 and 2026:
   Loonheffingen and a payroll administrator or belastingadviseur.
 - In an income-tax workpack for an employee with Dutch wage withholding, an
   employer's tax-free reimbursement is not income and not a deduction. The
-  links with the return are the two in "Link with the income-tax return".
+  links with the return are those in "Link with the income-tax return".
 
 ## Common failure
 

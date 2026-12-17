@@ -369,9 +369,13 @@ Further routing rules that go with the table:
   emissions/fuel facts, catalogue value, and private-use evidence before
   showing a rate. When these are not known, withhold the rate and keep the
   bijtelling as manual review.
-- A claimed youngtimer or a claimed zonnecelauto is manual review in every case.
-  Collect the date of first use, the substantiated value, and the private-use
-  evidence, and hand the computation to the taxpayer or their adviser.
+- A claimed zonnecelauto is manual review in every case. For a youngtimer the
+  2025 rule is settled (`vervoer-2025.md`): 35% of the waarde in het economisch
+  verkeer once the car is more than 15 years past its first use (art. 3.20 lid 1
+  onderdeel b and lid 5 onderdeel b, text of 1 January 2025); the 16-year age
+  applies only from 2026. Collect the date of first use, the substantiated
+  value, and the private-use evidence; compute the bijtelling when the date and
+  value are substantiated, and keep it as manual review otherwise.
 
 ## Evidence
 
@@ -433,7 +437,8 @@ computing, when any of these is present:
   maatschap, or cv, and any buitenvennootschappelijk vermogen.
 - DGA or BV winst and any corporate-tax interaction.
 - An agrarische onderneming or a zeevarende position.
-- A claimed youngtimer or zonnecelauto bijtelling.
+- A claimed zonnecelauto bijtelling, and a youngtimer bijtelling whose first-use
+  date or waarde in het economisch verkeer is not substantiated.
 - Willekeurige afschrijving.
 - Emigration, immigration, treaty, nonresident, or partial-year resident issues.
 - A borderline ondernemer-versus-resultaat-uit-overige-werkzaamheden

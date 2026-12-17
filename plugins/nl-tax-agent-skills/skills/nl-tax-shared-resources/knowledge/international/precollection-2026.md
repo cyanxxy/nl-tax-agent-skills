@@ -1,6 +1,6 @@
 # Rule note: 2026 international precollection
 
-source_ids: bd_intl_fisin_2026, bd_intl_partial_foreign_liability, bd_intl_m_notes_2026
+source_ids: bd_intl_fisin_2026, bd_intl_partial_foreign_liability, bd_intl_m_notes_2026, bd_intl_m_return
 workflow: all
 tax_year: 2026
 status: preparation_only
@@ -11,12 +11,14 @@ review_basis: agent_verified
 
 The official sources below were read and compared with this note by the
 agent on 16 and 17 December 2026. No human or tax-professional review has
-taken place. The final 2026 M and C forms are not published: the
-Toelichting aangifte M 2026 is retrievable from the Belastingdienst download
-server but not yet linked from any landing page, there is no Toelichting C
-2026, and the ODB documentation holds only 90% draft versions of the 2026 M
-and C paper forms, with the final versions planned for January 2027. Never
-use a question number or label from those drafts. This note supports dated
+taken place. Treat the 2026 M and C forms as not yet published. On
+17 December 2026 the agent found the Toelichting aangifte M 2026
+(bd_intl_m_notes_2026) on the Belastingdienst download server, but neither
+the M-return page (bd_intl_m_return) nor the 2026 Fisin page
+(bd_intl_fisin_2026) links it, and the C 2026 explanation file names that
+follow the 2025 pattern returned "not found". When final versions of the
+2026 paper forms will be published is unconfirmed. Never use a question
+number or label from a 2026 draft form. This note supports dated
 evidence collection and arithmetic reconciliation only, for a taxpayer whose
 2026 aangifte inkomstenbelasting will be a migration return (M-biljet, for
 emigratie or immigratie during 2026) or a nonresident return (C-biljet, for
@@ -81,3 +83,4 @@ separate workflow with its own sources and consent.
 - bd_intl_fisin_2026: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/u_woont_buiten_nederland
 - bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel
 - bd_intl_m_notes_2026: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_m_biljet_ib3271t61fd.pdf
+- bd_intl_m_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/deels-niet-in-nederland-wonen-m-aangifte-doen

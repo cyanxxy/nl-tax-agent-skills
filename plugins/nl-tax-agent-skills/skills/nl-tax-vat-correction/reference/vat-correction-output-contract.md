@@ -17,7 +17,10 @@ with `STATUS: DRAFT — N deferred section(s) — not for filing`; identify
 source blockers even if N is zero. `review_ready` and `STATUS: COMPLETE
 DRAFT FOR REVIEW — not for filing` require every applicable section
 complete/chat_only, every used note `review_status: reviewed`, and no
-blocker. Banner, Appendix A and map use the same owner rollup. Agent checks
+blocker. An open source-conflict item follows the source-conflict rule in
+`SKILL.md`: it is not a draft blocker by itself; it marks the affected field
+`manual_review_required` and the checklist lists it under **Blockers**.
+Banner, Appendix A and map use the same owner rollup. Agent checks
 never promote draft. A draft workpack or map prevents any manual-entry
 checklist. Keep the template's rules-basis line in every saved or generated
 workpack.

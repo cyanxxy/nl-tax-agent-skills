@@ -7,7 +7,7 @@ status: active
 last_reviewed: "2026-07-16"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -17,10 +17,12 @@ When a 2026 voorlopige aanslag results in a refund (teruggaaf), the Belastingdie
 
 - The amount on the voorlopige aanslag is a **yearly amount**, paid in **equal monthly termijnen**, automatically — the taxpayer does not need to do anything.
 - The **first payment** arrives about **8 weeks** after the request.
-- **Subsequent payments** fall on the **15th of each month**. If the 15th is a weekend or public holiday, payment moves to the next working day.
+- **Subsequent payments** usually fall on the **15th of each month**. If the 15th is a weekend or public holiday, payment moves to the next working day.
 - The refund is paid **in one amount** only when the termijn amount is less than **EUR 50**, when **fewer than 2 termijnen** remain in the calendar year, or when the assessment is received after the year has ended. This happens automatically and the taxpayer cannot arrange it; the money then arrives within about **1 week** of the date stated on the voorlopige aanslag.
 - If the refund must be set off (verrekend) against an outstanding amount, payout can take longer.
-- If the Belastingdienst lacks the taxpayer's rekeningnummer, it sends a letter and payment can take a few weeks longer (the account is checked against the taxpayer's name first).
+- Make sure the Belastingdienst has the taxpayer's correct rekeningnummer. The
+  cited page, as read on 17 December 2026, no longer describes what happens
+  when it is missing, so do not promise a delay or timeframe for that case.
 
 ### Worked example
 
@@ -28,10 +30,10 @@ Request on 1 May 2026 showing a EUR 7,000 refund: the first payment arrives arou
 
 ## Changing a voorlopige aanslag mid-year
 
-If the user changes the voorlopige aanslag during the year, the replacement
-beschikking may re-spread a recalculated yearly refund over the remaining
-termijnen. The portal preview is an estimate; the new beschikking controls the
-actual amount and timing. The change subflow's rule still applies: prepare and verify the complete dataset; the change form requires all applicable categories, not only the changed item.
+If the user changes the voorlopige aanslag during the year, treat the portal
+preview as an estimate; the amounts and dates on the new voorlopige aanslag
+govern. The cited page says only that, for a request, the months already passed
+are taken into account in the monthly payments. The change subflow's rule still applies: prepare and verify the complete dataset; the change form requires all applicable categories, not only the changed item.
 
 ## Developer instruction
 
@@ -45,4 +47,4 @@ Do not promise a lump-sum refund for a mid-year request — a refund is paid in 
 
 ## Official sources
 
-- `bd_provisional_refund_timing_2026` — Voorlopige aanslag 2026 aangevraagd en ik krijg geld terug — hoe en wanneer?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-en-wanneer-krijg-ik-mijn-geld
+- `bd_provisional_refund_timing_2026` — Voorlopige aanslag aangevraagd en ik krijg geld terug — hoe en wanneer? (now titled for 2027; as read on 17 December 2026 the payment rules on it name no year-specific figure): https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-en-wanneer-krijg-ik-mijn-geld

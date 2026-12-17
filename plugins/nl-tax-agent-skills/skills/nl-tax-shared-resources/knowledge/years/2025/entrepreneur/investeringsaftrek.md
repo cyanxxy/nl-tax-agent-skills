@@ -7,7 +7,7 @@ status: active
 last_reviewed: "2026-08-26"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -148,16 +148,17 @@ partnership rules.
 ## Events treated as a disposal, including fictieve desinvestering
 
 The bijtelling is not limited to a sale. Within the same 5-year window the
-following also count (art. 3.47 lid 6 Wet IB 2001):
+following also count (art. 3.47 leden 3, 5 and 6 Wet IB 2001):
 
 | Event | Notes |
 |-------|-------|
-| Sale or gift of the bedrijfsmiddel | the ordinary case |
-| Transfer of the asset from the ondernemingsvermogen to the **privevermogen** | the mirror image of the exclusion below: bringing an asset in gives no aftrek, taking it out triggers the bijtelling |
-| Designating the asset for **verhuur** | relevant for the KIA only, not for EIA or MIA |
-| The investment turning out cheaper through a subsidy or a discount | the reduction is treated as a disposal |
-| **Not taken into use within 3 years** after the start of the calendar year of the investment | a fictieve desinvestering, even though nothing was sold |
-| **Less than 25% of the investment paid within 12 months** while the asset is not yet in use | a fictieve desinvestering; test the payment percentage, not the intention |
+| Sale or gift of the bedrijfsmiddel | the ordinary case (lid 1) |
+| Transfer of the asset from the ondernemingsvermogen to the **privevermogen** | lid 3 a; the mirror image of the exclusion below: bringing an asset in gives no aftrek, taking it out triggers the bijtelling |
+| Designating the asset for **verhuur** | lid 3 b; the Belastingdienst page treats this as relevant for the KIA only, not for EIA or MIA |
+| Changing the asset's use to an enterprise whose winst falls under a **regeling ter voorkoming van dubbele belasting** | lid 3 c |
+| The investment turning out cheaper through a subsidy or a discount | lid 5; the reduction is treated as a disposal |
+| **Not taken into use within 3 years** after the start of the calendar year of the investment | lid 6 b; a fictieve desinvestering, even though nothing was sold |
+| **Less than 25% of the investment paid within 12 months** of entering the obligation while the asset is not yet in use | lid 6 a; a fictieve desinvestering; test the payment percentage, not the intention |
 
 The last two are the ones a taxpayer will not report on their own, because no
 money came in and nothing left the enterprise. Ask about them explicitly for any
@@ -166,13 +167,19 @@ asset that was invested in but is not yet in use.
 ## Excluded bedrijfsmiddelen (art. 3.45 / 3.46)
 
 Excluded for every investeringsaftrek: grond (incl. the ground under buildings),
-woonhuizen and woonschepen, personenauto's not intended for beroepsvervoer,
 representative vaartuigen, securities/receivables/goodwill,
-vergunningen/concessies, animals, and assets mainly used abroad. Additionally
-excluded for the KIA: assets intended to be made available (hoofdzakelijk, 70% or
-more) to third parties, and assets under EUR 450. No investeringsaftrek for
-obligations entered into with huisgenoten, close relatives, or a company in which
-the taxpayer holds at least one-third.
+vergunningen/concessies, animals, and assets mainly used abroad. Woonhuizen and
+woonschepen, and personenauto's not intended for beroepsvervoer, are excluded
+for the KIA and the EIA but **not for the MIA** (art. 3.45 lid 3 Wet IB 2001);
+some woonhuizen and some cars, such as waterstofauto's, can still get MIA.
+Additionally excluded for the KIA: assets intended to be made available
+(hoofdzakelijk, 70% or more) to third parties, and assets under EUR 450. No
+investeringsaftrek for obligations entered into with persons in the taxpayer's
+household, bloed- of aanverwanten in de rechte lijn or persons in their
+household, gerechtigden to an estate (nalatenschap) to which the asset belongs,
+or a company in which the taxpayer holds at least one-third (art. 3.46). An
+ontheffing from these exclusions can be requested; route any such case to
+manual review.
 
 **Assets moved in from the privevermogen are excluded.** Bedrijfsmiddelen that
 the taxpayer transfers from their own privevermogen into the ondernemingsvermogen
@@ -204,9 +211,8 @@ required and the asset must not have been used before.
   bedrijfsmiddel.** The RVO Milieulijst 2025 brochure states the ceiling as
   applying on both axes together -- "per belastingplichtige per jaar en per
   bedrijfsmiddel maximaal EUR 25 miljoen (tenzij in de omschrijving van het
-  bedrijfsmiddel een lager maximumbedrag is opgenomen)". The RVO voorwaarden
-  page states the same ceiling per bedrijfsmiddel. Do not present it as a single
-  per-taxpayer annual cap: an individual Milieulijst code can carry a lower
+  bedrijfsmiddel een lager maximumbedrag is opgenomen)". Do not present it as a
+  single per-taxpayer annual cap: an individual Milieulijst code can carry a lower
   maximum, expressed either as an amount (possibly per unit) or as a maximum
   percentage of the investeringsbedrag, and the aftrek then applies only to that
   part of the invested amount.

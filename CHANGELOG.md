@@ -33,6 +33,19 @@ for the 2025 income-tax return.
   in the income tax return; property, car and margin-scheme VAT rules gained missing
   conditions; and the M- and C-biljet notes now name the right exchange rate
   for each item.
+- A second line-by-line check of every changed rule against its official
+  sources on 17 December 2026 corrected, among others: the 2027 tax
+  adjustment for high-income deductions (now published: 11.48%), the 2027
+  Box 2 rates, the 2025 rule for cars older than 15 years (35% of their value),
+  environmental investment relief for homes and cars, the bookkeeping needed
+  for freelance income from other work, when interest is charged on a late
+  2025 return, and inheritance-tax interest from 2026.
+- When two official pages disagree, the point is only raised when it affects
+  your figures, and it no longer stops the rest of your entry checklist.
+- After you correct a figure and the return is rebuilt, the entry checklist
+  can be made again instead of staying blocked.
+- A new filing status covers people with no letter whose return shows less
+  than EUR 58 to pay and less than EUR 19 back.
 - Where two official pages disagree, the assistant now says so and lists the
   point for you to check, instead of choosing one. Examples: the date from
   which a late change to the 2026 provisional assessment still reaches 2027,

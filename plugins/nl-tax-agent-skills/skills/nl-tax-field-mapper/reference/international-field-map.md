@@ -19,8 +19,10 @@ For 2025, map to the question numbers of the official 2025 paper forms:
 
 Load only the table for the active form. Use the exact `field_id`, question
 number and printed Dutch label from that table; never invent a question, label
-or suffix. Rows of Kind `amount`, `date`, `count`, `percentage`, `code` or
-`tick` that the taxpayer enters are `entry_mode: manual_entry`. Rows of Kind
+or suffix. Rows of Kind `amount`, `date`, `count`, `percentage`, `code`,
+`tick` or `text` that the taxpayer enters are `entry_mode: manual_entry`. A
+`text` row holds only the short description the table names (a kind of
+income, asset or share class), never a name or identifier. Rows of Kind
 `calculated` or `worksheet` are computed on the form or its rekenhulp: record
 them as `internal_routing` check amounts unless the table says the taxpayer
 copies a worksheet result into the box. Kind `personal` rows (names, BSN,
@@ -52,7 +54,12 @@ wrong) is mapped by its label and listed as a warning.
 
 A 2025 map with every applicable section resolved, every used note
 `review_status: reviewed` and no named blocker can reach `review_ready` and
-then supports a manual-entry checklist.
+then supports a manual-entry checklist. In `workflow-scopes.yaml` read the
+per-year keys of the `international` entry (`maximum_readiness` and
+`checklist_allowed` are keyed by tax year): 2025 is in
+`review_ready_tax_years` and `checklist_tax_years`; 2026 is in `draft_tax_years`. An open source-conflict
+item raised by the owner marks the affected row `manual_review_required:
+true` and does not by itself make the map `draft`.
 
 ## 2026: precollection only
 

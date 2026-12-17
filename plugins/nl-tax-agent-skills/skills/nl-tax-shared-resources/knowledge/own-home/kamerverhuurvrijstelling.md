@@ -19,8 +19,9 @@ item in a workpack, never a computed amount. Say which tax year every amount bel
 A taxpayer who lets part of the own home, for example a room, may qualify for
 the kamerverhuurvrijstelling. When all conditions are met, the whole home stays
 the eigen woning in box 1: the full WOZ value counts for the eigenwoningforfait
-and all interest and costs of the home remain deductible. The rent itself is
-not taxed.
+and all interest and costs of the home remain deductible. The handbook does
+not say in so many words how the rent itself is treated; it names this an
+exemption (vrijstelling) and gives no income line for the rent.
 
 ## Maximum rent per year
 
@@ -59,9 +60,10 @@ example during a holiday or a short stay abroad, including through an internet
 platform, keeps the home under the eigenwoningregeling, and 70% of the rent
 received over the letting period counts as income.
 
-- The rent received is the rent charged, reduced by costs directly related to
-  the letting: gas and electricity used by the tenant, costs charged on to the
-  tenant such as cleaning and washing, and advertising costs and commission.
+- The rent received is the rent charged, reduced by certain costs directly
+  related to the letting, for example gas and electricity used by the tenant,
+  costs charged on to the tenant such as cleaning and washing, and advertising
+  costs and commission. The handbook's list is examples, not a complete list.
 - Maintenance, depreciation and fixed charges such as the WOZ assessment and
   the building insurance are not deductible from that rent.
 - Not covered by the 70% rule: rent for part of the home such as a room (the
@@ -85,7 +87,7 @@ received over the letting period counts as income.
   at the address for the whole period, and whether the letting was short-term.
 - Record the outcome as a manual-review item with the four facts and the
   year's maximum. Do not move value or debt to box 3 in the workpack and do not
-  add a field-map row for it: this note is not reviewed.
+  add a field-map row for it: the case stays a manual-review item.
 - Never use one year's maximum for another year.
 
 ## Common failure

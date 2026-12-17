@@ -5,14 +5,14 @@ workflow: provisional_assessment
 tax_year: 2027
 status: active
 last_verified: "2026-12-11"
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
 The official pages below were read and compared with this note by the agent on
 11 December 2026. No human or tax-professional review has taken place.
-The source conflicts and unpublished figures this note names were rechecked on
-16 December 2026 and were unchanged on the official pages.
+The source conflict this note names was rechecked on 17 December 2026 and was
+unchanged on the official page.
 
 ## Rule
 
@@ -22,15 +22,15 @@ brackets.
 
 ## 2027 rate bracket
 
-- 23.5% on Box 2 income up to and including EUR 68,843
-- 29% on Box 2 income above EUR 68,843
+- 23.5% on Box 2 income tot EUR 68,843
+- 29% on the part above EUR 68,843
 
-Both the aanmerkelijk-belang chapter and the calculation chapter of Fiscale
-informatie 2027 state these figures. The rates are lower than in 2026 (24.5%
-and 31%) while the bracket boundary is the same amount as in 2026. The general
-Box 2 rates page still shows 2026 as its newest year, so there is no second
-official page for the 2027 boundary yet. Present the Box 2 tax as an estimate
-and let the official form calculate it.
+The aanmerkelijk-belang chapter and the calculation chapter of Fiscale
+informatie 2027 and the general "Inkomsten uit aanmerkelijk belang" page
+(`bd_box2_income_ab_guidance`) all state these figures. The rates are lower
+than in 2026 (24.5% and 31%) while the bracket boundary is the same amount as
+in 2026. Present the Box 2 tax as an estimate and let the official form
+calculate it.
 
 The chapter does not state a doubled bracket for fiscal partners. It states
 that fiscal partners for the whole year may allocate Box 2 income between them
@@ -64,9 +64,9 @@ having borrowed more than EUR 500,000 on 31 December 2027, and its threshold
 paragraph states EUR 420,000. Do not present either amount as the 2027
 threshold. The total counts the debts of the taxpayer, the fiscal partner and
 their verbonden personen to the own BV. When that total is more than
-EUR 420,000 at year-end, record the facts (who owes what, earlier fictitious
-regular benefits, repayments, own-home loans) and route the item to manual
-review.
+EUR 420,000 at year-end, name both figures from the chapter, record the facts
+(who owes what, earlier fictitious regular benefits, repayments, own-home
+loans) and route the item to manual review.
 
 ## Developer instruction
 

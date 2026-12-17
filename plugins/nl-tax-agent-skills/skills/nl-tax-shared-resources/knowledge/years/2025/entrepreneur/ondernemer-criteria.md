@@ -1,13 +1,13 @@
 # Rule note: Ondernemerschap and urencriterium 2025
 
-source_ids: bd_ondernemer_criteria_2025, bd_ondernemerscheck_2025, bd_urencriterium_2025, law_wet_inkomstenbelasting_2001
+source_ids: bd_ondernemer_criteria_2025, bd_ondernemerscheck_2025, bd_urencriterium_2025, bd_wat_zijn_inkomsten_overig_werk, law_wet_inkomstenbelasting_2001
 workflow: annual_return
 tax_year: 2025
 status: active
 last_reviewed: "2026-08-15"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-11"
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -27,26 +27,28 @@ These are reference notes for workpack preparation -- not final tax advice.
 ## Step 0 -- bron van inkomen, before either test
 
 An activity only produces box 1 income at all if it is a **bron van inkomen**.
-Three conditions apply: the taxpayer takes part in het economisch verkeer
-(the activity is performed for a vergoeding, outside the private sphere), a
-voordeel is reasonably to be expected from the activity, and the taxpayer intends
-to make a voordeel -- this third condition weighs least.
+The Belastingdienst describes it this way: the taxpayer takes part in het
+economisch verkeer (the activity is performed for a vergoeding, outside the
+private sphere) and a voordeel can be expected from the activity.
 
 There is **no** bron van inkomen when:
 
 - the activity sits in the **hobbysfeer or the familiesfeer**; or
-- the outlook is mainly losses, and those losses are structural and expected to
-  stay that way.
+- the result is negative and is expected to stay that way -- the Belastingdienst
+  then treats the work as most probably not a bron van inkomen but an activity
+  in the hobby- en familiesfeer (`bd_wat_zijn_inkomsten_overig_werk`).
 
-**The consequence cuts both ways, and both halves must reach the taxpayer:** no
-income tax is due on the activity, **and** its costs and losses are not
-deductible. A taxpayer who hears only the first half will accept the verdict
-happily and then be surprised that a loss-making year yields nothing.
+**The consequence cuts both ways, and both halves must reach the taxpayer:** the
+income and the related costs do not have to be stated in the aangifte
+(`bd_wat_zijn_inkomsten_overig_werk`), so no income tax is due on the activity
+**and** its costs and losses give no deduction. A taxpayer who hears only the
+first half will accept the verdict happily and then be surprised that a
+loss-making year yields nothing.
 
 The screen runs **per activity**; separate activities form one bron only where
 there is sufficient connection between them. Work done for family or friends
-against no more than a reimbursement of the expenses incurred does not have to be
-declared.
+for which only the expenses are reimbursed sometimes does not have to be
+declared (`bd_wat_zijn_inkomsten_overig_werk`).
 
 This verdict is never the agent's to assert. Run the screen as questions, record
 the taxpayer's answers and the reasoning in the workpack, and present the outcome
@@ -60,12 +62,14 @@ wording.
 
 Once the activity is a bron van inkomen, work income falls into exactly one of
 three sources for the inkomstenbelasting, decided per activity on the facts.
-Test loon first: a dienstbetrekking excludes the other two for that activity.
+Resultaat uit overige werkzaamheden is the residual category (art. 3.90), so
+establish first whether the activity is winst uit onderneming or loon uit
+dienstbetrekking.
 
 - **Winst uit onderneming** (afdeling 3.2) -- the taxpayer runs an onderneming
   and is an ondernemer. Gives access to ondernemersaftrek, MKB-winstvrijstelling,
   and investeringsaftrek.
-- **Loon uit dienstbetrekking** (afdeling 3.3) -- employment; test this first.
+- **Loon uit dienstbetrekking** (afdeling 3.3) -- employment.
 - **Resultaat uit overige werkzaamheden** (afdeling 3.4, art. 3.90) -- the
   residual category for work that is neither belastbare winst nor belastbaar
   loon. Costs are computed the same way as for winst, but there is **no**
@@ -152,10 +156,11 @@ work is hoofdzakelijk (70% or more) of a supporting nature and such a
 samenwerkingsverband between non-related persons would be unusual. Both limbs
 must be met. `samenwerkingsverband-2025.md` carries the two-part test and its
 all-or-nothing consequence -- recognise and record the form there, then route the
-decision itself to manual review. The source names a second situation in which
-hours in a samenwerkingsverband do not count: work done for an onderneming from
-which the taxpayer receives no winst. Record that fact as well and route it to
-manual review.
+decision itself to manual review. Art. 3.6 lid 2 b names a second situation in
+which hours in a samenwerkingsverband with verbonden personen do not count: the
+samenwerkingsverband relates to an onderneming from which a verbonden persoon
+enjoys winst as ondernemer but the taxpayer does not (for example an
+ondermaatschap). Record that fact as well and route it to manual review.
 
 ## Developer instruction
 
@@ -190,4 +195,5 @@ manual review.
 - `bd_ondernemer_criteria_2025` — Wanneer bent u ondernemer voor de inkomstenbelasting?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/wanneer_bent_u_ondernemer_voor_de_inkomstenbelasting/wanneer_bent_u_ondernemer_voor_de_inkomstenbelasting
 - `bd_ondernemerscheck_2025` — OndernemersCheck inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/nl/ondernemers/content/checken-of-ik-ondernemer-ben-voor-de-inkomstenbelasting
 - `bd_urencriterium_2025` — Voorwaarden urencriterium: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium
+- `bd_wat_zijn_inkomsten_overig_werk` — Wat zijn inkomsten uit overig werk?: https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/wat-zijn-inkomsten-uit-overig-werk
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0011353/
