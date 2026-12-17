@@ -1,0 +1,220 @@
+# AGENTS.md
+
+Guidance for any coding agent (Claude Code, Codex, others) working in this
+repository. `CLAUDE.md` imports this file.
+
+## What this repository is
+
+It ships one product: `nl-tax-agent-skills`, an **Agent Skills plugin** under
+`plugins/nl-tax-agent-skills/`. It is not an application. There is no runtime
+code, state engine, validator or calculator at run time. The product is what a
+capable model reads while it helps a taxpayer prepare Dutch tax paperwork for
+manual entry in Mijn Belastingdienst: `SKILL.md` files, reference files,
+templates and sourced knowledge notes, in Markdown and YAML.
+
+The same package runs on Claude (Cowork tasks in the Claude desktop app, which
+is the primary host; Claude Code; claude.ai) and on OpenAI hosts (Codex,
+ChatGPT). Anthropic and OpenAI use the same skill format: a folder with a
+`SKILL.md` (name and description in frontmatter, instructions in the body)
+plus optional files the model opens only when needed. Skills are the authoring
+format; the plugin is the installable package around them.
+
+## How to think about every change: agent skill, not program
+
+Write skills the way Anthropic and OpenAI recommend, as guidance for a smart
+colleague, not as code for a machine. Before adding or changing an
+instruction, apply these principles.
+
+### 1. The model is already smart; add only what it lacks
+
+Every token in a skill competes with the taxpayer's documents and the
+conversation. Add only what the model cannot know or infer:
+
+- Dutch tax facts with their official sources: rates, thresholds, dates,
+  conditions, form and field names (the knowledge notes);
+- this plugin's own conventions: file names, section names, field ids, the
+  workpack structure;
+- the few hard boundaries listed in section 2.
+
+Leave out general competence: how to hold a conversation, ask a clear
+question, summarise, do arithmetic, be polite, structure an answer. Do not
+explain why a rule exists when the model can follow it without the reason.
+Ask of every paragraph: "Does this justify its token cost?"
+
+Never trim sourced tax facts to save tokens. Grounding the model in official
+figures is the reason these skills exist. Trim duplicated process prose.
+
+### 2. Choose the degree of freedom per instruction
+
+Match how prescriptive an instruction is to how fragile the task is
+(Anthropic's "narrow bridge versus open field").
+
+**Low freedom (exact rules) only for the narrow bridges:**
+
+- tax facts come from the knowledge notes and their cited official pages,
+  never from model memory; conflicts between official pages are named, not
+  resolved silently;
+- the human-only portal boundary: the plugin never logs in, enters values,
+  signs, submits or retrieves private portal data, and never handles
+  credentials;
+- data minimisation: no BSN, IBAN, policy or aanslag number in any output;
+- nothing is written without the taxpayer's consent in this conversation;
+- annual and provisional work stay separate, and a provisional workflow never
+  uses werkelijk rendement for Box 3;
+- honesty about the review basis: agent-verified rules are never presented as
+  reviewed by a human or tax professional;
+- the output contract where another skill or a later session reads it: the
+  workpack sections, Appendix A resume record and Appendix B field map.
+
+**High freedom for everything else:** which question to ask next, how many
+questions fit in one reply, wording, order, how to explain a rule, how to
+handle an unusual case, when to summarise. Give the goal, what a good result
+looks like and the relevant heuristics, and trust the model. Do not script the
+conversation with long if/then tables, fixed sentences or a gate for every
+step.
+
+### 3. Fewer rules, stated once, without contradictions
+
+The main failure mode of this repository is rule stacking. In December 2026
+a review found contradictions that would have blocked the agent outright: a
+stale marker that could never be cleared, 2027 still capped at draft in nine
+reference files after it was promoted, and "carry every source conflict"
+combined with "no conflict may remain", which kept workpacks draft forever.
+OpenAI names conflicting instructions as the defect to audit for; Anthropic
+says to avoid offering many options.
+
+- State each rule once, in the one file that owns it, and point to it
+  elsewhere. Do not restate it in several files with small wording changes.
+- A `SKILL.md` outranks its own `reference/` files. A behaviour change must be
+  made in the `SKILL.md` and in every file that states the old behaviour;
+  grep for the old wording before finishing.
+- Before adding a rule, ask whether it fixes a failure seen in an eval or in
+  real use. If not, do not add it. If two rules interact, read them together
+  and check that an agent can satisfy both.
+- Prefer removing or merging an instruction over adding a new exception to
+  it.
+- The user's explicit request in the conversation takes priority over a
+  skill's default guidance, except for the hard boundaries in section 2.
+
+### 4. Structure for progressive disclosure
+
+- Frontmatter (`name`, `description`) is always loaded; the `SKILL.md` body
+  loads when the skill is chosen; reference files load only when opened.
+- Keep each `SKILL.md` body under 500 lines (about 5k tokens). It is a short
+  guide plus a map to reference files, not the whole manual.
+- Link reference files directly from `SKILL.md`, one level deep. A chain of
+  references gets partially read.
+- Give reference files over 100 lines a short contents list at the top.
+- Organise reference material by topic so a task loads only what it needs.
+- Use one term per concept throughout (for example always "workpack", always
+  "field map").
+- Date tax facts by tax year ("for 2026"), not by "currently" or "now".
+- Prefer one concrete example over a paragraph of abstract description.
+
+### 5. Names and descriptions decide routing
+
+- Descriptions are written in the third person and say both what the skill
+  does and when to use it, with the words users actually type, in English and
+  Dutch. Maximum 1,024 characters.
+- Since Codex CLI 0.176.0 only skill names (not descriptions) are listed by
+  default, so a name must itself say what the skill does.
+- One job per skill. Split only when triggers, inputs or success criteria
+  differ; otherwise prefer fewer, broader entry points.
+- Keep Claude Code-only frontmatter to what is needed: `name`, `description`,
+  `license`, `compatibility`, `metadata` and `allowed-tools` are portable;
+  other keys limit where the skill can be uploaded. Codex settings
+  (display name, `policy.allow_implicit_invocation`) go in
+  `agents/openai.yaml`.
+- `allowed-tools` only pre-approves tools; it does not guarantee a
+  permission prompt or prevent other tools. Skills here list only
+  `Read Glob Grep`.
+
+### 6. Verify behaviour, not structure
+
+- The real test is the agent's behaviour in a conversation. Billed
+  `claude plugin eval` cases live in `evals/claude-plugin/`; never run them
+  without being asked.
+- Cover five kinds of prompt: a direct request, an indirect phrasing of the
+  same goal, an incomplete request that needs a follow-up question, a request
+  that must not trigger the skill, and an edge case where the agent must not
+  invent facts or actions.
+- When a skill triggers at the wrong time, fix the description. When it
+  triggers correctly but behaves inconsistently, fix the instructions.
+- Judge a change by conversation impact: how much the agent must read before
+  its first question, how many turns it takes, whether instructions agree,
+  what is stored about the taxpayer. Repository hygiene ranks last.
+- `claude plugin validate --strict` and the CI package rules are structural
+  checks only; passing them does not show the skill works.
+
+### 7. Things not to add
+
+- scripts, hooks, MCP servers, calculators, validators or state engines in
+  the plugin (the Cowork sandbox may not even reach the plugin package);
+- a "router" or decision table that computes the next question;
+- fixed sentences the agent must say verbatim, except a short notice where
+  wording matters legally or for honesty;
+- prompt-injection detection, DigiD or credential handling, or "local only"
+  claims (the host model reads the files);
+- a human-review gate: rules are promoted on a recorded agent check against
+  the official sources (`review_basis: agent_verified`), stated honestly to
+  the taxpayer. A workflow stays draft only when its official form or figure
+  is not published yet.
+
+## Current layout (verify before relying on it)
+
+- `plugins/nl-tax-agent-skills/skills/`: 12 public skills plus
+  `nl-tax-shared-resources` (not user-invocable), which holds the runtime
+  contract (`runtime-contract.md`, `runtime-workpack-files.md`), the
+  knowledge index and notes (`knowledge/`), helper reference files
+  (`helpers/`), and `reference/workflow-scopes.yaml` (per-workflow maturity,
+  readiness ceiling and file path).
+- Public skills: `nl-tax-intake` (routing), `nl-tax-knowledge` (rule
+  questions), `nl-tax-annual-return` (2025), `nl-tax-annual-return-2026`
+  (draft until the form is published), `nl-tax-provisional-assessment`
+  (voorlopige aanslag 2026 and 2027), `nl-tax-vat-return`,
+  `nl-tax-vat-correction`, `nl-tax-icp`, `nl-tax-oss`,
+  `nl-tax-international-return`, `nl-tax-field-mapper`,
+  `nl-tax-submit-companion`.
+- Each knowledge note names its sources in a `source_ids:` header and an
+  `## Official sources` section with URLs. Review status is in the header:
+  `reviewed` with a human `last_reviewed` date, or `reviewed` with
+  `review_basis: agent_verified` and `last_agent_verified`; `needs_review`
+  for a draft note. Add a new note to `knowledge-index.md`.
+- One consented workpack file per workflow under `workspace/` in the user's
+  folder; the field map is Appendix B and the checklist a section of that
+  same file.
+- Manifests: `plugins/nl-tax-agent-skills/.claude-plugin/plugin.json` and
+  `.codex-plugin/plugin.json` (versions must match; the release workflow
+  publishes when a new version reaches `main`); marketplace files in
+  `.claude-plugin/` and `.agents/plugins/`.
+
+## Commands
+
+```bash
+claude plugin validate --strict plugins/nl-tax-agent-skills
+claude plugin validate --strict .
+claude --plugin-dir ./plugins/nl-tax-agent-skills
+```
+
+The CI checks are in `.github/workflows/ci.yml` (package rules, read-only
+`allowed-tools`, matching versions, a CHANGELOG section for the version).
+`.github/workflows/plugin-eval.yml` runs the billed eval cases on request.
+
+## Privacy
+
+Real taxpayer documents and data belong only in the gitignored `workspace/`,
+`uploads/` and `evidence/` folders. Never commit them. The repository is
+public.
+
+## Sources for these principles
+
+- Anthropic, Skill authoring best practices:
+  https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+- Anthropic, Agent Skills overview:
+  https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+- Anthropic engineering, Equipping agents for the real world with Agent Skills:
+  https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+- Claude Code skills: https://code.claude.com/docs/en/skills
+- OpenAI, Skills: https://developers.openai.com/plugins/concepts/skills
+- OpenAI, Build skills: https://developers.openai.com/plugins/build/skills
+- OpenAI, Package your plugin: https://developers.openai.com/plugins/build/plugins
