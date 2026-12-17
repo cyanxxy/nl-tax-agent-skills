@@ -48,8 +48,8 @@ synthesize examples instead.
   their own documents in.
 - Any path that could make the plugin copy, move, rename, rewrite, or delete a
   user's documents.
-- Source-register or knowledge-pack handling that could surface unverified
-  rates or thresholds as if they were reviewed.
+- Knowledge-note handling that could present an unsourced rate or threshold
+  as checked, or present an agent check as a human review.
 
 ## Response
 
