@@ -6,7 +6,7 @@ Prepare Dutch tax workpacks and look up source-cited Dutch tax rules with an AI 
 
 ## Install
 
-Install all 13 skills together — every workflow reads shared notes and internal helpers from `skills/nl-tax-shared-resources/`.
+Install all 13 skills together — every workflow reads the shared tax notes in `skills/nl-tax-shared-resources/`.
 
 - **Claude Desktop or claude.ai:** **Plugins** *(older apps: Customize -> Plugins)* -> **Add** -> **Add marketplace** -> **Add from a repository** -> `cyanxxy/nl-tax-agent-skills`.
 - **Claude Code:**
@@ -40,39 +40,24 @@ Attach your documents (*jaaropgaaf*, mortgage statement, bank overview, ZZP acco
 - *"How did the Box 3 heffingsvrij vermogen change between 2025 and the 2026 voorlopige aanslag?"*
 
 What happens:
-1. **Rule questions** are answered directly from bundled Belastingdienst and Wet IB 2001 notes, naming the tax year and official source (agent-verified and draft topics are flagged). Nothing is collected or written.
+1. **Rule questions** are answered directly from bundled Belastingdienst and Wet IB 2001 notes, naming the tax year and official source. Nothing is collected or written.
 2. **Return preparation** reads your documents directly, asks only what is missing (never assuming zero), prints intermediate calculations, and builds a source-traced workpack and field map. For 2025 annual returns, you can build a full workpack, verify a pre-filled VIA, or focus on a single section.
-3. **Stale protection:** If you change a figure after generation, the field map and any checklist are marked **STALE** until regenerated, so outdated amounts never reach the portal.
+3. **Entry checklist:** On request, a step-by-step checklist for Mijn Belastingdienst. Change a figure later and the field map and checklist are flagged as outdated until rebuilt, so old amounts never reach the portal.
 
 ## What's covered
-
-### Reviewed (workpack, field map, and optional manual-entry checklist)
 
 | Workflow | Year | Covers |
 |---|:---:|---|
 | Annual income tax (*aangifte IB*) | 2025 | Box 1 (wages, *eigen woning*), Box 2, Box 3 (*forfaitair* vs. *werkelijk rendement*), deductions, credits, neutral fiscal-partner splits |
 | Winst uit onderneming (*eenmanszaak* / ZZP) | 2025 | Ondernemer test, *urencriterium*, KIA, *zelfstandigen-* and *startersaftrek*, *MKB-winstvrijstelling*, Zvw reminder; *resultaat uit overige werkzaamheden* for non-ondernemer freelancers |
-| Voorlopige aanslag | 2026 | Request, change (full dataset re-entry), review, and expected ZZP profit (*stopzetten* for 2026 closed on 1 October 2026) |
-| Tax rule questions | 2025 / 2026 | Sourced answers with official links (agent-verified and draft topics below are also answered and flagged) |
-
-### Agent-verified (same outputs; rules checked by the agent, not by a tax professional)
-
-The assistant says once that the rules were read from the official sources and checked by the agent, and the workpack and checklist carry the same line. A conflict between two official pages becomes a manual review item.
-
-| Workflow | Year | Covers |
-|---|:---:|---|
-| Voorlopige aanslag 2027 | 2027 | Request, change, review, or *stopzetten* (refunds only, until 1 October 2027), including checking an automatically extended assessment and expected ZZP profit |
-| Btw-aangifte & suppletie | 2025 / 2026 | Sales/purchase reconciliation, reverse charge, KOR screening, bounded VAT adjustments (private use, car, pro-rata, *herziening*, property, BUA, margin), and single-period corrections |
+| Voorlopige aanslag | 2026 / 2027 | Request, change (full dataset re-entry), review, *stopzetten*, expected ZZP profit, and checking the automatic 2027 assessment |
+| Btw-aangifte & suppletie | 2025 / 2026 | Sales/purchase reconciliation, reverse charge, KOR screening, VAT adjustments (private use, car, pro-rata, *herziening*, property, BUA, margin), and single-period corrections |
 | Opgaaf ICP & OSS / IOSS | 2025 / 2026 | One workpack per period and scheme (Union/non-Union quarterly, IOSS monthly); customer VAT IDs kept as aliases you enter yourself |
-| M-biljet & C-biljet | 2025 | Migration year (emigration/immigration) and nonresident returns, mapped to the question numbers of the published 2025 paper forms |
-| Rule answers only (no workpack) | 2025–2027 | Year-end 2026 deadlines, room rental (*kamerverhuurvrijstelling*), home care for a disabled relative, and 2025–2026 basics of *erfbelasting*, *schenkbelasting*, and *werkkostenregeling* (WKR) |
+| M-biljet & C-biljet | 2025 | Migration year (emigration/immigration) and nonresident returns, mapped to the question numbers of the 2025 forms |
+| Annual return 2026, M-biljet & C-biljet 2026 | 2026 | Evidence collection only, until the Belastingdienst publishes the 2026 forms |
+| Tax rule questions | 2025–2027 | Sourced answers with official links, including year-end 2026 dates, room rental, home care for a disabled relative, and *erfbelasting*, *schenkbelasting* and WKR basics |
 
-### Draft (official 2026 form not published yet; checklists list blockers only)
-
-| Workflow | Year | Covers |
-|---|:---:|---|
-| Annual return 2026 | 2026 | Actual year-to-date evidence collection, separate from 2026 provisional forecasts |
-| M-biljet & C-biljet | 2026 | Evidence collection for a 2026 migration or nonresident year |
+Every rule cites its official Belastingdienst or EU source. The VAT, ICP, OSS, M/C and 2027 rules were checked against those sources by the agent, not by a tax professional; the assistant tells you this once and names any point where two official pages disagree.
 
 **Boundaries:**
 - **Box 3:** Annual 2025 compares *forfaitair* and *werkelijk rendement* for review (the Belastingdienst runs the binding comparison). Provisional 2026 and 2027 use *forfaitair* only.
@@ -99,16 +84,16 @@ Plain language works on every host. To invoke a skill directly, use `/nl-tax-age
 | `nl-tax-knowledge` | your question | Read-only tax rule lookup; writes nothing |
 | `nl-tax-annual-return` | `2025`, `confirm` | Annual income-tax return 2025 (full, VIA check, or one section) |
 | `nl-tax-provisional-assessment` | `2026` or `2027`, `request`, `change`, `review`, `stopzetten`, `confirm` | Voorlopige aanslag 2026 or 2027 |
-| `nl-tax-annual-return-2026` | `2026` | Annual return 2026 evidence collection (draft) |
-| `nl-tax-international-return` | `M` or `C`, `2025` or `2026` | M-biljet or C-biljet (agent-verified 2025; 2026 draft) |
-| `nl-tax-vat-return` | year, period (`Q1`–`Q4`, `M01`–`M12`, `Y`) | Btw-aangifte (agent-verified) |
-| `nl-tax-vat-correction` | year, original period | Suppletie or VAT correction (agent-verified) |
-| `nl-tax-icp` | year, period (`Q1`–`Q4`, `M01`–`M12`, `Y`) | Opgaaf ICP (agent-verified) |
-| `nl-tax-oss` | `union`, `non-union`, or `ioss`, year, period | OSS or IOSS return (agent-verified) |
+| `nl-tax-annual-return-2026` | `2026` | Annual return 2026 evidence collection |
+| `nl-tax-international-return` | `M` or `C`, `2025` or `2026` | M-biljet or C-biljet (2026: evidence only) |
+| `nl-tax-vat-return` | year, period (`Q1`–`Q4`, `M01`–`M12`, `Y`) | Btw-aangifte |
+| `nl-tax-vat-correction` | year, original period | Suppletie or VAT correction |
+| `nl-tax-icp` | year, period (`Q1`–`Q4`, `M01`–`M12`, `Y`) | Opgaaf ICP |
+| `nl-tax-oss` | `union`, `non-union`, or `ioss`, year, period | OSS or IOSS return |
 | `nl-tax-field-mapper` | workflow, year, period or form | Maps a confirmed workpack to portal fields |
-| `nl-tax-submit-companion` | workflow, year, identity | Human-only manual-entry checklist (blockers only for draft workpacks) |
+| `nl-tax-submit-companion` | workflow, year, identity | Step-by-step entry checklist you follow yourself |
 
-`skills/nl-tax-shared-resources/` bundles the shared runtime contracts, source-cited tax notes, workflow registry, and internal read-only calculation helpers (`helpers/`); it is not invoked directly.
+`skills/nl-tax-shared-resources/` bundles the shared runtime contract, source-cited tax notes, workflow registry, and topic helpers (`helpers/`); it is not invoked directly.
 
 ## More
 
