@@ -28,8 +28,8 @@ manual entry in Mijn Belastingdienst.
   may this skill write, and only `workspace/nl-tax-annual-2025-workpack.md`
   (its own sections). Never write the provisional workpack or any other file,
   and never copy, move, rename, or rewrite the user's documents.
-- **Annual 2025 only.** Keep 2025 sources, facts, and outputs separate from the
-  2026 voorlopige aanslag; never copy an annual amount into 2026 facts.
+- **Annual 2025 only.** Keep 2025 sources, facts, and outputs separate from a
+  2026 or 2027 voorlopige aanslag; never copy an annual amount into its facts.
 - **Box 3.** Annual Box 3 collects fictitious and actual-return data for the
   official comparison; supplying actual-return data is not a method election.
 - **No silent zeros.** A missing value is never zero; a chat value is valid
@@ -56,8 +56,9 @@ task's working folder. Never depend on vendor-specific environment variables.
   expects `workflow: annual_2025` and `tax_year: 2025`; a provisional workpack
   belongs to `nl-tax-provisional-assessment`, and any other mismatch makes the
   file an ordinary source document. If annual is already complete and
-  `queued_workflow` is set, ask once whether to continue with that 2026
-  workflow; never start it silently.
+  `queued_workflow` is set, ask once whether to continue with that queued
+  voorlopige-aanslag workflow (2026 or 2027, as recorded); never start it
+  silently.
 - **Fresh start.** Otherwise take intake's screened facts from this
   conversation. If screening has not happened, hand back to `nl-tax-intake`
   for only the missing screening; if intake is complete, never restart it.
@@ -186,17 +187,20 @@ If a sourced fact changes after generation, `generation_confirmed` returns to
 `false` and the Field map summary, Appendix B, and any Manual-entry checklist
 become stale: show `STALE — predates the change to <fact> (<YYYY-MM-DD>);
 regenerate before use.` for each of them in the conversation and, when saved,
-at the top of each of those sections. That line is a blocker for the submit
-companion, and only regeneration removes it: after fresh confirmation,
-regenerate the workpack and re-run the field mapper, which rebuilds the map
-from the recorded facts (Phase 10).
+at the top of each of those sections. On the map that line is a blocker for
+the submit companion, and only regeneration removes it: after fresh
+confirmation, regenerate the workpack and re-run the field mapper, which
+rebuilds the map from the recorded facts (Phase 10). The line on an earlier
+checklist goes when the companion rebuilds the checklist from that map.
 
-When the user asked for both workflows, record the queued 2026 subflow as
-`queued_workflow` and keep annual the only active workflow. After the annual
-workpack is generated and mapped, Phase 10 offers saving if still due and
-continues into 2026 collection without another activation phrase; that does not
-replace the later 2026 final-generation confirmation. When 2026 collection
-starts, clear `queued_workflow` to `null` in a saved annual workpack.
+When the user asked for both workflows, record the queued provisional subflow
+as `queued_workflow` (`provisional_2026_<subflow>` or
+`provisional_2027_<subflow>`, matching the year the taxpayer named) and keep
+annual the only active workflow. After the annual workpack is generated and
+mapped, Phase 10 offers saving if still due and continues into provisional
+collection for that year without another activation phrase; that does not
+replace the later provisional final-generation confirmation. When provisional
+collection starts, clear `queued_workflow` to `null` in a saved annual workpack.
 
 Do not probe speculative template names, add repository/Git checks to taxpayer
 self-checks, or treat a failed command as a successful validation.

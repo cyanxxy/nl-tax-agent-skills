@@ -1,11 +1,13 @@
 # Rule note: Wet inkomstenbelasting 2001 -- structural reference
 
-source_ids: law_wet_inkomstenbelasting_2001
+source_ids: law_wet_inkomstenbelasting_2001, bd_bijtelling_auto_2025, bd_waarde_van_de_auto
 workflow: all
 tax_year: all
 status: active
 last_reviewed: "2026-08-15"
 review_status: reviewed
+review_basis: agent_verified
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -205,9 +207,15 @@ than reconstructing the rule.
   it is shown that the car is used for not more than 500 private kilometres per
   year. Lid 4 reduces the onttrekking by amounts the taxpayer bore for own
   account. Lid 5 defines auto and waarde van de auto and values an older car at
-  the waarde in het economisch verkeer -- the age boundary in lid 1 and the age
-  used in lid 5 are not identical in the current text, so route a youngtimer to
-  manual review. Lid 6 to 10 govern the verklaring uitsluitend zakelijk gebruik
+  the waarde in het economisch verkeer. **2025:** in the text in force on
+  1 January 2025, lid 1 onderdeel b sets 35% and lid 5 onderdeel b the waarde in
+  het economisch verkeer for a car first used more than 15 years ago -- the same
+  age in both (bd_bijtelling_auto_2025 states the same); compute it when the
+  first-use date and the value are substantiated, otherwise manual review.
+  **From 2026:** lid 1 uses 16 years, while lid 5 onderdeel b in the
+  1 January 2026 text still says "vijftien jaar"; bd_waarde_van_de_auto applies
+  16 years to the value from 2026. Record both and treat a 2026 car aged
+  between 15 and 16 years as a manual-review item. Lid 6 to 10 govern the verklaring uitsluitend zakelijk gebruik
   bestelauto; lid 11 sets the 60-month lock on the lid 2 reduction.
 - **3.20a** -- bijtelling privegebruik fiets. A fixed percentage of the waarde
   van de fiets as an onttrekking where a bicycle is also available for private
@@ -506,7 +514,9 @@ When building any income tax calculation or workpack:
    posten.
 9. Treat as manual review: staking and any doorschuiving or omzetting under
    articles 3.58 to 3.65, a samenwerkingsverband, a terbeschikkingstelling under
-   articles 3.91 and 3.92, a youngtimer under article 3.20, a pre-2007 schedule
+   articles 3.91 and 3.92, a youngtimer under article 3.20 whose first-use date
+   or waarde in het economisch verkeer is not substantiated (or, from 2026, a car
+   aged between 15 and 16 years), a pre-2007 schedule
    under article 10a.3, and any oudedagsreserve movement under article 10a.29.
 10. Where this inventory says an article's detailed text is not summarised, do not
     reconstruct the rule. Record the facts and route them to manual review.
@@ -520,3 +530,5 @@ Do not apply box 3 percentages or heffingsvrij vermogen amounts from this file. 
 ## Official sources
 
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0011353/
+- `bd_bijtelling_auto_2025` — Bijtelling privegebruik auto 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/bijtelling-privegebruik-auto-2025
+- `bd_waarde_van_de_auto` — Waarde van de auto (grondslag bijtelling): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/privegebruik_auto/waarde_van_de_auto

@@ -16,21 +16,36 @@ never announce that a mapper is taking over.
 
 VAT return/correction workpacks for 2025/2026 are also mapped here, using
 `reference/vat-field-map.md`. Their destination is the human's Mijn
-Belastingdienst Zakelijk. A VAT map remains draft while VAT source-content
-review is outstanding; it is preparation material, with no filing checklist.
+Belastingdienst Zakelijk. The VAT notes are agent-verified, so a complete VAT
+map can reach `review_ready`; a note marked `needs_review` or an open
+treatment or reconciliation blocker keeps it draft.
 
-
-ICP, OSS, migration/nonresident and annual 2026 workpacks are mapped as draft
-preparation using `reference/cross-border-field-map.md`,
+ICP, OSS/IOSS, migration/nonresident and annual 2026 workpacks are mapped
+using `reference/cross-border-field-map.md`,
 `reference/international-field-map.md` or `reference/annual-2026-field-map.md`.
-Use the exact identity, path and owner in
-`../nl-tax-shared-resources/reference/workflow-scopes.yaml`. Their pending
-source-content review and their pending form, scheme or annual schema review
-block `review_ready` and an entry checklist. Annual 2026 and M/C rows are
-conceptual `internal_routing` records; do not reuse the resident 2025 screen
-fields. Keep the ICP customer dimension and the OSS country and rate
-dimensions. These saved files use the same consent and section ownership
-boundaries below, and each one has its own identity-keyed path.
+Use the exact identity, path, owner and per-year readiness ceiling in
+`../nl-tax-shared-resources/reference/workflow-scopes.yaml`. ICP, OSS/IOSS and
+the 2025 M- and C-biljet are agent-verified and can reach `review_ready`: ICP
+and OSS rows follow the published return layout, and 2025 M/C rows follow the
+question numbers of the published 2025 paper forms. Annual 2026 and the 2026
+M- and C-biljet stay draft because their official forms are not published;
+their rows are conceptual `internal_routing` records. For the
+`international` entry read the per-year keys (its `maximum_readiness` and
+`checklist_allowed` are keyed by tax year): only years in
+`review_ready_tax_years` and `checklist_tax_years` (2025) can be
+`review_ready` or get a checklist; years in `draft_tax_years` (2026) stay
+draft with the `draft_tax_year_blocker`.
+Annual 2026 keeps the `review_blocker` named in its entry. Never reuse the
+resident 2025 screen fields for any of them. Keep the ICP customer dimension
+and the OSS country and rate dimensions. These saved files use the same
+consent and section ownership boundaries below, and each one has its own
+identity-keyed path.
+
+Agent-verified means the agent read the cited official sources and compared
+the notes and field references with them; no tax professional reviewed them.
+The owning workflow tells the taxpayer so once. Never describe that check as
+a human review, and never treat research or arithmetic done in a conversation
+as changing a note's `review_status`.
 
 ## Boundaries that always apply
 
@@ -67,16 +82,17 @@ boundaries below, and each one has its own identity-keyed path.
   consent, found-file confirmation, and stale-output rules apply.
 - **Each map pairs with exactly one workflow identity.** The reviewed resident
   schemas pair `annual_return` with `2025` and `provisional_assessment` with
-  `2026`. The draft extended identities come from `workflow-scopes.yaml`:
-  `provisional_assessment` with `2027` for the `provisional_2027_*` identities
-  (the provisional field inventory with the 2027 peildata and notes from
-  `../nl-tax-shared-resources/reference/provisional-tax-years.md`; the map
-  stays `draft`),
-  `annual_return` with `2026` for the `annual_2026` identity (conceptual
+  `2026`. The agent-verified `provisional_2027_*` identities pair
+  `provisional_assessment` with `2027` (the provisional field inventory with
+  the 2027 peildata and notes from
+  `../nl-tax-shared-resources/reference/provisional-tax-years.md`; readiness
+  follows the same rules as 2026). The extended identities come from
+  `workflow-scopes.yaml`:
+  `annual_return` with `2026` for the draft `annual_2026` identity (conceptual
   `annual2026.*` internal_routing rows only, never the 2025 screen fields),
-  `international_return` with its year and `return_form`, `icp_declaration`
-  with its year and `period`, and `oss_return` with its `scheme`, year and
-  `period`. Never merge two maps or use one map as a source for another.
+  `international_return` with its year and `return_form` (agent-verified for
+  2025, draft for 2026), and the agent-verified `icp_declaration` with its
+  year and `period` and `oss_return` with its `scheme`, year and `period`. Never merge two maps or use one map as a source for another.
   Provisional Box 3 is fictitious-only: no werkelijk-rendement field, input,
   or method choice.
 - **No identifiers or credentials.** Omit BSN, IBAN, policy, contract, or
@@ -129,12 +145,14 @@ showing, and saving. It delegates field policy to:
   for ICP (`icp_declaration`) and OSS/IOSS (`oss_return`) maps;
 - [`reference/international-field-map.md`](reference/international-field-map.md)
   for migration and nonresident (M-biljet and C-biljet) maps
-  (`international_return`);
+  (`international_return`); for 2025 it names the one paper-form field table
+  to load, `reference/international-m-2025-fields.md` or
+  `reference/international-c-2025-fields.md`;
 - [`reference/annual-2026-field-map.md`](reference/annual-2026-field-map.md)
   for the annual 2026 draft map (`annual_return` with `tax_year: 2026`);
 - [`../nl-tax-shared-resources/reference/workflow-scopes.yaml`](../nl-tax-shared-resources/reference/workflow-scopes.yaml)
-  for each extended identity's owner, identity keys, only save path and draft
-  readiness ceiling.
+  for each extended identity's owner, identity keys, only save path and
+  readiness ceiling per tax year.
 
 Resolve bundled paths relative to this skill directory with the host's
 resource or file tools.
@@ -211,7 +229,7 @@ printed in chat. The summary is the checked surface: every `manual_entry`
 field appears in it with the same value as the YAML, and every
 `missing_fields` entry for a `manual_entry` field appears as a
 `MISSING - enter manually` row with its Q-ID. An `internal_routing` gap (all
-annual 2026 and international rows) is never a table row; list it beneath the
+annual 2026 and international 2026 rows) is never a table row; list it beneath the
 table as `Open question Qnnn — draft fact, not a portal field`. While save consent is active in this conversation, write the same table
 and the full YAML block into the workpack's two mapper sections, plus any
 mapper gap rows, in the same turn. Without save consent, write nothing; if the
@@ -227,16 +245,17 @@ those rows as `MISSING - enter manually`.
 
 After the map is composed or updated:
 
-- If this is the annual map and provisional 2026 is `queued`, do not ask
+- If this is the annual map and a provisional workflow (2026 or 2027) is
+  `queued`, do not ask
   whether to create the annual checklist unless the user already asked for it
   in the current request. Say, as a non-question, that the annual checklist
   remains available on request, then return to the annual workflow for the
   provisional handoff. A later bare "yes" is never acceptance of that notice.
-- Otherwise, unless this is a provisional 2027 map (draft: say that the 2027
-  preview stops at the draft map and make no offer) or a VAT, ICP, OSS/IOSS,
-  international or annual 2026 map whose source-content, form, scheme or annual schema review is still
-  pending (then name that blocker and make no offer), offer to create the
-  human-only manual-entry checklist. A resident annual 2025 or provisional 2026
+- Otherwise, unless this is an annual 2026 map (name `Annual 2026 source and
+  annual schema review` and make no offer), an international 2026 map (name
+  `International 2026 form not published` and make no offer) or a VAT, ICP,
+  OSS/IOSS or 2025 M/C map that is still `draft` (name its blocker and make no
+  offer), offer to create the human-only manual-entry checklist. A resident annual 2025 or provisional 2026 or 2027
   map-level blocker such as `business-section schema review` does not suppress
   the offer, because the checklist lists it under Blockers. Ask one
   yes/no question per reply. When the owning workflow's save offer is still

@@ -18,7 +18,7 @@ Ask the user in one batch (at most 3 questions):
    unknown, record it as unresolved rather than guessing. Extension is
    unavailable on this branch.
 
-After the conversation, record one of four evidence labels; do not select it
+After the conversation, record one of five evidence labels; do not select it
 from a single yes/no answer:
 
 - `invited`: an aangiftebrief exists; use its stated deadline.
@@ -28,9 +28,18 @@ from a single yes/no answer:
 - `refund_claim_only`: no letter, **EUR 19 or more back**, and neither mandatory
   no-letter test applies. Submission claims the refund; do not call this an
   invitation-based obligation.
+- `no_letter_below_thresholds`: no letter, the official completed return shows
+  **less than EUR 58 to pay** (including EUR 0) and **less than EUR 19 back**,
+  and the separate scheme/assets test is answered and does not apply. None of
+  the reviewed tests makes filing mandatory and there is no refund claim at the
+  threshold. Record the result and both test answers; do not invent a deadline
+  or a late status, and do not load `late-filing.md`. Whether to submit anyway
+  is the taxpayer's decision; an aangiftebrief received later changes the
+  label to `invited`. Preparation continues if the taxpayer wants the workpack.
 - `filing_obligation_unresolved`: the official calculation or the separate
   scheme/assets test is unresolved. Ask the taxpayer to finish the calculation
-  without submitting; do not invent a deadline or late status.
+  without submitting; do not invent a deadline or late status. Use this label
+  only while a fact is open, never for a resolved below-threshold result.
 
 The separate scheme/assets test applies when the taxpayer has a right to an
 income-dependent scheme and the relevant assets of the taxpayer, partner, or

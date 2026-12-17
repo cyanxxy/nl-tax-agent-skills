@@ -1,14 +1,17 @@
 # Rule note: Erfbelasting and schenkbelasting (inheritance and gift tax), 2025 and 2026
 
-source_ids: bd_erfbelasting_tarieven_2026, bd_erfbelasting_tarieven_2025, bd_erfbelasting_vrijstelling_2026, bd_erfbelasting_vrijstelling_2025, bd_erfbelasting_pensioenimputatie, bd_erfbelasting_aangiftetermijn, bd_erfbelasting_belastingrente, bd_erfbelasting_aangifteplicht, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_vrijstelling_2025, bd_schenken_dure_studie, bd_schenkbelasting_aangiftetermijn
+source_ids: bd_erfbelasting_tarieven_2026, bd_erfbelasting_tarieven_2025, bd_erfbelasting_vrijstelling_2026, bd_erfbelasting_vrijstelling_2025, bd_erfbelasting_pensioenimputatie, bd_erfbelasting_aangiftetermijn, bd_erfbelasting_belastingrente, bd_erfbelasting_aangifteplicht, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_vrijstelling_2025, bd_schenken_dure_studie, bd_schenkbelasting_aangiftetermijn, bd_belastingrente_percentages
 workflow: knowledge_only
 tax_year: 2025, 2026
-status: preparation_only
-last_verified: "2026-12-11"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were read on 11 December 2026. No human content review
-has taken place.
+The official pages below were read on 11 December 2026 and compared with this
+note again by the agent on 17 December 2026. No human or tax-professional
+review has taken place.
 
 ## Scope of this note
 
@@ -28,8 +31,12 @@ state any.
 | 2025: up to EUR 154,197 | 10% | 18% | 30% |
 | 2025: from EUR 154,197 | 20% | 36% | 40% |
 
-The higher percentage applies to the part above the boundary. "Child" includes
-a stepchild and a foster child. The year is the year of death.
+The higher percentage applies to the part above the boundary. The pages say
+to deduct the exemption from the inheritance first and then take the
+percentage from the table. "Child" includes a stepchild and a foster child.
+Partners who both inherit from the same estate are usually treated as one
+person. The rate and exemption pages go by the year in which the inheritance
+is received; the filing pages go by the year of death.
 
 ## Erfbelasting exemptions
 
@@ -40,13 +47,13 @@ a stepchild and a foster child. The year is the year of death.
 | Grandchild | EUR 26,230 | EUR 25,490 |
 | Great-grandchild | EUR 2,769 | EUR 2,690 |
 | Child with a disability (conditions apply) | EUR 78,671 | EUR 76,453 |
-| Parent (one amount for both parents together when both inherit) | EUR 62,110 | EUR 60,359 |
+| Parent (one amount for the parent and the parent's partner together when both inherit) | EUR 62,110 | EUR 60,359 |
 | Any other heir, for example a sister or friend | EUR 2,769 | EUR 2,690 |
 
 The disabled-child exemption requires that the child will probably earn less
 than half of what a person without a disability earns in suitable work over
 the coming three years, and that the deceased paid more than half of the
-child's living costs.
+child's living costs. The child's own income counts in that second test.
 
 ### Pensioenimputatie for a partner
 
@@ -66,9 +73,12 @@ effect. The 2025 minimum is not stated on the page read.
   death or when the Belastingdienst deviates from it.
 - **Death in 2026 or later:** the term is 20 months after the date of death.
   A one-off, reasoned extension is possible only in exceptional situations and
-  can be requested only from May 2027. Belastingrente runs from 20 months after
-  death, even with an extension.
-- Who files: a person invited by letter always files. With an executor the
+  can be requested only from May 2027. Belastingrente is charged when the
+  return arrives later than 20 months after death or when the Belastingdienst
+  deviates from it; it then runs from 20 months after death, even with an
+  extension.
+- Who files: a person who receives a letter inviting a return within 4 months
+  after the death always files. With an executor the
   letter goes to the executor, who files for all acquirers; otherwise to the
   heirs. When the official tool shows that anyone owes erfbelasting, all heirs
   must file; when nobody owes, no return is needed.
@@ -83,13 +93,20 @@ effect. The 2025 minimum is not stated on the page read.
 | One-off increased, expensive study, recipient aged 18 to 40 | EUR 69,009 | EUR 67,064 |
 
 - Partners, for example both parents, count as one giver.
-- Below the yearly exemption no schenkbelasting is due and no return is needed.
+- Up to the yearly exemption no schenkbelasting is due and no return is needed.
 - The one-off increased exemption is for the giver's child aged 18 to 40 (or
   with a partner in that range; the day of the 40th birthday still counts). It
-  replaces the yearly exemption in that year and can be used once.
+  replaces the yearly exemption in that year and can be used once: the child
+  must not have used an increased exemption before (for the own home, an
+  expensive study or a free purpose) for a gift from the parent(s). The
+  recipient must file an aangifte schenkbelasting to use it.
 - The study exemption requires a course costing at least EUR 20,000 a year
-  excluding living costs and a notarial deed naming the study and its expected
-  cost. The gift must actually be paid and may not repay existing study debt.
+  excluding living costs and a notarial deed naming the study, its expected
+  cost, and that the exemption lapses when the amount is not spent on the
+  study before 2029 (gift in 2026) or before 2028 (gift in 2025). The parents
+  and child must be able to show that the gift was paid and was used for the
+  study; a gift on paper does not qualify. It may not repay study debt that
+  arose before the gift.
 - The one-off increased exemption for the own home no longer exists from
   1 January 2024.
 - The gift-tax rate tables were not read; do not state gift-tax percentages
@@ -104,7 +121,8 @@ schenkbelasting.
 ## Developer instruction
 
 - Answer the rule question, state the tax year, name the official page, and
-  disclose that this note is a draft.
+  say once that the agent checked this note against the official pages and
+  no tax professional reviewed it.
 - Do not calculate a person's inheritance or gift tax as an outcome; the
   official tool and the aangifte do that. Do not recommend when or how much to
   give.
@@ -132,3 +150,4 @@ year. Do not treat each parent as a separate giver.
 - `bd_schenkbelasting_vrijstelling_2025` — Tot welk bedrag is een schenking belastingvrij in 2025?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/tot-welk-bedrag-belastingvrij-schenken-in-2025
 - `bd_schenken_dure_studie` — Hoe zit het met belastingvrij schenken voor een studie?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/schenken-voor-een-dure-studie
 - `bd_schenkbelasting_aangiftetermijn` — Wanneer moet mijn aangifte schenkbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn
+- `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente

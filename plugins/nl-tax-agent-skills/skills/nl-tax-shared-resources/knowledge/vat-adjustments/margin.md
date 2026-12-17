@@ -1,29 +1,43 @@
 # Rule note: Margin goods, individual/global methods and reconciliation
 
-source_ids: bd_vat_margin_goods, bd_vat_margin_calculation, bd_vat_margin_return, bd_vat_margin_method, bd_vat_margin_losses, bd_vat_margin_year_balance, bd_vat_margin_next_year
+source_ids: bd_vat_margin_goods, bd_vat_margin_calculation, bd_vat_margin_return, bd_vat_margin_method, bd_vat_margin_losses, bd_vat_margin_year_balance, bd_vat_margin_next_year, bd_vat_margin_exclusions, bd_vat_margin_repair
 workflow: all
 tax_year: 2025, 2026
-status: preparation_only
-last_verified: "2026-10-02"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-Draft source summary; human tax-content review is required.
+The official sources below were read and compared with this note by the agent
+on 16 and 17 December 2026. No human or tax-professional review has taken
+place. Where two official sources disagree, this note says so and the point
+is a manual review item.
 
 ## Eligibility and existing method
 
 Confirm reseller status, goods and supplier eligibility, absence of earlier
 deduction, and existing method. Buying an ordinary business asset without VAT
-does not alone make all its sale proceeds reseller margin sales. Art/antiques/
-collectibles, imports and special items can require distinct treatment.
-Margin invoices do not separately show deductible VAT.
+does not alone make all its sale proceeds reseller margin sales: margin goods
+first used in the own business may be sold under the scheme only when selling
+that kind of used goods belongs to the normal business activities
+(bd_vat_margin_exclusions). The scheme does not apply to new or nearly new
+vehicles supplied to other EU countries or to unworked precious metals and
+unworked gemstones, and the reseller may choose ordinary VAT on the sale price
+for any margin good; record such a choice as a documented fact, never make it
+(bd_vat_margin_exclusions). Art/antiques/collectibles, imports and special
+items can require distinct treatment. Margin invoices may not show VAT
+(bd_vat_margin_calculation).
 
 The global method is mandatory for the cited categories: vehicles, clothing,
 furniture, books/periodicals, photo/film/video equipment, image/sound media,
 musical instruments, domestic/electrical/electronic equipment, pets, art,
-antiques/collectibles, and their used parts/accessories. Other goods ordinarily
-use the individual method. A permitted switch needs the established treatment;
-do not choose whichever produces the smaller amount. Auctioneers/agents acting
-on commission cannot simply use globalisation. Preserve a source-confirmed
+antiques/collectibles, and their used parts, accessories and supplies. Other
+goods use the individual method. Switching method requires asking the
+Belastingdienst for permission (bd_vat_margin_method: "U kunt ons vragen om van
+methode te mogen wisselen"); record a granted switch as an established fact and
+never choose whichever produces the smaller amount. Auctioneers and agents
+acting on commission may not use the global method. Preserve a source-confirmed
 method switch or special classification as a distinct fact.
 
 ## Bounded arithmetic
@@ -34,8 +48,9 @@ do not offset positive items. Split purchase of a bundle among items using
 documented expected-sales-value proportions. Group by applicable VAT rate.
 VAT = positive gross margin × r/(1+r); net margin = gross margin − VAT.
 `r` is a confirmed decimal fraction from the VAT-rate note, never an invented
-rate. Do not treat VAT on repairs as an extra margin-goods purchase price
-without the applicable repair treatment.
+rate. Repair costs such as new parts are not deducted from the margin and are
+not added to the margin-goods purchase price; the VAT paid on them is deducted
+as ordinary input VAT (bd_vat_margin_repair).
 
 Global method: for each rate pool, gross margin = period eligible margin-sales
 receipts minus eligible margin purchases in that same period, not merely cost
@@ -49,13 +64,19 @@ For global annual reconciliation, sum positive and negative period margins
 per rate pool. Calculate VAT on max(annual margin,0) and compare with VAT
 already accounted for in that year. An established difference may support
 a repayment request; it is not permission to put a negative margin in ordinary
-turnover. VAT already paid in a year whose annual balance (jaarsaldo) is lower
-or negative is reclaimed by a written repayment request (a letter) that the
-taxpayer sends to the tax office (bd_vat_margin_year_balance).
+turnover. The annual balance (jaarsaldo) is set per calendar year. When it is
+negative and VAT was paid for one or more periods, that VAT is reclaimed by a
+written repayment request (a letter) that the taxpayer sends to the tax office
+(bd_vat_margin_year_balance). When it is positive but the VAT on it is less
+than the VAT already paid, the same page says the difference can be reclaimed
+("Dan kunt u het verschil terugvragen") without naming the channel; return the
+channel as a question rather than assuming the letter or a return entry.
 
 A negative annual balance can be offset against a positive annual balance of
-the next year, not against next year's first quarter or another single period,
-and only after the Belastingdienst has determined (vastgesteld) that negative
+the next year (bd_vat_margin_next_year speaks of "positieve winstmarge in het
+volgende jaar" and bd_vat_margin_year_balance of "positief jaarsaldo in het
+volgende jaar"; neither names a single filing period, so offsetting
+against one period is a manual review item), and only after the Belastingdienst has determined (vastgesteld) that negative
 balance at the taxpayer's request (bd_vat_margin_next_year). The taxpayer asks
 for that determination by sending a letter to the tax office at the same time
 as the VAT return for the first filing period of the following year. Without
@@ -92,3 +113,5 @@ arithmetic for other pools.
 - bd_vat_margin_losses: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/bijzondere_regelingen/margeregeling/margeregeling_aangifte_doen/negatieve_winstmarge_verrekenen/negatieve_winstmarge_verrekenen
 - bd_vat_margin_year_balance: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/bijzondere_regelingen/margeregeling/margeregeling_aangifte_doen/negatieve_winstmarge_verrekenen/vaststellen_van_het_jaarsaldo
 - bd_vat_margin_next_year: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/bijzondere_regelingen/margeregeling/margeregeling_aangifte_doen/negatieve_winstmarge_verrekenen/negatief_jaarsaldo_verrekenen_met_een_positief_jaarsaldo_in_het_volgende_jaar
+- bd_vat_margin_exclusions: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/bijzondere_regelingen/margeregeling/wat_zijn_margegoederen/wanneer_de_margeregeling_niet_toepassen
+- bd_vat_margin_repair: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/bijzondere_regelingen/margeregeling/margegoederen/btw_berekenen_als_u_margegoederen_repareert

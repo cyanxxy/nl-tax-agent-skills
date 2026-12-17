@@ -121,5 +121,7 @@ acquisition, or a rubric 3b letter) is never a map row.
   independently, including reverse charge and any KOR/exemption status.
 - `FM-VAT-REVIEW`: any `needs_review` note or owner scope blocker keeps
   `readiness: draft` with `VAT source-content review` or the exact case gap.
-  Agent checks never attest human tax-content review. Do not offer a checklist
-  with entry values while this blocker exists.
+  A note with `review_status: reviewed` passes, including one whose header
+  says `review_basis: agent_verified`; checks made in the conversation never
+  change a note's status. Do not offer a checklist with entry values while a
+  blocker exists.

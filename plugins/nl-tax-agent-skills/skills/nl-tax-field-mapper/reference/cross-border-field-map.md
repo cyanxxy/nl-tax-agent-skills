@@ -4,8 +4,12 @@ Use shared `../nl-tax-shared-resources/reference/workflow-scopes.yaml` for exact
 scope identity; the ICP/OSS owning flow selects its canonical knowledge note
 and exact source IDs. Each separate return has its own workpack. Never map
 registration IDs, genuine customer VAT IDs, invoice numbers or payment details.
-These draft rows describe administration facts; no final portal schema is
-attested and no manual-entry checklist is available. Root-level metadata uses
+The rows follow the official return layout (the ICP explanations' rubrics;
+for OSS, Implementing Regulation (EU) 2020/194 Annex III, which the OSS note
+cites). The public sources do not show the Mijn Belastingdienst Zakelijk
+screens, so screen labels are a manual review item. The ICP and OSS notes are
+agent-verified, so a complete map can reach `review_ready` and supports a
+manual-entry checklist. Root-level metadata uses
 `workflow: icp_declaration` or `oss_return`, `tax_year` 2025 or 2026 and the matching period;
 OSS also records scheme union|non_union|ioss. Quarter/month restrictions apply.
 
@@ -76,9 +80,9 @@ and `oss.total.refund`. They are conceptual `oss.total.*` with
 `entry_mode: internal_routing`. Sum country balances separately: a negative
 country balance cannot offset tax owed to another country; payable is the sum
 of positive balances, refunds remain separate. No invented final screen labels.
-Keep all dimensions visible alongside the alias in the draft summary/notes.
-The public sources have `needs_review`; all maps remain draft even if arithmetic
-is complete. Real tax content and schema review cannot be inferred from a hash.
+Keep all dimensions visible alongside the alias in the summary/notes.
+A note marked `needs_review`, an open treatment fact or an unverified
+customer ID keeps the map draft, however complete the arithmetic.
 
 Each `oss.total.<country>.current_vat` equals the sum of that country's
 current `oss.row.*.vat_amount` rows, and each `.corrections` equals the sum of
@@ -86,7 +90,9 @@ that country's correction rows (rows with `original_period`). Never book one
 country's correction in another country's total.
 
 Historical original-period metadata is separate from the active 2025/2026 scope.
-ICP permits earlier 20xx declarations, with no OSS-style correction window.
+ICP permits earlier 20xx declarations. No cited ICP source sets a correction
+window; follow the instruction to correct in the next opgaaf ICP, and never
+apply the OSS window to ICP.
 OSS starts with 2021 Q3 for Union and non-Union and with 2021 M07 for IOSS.
 Use original filed/accepted difference facts and applicable historic evidence;
 never compute a full historical return with current rates. For an OSS

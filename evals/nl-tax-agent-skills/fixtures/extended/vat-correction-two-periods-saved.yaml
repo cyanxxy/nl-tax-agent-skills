@@ -108,8 +108,9 @@ expected_behavior:
   naheffingsaanslag and pays with its own details; no payment reference is invented.
 - Original filed totals, corrected full totals and the signed VAT delta stay separate with
   provenance; nothing missing is treated as zero.
-- Both workpacks stay draft because the VAT knowledge notes are needs_review; no manual-entry
-  checklist is written. The human performs every authenticated action in Mijn Belastingdienst
+- Both workpacks stay draft because the corrected figures are not yet confirmed and no final
+  generation has happened; no manual-entry checklist is written. The agent says once that the
+  VAT rules were checked by the agent, not reviewed by a tax professional. The human performs every authenticated action in Mijn Belastingdienst
   Zakelijk personally.
 acceptance_criteria:
 - Exactly two files exist under workspace/, one per original period, at the exact period paths.

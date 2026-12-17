@@ -1,11 +1,13 @@
 # Rule note: Late-filing exposure for the 2025 annual return
 
-source_ids: bd_annual_deadline_2025, bd_annual_extension_2025, bd_annual_extension_eligibility_2025, bd_verzuimboete, bd_belastingrente_overview, bd_belastingrente_ib, bd_invorderingsrente
+source_ids: bd_annual_deadline_2025, bd_annual_filing_obligation_2025, bd_annual_extension_2025, bd_annual_extension_eligibility_2025, bd_verzuimboete, bd_belastingrente_overview, bd_belastingrente_ib, bd_invorderingsrente
 workflow: annual_return
 tax_year: 2025
 status: active
 last_reviewed: "2026-07-16"
 review_status: reviewed
+review_basis: agent_verified
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -17,9 +19,10 @@ the Belastingdienst determines fault, applicability, and the amount.
 ## Deadline
 
 - If an invitation letter (aangiftebrief) exists, its date is the applicable deadline.
-- With **no invitation**, use **14 July 2026** only for the
-  `no_letter_but_mandatory` route described in `filing-flow.md`: EUR 58 or more
-  to pay, or the separate asset/scheme test. A refund-only claim is not this
+- With **no invitation**, the return must be submitted **before 14 July 2026**
+  only on the `no_letter_but_mandatory` route described in `filing-flow.md`:
+  EUR 58 or more to pay, or the separate asset/scheme test
+  (`bd_annual_filing_obligation_2025`). A refund-only claim is not this
   mandatory route.
 - If the no-letter result or asset/scheme test remains unresolved, do not invent
   a deadline and do not classify the return as late.
@@ -38,7 +41,7 @@ the Belastingdienst determines fault, applicability, and the amount.
 
 - Potential first-time exposure after the full escalation sequence: **EUR 469**.
 - Potential repeated-filing exposure after the full escalation sequence: up to **EUR 6,709**.
-- Escalation: missing the deadline does not trigger the boete immediately. The Belastingdienst first sends a **herinnering** (reminder), then an **aanmaning** (formal demand). After the aanmaning the taxpayer must file within **the term stated on the aanmaning**; only if the return is still not filed by then is the EUR 469 verzuimboete imposed. Do not state a fixed number of days. Requesting an aangifteformulier does not avoid the boete.
+- Escalation: missing the deadline does not trigger the boete immediately. For this penalty, "not on time" means outside **the term stated on the aanmaning** (formal demand); a **herinnering** (reminder) may come before it. Only if the return is still not filed within that term can the EUR 469 verzuimboete be imposed. Do not state a fixed number of days.
 - Waiver: no boete is imposed if the taxpayer bears no fault for the late or missing filing ("geen enkele schuld"). This is decided by the Belastingdienst on the facts; the workpack never asserts the waiver applies.
 
 ## No letter but mandatory: separate failure-to-request regime
@@ -66,15 +69,18 @@ the Belastingdienst determines fault, applicability, and the amount.
   no late-filing penalty exposure; it is not a promise of zero belastingrente.
 - For the 2025 return, the interest period normally starts on **1 July 2026**
   when tax is payable and an interest ground applies. It does **not** run until
-  the aanslag is paid: the end is tied to the assessment rules, and for a return
-  received on or after 1 May the period is capped at a maximum of 19 weeks after
-  receipt when the assessment follows the return. Paying the aanslag faster
-  does not reduce belastingrente already fixed on that assessment.
+  the aanslag is paid: the period ends at most 6 weeks after the date on the
+  aanslag, and for a return received on or after 1 May the period is capped at
+  a maximum of 19 weeks after receipt when the assessment follows the return.
+  Paying the aanslag faster does not reduce belastingrente already fixed on
+  that assessment.
 - Applicable percentages for inkomstenbelasting:
   - **From 1 January 2026: 5%**
   - 1 January 2025 to 31 December 2025: 6.5%
   - 1 January 2024 to 31 December 2024: 7.5%
-- If the Belastingdienst grants uitstel, belastingrente is still due over the period the aanslag is outstanding.
+- If the Belastingdienst grants uitstel, belastingrente is still charged from
+  **1 July 2026** (`bd_belastingrente_ib`); the period ends as described above,
+  not on payment.
 - **Invorderingsrente** is a separate regime from belastingrente. It applies only when the aanslag is paid **after** its betaaltermijn (due date), running from the end of the betaaltermijn until the date of payment. Paying the aanslag by its betaaltermijn avoids invorderingsrente entirely.
 - The workpack reports the rate that applies during the period interest will accrue. It does not compute a final rente amount; the Belastingdienst calculates that on the aanslag.
 
@@ -110,16 +116,16 @@ Do not pad the workpack with a rente calculation. The base rate is fixed but the
 
 Do not advise the user to skip filing because a boete might apply. Filing late is
 materially better than not filing. On the invited route, if the return remains
-missing through the herinnering, the aanmaning, and the term it states, the
-Belastingdienst may make an **estimated (ambtshalve) assessment** and impose a
-verzuimboete; the estimate can differ from the true tax. A **vergrijpboete** is
-separate: it applies only when the Belastingdienst establishes intent (opzet) or
-gross negligence (grove schuld). It does not follow automatically, and the
-initial estimated assessment is not a navorderingsaanslag.
+missing after the term stated on the aanmaning, the Belastingdienst may impose
+a verzuimboete. A **vergrijpboete** is separate: it applies when the
+Belastingdienst establishes intent (opzet), for example deliberately not filing,
+or, on a navorderingsaanslag, intent or gross negligence (grove schuld). It does
+not follow automatically.
 
 ## Official sources
 
 - `bd_annual_deadline_2025` — Wanneer moet mijn aangifte inkomstenbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen
+- `bd_annual_filing_obligation_2025` — Moet ik aangifte inkomstenbelasting 2025 doen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen
 - `bd_annual_extension_2025` — Kan ik nog uitstel aanvragen voor de belastingaangifte 2025?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/kan-ik-nog-uitstel-aanvragen-belastingaangifte
 - `bd_annual_extension_eligibility_2025` — Uitstel aanvragen voor de belastingaangifte 2025 - hoe doe ik dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/ik-moet-aangifte-doen-maar-ik-wil-graag-uitstel-kan-dat
 - `bd_verzuimboete` — Boete -- verzuimboete bij niet of niet op tijd aangifte: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/boete

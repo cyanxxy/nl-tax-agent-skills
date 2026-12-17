@@ -1,11 +1,13 @@
 # Rule note: Meewerkende fiscale partner 2025
 
-source_ids: bd_partner_gaat_meewerken, bd_meewerkaftrek_algemeen, bd_meewerkaftrek_2025, bd_arbeidsbeloning_fiscale_partner, bd_fisin2025_row, bd_wat_zijn_inkomsten_overig_werk, fisin2025_fiscaal_partnerschap, bd_urencriterium_2025, bd_personeel_in_uw_onderneming, bd_aanmelden_werkgever, bd_vof_rechtsvorm, wetib_consolidated_2025, law_wet_inkomstenbelasting_2001
+source_ids: bd_partner_gaat_meewerken, bd_meewerkaftrek_algemeen, bd_meewerkaftrek_2025, bd_arbeidsbeloning_fiscale_partner, bd_fisin2025_row, bd_wat_zijn_inkomsten_overig_werk, fisin2025_fiscaal_partnerschap, bd_urencriterium_2025, bd_personeel_in_uw_onderneming, bd_aanmelden_werkgever, bd_vof_rechtsvorm, bd_rechtsvorm_wijzigen, wetib_consolidated_2025, law_wet_inkomstenbelasting_2001
 workflow: annual_return
 tax_year: 2025
 status: active
 last_reviewed: "2026-08-15"
 review_status: reviewed
+review_basis: agent_verified
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -196,9 +198,9 @@ What is established, for explanation only:
   **loonbelasting/premie volksverzekeringen and the inkomensafhankelijke bijdrage
   Zorgverzekeringswet**. Whether premies werknemersverzekeringen are also due
   depends on the arbeidsvoorwaarden and on whether there is a gezagsrelatie.
-- The Belastingdienst names a condition for the meewerkende partner in
+- The Belastingdienst names two conditions for the meewerkende partner in
   dienstbetrekking: "Uw partner werkt onder dezelfde arbeidsvoorwaarden als uw
-  andere werknemers."
+  andere werknemers", and the partner receives loon or salaris.
 - A meewerkende partner is on the Belastingdienst's own list of situations in
   which there may be **no** dienstbetrekking at all. Whether an arrangement is a
   dienstbetrekking is assessed on the facts; the criteria sit in the Handboek
@@ -223,17 +225,20 @@ use the ondernemersregelingen.
 
 Two warnings before the agent presents this as an option:
 
-1. Changing the rechtsvorm is in general treated as a **staking** of the existing
-   ondernemersactiviteiten, with a balans and a settlement. See
-   `samenwerkingsverband-2025.md` and `staking-2025.md`.
+1. Bringing the eenmanszaak into a vof is a change of rechtsvorm, which may
+   require computing **stakingswinst**; whether it leads to a staking for the
+   inkomstenbelasting depends on many factors, and a doorschuiffaciliteit can be
+   requested under conditions and deadlines (`bd_rechtsvorm_wijzigen`). Route
+   it to manual review. See `samenwerkingsverband-2025.md` and
+   `staking-2025.md`.
 2. A vof between fiscal partners is exactly the setting in which the
    **ongebruikelijk samenwerkingsverband** rule bites, which can cost one partner
    the urencriterium and with it the ondernemersaftrek. That test is in
    `samenwerkingsverband-2025.md`.
 
 Everything about this route -- the winstverdeling, the per-partner tests, the
-staking on entry -- belongs to `samenwerkingsverband-2025.md`. Do not compute it
-here.
+possible staking on entry -- belongs to `samenwerkingsverband-2025.md`. Do not
+compute it here.
 
 ## Winst uit onderneming is not a gemeenschappelijk inkomensbestanddeel
 
@@ -275,7 +280,7 @@ Record the facts, do not compute, and route to manual review:
 2. Any **echte dienstbetrekking** between the ondernemer and the partner, and
    every loonheffingen consequence that follows from it.
 3. The partner becoming **medeondernemer**, including the rechtsvorm change and
-   the staking that generally accompanies it.
+   any stakingswinst or doorschuiving that may come with it.
 4. Any year in which the enterprise is wholly or partly **staked**, because the
    stakingswinst is carved out of the meewerkaftrek base.
 5. Any part of the winst enjoyed as **medegerechtigde**, which is outside the
@@ -345,5 +350,6 @@ Record the facts, do not compute, and route to manual review:
 - `bd_personeel_in_uw_onderneming` — Belastingdienst - Personeel in uw onderneming? Misschien moet u loonheffingen betalen.: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/hulp_in_uw_onderneming/personeel_in_uw_onderneming/
 - `bd_aanmelden_werkgever` — Personeel in dienst nemen en aanmelden als werkgever: https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/aanmelden-als-werkgever
 - `bd_vof_rechtsvorm` — Vennootschap onder firma (vof) en gevolgen voor uw belastingen: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_starten/rechtsvorm/vennootschap-onder-firma-vof
+- `bd_rechtsvorm_wijzigen` — Uw onderneming wijzigt van rechtsvorm: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/onderneming_wijzigen_of_beeindigen/uw_onderneming_wijzigt_van_rechtsvorm/
 - `wetib_consolidated_2025` — Wet inkomstenbelasting 2001 (BWBR0011353), geldende tekst per 2025-01-01: https://wetten.overheid.nl/BWBR0011353/2025-01-01
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0011353/

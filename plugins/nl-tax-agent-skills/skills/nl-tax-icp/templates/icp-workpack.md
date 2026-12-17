@@ -17,7 +17,9 @@ Not yet reviewed. Chat shows only filled sections and no Appendix A/B YAML.]
 This is the ICP preparation workpack for one confirmed period. Keep it to
 resume. You (the taxpayer) or an authorized human supply the actual customer
 VAT IDs and perform authenticated entry, signing and submission personally
-in Mijn Belastingdienst Zakelijk.
+in Mijn Belastingdienst Zakelijk. The ICP rules used here were read from the
+official Belastingdienst pages and checked by the agent; they were not
+reviewed by a tax professional.
 
 ## Scope
 
@@ -145,7 +147,9 @@ not requested
 - [ ] I checked signed earlier-error corrections and prior corrections.
 - [ ] I reconciled the current ICP rubric 3 total to btw-aangifte rubric 3b
   for identical coverage.
-- [ ] I resolved source/form review and special-case blockers.
+- [ ] I resolved every named source and special-case blocker.
+- [ ] I understand the ICP rules used here were checked by the agent against
+  the official pages and were not reviewed by a tax professional.
 - [ ] I checked every user-stated value and accepted assumption.
 - [ ] I will personally check the current form and supply actual customer IDs
   in Mijn Belastingdienst Zakelijk before entry/signing/submission.
@@ -163,7 +167,7 @@ not access or operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.7.0"
+plugin_version: "0.8.0"
 workflow: icp_<year>_<period>
 tax_year: null
 period: ""

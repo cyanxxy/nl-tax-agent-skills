@@ -5,6 +5,63 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] — 2026-12-17 — VAT, ICP, OSS, 2025 M/C and 2027 provisional ready to enter
+
+The VAT, EU sales listing, One Stop Shop and 2025 emigration/immigration and
+non-resident returns are no longer draft previews. When your figures are
+complete, you now get the same step-by-step entry checklist with amounts as
+for the 2025 income-tax return.
+
+### New
+
+- **Entry checklists with amounts** for the VAT return (btw-aangifte), a VAT
+  correction (suppletie), the EU sales listing (opgaaf ICP), OSS and IOSS
+  returns, and the 2025 M-biljet and C-biljet. The checklist lists anything
+  still missing first and shows no amounts until it is resolved.
+- **2025 M-biljet and C-biljet mapped to the official paper forms.** Each
+  figure is tied to its question number on the published 2025 form.
+- **2027 provisional assessment checklist.** The 2027 provisional assessment
+  now also ends with an entry checklist, like 2026.
+
+### Fixed
+
+- Every rule behind these returns, and behind the year-end, inheritance and
+  gift tax, staff-benefit, room-rental and home-care answers, was checked
+  again against the official Belastingdienst and European Commission pages
+  on 16 and 17 December 2026. Corrections include: an employee whose employer
+  withholds no Dutch wage tax can deduct the werkkostenregeling percentage
+  in the income tax return; property, car and margin-scheme VAT rules gained missing
+  conditions; and the M- and C-biljet notes now name the right exchange rate
+  for each item.
+- A second line-by-line check of every changed rule against its official
+  sources on 17 December 2026 corrected, among others: the 2027 tax
+  adjustment for high-income deductions (now published: 11.48%), the 2027
+  Box 2 rates, the 2025 rule for cars older than 15 years (35% of their value),
+  environmental investment relief for homes and cars, the bookkeeping needed
+  for freelance income from other work, when interest is charged on a late
+  2025 return, and inheritance-tax interest from 2026.
+- When two official pages disagree, the point is only raised when it affects
+  your figures, and it no longer stops the rest of your entry checklist.
+- After you correct a figure and the return is rebuilt, the entry checklist
+  can be made again instead of staying blocked.
+- A new filing status covers people with no letter whose return shows less
+  than EUR 58 to pay and less than EUR 19 back.
+- Where two official pages disagree, the assistant now says so and lists the
+  point for you to check, instead of choosing one. Examples: the date from
+  which a late change to the 2026 provisional assessment still reaches 2027,
+  and the 2025 limit for a small pension buy-out.
+
+### Good to know
+
+- These rules were checked by the assistant against the official sources,
+  not reviewed by a tax professional. The assistant tells you so once, and
+  the workpack and checklist say it too.
+- The 2026 annual return and the 2026 M-biljet and C-biljet stay evidence
+  collection only until the tax office publishes their final forms (planned
+  for early 2027).
+- You still enter, sign and submit everything yourself; the assistant never
+  logs in to Mijn Belastingdienst.
+
 ## [0.7.0] — 2026-12-11 — 2027 provisional tax assessment and year-end dates
 
 The Dutch tax office sends your 2027 provisional assessment this month: its

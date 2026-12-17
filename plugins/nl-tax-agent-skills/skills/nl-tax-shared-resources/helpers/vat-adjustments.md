@@ -46,10 +46,13 @@ relevant shared note under `../nl-tax-shared-resources/knowledge/vat-adjustments
 | Reseller margin goods | `../nl-tax-shared-resources/knowledge/vat-adjustments/margin.md` |
 
 Use each selected note's `source_ids` header and `## Official sources` section. Missing named resources block
-that topic. All these notes are `needs_review`: draft arithmetic is allowed;
-human tax-content review is required before an owner can label the affected
-workpack `review_ready` or obtain a manual-entry checklist. A fresh source fetch,
-hash, calculation, or user confirmation never creates a human source review.
+that topic. These notes are agent-verified (`review_status: reviewed`,
+`review_basis: agent_verified`): the agent compared them with the cited
+official pages and no tax professional reviewed them, and they can support a
+`review_ready` workpack and a manual-entry checklist. A note whose header
+says `needs_review` allows draft arithmetic only. A fresh source fetch,
+calculation, or user confirmation in the conversation never changes a note's
+status.
 
 Accept a document amount only when the owner's evidence row is `extracted`, its
 year/period applicability is established, and its `ev_NNN` is available. Historic
@@ -71,6 +74,10 @@ documented existing election, accounting method, estimate, and arithmetic.
    IDs. Keep initial deductions, earlier corrections, new adjustment, and final
    reconciled deduction separate. The owner applies source-backed VAT entry
    rounding once after aggregation; this helper never invents whole-euro inputs.
+   A rounding rule that a note states for a ratio itself (the whole-percent
+   rule for the turnover pro-rata in the mixed-deduction note) is part of that
+   formula: apply it as the note says, and return any source difference the
+   note records as a manual review item.
 4. For annual adjustments, identify the actual final filing period of the
    applicable book/calendar year; never assume Q4 for a monthly filer. Earlier
    periods may retain a pending annual reconciliation rather than include a
@@ -80,14 +87,19 @@ documented existing election, accounting method, estimate, and arithmetic.
    the revision note describes (an ordinary part up to delivery, declared in
    the final period, and a one-time remainder in the delivery period). For a
    negative margin-goods annual balance, return the human-only letters the
-   margin note names, with their timing, as dated open questions.
+   margin note names, with their timing, as dated open questions. Return the
+   other human-only steps the notes name the same way: the written request
+   for a VAT return when a revision falls due during KOR participation
+   (revision note), and contacting the tax office about an actual-use key
+   (mixed-deduction note).
 5. Use one mechanism for each cost component: an initial private-use exclusion,
    private-use output tax, or deduction correction. Flag duplicated deductions,
    caps calculated from unclaimed VAT, a second exempt-use reduction, repeated
    purchase components, and a BUA correction on the same car-private-use line.
 6. Screen investment-services first-use dates against the note's effective
    rules; keep the property acquisition and each later service on separate
-   schedules. Record confirmed existing property elections and margin methods;
+   schedules. A delivery of the property inside a service's own window also
+   triggers that service's one-time remainder, as the revision note describes. Record confirmed existing property elections and margin methods;
    never choose an election, switch method, enroll in KOR, or treat a percentage
    test as proof that a legal option was exercised.
 
@@ -99,11 +111,13 @@ Return to the owner, in chat/structured findings only:
 - Accepted inputs with `U:` or `ev_NNN` provenance, method and applicability.
 - Arithmetic: formula, exact decimal amount, prior amount, difference, direction
   (`extra_input_vat`, `input_vat_reduction`, or `output_vat`), suggested rubric
-  supported by the note, target period, and source IDs actually consulted.
+  supported by the note (when the note names a rubric without a subrubric,
+  say so and leave the subrubric as an open question), target period, and
+  source IDs actually consulted.
 - Reconciliation: which invoice/cost components the adjustment uses, which
   prior entries it replaces or supplements, and duplicate/cap checks performed
   with `check_performed_by: checked_by_agent`.
 - Questions/conflicts: distinguish missing facts, classification/election
-  uncertainty, external specialist decision, and source-content review. Return
+  uncertainty, external specialist decision, and a `needs_review` note. Return
   no fabricated readiness. The owning workflow preserves its source ledger,
   numbers Q/M rows, and requests mapper work only after accepting findings.

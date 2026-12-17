@@ -2,7 +2,7 @@
 
 Use the shared single-file and provenance rules and the filled workpack
 template. Appendix A uses format `nl-tax-workpack`, version `2.0`, plugin
-`0.7.0`, workflow `annual_2026`, tax_year `2026` and exactly the flow section
+`0.8.0`, workflow `annual_2026`, tax_year `2026` and exactly the flow section
 keys. Actual evidence coverage is recorded in profile rows, not inferred from
 the workflow name.
 
@@ -24,5 +24,5 @@ of authenticated portals is required.
 
 The current shared workflow-scopes.yaml maximum_readiness is draft; retain this
 ceiling even if individual evidence, source-content or schema checks are
-complete. Only a maintainer activation of the exact scope and reviewed map can
+complete. Only a plugin release that activates the exact scope and a map built from the published form can
 change it. Do not offer a checklist containing entry amounts in this bundle.

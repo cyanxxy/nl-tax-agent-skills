@@ -31,7 +31,7 @@ owning skill directory):
 - **Provisional 2026:**
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/box2.md` (2026 provisional Box 2 bracket threshold, rates, and estimate rules)
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/fisin-aanmerkelijk-belang.md` (2026 substantial-interest & excessive-borrowing guidance)
-- **Provisional 2027 (draft):** everything this module says about `provisional_2026` applies to `provisional_2027` with 2027 values.
+- **Provisional 2027:** everything this module says about `provisional_2026` applies to `provisional_2027` with 2027 values.
   - `../nl-tax-shared-resources/knowledge/years/2027/provisional/box2.md` (2027 rates and bracket boundary, substantial interest, and the unresolved excessive-borrowing threshold)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /

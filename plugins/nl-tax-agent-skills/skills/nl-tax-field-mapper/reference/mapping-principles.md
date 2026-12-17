@@ -181,9 +181,13 @@ rows, so the mapper NEVER creates entries (in `fields` or `missing_fields`) for:
 - **Passwords or tokens** of any kind
 - **Session identifiers** or portal navigation state
 - **Portal-prefilled personal/identifier rows** -- BSN, IBAN, name, address, and date of birth
-- **Bijdrage Zvw rows** -- the Zvw is a separate aanslag computed from the
-  same return, with no entry screen and no box to type into. Keep it in the
-  workpack narrative (rule `zvw_entry_row` in `field-map-rules.yaml`).
+- **Bijdrage Zvw rows in `annual_return` and `provisional_assessment` maps**
+  -- the Zvw is a separate aanslag computed from the same return, with no
+  entry screen and no box to type into. Keep it in the workpack narrative
+  (rule `zvw_entry_row` in `field-map-rules.yaml`, which applies only to
+  those two workflows). The 2025 paper M-biljet (question 108) and C-biljet
+  (question 72) do print Zvw boxes; an `international_return` 2025 map maps
+  them from its field table like any other question.
 
 This is the human-only authenticated-portal product boundary in
 `../nl-tax-shared-resources/runtime-contract.md`, regardless of host permissions. The
@@ -267,8 +271,8 @@ The checklist validates the map mechanically; the owning workflow's section
 rollup remains the sole readiness authority.
 
 - [ ] `FM-METADATA` — required metadata and the check trail are present and valid.
-- [ ] `FM-WORKFLOW-YEAR` — workflow and tax year are one supported pair: `annual_return` with 2025 (resident 2025 schema) or with 2026 (annual 2026 draft, `annual2026.*` internal_routing rows only); `provisional_assessment` with 2026, or with 2027 (draft only, never `review_ready`); `vat_return`, `vat_correction` or `icp_declaration` with 2025 or 2026 and the owner's exact confirmed `period`; `oss_return` with 2025 or 2026, a `scheme`, and a scheme-correct `period` (`Q1`–`Q4` for `union` and `non_union`, `M01`–`M12` for `ioss`); or `international_return` with 2025 or 2026 and a `return_form`. Every identity key equals Appendix A and the workpack filename.
-- [ ] `FM-STRUCTURE` — root, fields, and missing fields have the correct shape; field IDs are unique; no portal-automation fields and no Zvw entry rows exist; an annual `business.has_onderneming` value is the YAML boolean `true` or `false`, never a string such as `"nee"` (the summary table may still display `nee`).
+- [ ] `FM-WORKFLOW-YEAR` — workflow and tax year are one supported pair: `annual_return` with 2025 (resident 2025 schema) or with 2026 (annual 2026 draft, `annual2026.*` internal_routing rows only); `provisional_assessment` with 2026, or with 2027 (agent-verified notes, same readiness rules); `vat_return`, `vat_correction` or `icp_declaration` with 2025 or 2026 and the owner's exact confirmed `period` (agent-verified notes); `oss_return` with 2025 or 2026, a `scheme`, and a scheme-correct `period` (`Q1`–`Q4` for `union` and `non_union`, `M01`–`M12` for `ioss`); or `international_return` with 2025 or 2026 and a `return_form`. Every identity key equals Appendix A and the workpack filename.
+- [ ] `FM-STRUCTURE` — root, fields, and missing fields have the correct shape; field IDs are unique; no portal-automation fields exist, and an `annual_return` or `provisional_assessment` map has no Zvw entry rows (the 2025 M/C Zvw questions are mapped); an annual `business.has_onderneming` value is the YAML boolean `true` or `false`, never a string such as `"nee"` (the summary table may still display `nee`).
 - [ ] `FM-SOURCE` — every populated row has a valid source type and its required provenance fields.
 - [ ] `FM-CONFIDENCE-FINITE` — confidence is numeric within 0–1 and numeric values are finite.
 - [ ] `FM-REFERENCE-COVERAGE` — every required non-prefilled reference field appears in fields or missing fields.
@@ -276,12 +280,20 @@ rollup remains the sole readiness authority.
 - [ ] `FM-PROVISIONAL-METHOD` — a provisional map contains no werkelijk-rendement field and uses only the allowed expected-profit treatment.
 - [ ] For VAT only, perform `FM-VAT-PERIOD`, `FM-VAT-RUBRICS`,
   `FM-VAT-RECONCILIATION`, `FM-VAT-DEDUCTION`, and `FM-VAT-REVIEW` from
-  `reference/vat-field-map.md`. A draft source summary cannot authorize
+  `reference/vat-field-map.md`. A note marked `needs_review` cannot support
   `review_ready` or a manual-entry checklist.
 - [ ] For ICP, OSS/IOSS, international and annual 2026 maps, apply the rules in
   the matching extended reference (`reference/cross-border-field-map.md`,
   `reference/international-field-map.md` or
-  `reference/annual-2026-field-map.md`). Readiness stays `draft` under the
-  `maximum_readiness` policy in
-  `../nl-tax-shared-resources/reference/workflow-scopes.yaml`, and no
-  manual-entry checklist is offered.
+  `reference/annual-2026-field-map.md`). Readiness never exceeds the ceiling
+  that `../nl-tax-shared-resources/reference/workflow-scopes.yaml` gives the
+  map's tax year: `review_ready` for ICP, OSS/IOSS and the 2025 M- and
+  C-biljet, `draft` for annual 2026 and the 2026 M- and C-biljet, for which no
+  manual-entry checklist is offered. For `international_return`, read the
+  per-year keys (`maximum_readiness` and `checklist_allowed` are keyed by
+  tax year): only a year in `review_ready_tax_years` (2025) may be `review_ready`, only a year in
+  `checklist_tax_years` (2025) gets a checklist, and a year in
+  `draft_tax_years` (2026) stays `draft` with the `draft_tax_year_blocker`.
+- [ ] An open source-conflict item (two official pages that disagree, raised
+  by the owner because it affects this case) marks the affected row
+  `manual_review_required: true`; it does not by itself make the map `draft`.

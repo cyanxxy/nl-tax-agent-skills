@@ -12,13 +12,18 @@ gaps; never use a missing baseline as zero.
 
 ## Readiness, map and resume record
 
-An incomplete, unsupported, source-review or route blocker means `draft`
+An incomplete, unsupported, `needs_review`-note or route blocker means `draft`
 with `STATUS: DRAFT — N deferred section(s) — not for filing`; identify
 source blockers even if N is zero. `review_ready` and `STATUS: COMPLETE
 DRAFT FOR REVIEW — not for filing` require every applicable section
-complete/chat_only plus all source-content/schema reviews and no blocker.
-Banner, Appendix A and map use the same owner rollup. Agent checks never
-promote draft. Pending source review prevents any manual-entry checklist.
+complete/chat_only, every used note `review_status: reviewed`, and no
+blocker. An open source-conflict item follows the source-conflict rule in
+`SKILL.md`: it is not a draft blocker by itself; it marks the affected field
+`manual_review_required` and the checklist lists it under **Blockers**.
+Banner, Appendix A and map use the same owner rollup. Agent checks
+never promote draft. A draft workpack or map prevents any manual-entry
+checklist. Keep the template's rules-basis line in every saved or generated
+workpack.
 
 Appendix A is one fenced YAML `nl-tax-workpack` record version `2.0` with
 exactly the template keys, workflow `vat_correction_<year>_<period>`, explicit
@@ -52,9 +57,10 @@ first writing; never invent facts to pass a check.
 - All ev-, A-, Q- and profile references resolve. Open questions matches
   section `open` lists; Sources used equals consulted `sources_loaded` with
   year/applicability and review status checked.
-- A source-content review attestation covers every required note and rubric
-  schema before `review_ready`; `needs_review`, missing or unreviewed notes
-  remain draft blockers, even after fetching URLs or testing arithmetic.
+- Every VAT note used has `review_status: reviewed` in its header before
+  `review_ready` (the bundled notes are agent-verified); `needs_review` or
+  missing notes remain draft blockers, even after fetching URLs or testing
+  arithmetic in the conversation.
 - Original declarations are sourced and unchanged; corrected **full**
   applicable rubric totals include unchanged rubrics. Prior corrections have
   a confirmed baseline. Credit notes, output VAT, assessed foreign VAT and

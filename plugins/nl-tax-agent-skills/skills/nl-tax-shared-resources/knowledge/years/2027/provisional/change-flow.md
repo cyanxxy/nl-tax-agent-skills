@@ -1,14 +1,16 @@
 # Rule note: How to change an existing voorlopige aanslag 2027
 
-source_ids: bd_provisional_change_2027, bd_provisional_carryover_2027
+source_ids: bd_provisional_change_2027, bd_provisional_carryover_2027, bd_provisional_review_2027
 workflow: provisional_assessment
 tax_year: 2027
-status: preparation_only
+status: active
 last_verified: "2026-12-11"
-review_status: needs_review
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were read on 11 December 2026. No human content review
-has taken place, so this note supports draft preparation only.
+The official pages below were read and compared with this note by the agent on
+11 December 2026. No human or tax-professional review has taken place.
 
 ## Rule
 
@@ -41,26 +43,36 @@ workpack prepares, and the taxpayer verifies, the COMPLETE dataset:
   15 October 2026 is not carried into the voorlopige aanslag 2027.
 - For an amount to receive, a change made after 20 November 2026 is not
   carried over.
+- The two official pages word this differently: `bd_provisional_change_2027`
+  gives the 15 October and 20 November dates, while `bd_provisional_carryover_2027`
+  names only 15 October, without the pay/receive split, and says the change will
+  "probably" not be carried (checked by the agent on 17 December 2026). Treat any
+  2026 change made after 15 October 2026 as a manual review item: check whether it
+  shows on the 2027 assessment.
 - A taxpayer who changed 2026 after those dates checks the 2027 assessment and,
   if the change is missing, changes 2027 as well. A 2026 change and a 2027
   change are two separate workpacks; never merge them.
 
 ## Common reasons to change
 
-- Salary increase or decrease
-- New mortgage, mortgage change, or mortgage payoff
-- Partner situation change (marriage, registered partnership, separation, divorce)
-- Changed deductions (started or stopped alimony, new insurance premiums)
-- Started or stopped self-employment
-- Significant change in box 3 assets or debts
-- Retirement or loss of employment
+The official situations page (`bd_provisional_review_2027`, detailed in
+`review-flow.md`) names:
+
+- Buying a home, or a change in mortgage interest
+- Earning more or less
+- The business making more or less profit, or stopping the business
+- Retiring, or new pension or lijfrente payments
+- More or fewer deductions, such as healthcare costs, partner alimony or gifts
+- Marrying, a samenlevingscontract or moving in together; divorcing or
+  separating; the death of the fiscal partner
+
+Other changes, such as a large change in box 3 assets or debts, are discussion
+prompts, not items from that page.
 
 ## Effect of a change
 
-- A new beschikking is issued after the change is processed, usually within 4
-  to 5 weeks; sometimes longer, but always within 8 weeks.
-- The replacement beschikking may adjust future payments or refunds for the
-  remaining part of the year.
+- The Belastingdienst responds after the change is processed, usually within
+  4 to 5 weeks; sometimes longer, but always within 8 weeks.
 - The portal preview is only an estimate. Only the replacement beschikking
   determines the actual amount, the treatment of earlier provisional amounts,
   and the payment or refund timing.
@@ -98,3 +110,4 @@ carried into 2027. Do not use 2026 rates or peildata for a 2027 change.
 
 - `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
 - `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt
+- `bd_provisional_review_2027` — Hoe controleer ik mijn voorlopige aanslag en in welke situaties moet ik hem wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen

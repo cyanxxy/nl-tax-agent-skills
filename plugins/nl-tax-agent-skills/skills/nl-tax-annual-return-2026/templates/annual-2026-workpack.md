@@ -136,7 +136,7 @@ operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.7.0"
+plugin_version: "0.8.0"
 workflow: annual_2026
 tax_year: 2026
 created_at: ""

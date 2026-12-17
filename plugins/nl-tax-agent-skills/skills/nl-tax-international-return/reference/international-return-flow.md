@@ -18,10 +18,11 @@ Use `not_started | in_progress | complete | chat_only | deferred` with open
 Q-IDs. Fully sourced document inputs are complete; complete chat inputs are
 chat_only. Neither clears source-content or legal-treatment blockers.
 Load `../nl-tax-shared-resources/reference/workflow-scopes.yaml` for the exact
-year/form identity, section inventory and current readiness policy. Its
-`maximum_readiness: draft` keeps every international workpack and map draft
-until maintainers activate the exact scope and reviewed maps; human source
-or schema review alone cannot override this ceiling.
+year/form identity, section inventory and per-year readiness ceiling:
+`review_ready_tax_years: [2025]` and `checklist_tax_years: [2025]` (mapped to
+the question numbers of the published paper M- and C-biljet), and
+`draft_tax_years: [2026]`, whose forms are not published, so 2026 stays draft
+with no checklist.
 
 Load only the active topic's named resource, relative to this skill directory:
 
@@ -35,10 +36,19 @@ Load only the active topic's named resource, relative to this skill directory:
 Record actually consulted `source_ids` once in Sources used and Appendix A
 `sources_loaded`; check their year applicability, `review_status`, and
 `last_reviewed` / `last_verified` in the note header. Warn once if that date is
-more than 12 months old. A missing
-note or attestation is a named `International source-content review` blocker;
-an unreviewed required M/C inventory is `International form schema review`.
-Do not infer review from a network fetch or user acceptance.
+more than 12 months old. The international notes are agent-verified
+(`review_status: reviewed`, `review_basis: agent_verified`): the agent
+compared them with the cited official pages and no tax professional reviewed
+them; say so once, before the first figures, as `SKILL.md` words it. A
+missing note or a note marked `needs_review` is a named `International
+source-content review` blocker. For 2025 the form inventory is the two
+agent-verified field files
+`../nl-tax-field-mapper/reference/international-m-2025-fields.md` and
+`../nl-tax-field-mapper/reference/international-c-2025-fields.md`, built from
+the official 2025 paper forms; the field mapper loads the one that matches
+the form. For 2026 no form is published, so `International 2026 form not
+published` stays a blocker. A network fetch or user acceptance in the
+conversation never changes a note's status.
 
 When reading evidence, load
 `../nl-tax-shared-resources/reference/evidence-types.md` and
@@ -81,7 +91,7 @@ C 2025 self-requested-return dates and their conflict from the 2025 scope
 note, without calculating any interest.
 
 For 2026 collect the same underlying evidence with dated actual/estimated
-labels. Show `2026 annual international schema review`; do not assert a
+labels. Show `International 2026 form not published`; do not assert a
 published final M/C form, filing availability or screen labels. The 2026
 provisional assessment is a separate workflow and does not establish final
 annual-return facts or rules.
@@ -131,7 +141,7 @@ choice is unresolved, keep foreign Box 2 and Box 3 items as worldwide
 evidence, not as Dutch-reportable amounts. Screen both fictitious and
 actual Box 3 evidence for 2025 M/C where applicable; never reuse a full-year
 resident formula or generic day fraction for migration/nonresident Box 3.
-The exact year/form rule and reviewed schema must cover any calculation.
+The exact year/form rule and that year's form must cover any calculation.
 
 Perform useful arithmetic only on confirmed complete groups: group total
 = sum of sourced components; annual gross = sum of non-overlapping period
@@ -190,19 +200,20 @@ calculation remains `treaty_review` open. Continue unaffected collection.
 ## Final generation and mapping
 
 Review facts, residence coverage, supported totals, qualification test,
-statement status, insurance periods, deductions and all treaty/source/schema
+statement status, insurance periods, deductions and all treaty/source/form
 gaps. Ask one contextual generation question. The opening request does not
 authorize final generation. After acceptance set `confirm: complete` and
 `generation_confirmed: true`, load the template/output contract, and run the
 owner checks. Missing inputs may appear only in a clearly marked draft.
 
-Readiness stays `draft` under the current scope policy. Only after maintainers
-activate the exact scope and reviewed maps can readiness become `review_ready`
-for 2025 when all applicable sections
-are complete/chat_only, required source content and form inventory are
-reviewed, figures reconcile and no legal/treatment/missing/stale blocker
-remains. All 2026 precollection remains draft. The owner passes
+Readiness can become `review_ready` for 2025 when all applicable sections
+are complete/chat_only, every used note has `review_status: reviewed`,
+figures reconcile and no legal/treatment/missing/stale blocker remains. An
+open source-conflict item follows the source-conflict rule in `SKILL.md`: it
+is raised only when it affects this case, marks the affected field
+`manual_review_required`, and does not by itself keep the workpack draft.
+All 2026 precollection remains draft. The owner passes
 `international_return`, year, `return_form`, sourced facts, calculations and
 blockers to `../nl-tax-field-mapper/SKILL.md`; it alone maps exact supported
 fields. Offer saving if due after mapping. Offer a human-only checklist only
-when gates pass, in a later reply; the submit companion alone writes it.
+for a `review_ready` 2025 map, in a later reply; the submit companion alone writes it.

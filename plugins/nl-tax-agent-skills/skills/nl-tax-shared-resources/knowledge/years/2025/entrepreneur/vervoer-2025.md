@@ -6,6 +6,8 @@ tax_year: 2025
 status: active
 last_reviewed: "2026-08-15"
 review_status: reviewed
+review_basis: agent_verified
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -129,13 +131,12 @@ General percentages that do not depend on a reduced-rate window:
 | 2017 or later | 22% |
 | Before 2017 | 25% -- but see the age rule below before using this row |
 
-**This table does not settle an old car.** A car first put into use more than
-15 years before any day in 2025 falls under the youngtimer section below, not
-under the 25% row: article 3.20 attaches its own regime to a car of that age,
-and the reviewed sources do not settle either the base or the percentage. Read
-the 25% row only for a car whose datum eerste toelating is before 2017 and
-within 15 years; for anything older, follow the youngtimer section and route the
-car position to manual review.
+**This table does not settle an old car.** For the period after a car is more
+than 15 years past its first use, the youngtimer section below applies, not the
+22% or 25% row: article 3.20 lid 1 onderdeel b sets 35% of the waarde in het
+economisch verkeer for a car of that age. Read the 25% row only for a car whose
+datum eerste toelating is before 2017 (art. 10a.4 lid 1 Wet IB 2001) and for
+the months in which it is not yet more than 15 years past its first use.
 
 For a car with a datum eerste toelating before 2021, the reduced-rate window may
 have ended during or before 2025 and the applicable percentage is not established
@@ -169,21 +170,30 @@ percentage to manual review.
   actual costs are settled against the car costs instead. Record the facts and
   route the sizing of such a case to manual review.
 
-### Youngtimer: manual review, do not compute
+### Youngtimer: car more than 15 years past its first use (2025 rule)
 
-A separate regime exists for an old car: from the moment the car passes a
-statutory age threshold measured from its first use, the base switches from the
-cataloguswaarde to the waarde in het economisch verkeer -- the price the car
-would normally fetch on a sale -- and a different percentage applies. That
-threshold and that percentage are not settled: article 3.20 lid 1 and article
-3.20 lid 5 do not use the same age, and the Belastingdienst applies a transitional
-rule on top. **Do not compute a youngtimer bijtelling in the workpack.**
+For 2025 the rule is settled. When more than 15 years have passed since the car
+was first put into use, the bijtelling is **35%** of the **waarde in het
+economisch verkeer** -- the price the car would normally fetch on a sale --
+instead of 22% or 25% of the cataloguswaarde. Article 3.20 lid 1 onderdeel b
+(the 35%) and lid 5 onderdeel b (the waarde in het economisch verkeer) use the
+same age of 15 years in the version in force on 1 January 2025, and
+bd_bijtelling_auto_2025, bd_waarde_van_de_auto and Fisin 2025 hoofdstuk 6 state
+the same rule.
 
-Screening trigger only: if the car was first put into use more than 15 years
-before any day in 2025, treat the whole car position as manual review, collect
-the date of first use, the waarde in het economisch verkeer with its
-substantiation, and the private-kilometre evidence, and hand the computation to
-the taxpayer or an adviser.
+- **Switch during the year.** The waarde in het economisch verkeer applies from
+  the moment the car is older than 15 years. Fisin 2025 hoofdstuk 6 example: a
+  car that turns 15 on 1 May uses the cataloguswaarde for the first 4 months and
+  the waarde in het economisch verkeer for the remaining months.
+- **2026 is different.** From 2026 the age is 16 years
+  (bd_privegebruik_auto_ondernemer, bd_waarde_van_de_auto: "regeling t/m 2025"
+  is 15 years). Never carry the 16-year rule into the 2025 return.
+- **What to collect.** Ask for the date of first use (in the Netherlands or
+  abroad) and the waarde in het economisch verkeer with its substantiation, plus
+  the private-kilometre evidence. The cap at the actual car costs, the eigen
+  bijdrage and the 500-kilometre test apply as for any other car. Where the date
+  of first use or the value cannot be substantiated, withhold the figure and
+  record the car as a manual-review item.
 
 ## Rittenregistratie and the 500-kilometre test
 
@@ -288,15 +298,12 @@ basis (art. 3.20a). Details that decide the outcome:
   available for private use, so the 7% applies.
 - Subtract the **eigen bijdrage**: the onttrekking is taken into account only
   insofar as it exceeds the amounts the ondernemer bore for own account in
-  respect of the costs and charges of the fiets. The onttrekking is capped at
-  those fiets costs and is never negative.
+  respect of the costs and charges of the fiets (art. 3.20a lid 2). The result
+  is never negative.
 - A bromfiets counts as a fiets for this article when it is also driven by human
   muscle power and is fitted with an electric motor. A bromfiets without pedal
   drive is not a fiets for article 3.20a and follows the rule in the next
   section.
-
-The onttrekking is reported as a buitengewone bate in the winst-en-verliesrekening
-and the same amount is entered under priveonttrekkingen en -stortingen.
 
 ## Scooter, motor and other vehicles on the balance sheet -- explain only
 
@@ -350,13 +357,17 @@ car belongs to the ondernemingsvermogen.
    the year of purchase, and check whether the 60-month window is still running.
    Where the datum eerste toelating is before 2021, or where the datum eerste
    toelating is unknown, withhold the percentage and route the car to manual
-   review.
+   review -- except for the months in which a car is more than 15 years past
+   its first use, where the youngtimer section applies (35% of the waarde in het
+   economisch verkeer).
 4. Apply the corrections in this order: compute the bijtelling on the
-   cataloguswaarde, apportion it if the car was available for only part of the
+   cataloguswaarde (or, for a youngtimer, on the waarde in het economisch
+   verkeer), apportion it if the car was available for only part of the
    year, subtract the eigen bijdrage the ondernemer bore for own account, and then
    cap the result at the total car costs of the year.
-5. Route to manual review, without computing: any claimed zonnecelauto (R5), any
-   car first put into use more than 15 years before a day in 2025 (R6), a
+5. Route to manual review, without computing: any claimed zonnecelauto (R5), a
+   youngtimer whose date of first use or waarde in het economisch verkeer cannot
+   be substantiated (R6), a
    bestelauto that is exclusively or almost exclusively suitable for goods
    transport, doorlopend afwisselend gebruik of a van by employees, a scooter or
    motor onttrekking, and any case where the actual costs of private use exceed

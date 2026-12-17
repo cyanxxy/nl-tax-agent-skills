@@ -4,7 +4,8 @@
 > `provisional_2027_<subflow>` workflow apply
 > `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
 > the skill directory): 2027 identity, file, notes, dates and figures replace the
-> 2026 ones, and readiness stays `draft`.
+> 2026 ones. The 2027 notes are agent-verified; readiness follows the same
+> rules as 2026.
 
 This is the common routing and conversation contract for the 2026 provisional-assessment workflow. Load this index when the workflow starts, then load exactly one active subflow file. If routing changes, stop using the old subflow and load exactly one newly active subflow.
 

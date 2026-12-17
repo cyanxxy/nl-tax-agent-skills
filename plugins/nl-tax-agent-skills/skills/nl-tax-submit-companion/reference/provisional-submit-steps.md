@@ -1,5 +1,11 @@
 # Manual Submission Steps -- Voorlopige Aanslag 2026
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For
+> a `provisional_2027_<subflow>` workpack apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved
+> from the skill directory): the 2027 form name, dates and file replace their
+> 2026 counterparts.
+
 > **HUMAN-ONLY PORTAL STEPS.** You (the taxpayer) or an authorized human
 > perform every step below on your own device. The assistant must not open or
 > operate Mijn Belastingdienst, enter values, sign, send, or submit.

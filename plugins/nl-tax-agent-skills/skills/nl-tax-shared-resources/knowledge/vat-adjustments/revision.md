@@ -3,11 +3,16 @@
 source_ids: bd_vat_capital_revision, bd_vat_investment_services, bd_vat_investment_services_regulation, bd_vat_kor_revision, bd_vat_property_revision, bd_vat_deduction_policy, bd_vat_deduction_policy_amendment_2026, law_uitvoeringsbeschikking_ob_1968
 workflow: all
 tax_year: 2025, 2026
-status: preparation_only
-last_verified: "2026-10-02"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-Draft source summary; human tax-content review is required.
+The official sources below were read and compared with this note by the agent
+on 16 and 17 December 2026. No human or tax-professional review has taken
+place. Where two official sources disagree, this note says so and the point
+is a manual review item.
 
 ## First use and later years
 
@@ -28,8 +33,15 @@ fraction, not ten percentage points. Equality is within tolerance. Original
 fraction zero and later entitlement above zero therefore requires checking
 revision, subject to VAT business allocation and eligibility. Do not substitute
 last year's use for the original baseline. Positive adjustment adds input VAT
-in 5b; a repayment may be declared as extra VAT under rubric 1. Establish the
-correct subrubric with the source and mapper rather than inventing one.
+in 5b; a repayment may be declared as extra VAT under rubric 1
+(bd_vat_capital_revision). The official rule names no subrubric; the
+investment-services example adds its repayment to 1a
+(bd_vat_investment_services). Confirm the subrubric with the mapper rather
+than inventing one. Make an ordinary later-year revision in the return for the
+last filing period of the bookyear (law_uitvoeringsbeschikking_ob_1968
+article 13, second and third paragraphs). For property, the year of purchase
+or first use always counts as one full tenth, even when use starts mid-year
+(bd_vat_property_revision).
 
 For a confirmed disposal (doorlevering) inside the window, split the bookyear
 of delivery at the delivery date (deduction decree Stcrt. 2020, 63000,
@@ -81,6 +93,11 @@ not against an individual member's contribution. Establish whether the VvE
 acquired the service as an entrepreneur, whether the member-deduction approval
 applies, and the documented contribution/deduction share. Missing facts block
 that VvE line; do not silently treat the member's share as a separate service.
+The approval also requires the member to take on every VAT right and obligation
+for the goods as if the VAT had been charged to the member, revision included;
+when the association delivers the investment good inside the window, the member
+revises with the good or service deemed fully used for exempt activities until
+the end of the window (bd_vat_deduction_policy_amendment_2026, paragraph 5.2.3).
 The amendment (Stcrt. 2026, 29217) took effect on 25 August 2026. Its VvE
 acquisition condition (the association did not acquire the goods or services as
 an entrepreneur) is described by the decree as a clarification that also covers
@@ -94,7 +111,12 @@ An invoice or contract begun in 2025 may qualify when actual first use is in
 2026. Mere temporary/incidental use is not necessarily first durable use.
 First-use-year reconciliation uses full VAT; the following four years use one
 fifth. Keep every service schedule separate from the property's ten-year
-acquisition schedule. Works creating a new building or an asserted longer
+acquisition schedule. A delivery of the property inside a service's window
+also triggers the one-time remainder for that service, following the VAT
+treatment of the property delivery, even when the property's own window has
+already ended (law_uitvoeringsbeschikking_ob_1968 article 13a, first
+paragraph; bd_vat_investment_services_regulation). Works creating a new
+building or an asserted longer
 economic-life/EU-law treatment require a specific classification decision.
 Do not apply the new five-year service regime to a service first used in 2025.
 
@@ -104,17 +126,23 @@ For revision caused by starting/stopping KOR, the additional exemption is
 aggregate revision around the EUR 500 boundary in the bookyear for investments first used in
 earlier years. It is not a per-asset allowance or an exemption for first-use
 full-VAT reconciliation. Uitvoeringsbeschikking omzetbelasting 1968 article 13,
-fourth paragraph (version in force from 1 April 2026), and the public KOR
+fourth paragraph (version in force from 1 April 2026; the paragraph reads the
+same in the version in force during 2025), and the public KOR
 guidance omit KOR-caused revision only when the total revision amount in that
 bookyear is less than EUR 500 ("minder is dan € 500"). The 2020 deduction
-decree, paragraph 3.4.4, says "not more than EUR 500". At exactly EUR 500 the
+decree, paragraph 3.4.4, says "not more than EUR 500" ("niet meer bedraagt dan
+€ 500 op jaarbasis"). At exactly EUR 500 the
 regulation text requires the revision. Whether the decree wording can be relied
 on at exactly EUR 500 is a human-review question: return it as one and do not
 silently omit the revision. Establish participation dates and aggregate
-coverage before using any exemption.
+coverage before using any exemption. When a revision falls due during KOR
+participation, the entrepreneur asks the tax office in writing for a VAT
+return (bd_vat_kor_revision); return that request as a human-only step.
 
-The property guidance's later-year example says 80% current use but calculates
-70%. Return that inconsistency if relying on the example. The formula in this
+The property guidance's later-year example (bd_vat_property_revision) says 80%
+current use but calculates 70% (EUR 8,750 of a EUR 12,500 annual share, refund
+EUR 3,750; at 80% this note's formula gives EUR 10,000 and EUR 5,000). Return
+that inconsistency if relying on the example. The formula in this
 note and the capital-revision source supply consistent arithmetic; do not copy
 the conflicting example amount as an authoritative result.
 

@@ -1,14 +1,18 @@
 # Rule note: Year-end 2026 -- dates that matter around 31 December 2026
 
-source_ids: bd_lijfrente_aftrekken, bd_lijfrente_overview, bd_giften_periodiek_voorwaarden, bd_giften_hoeveel_aftrek, bd_box3_vermogen_verplaatsen, bd_box3_2027_provisional, bd_ambtshalve_vermindering, bd_aangifte_jaren_terug, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_aangiftetermijn, bd_provisional_availability_2027, bd_provisional_carryover_2027, bd_provisional_unsolicited_2027, bd_middeling, bd_belastingrente_pay_ib, bd_belastingrente_percentages, bd_fisin2027_h8
+source_ids: bd_lijfrente_aftrekken, bd_lijfrente_overview, bd_giften_periodiek_voorwaarden, bd_giften_hoeveel_aftrek, bd_box3_vermogen_verplaatsen, bd_box3_2027_provisional, bd_ambtshalve_vermindering, bd_aangifte_jaren_terug, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_aangiftetermijn, bd_provisional_availability_2027, bd_provisional_carryover_2027, bd_provisional_unsolicited_2027, bd_middeling, bd_belastingrente_pay_ib, bd_belastingrente_percentages, bd_fisin2027_h8, bd_fisin2026_h8, bd_provisional_change_2027, bd_fisin_box3_assets_debts_2027, bd_fisin_box3_assets_debts_2026, bd_fisin_aanmerkelijk_belang_2027, bd_fisin_aanmerkelijk_belang_2026, bd_middeling_aanvragen, bd_aangifte_wanneer_binnen, bd_aangifte_doen_overview
 workflow: knowledge_only
 tax_year: 2026, 2027
-status: preparation_only
-last_verified: "2026-12-11"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were read on 11 December 2026. No human content review
-has taken place.
+The official pages below were read on 11 December 2026 and compared with this
+note again by the agent on 17 December 2026. No human or tax-professional
+review has taken place. Where two official pages disagree, this note says so
+and the point is a manual review item.
 
 ## What this note is
 
@@ -23,32 +27,42 @@ check the current date; a row whose date has passed is history.
 
 | What | The rule on timing | Tax year affected | More |
 |---|---|---|---|
-| Lijfrentepremie or deposit | Deductible only in the year it is paid. A payment after 31 December 2026 is a 2027 payment. | 2026 | `years/2025/annual/deductions.md` for the mechanism; amounts for 2026 come from the official Hulpmiddel Lijfrentepremie |
+| Lijfrentepremie or deposit | Deductible only in the year it is paid. A payment after 31 December 2026 is a 2027 payment. One exception on the page: an (ex-)entrepreneur who uses the oudedagsreserve or stakingswinst to buy a lijfrente must have paid before 1 July of the following calendar year; additional rules apply. | 2026 | `years/2025/annual/deductions.md` for the mechanism; amounts for 2026 come from the official Hulpmiddel Lijfrentepremie |
 | Reserveringsruimte | The 2026 reserveringsruimte uses unused jaarruimte from 2016 to 2025. Unused room from 2016 lapses in 2027. | 2026 | same |
-| A lijfrente whose contract end date fell in 2025 | The taxpayer has until and including 31 December 2026 to fix the payout terms or convert it. | 2026 | official lijfrente page |
+| A lijfrente whose contract end date fell in 2025 | The taxpayer has until and including 31 December 2026 to fix the payout terms or convert it. If that is not done in time, the lijfrente is treated as surrendered (afgekocht) on 31 December 2026. An extension can be requested from the belastingkantoor in special circumstances. | 2026 | official lijfrente page |
+| A nabestaandenlijfrente after a death in 2024 | The terms must be fixed within the year of death plus the 2 following calendar years: for a death in 2024, until and including 31 December 2026. | 2026 | official lijfrente page |
 | Periodic gift | Gifts made before the agreement or deed is concluded do not count as a periodic gift. | 2026 | `years/2025/annual/deductions.md` |
 | Ordinary gifts | Threshold 1% of drempelinkomen (minimum EUR 60), maximum 10%. The pages read do not state in one sentence that a gift counts in the year of payment; record payment dates and keep the year as a review point. | 2026 | same |
 | Request to reduce a final 2021 assessment (ambtshalve vermindering) | Must be received within 5 years after the tax year: for 2021, by 31 December 2026. | 2021 | official page |
 | Filing a 2021 return without an invitation | Can be filed up to 5 years back: a 2021 return must be received by 31 December 2026. | 2021 | official page |
 | Gift-tax yearly exemption | Applies per calendar year: EUR 6,908 from parents to a child and EUR 2,769 to anyone else in 2026. | 2026 (schenkbelasting) | `other-taxes/erf-en-schenkbelasting.md` |
-| Hours for the urencriterium | The 1,225 hours are counted in the calendar year. | 2026 | `years/2026/annual/preparation.md` |
+| Hours for the urencriterium | The 1,225 hours are counted in the calendar year. They are not reduced pro rata when the business started during the year. | 2026 | `years/2026/annual/preparation.md` |
 
 ## On 1 January 2027
 
 | What | The rule on timing | Tax year affected | More |
 |---|---|---|---|
 | Box 3 reference date | Box 3 for 2027 uses the value of assets and debts on 1 January 2027. | 2027 | `years/2027/provisional/box3-provisional.md` |
-| Moving assets out of box 3 around 1 January | Assets moved out of box 3 still count in box 3 when the move lasts no more than 3 consecutive months and 1 January falls in that period. The same applies for more than 3 and up to 6 months, unless the taxpayer makes business reasons plausible, and for longer periods in some cases involving an exempt investment institution. | 2027 | official page |
-| Green investments | The handbook for 2027 gives a box 3 exemption of at most EUR 200 per person, against EUR 26,715 on the 2026 page. | 2027 | `years/2027/provisional/box3-provisional.md` |
+| Moving assets out of box 3 around 1 January | The rule covers assets or debts moved temporarily from box 3 to box 1 or box 2 and then back to box 3. They still count in box 3 when the move lasts no more than 3 consecutive months and 1 January falls in that period. The same applies when the move lasts more than 3 and up to 6 consecutive months and 1 January falls in that period, and when it lasted more than 6 and up to 18 consecutive months and the assets were moved to a vrijgestelde beleggingsinstelling (Vbi) or a foreign beleggingslichaam. For an asset held in box 1 or box 2 for more than 3 consecutive months, it does not count in box 3 when the taxpayer makes business reasons for the move plausible. | 2027 | official page |
+| Green investments | The handbook for 2027 gives a box 3 exemption of at most EUR 200 per person (EUR 400 for fiscal partners) for green investments held on 1 January 2027, against EUR 26,715 (EUR 53,430) in the handbook for 2026. | 2027 | `years/2027/provisional/box3-provisional.md` |
 | Lower entrepreneur deductions | Zelfstandigenaftrek EUR 900 and startersaftrek EUR 10 in 2027 (2026: EUR 1,200 and EUR 2,123). | 2027 | `years/2027/provisional/winst-provisional-2027.md` |
 | Box 2 rates | 23.5% and 29% in 2027 per the 2027 handbook (2026: 24.5% and 31%). | 2027 | `years/2027/provisional/box2.md` |
+| Periodic gifts agreed before 4 October 2022, 16:00 | The official page says these can still be deducted in full "tot 2027". For other periodic gifts it gives a maximum of EUR 1,500,000 a year for 2025, 2026 and 2027. | 2027 | official page |
 
 ## Around the turn of the year: voorlopige aanslag 2027
 
-- The form has been available since 1 December 2026, and a 2026 assessment is
-  extended automatically for 2027 during December 2026.
-- A change to the 2026 assessment made after 15 October 2026 (amount to pay)
-  or 20 November 2026 (amount to receive) is not carried into 2027.
+- The form has been available since 1 December 2026. A 2026 assessment is
+  extended automatically for 2027; the page says the 2027 assessment can be
+  expected from mid-December 2026.
+- Carry-over of a late change to the 2026 assessment: two official pages word
+  this differently. The page on changing the assessment
+  (`bd_provisional_change_2027`) says a change made after 15 October 2026 is
+  not carried into 2027 for an amount to pay, and a change made after
+  20 November 2026 is not carried for an amount to receive. The carry-over
+  page (`bd_provisional_carryover_2027`) names only 15 October, makes no
+  distinction between paying and receiving, and says the change will
+  "probably" no longer be carried. Manual review item: for any change made
+  after 15 October 2026, check whether it shows on the 2027 assessment.
 - An assessment with an amount to pay can be paid in at most 11 instalments;
   the first must be received before 1 March 2027.
 
@@ -65,19 +79,26 @@ See `years/2027/provisional/review-flow.md` and `change-flow.md`.
 The filing window and deadline for the aangifte inkomstenbelasting 2026 were
 not published on the pages read. The general rule on the official page is that
 the return must be received before the date in the aangiftebrief, which is
-often 1 May. Do not state 2026 filing dates as settled.
+often 1 May. For a taxpayer without an aangiftebrief who has to pay more than
+the aanslaggrens, the official page says to send the return before 14 July
+following the tax year; its example is the 2025 return before 14 July 2026.
+Do not state 2026 filing dates as settled.
 
 ## No longer available
 
 Middeling was abolished from 1 January 2023; the last three-year period that
-can be averaged is 2022, 2023 and 2024. The page read states no deadline for
-that request.
+can be averaged is 2022, 2023 and 2024. A request can be made only once all
+three years have a definitive assessment, and no later than 36 months after
+the last of those assessments has become final (an assessment is final when
+the 6-week objection period has passed). A taxpayer who uses 2022 as the last
+year (2020, 2021 and 2022) can no longer average 2023 and 2024.
 
 ## Developer instruction
 
 - Use this note when the user asks what to do or check before year-end, or
   which deadline applies. Present the matching rows with their dates and tax
-  years, name the official page, and disclose the draft status.
+  years, name the official page, and say once that the agent checked the
+  dates against the official pages and no tax professional reviewed them.
 - Compare each date with the current date before presenting it.
 - Never turn a row into a recommendation or a saving estimate. Phrases such as
   "you should pay in before 31 December" are out; "a payment counts in the year
@@ -111,3 +132,12 @@ another year.
 - `bd_belastingrente_pay_ib` — Belastingrente betalen bij inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_betalen_bij_inkomstenbelasting
 - `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente
 - `bd_fisin2027_h8` — Fiscale informatie 2027, hoofdstuk 8 -- Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek
+- `bd_fisin2026_h8` — Fiscale informatie 2026, hoofdstuk 8 -- Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek
+- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
+- `bd_fisin_box3_assets_debts_2027` — Fiscale informatie 2027, hoofdstuk 13 -- Bezittingen en schulden (box 3): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/bezittingen_en_schulden_box_3_
+- `bd_fisin_box3_assets_debts_2026` — Fiscale informatie 2026, hoofdstuk 13 -- Bezittingen en schulden (box 3): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/bezittingen_en_schulden_box_3_
+- `bd_fisin_aanmerkelijk_belang_2027` — Fiscale informatie 2027, hoofdstuk 14 -- Aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/aanmerkelijk_belang
+- `bd_fisin_aanmerkelijk_belang_2026` — Fiscale informatie 2026, hoofdstuk 14 -- Aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/aanmerkelijk_belang
+- `bd_middeling_aanvragen` — Mijn jaarinkomens verschillen: kan ik geld terugvragen door middeling?: https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoe-kan-ik-mijn-inkomen-middelen-en-geld-terugkrijgen
+- `bd_aangifte_wanneer_binnen` — Wanneer moet mijn aangifte inkomstenbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen
+- `bd_aangifte_doen_overview` — Aangifte inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/

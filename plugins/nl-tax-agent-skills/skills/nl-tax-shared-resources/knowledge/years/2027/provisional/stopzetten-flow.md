@@ -3,12 +3,14 @@
 source_ids: bd_provisional_stopzetten_2027
 workflow: provisional_assessment
 tax_year: 2027
-status: preparation_only
+status: active
 last_verified: "2026-12-11"
-review_status: needs_review
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official page below was read on 11 December 2026. No human content review
-has taken place, so this note supports draft preparation only.
+The official pages below were read and compared with this note by the agent on
+11 December 2026. No human or tax-professional review has taken place.
 
 ## Rule
 
@@ -40,12 +42,11 @@ Before offering a stopzetten checklist:
 ### Receiving a monthly refund (teruggaaf)
 
 Stopzetten can be available for review when the taxpayer receives a monthly
-amount, for example for hypotheekrenteaftrek or a heffingskorting, and:
-
-- the deductions that justified the refund no longer apply;
-- the taxpayer wants to avoid receiving money that must be repaid later; or
-- the taxpayer wants to stop only the payout of the algemene heffingskorting
-  or the inkomensafhankelijke combinatiekorting, which the form allows.
+amount, for example for hypotheekrenteaftrek or a heffingskorting. The form
+can stop the payout for the deductions, or only the payout of the algemene
+heffingskorting or the inkomensafhankelijke combinatiekorting. The cited page
+does not list reasons for stopping; record the taxpayer's own reason (for
+example, a deduction that no longer applies) as a fact.
 
 The last page of the voorlopige aanslag shows which deductions and
 heffingskortingen it contains.

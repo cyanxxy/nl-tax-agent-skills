@@ -1,11 +1,13 @@
 # Rule note: Winst uit onderneming in the voorlopige aanslag 2026
 
-source_ids: ola_va2026_schatting_winst, ola_va2026_winst_als_ondernemer, bd_provisional_check_and_change_2026, bd_provisional_annual_renewal, bd_provisional_change_2026, bd_provisional_stopzetten_2026, bd_zelfstandigenaftrek_2026, bd_mkb_winstvrijstelling_2026, bd_tariefsaanpassing_aftrekposten, bd_privevervoermiddel_2026, bd_fisin2026_h8, bd_belastingrente_pay_ib, bd_belastingrente_percentages
+source_ids: ola_va2026_schatting_winst, ola_va2026_winst_als_ondernemer, bd_provisional_check_and_change_2026, bd_provisional_annual_renewal, bd_provisional_change_2026, bd_provisional_stopzetten_2026, bd_zelfstandigenaftrek_2026, bd_mkb_winstvrijstelling_2026, bd_tariefsaanpassing_aftrekposten, bd_privevervoermiddel_2026, bd_fisin2026_h8, bd_fisin_2025_h8, bd_belastingrente_pay_ib, bd_belastingrente_percentages
 workflow: provisional_assessment
 tax_year: 2026
 status: active
 last_reviewed: "2026-08-15"
 review_status: reviewed
+review_basis: agent_verified
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -54,9 +56,10 @@ The same invulhulp lists the items to take into account when making the estimate
 (rendered here in plain ASCII):
 
 - stakingswinst
-- woningforfait for privegebruik of a woning
-- privegebruik auto
-- privegebruik van goederen
+- woningforfait for privegebruik of a woning that belongs to the business
+  assets (ondernemingsvermogen)
+- privegebruik of a car that belongs to the business assets
+- privegebruik van goederen uit de onderneming
 - vrijgestelde winstbestanddelen
 - (willekeurige) afschrijving
 - investeringsaftrek
@@ -151,7 +154,8 @@ down hard:
 | 2025 | EUR 2,470 |
 | 2026 | EUR 1,200 |
 
-Both amounts are official. What the reviewed sources establish is that an
+Both amounts are official (2025: FISIN 2025, chapter 8, `bd_fisin_2025_h8`;
+2026: `bd_zelfstandigenaftrek_2026`). What the cited sources establish is that an
 automatically generated voorlopige aanslag 2026 is built from an earlier year's
 **income data**, and that the Belastingdienst calls a voorlopige aanslag an
 estimate that stops being right once the situation changes. They do **not**
@@ -179,19 +183,20 @@ Record the answers as facts with provenance. If the taxpayer cannot answer, say
 so in the workpack as an open question -- never fill the gap with an assumption
 and never enter a zero.
 
-**One further carry-over rule.** A change made to the voorlopige aanslag 2025
-after 15 October 2025 is not carried into 2026 automatically. That date is for
-an amount to pay; the official page gives 20 November for an amount to receive.
-If the taxpayer
-made a late 2025 correction, the 2026 estimate must be re-derived from the
-taxpayer's own current forecast rather than assumed to have followed.
+**One further carry-over rule.** The change page (`bd_provisional_change_2026`)
+now states this rule for the next year: a change to the voorlopige aanslag 2026
+made after 15 October (amount to pay) or after 20 November (amount to receive)
+is not carried into the voorlopige aanslag 2027. No live page states the dates
+for a 2025 change carried into 2026. If the taxpayer made a late 2025
+correction (after 15 October 2025), do not assume it followed: re-derive the
+2026 estimate from the taxpayer's own current forecast.
 
 ## A voorlopige aanslag does not prevent belastingrente
 
 The Belastingdienst page on paying belastingrente for the inkomstenbelasting
 contains no rule under which holding a voorlopige aanslag prevents belastingrente
 on the income tax. That mechanism exists for other taxes, not for the
-inkomstenbelasting. What the reviewed sources do state:
+inkomstenbelasting. What the cited sources do state:
 
 - Belastingrente on the inkomstenbelasting runs from 1 July following the tax
   year, and filing extension does not move that start date.
@@ -276,10 +281,9 @@ flow:
    from, ask for the current estimate, and flag any calculation that still rests
    on a zelfstandigenaftrek above EUR 1,200 (above EUR 600 at AOW-leeftijd). Put
    the finding in the workpack in words the taxpayer can act on.
-7. If the taxpayer made a change to the voorlopige aanslag 2025 after
-   15 October 2025 (amount to pay; 20 November for an amount to receive), ask
-   for the current 2026 figures rather than treating the
-   2025 change as carried over.
+7. If the taxpayer made a change to the voorlopige aanslag 2025 late in 2025
+   (after 15 October 2025), ask for the current 2026 figures rather than
+   treating the 2025 change as carried over.
 8. When the taxpayer asks whether a voorlopige aanslag stops belastingrente on
    the income tax, answer no, and explain the 1 July start date and the 5% rate
    from 1 January 2026 instead.
@@ -309,5 +313,6 @@ flow:
 - `bd_tariefsaanpassing_aftrekposten` — Belastingdienst - Afbouw tarief aftrekposten als u een hoog inkomen hebt (tariefsaanpassing): https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
 - `bd_privevervoermiddel_2026` — Zakelijk gebruik privevervoermiddel 2026: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/zakelijk-gebruik-privevervoermiddel-2026
 - `bd_fisin2026_h8` — Fiscale informatie 2026, hoofdstuk 8 - Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek
+- `bd_fisin_2025_h8` — Fiscale informatie 2025, hoofdstuk 8 - Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/ondernemersaftrek_en_investeringsaftrek
 - `bd_belastingrente_pay_ib` — Belastingrente betalen bij inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_betalen_bij_inkomstenbelasting
 - `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente

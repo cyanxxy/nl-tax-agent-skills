@@ -5,40 +5,53 @@ workpack. Show the same content in the conversation. Write it into the saved
 workpack only while save consent is active in this conversation (checked in the
 conversation, never from the file's save_consent), replacing "not requested"
 or the previous checklist; never as a separate file. Never copy a value from
-a stale map; when a sourced fact changes after generation, the owning workflow
-adds the STALE line at the top of this section, and only regeneration followed
-by a new checklist request removes it. Replace every [bracketed] instruction;
-drop subsections that do not apply. -->
+a stale map or from the previous checklist; when a sourced fact changes after
+generation, the owning workflow adds the STALE line at the top of this
+section, and only regeneration followed by a new checklist request removes it.
+A rebuilt checklist replaces the previous one, STALE line included. Written
+with 2026 as the provisional tax year: for a provisional_2027_<subflow>
+workpack use the 2027 identity, form name and dates from
+../nl-tax-shared-resources/reference/provisional-tax-years.md. Replace every
+[bracketed] instruction; drop subsections that do not apply. -->
 
 > **HUMAN-ONLY PORTAL STEPS.** You, the taxpayer or an authorized human,
 > perform every portal step below on your own device. The assistant does not
 > open or operate Mijn Belastingdienst, enter values, click controls, sign,
 > send, or submit.
 
-Workflow: [annual_2025 / provisional_2026_request / provisional_2026_change / provisional_2026_review / provisional_2026_stopzetten]
+Workflow: [annual_2025 / provisional_2026_request / provisional_2026_change / provisional_2026_review / provisional_2026_stopzetten / provisional_2027_request / provisional_2027_change / provisional_2027_review / provisional_2027_stopzetten / vat_<year>_<period> / vat_correction_<year>_<period> / icp_<year>_<period> / oss_<scheme>_<year>_<period> / international_2025_<migration|nonresident>]
+[For vat_*, vat_correction_*, icp_*, oss_* and international_2025_* workflows, add the line: "The rules were read from the official sources and checked by the agent, not reviewed by a tax professional." For provisional_2027_* workflows, add the line: "The 2027 rules were read from the official Belastingdienst pages and checked by the agent, not reviewed by a tax professional." Omit both for annual_2025 and provisional_2026_*.]
 Prepared: [date]
 Based on: [workpack STATUS; field map readiness, or "no field map for this subflow"]
 
 ### 1. Blockers: resolve these before you open the portal
 
-[If `generation_confirmed` is false, or the Field map summary, Appendix B, or
-this checklist carries a line that starts with STALE, list only the stale
-blocker, "The field map predates the change to <fact> (<date>); the workpack
-and field map must be regenerated before use.", and stop: no warnings, no
-steps, and no values until regeneration re-runs the field mapper.
+[If `generation_confirmed` is false, or the Field map summary or Appendix B
+carries a line that starts with STALE, list only the stale blocker, "The field
+map predates the change to <fact> (<date>); the workpack and field map must be
+regenerated before use.", and stop: no warnings, no steps, and no values until
+regeneration re-runs the field mapper. A STALE line only on the previous
+checklist is not a blocker: build this checklist from the current map and
+replace the previous one.
 Otherwise list every item that must be resolved first, each with its ID:
 - `MISSING - enter manually` rows and `manual_review_required` rows from the
   Field map summary;
 - blocking Q-IDs in Open questions and M-IDs in Missing information;
 - unconfirmed assumptions;
-- for provisional_2026_review: Review questions rows that are open or whose
+- each open source-conflict item (two official pages that disagree), with the
+  instruction to compare the portal's figure with both pages; the rest of the
+  checklist is still produced;
+- for a provisional review (provisional_2026_review or
+  provisional_2027_review): Review questions rows that are open or whose
   recommended action is the change subflow;
 - for a change: "Prepare and verify the complete dataset; the change form
   requires all applicable categories, not only the changed item.";
-- for stopzetten: a passed 1 October 2026 cutoff.]
+- for stopzetten: a passed stopzetten cutoff (1 October 2026 for 2026,
+  1 October 2027 for 2027).]
 [If there are none, write "No blockers."]
-[A field map is expected for annual, provisional request, and provisional
-change only. Do not list a missing field map as a blocker for provisional
+[A field map is expected for annual, provisional request, provisional
+change, the VAT return or correction, ICP, OSS/IOSS, and the 2025 M/C return
+only. Do not list a missing field map as a blocker for provisional
 review or stopzetten.]
 
 ### 2. Warnings
@@ -57,8 +70,12 @@ while entering values.]
 
 [Workflow-specific human steps from the matching submit-step reference, every
 portal action with an explicit human subject such as "**You (the taxpayer):**".
-Cross-reference field-map rows only for annual, provisional request, or
-provisional change, printing a double-entry fact once per screen path:
+Cross-reference field-map rows only for annual, provisional request,
+provisional change, the VAT return or correction, ICP, OSS/IOSS, or the 2025
+M/C return, printing a double-entry fact once per screen path. For a VAT
+return or correction, list only `manual_entry` rubric rows; the internal rows
+`vat.5a.vat`, `vat.total.balance` and `vat.correction.delta` are check
+amounts to compare with the form's own totals, never values to enter:
 
 | Step | Portal label | Value to enter | Source | field_id |
 |---|---|---|---|---|

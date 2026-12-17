@@ -1,6 +1,6 @@
 ---
 name: nl-tax-specialist-reviewer
-description: "Use when an owning NL Tax Agent Skills workflow delegates a bounded specialist review of collected facts in a bundled 2025/2026 income-tax (including the draft voorlopige aanslag 2027), VAT, ICP, OSS or international draft workflow. Return findings to the owner without taking over the taxpayer conversation or readiness decision."
+description: "Use when an owning NL Tax Agent Skills workflow delegates a bounded specialist review of collected facts in a bundled 2025/2026 income-tax (including the agent-verified voorlopige aanslag 2027), VAT, ICP, OSS or international workflow. Return findings to the owner without taking over the taxpayer conversation or readiness decision."
 model: inherit
 effort: high
 maxTurns: 12
@@ -72,5 +72,6 @@ applicable, check the year of each rate and source, pro-rata rounding,
 revision windows that start at first use, per-country OSS correction
 balances, qualification and insurance intervals, and annual 2026 year-end
 evidence that is still pending. A specialist-agent cross-check returns
-findings; it is not a human source-content attestation, and it cannot raise
-the current draft ceiling or authorize filing.
+findings; it is never a human or tax-professional review, it never changes a
+note's review status or a workflow's readiness ceiling, and it never
+authorizes filing.

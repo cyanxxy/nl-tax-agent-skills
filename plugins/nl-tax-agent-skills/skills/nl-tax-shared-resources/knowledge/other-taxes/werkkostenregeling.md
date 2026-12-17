@@ -1,23 +1,29 @@
 # Rule note: Werkkostenregeling (WKR), 2025 and 2026
 
-source_ids: bd_wkr_overview
+source_ids: bd_wkr_overview, bd_fisin_2025_loon, bd_fisin_2026_loon, bd_fisin_2025_reisaftrek, bd_fisin_2026_reisaftrek
 workflow: knowledge_only
 tax_year: 2025, 2026
-status: preparation_only
-last_verified: "2026-12-11"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official page below was read on 11 December 2026. No human content review
-has taken place.
+The official pages below were read and compared with this note by the agent
+on 11 and 17 December 2026. No human or tax-professional review has taken
+place.
 
 ## Scope of this note
 
 This note answers rule questions only. The werkkostenregeling is part of the
 loonheffingen and is applied by the employer in the payroll. The plugin has no
 payroll workflow: it prepares no aangifte loonheffingen, no workpack, no field
-map and no checklist for it. An employee cannot claim WKR items in the
-income-tax return. Only the overview page was read; the Handboek Loonheffingen
-was not. No 2027 figures were on the page read; do not state any.
+map and no checklist for it. The income-tax handbook gives an employee a
+werkkostenregeling deduction in the income-tax return only when no Dutch
+loonheffing is withheld on the wage; see "Link with the income-tax return".
+For the payroll rules only the overview page was read; the Handboek
+Loonheffingen was not. No 2027 figures were on the overview page; do not state
+any.
 
 ## Rule
 
@@ -66,24 +72,48 @@ Amounts stated on the page:
 
 - Fixed values (these are not targeted exemptions): a meal in the staff
   canteen EUR 4.05 in 2026 (EUR 3.95 in 2025); housing at the workplace
-  EUR 7.00 a day in 2026 (EUR 6.80 in 2025).
+  EUR 7.00 a day in 2026 (EUR 6.80 in 2025). The page also lists childcare
+  (kinderopvang) under the normbedragen, without an amount.
 - Valued at nil, so they do not use the vrije ruimte: provisions at the
   workplace such as a desk or copier; refreshments at the workplace that are
   not a meal; work clothing made available; the interest benefit of a staff
   loan for a bicycle, electric bicycle or electric scooter; housing and
-  lodging at the workplace for the work; and provisions in the workspace in
-  the employee's home.
+  lodging at the workplace for the work, when the employee does not live at
+  the workplace but reasonably has to use the facility; and provisions in the
+  workspace in the employee's home.
+
+## Link with the income-tax return
+
+Read in the income-tax handbook (Fiscale informatie) for 2025 and 2026:
+
+- Reisaftrek openbaar vervoer: a travel allowance from the employer is
+  subtracted from the fixed reisaftrek amount. When the employer provides the
+  transport or the tickets, there is no reisaftrek, unless the employee pays
+  the employer a contribution of at least 70% of the cost price of the public
+  transport card the employee would otherwise be entitled to, and meets the
+  other reisaftrek conditions.
+- Employee without Dutch wage withholding: an employee who works outside the
+  Netherlands, or who works in the Netherlands for an employer abroad that has
+  no establishment or permanent representative in the Netherlands, has no
+  loonheffing withheld. That employee declares the gross wage including
+  reimbursements and may deduct 2.00% of the gross wage up to EUR 400,000 and
+  1.18% above it, in 2025 and in 2026. The handbook calls this deduction the
+  werkkostenregeling too. Reimbursements and benefits under a gerichte
+  vrijstelling do not count as gross wage and are taken off before the
+  deduction is calculated. Keep such a case as a manual-review item.
 
 ## Developer instruction
 
 - Answer the rule question, state the year, name the official page, and
-  disclose that this note is a draft built from the overview page only.
+  say once that this note was built from the overview page and the income-tax
+  handbook chapters listed below and checked by the agent, not by a tax
+  professional.
 - For anything about applying the WKR in a payroll, the eindheffing return,
   the gebruikelijkheidstoets, or a director-shareholder, point to the Handboek
   Loonheffingen and a payroll administrator or belastingadviseur.
-- In an income-tax workpack, an employer's tax-free reimbursement is not
-  income and not a deduction. The only link is that the reisaftrek openbaar
-  vervoer is reduced by an employer's travel allowance.
+- In an income-tax workpack for an employee with Dutch wage withholding, an
+  employer's tax-free reimbursement is not income and not a deduction. The
+  links with the return are those in "Link with the income-tax return".
 
 ## Common failure
 
@@ -94,3 +124,7 @@ amount or a 2027 percentage from this note.
 ## Official sources
 
 - `bd_wkr_overview` — Wat is de werkkostenregeling (WKR)?: https://www.belastingdienst.nl/wps/wcm/connect/nl/personeel-en-loon/content/werkkostenregeling
+- `bd_fisin_2025_loon` — Fiscale informatie 2025, hoofdstuk 2 -- Loon, pensioen, uitkeringen en afkoopsommen (2.5.1 Werkkostenregeling): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/loon_pensioen_uitkeringen_en_afkoopsommen
+- `bd_fisin_2026_loon` — Fiscale informatie 2026, hoofdstuk 2 -- Loon, pensioen, uitkeringen en afkoopsommen (2.5.1 Werkkostenregeling): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/loon_pensioen_uitkeringen_en_afkoopsommen
+- `bd_fisin_2025_reisaftrek` — Fiscale informatie 2025, hoofdstuk 3 -- Reisaftrek openbaar vervoer: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/reisaftrek_openbaar_vervoer
+- `bd_fisin_2026_reisaftrek` — Fiscale informatie 2026, hoofdstuk 3 -- Reisaftrek openbaar vervoer: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/reisaftrek_openbaar_vervoer

@@ -91,7 +91,7 @@ it names:
 - `../nl-tax-shared-resources/knowledge/years/2026/provisional/winst-provisional-2026.md`
 - `../nl-tax-shared-resources/knowledge/years/2026/provisional/zvw-provisional-2026.md`
 
-For a **provisional 2027 expected-profit forecast** (draft), load the same
+For a **provisional 2027 expected-profit forecast**, load the same
 `winst-2026-provisional.md` module for the output contract and questions, and
 read every figure from the two 2027 notes instead:
 
@@ -304,7 +304,12 @@ helper contract.
   vermogen, or any other per-participant figure for a vof, maatschap, or cv.
   Recognising and routing the form is in scope; splitting the profit is not.
 - Do not compute DGA/BV winst or a corporate-tax interaction.
-- Do not compute a youngtimer bijtelling or a claimed zonnecelauto outcome.
+- Do not compute a claimed zonnecelauto outcome. Compute a youngtimer bijtelling
+  only as `vervoer-2025.md` sets out: for 2025, 35% of the waarde in het
+  economisch verkeer once the car is more than 15 years past its first use
+  (art. 3.20 lid 1 onderdeel b and lid 5 onderdeel b, text of 1 January 2025),
+  and only with a substantiated first-use date and value; otherwise manual
+  review. The 16-year age applies only from 2026.
 - Do not decide a borderline ondernemer-versus-resultaat-uit-overige-werkzaamheden
   qualification. Put the criteria to the taxpayer, collect their facts against
   each one, state what each outcome costs in reliefs, and route the decision

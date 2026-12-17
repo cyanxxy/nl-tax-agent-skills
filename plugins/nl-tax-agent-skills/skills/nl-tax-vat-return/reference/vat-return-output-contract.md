@@ -12,9 +12,13 @@ required value in Missing information and Open questions.
 ## Readiness and ownership
 
 Use `STATUS: DRAFT — N deferred section(s) — not for filing` for incomplete
-inputs or a source/treatment/schema blocker. State a source blocker beside
+inputs or a source/treatment blocker. State a source blocker beside
 the banner even when `N` is zero. Use `STATUS: COMPLETE DRAFT FOR REVIEW —
-not for filing` only after the section and source-review gates pass.
+not for filing` only after the section and source gates pass. An open
+source-conflict item follows the source-conflict rule in `SKILL.md`: it is
+not a draft blocker by itself; it marks the affected field
+`manual_review_required` and the checklist lists it under **Blockers**. Keep
+the template's rules-basis line in every saved or generated workpack.
 Appendix A, the banner and any map have identical readiness. All gate checks
 record `check_performed_by: checked_by_agent` in the map; checks may reject
 readiness and never promote it.
@@ -23,8 +27,8 @@ The owner writes all sections except Field map summary/Appendix B, the
 mapper's own gap rows, and Manual-entry checklist. Only the mapper writes
 those map sections; only the submit companion writes a requested checklist.
 Before mapping, both map sections hold `not yet mapped`; before a permitted
-explicit checklist request, the checklist holds `not requested`. Source
-review pending means no checklist is generated. The owner's only edits to
+explicit checklist request, the checklist holds `not requested`. A draft
+workpack or map means no checklist is generated. The owner's only edits to
 existing map/checklist sections are the shared STALE line after a change.
 
 ## Resume record
@@ -59,9 +63,10 @@ facts to satisfy a check.
 - Every used ev-ID, A-ID, Q-ID and profile key resolves; Q-IDs in Open
   questions equal the union of section `open` lists. Sources used exactly
   equals `sources_loaded`, with only applicable consulted sources.
-- Every mandatory VAT note and rubric schema has source-content review
-  attestation before `review_ready`; missing or `needs_review` resources are
-  visible blockers. Fetching a page or checking a hash is never attestation.
+- Every VAT note used has `review_status: reviewed` in its header before
+  `review_ready` (the bundled notes are agent-verified); a missing or
+  `needs_review` note is a visible blocker. Fetching a page or rechecking a
+  sum in the conversation never changes a note's status.
 - Every applicable rubric is sourced, sourced zero/not applicable, or open;
   turnover excludes VAT, credit notes are counted once, and the owner shows
   component formulas and official rounding separate from raw amounts.

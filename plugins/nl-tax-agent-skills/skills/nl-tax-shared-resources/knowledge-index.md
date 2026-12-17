@@ -11,14 +11,14 @@ amount, percentage, threshold, and date.
 - How to use this index
 - Annual return 2025 (aangifte inkomstenbelasting 2025)
 - Voorlopige aanslag 2026 (provisional assessment)
-- Voorlopige aanslag 2027 (provisional assessment, draft)
-- VAT returns and corrections 2025/2026 (draft preparation)
+- Voorlopige aanslag 2027 (provisional assessment, agent-verified)
+- VAT returns and corrections 2025/2026 (agent-verified)
 - Topics that span income-tax years
-- Deadlines and year-end (draft)
-- Other taxes, rule answers only (draft)
+- Deadlines and year-end (agent-verified)
+- Other taxes, rule answers only (agent-verified)
 - Legal basis (structural orientation only)
 - Not tax rules
-- Extended draft preparation
+- Extended preparation
 
 ## How to use this index
 
@@ -49,15 +49,21 @@ amount, percentage, threshold, and date.
   2025 vs provisional 2026 vs draft annual 2026), and disclose `needs_review` on
   any draft note.
 - Covered: the reviewed notes for the annual return 2025 and the voorlopige
-  aanslag 2026, and the draft notes (review status `needs_review`) for the
-  voorlopige aanslag 2027, VAT
-  returns and corrections, VAT adjustments, ICP, OSS/IOSS, the international
-  M and C returns (2025, with 2026 precollection) and the resident annual
-  return 2026. Tax years, taxes and scopes not listed in a section below are
-  not covered. Say so instead of answering from model memory.
-- A draft note supports a rule answer or draft preparation only. Disclose its
-  `needs_review` status, link the official source, and never present it as a
-  reviewed filing position or as ready for filing.
+  aanslag 2026; the agent-verified notes (`review_basis: agent_verified`: say
+  once that the agent checked them against the official pages and no tax
+  professional reviewed them) for the voorlopige aanslag 2027, VAT returns
+  and corrections, VAT adjustments, ICP, OSS/IOSS, the international M and C
+  returns (2025, with 2026 precollection), and the knowledge-only notes on
+  year-end dates, other taxes, room letting and care at home; and the draft
+  note (review status `needs_review`) for the resident annual return 2026.
+  Tax years, taxes and scopes not listed in a section below are not covered.
+  Say so instead of answering from model memory.
+- An agent-verified note is never described as reviewed by a human or a tax
+  professional. Where it records that two official pages disagree, say so and
+  name both.
+- A draft note (`needs_review`) supports a rule answer or draft preparation
+  only. Disclose that status, link the official source, and never present it
+  as a filing position or as ready for filing.
 - Sections headed "Developer instruction" or "Common failure" inside a note are
   guidance for the agent. Apply them; do not quote them to the taxpayer as tax
   rules.
@@ -125,10 +131,11 @@ when filing the annual 2026 return in 2027.
 | Refund payment timing | teruggaaf, refund, monthly, payment | `../nl-tax-shared-resources/knowledge/years/2026/provisional/refund-payment-timing.md` |
 | Prefilled estimate and baseline | VVA, EVA, algorithm register, weegmodule | `../nl-tax-shared-resources/knowledge/years/2026/provisional/vva-eva-baseline-delta.md` |
 
-## Voorlopige aanslag 2027 (provisional assessment, draft)
+## Voorlopige aanslag 2027 (provisional assessment, agent-verified)
 
-These notes were read from the official Belastingdienst pages on 11 December
-2026 and await human review (`needs_review`). Disclose that status. Box 3 in
+These notes were read from the official Belastingdienst pages and checked by
+the agent on 11 December 2026 (`review_basis: agent_verified`). No tax
+professional reviewed them; say so once in an answer that uses them. Box 3 in
 the voorlopige aanslag 2027 uses the fictitious method only; werkelijk
 rendement may become relevant when filing the annual 2027 return in 2028. For
 the differences between the 2026 and 2027 workflows, see
@@ -148,12 +155,13 @@ the differences between the 2026 and 2027 workflows, see
 | When to review one for 2027 | check, controleren, too high, too low, form screens | `../nl-tax-shared-resources/knowledge/years/2027/provisional/review-flow.md` |
 | Refund and payment timing 2027 | teruggaaf, termijnen, 11 instalments, 1 March 2027 | `../nl-tax-shared-resources/knowledge/years/2027/provisional/refund-payment-timing.md` |
 
-## VAT returns and corrections 2025/2026 (draft preparation)
+## VAT returns and corrections 2025/2026 (agent-verified)
 
-These source summaries were researched on 2 October 2026 and await human
-tax-content review. They support draft preparation only, with no
-`review_ready` label or checklist containing entry amounts. State that review
-status when answering a VAT rule question and link the official source.
+These notes were read against their cited official pages and checked by the
+agent on 17 December 2026 (`review_basis: agent_verified`). No tax
+professional reviewed them; say so once in an answer that uses them and link
+the official source. They support a review-ready VAT workpack and its
+manual-entry checklist.
 
 | Topic | Key terms | Note |
 |---|---|---|
@@ -169,27 +177,30 @@ status when answering a VAT rule question and link the official source.
 | Fiscal partnership | fiscal partner, married, cohabitation, allocation, separation, death | `../nl-tax-shared-resources/knowledge/partners/fiscal-partnership.md` |
 | Eigenwoningforfait tables 2025 and 2026 | eigenwoningforfait, WOZ-waarde | `../nl-tax-shared-resources/knowledge/own-home/eigenwoningforfait.md` |
 | Mortgage interest and own-home costs | hypotheekrenteaftrek, mortgage interest, bijleenregeling, temporarily two homes | `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` |
-| Letting a room or the own home 2025 to 2027 (draft, `needs_review`) | kamerverhuurvrijstelling, kamerverhuur, room rental, tijdelijke verhuur, 70%, Airbnb, vakantieverhuur | `../nl-tax-shared-resources/knowledge/own-home/kamerverhuurvrijstelling.md` |
-| Care at home for a disabled relative 2025 to 2027 (draft, `needs_review`) | weekenduitgaven voor gehandicapten, tijdelijk verblijf thuis, ernstig gehandicapte, Wlz-instelling, mentor, curator | `../nl-tax-shared-resources/knowledge/deductions/weekenduitgaven-gehandicapten.md` |
+| Letting a room or the own home 2025 to 2027 (agent-verified) | kamerverhuurvrijstelling, kamerverhuur, room rental, tijdelijke verhuur, 70%, Airbnb, vakantieverhuur | `../nl-tax-shared-resources/knowledge/own-home/kamerverhuurvrijstelling.md` |
+| Care at home for a disabled relative 2025 to 2027 (agent-verified) | weekenduitgaven voor gehandicapten, tijdelijk verblijf thuis, ernstig gehandicapte, Wlz-instelling, mentor, curator | `../nl-tax-shared-resources/knowledge/deductions/weekenduitgaven-gehandicapten.md` |
 | State-pension age | AOW-leeftijd, AOW age, pension | `../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md` |
 | Authorization and representation | machtigen, authorization, representation | `../nl-tax-shared-resources/knowledge/security/machtigen.md` |
 
-## Deadlines and year-end (draft)
+## Deadlines and year-end (agent-verified)
 
 A dated list of timing rules, read from official pages on 11 December 2026
-(`needs_review`). It states which date counts and for which tax year; it never
+and checked against them by the agent on 17 December 2026
+(`review_basis: agent_verified`; no tax professional reviewed it). It states which date counts and for which tax year; it never
 recommends an action. Check each date against the current date.
 
 | Topic | Key terms | Note |
 |---|---|---|
 | Year-end 2026 and the start of 2027 | year-end, eindejaar, before 31 December, deadline, 1 January, peildatum, lijfrente betalen, giften, ambtshalve vermindering, 5 jaar terug, 1 maart, belastingrente | `../nl-tax-shared-resources/knowledge/deadlines/year-end-2026.md` |
 
-## Other taxes, rule answers only (draft)
+## Other taxes, rule answers only (agent-verified)
 
 These notes answer rule questions about taxes the plugin does not prepare.
 There is no workflow, workpack, field map or checklist for them. They were
-read from official pages on 11 December 2026 (`needs_review`), cover 2025 and
-2026 only, and say what they did not read.
+read from official pages on 11 December 2026 and checked against them by the
+agent on 17 December 2026 (`review_basis: agent_verified`; no tax
+professional reviewed them), cover 2025 and 2026 only, and say what they did
+not read.
 
 | Topic | Key terms | Note |
 |---|---|---|
@@ -218,17 +229,20 @@ conversation, provenance, and resume-record contract for workpack preparation.
 shared document is classified and recorded. None of them answers a tax-rule
 question.
 
-## Extended draft preparation
+## Extended preparation
 
 The notes below cover VAT adjustments, the opgaaf ICP, OSS and IOSS, the
 international M and C returns, and the resident annual income-tax return 2026.
-They summarize public research dated 2 October 2026 and await human
-tax-content review (`needs_review`). Disclose that status in every answer, and
-keep the exact tax year, OSS scheme, and M or C form of the question. Each
-note records the year of its authorities and inline official links, including
-the investment-services and IOSS customs changes that apply only from 2026.
+The VAT adjustment, ICP, OSS and international notes were read against their
+cited official sources and checked by the agent on 17 December 2026
+(`review_basis: agent_verified`); no tax professional reviewed them, so say
+that once in an answer that uses them. The annual 2026 note is still a draft
+(`needs_review`): disclose that status in every answer. Keep the exact tax
+year, OSS scheme, and M or C form of the question. Each note records the year
+of its authorities and inline official links, including the
+investment-services and IOSS customs changes that apply only from 2026.
 
-### VAT adjustments 2025/2026 (draft)
+### VAT adjustments 2025/2026 (agent-verified)
 
 | Topic | Key terms | Note |
 |---|---|---|
@@ -240,14 +254,18 @@ the investment-services and IOSS customs changes that apply only from 2026.
 | Property VAT classification and bounded adjustment support | onroerend, verhuur, levering, property, rental, option | `../nl-tax-shared-resources/knowledge/vat-adjustments/property.md` |
 | VAT revision of capital goods and investment services | herziening, investeringsgoed, investeringsdienst, revision, capital goods, doorlevering, Uitvoeringsbeschikking omzetbelasting 1968, KOR, VvE, onroerende | `../nl-tax-shared-resources/knowledge/vat-adjustments/revision.md` |
 
-### ICP and OSS 2025/2026 (draft)
+### ICP and OSS 2025/2026 (agent-verified)
 
 | Topic | Key terms | Note |
 |---|---|---|
 | Opgaaf ICP: period, transactions and reconciliation | opgaaf ICP, ICP, intracommunautaire prestaties, voorraad op afroep, call-off, nieuw vervoermiddel, rubric 3b, btw-id, triangular | `../nl-tax-shared-resources/knowledge/vat-cross-border/icp.md` |
 | OSS Union, non-Union and IOSS preparation | OSS, IOSS, eenloketsysteem, Unieregeling, niet-Unieregeling, Invoerregeling, btw-melding, ECB, Northern Ireland, distance sales, three years | `../nl-tax-shared-resources/knowledge/vat-cross-border/oss.md` |
 
-### International M and C returns (draft)
+### International M and C returns (agent-verified; 2026 is precollection)
+
+The 2025 M and C returns are prepared against the published 2025 paper forms.
+The 2026 M and C forms are not published, so the 2026 note supports evidence
+collection only.
 
 | Topic | Key terms | Note |
 |---|---|---|
@@ -259,7 +277,8 @@ the investment-services and IOSS customs changes that apply only from 2026.
 ### Annual return 2026 (aangifte inkomstenbelasting 2026, draft)
 
 This note answers the 2026 annual return, which uses actual 2026 figures. For
-the voorlopige aanslag 2026, use the provisional 2026 notes above.
+the voorlopige aanslag 2026, use the provisional 2026 notes above. The 2026
+return form is not published and the note has review status `needs_review`.
 
 | Topic | Key terms | Note |
 |---|---|---|

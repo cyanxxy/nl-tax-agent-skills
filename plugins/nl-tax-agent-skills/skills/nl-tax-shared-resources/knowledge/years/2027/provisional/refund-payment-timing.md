@@ -3,12 +3,14 @@
 source_ids: bd_provisional_refund_timing_2027, bd_provisional_unsolicited_2027
 workflow: provisional_assessment
 tax_year: 2027
-status: preparation_only
+status: active
 last_verified: "2026-12-11"
-review_status: needs_review
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were read on 11 December 2026. No human content review
-has taken place, so this note supports draft preparation only.
+The official pages below were read and compared with this note by the agent on
+11 December 2026. No human or tax-professional review has taken place.
 
 ## Rule
 
@@ -43,17 +45,17 @@ to a first payment around the end of June, with the yearly amount spread over
 
 ## Paying a voorlopige aanslag 2027
 
-A voorlopige aanslag 2027 with an amount to pay can be paid in at most 11
-instalments or in one payment. For an assessment received in December 2026 the
-first instalment must be received before 1 March 2027. The beschikking states
-the amounts and dates; do not derive an instalment schedule in the workpack.
+For a voorlopige aanslag 2027 the taxpayer did not request, the official page
+says it can be paid in at most 11 instalments, the first received before
+1 March 2027, or in one payment. The cited pages do not state the instalment
+rules for other assessments to pay. The beschikking states the amounts and
+dates; do not derive an instalment schedule in the workpack.
 
 ## Changing a voorlopige aanslag mid-year
 
-If the user changes the voorlopige aanslag during the year, the replacement
-beschikking may re-spread a recalculated yearly amount over the remaining
-termijnen. The portal preview is an estimate; the new beschikking controls the
-actual amount and timing. Prepare and verify the complete dataset; the change
+If the user changes the voorlopige aanslag during the year, the cited pages do
+not describe how the new amount is spread. The portal preview is an estimate;
+the new beschikking controls the actual amount and timing. Prepare and verify the complete dataset; the change
 form requires all applicable categories, not only the changed item.
 
 ## Developer instruction

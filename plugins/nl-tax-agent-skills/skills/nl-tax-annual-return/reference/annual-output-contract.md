@@ -59,9 +59,12 @@ workpack's content. The template is `templates/annual-workpack.md`.
   use.` at the top of `Field map summary`, of Appendix B (above the `yaml`
   block), and of a requested `Manual-entry checklist`, and shows it in the
   conversation. That line is the only edit this skill makes in those sections.
-  A stale marker is valid only while `generation_confirmed` is `false`;
-  regeneration re-runs the mapper, which replaces the stale summary and
-  Appendix B.
+  A stale marker on `Field map summary` or Appendix B is valid only while
+  `generation_confirmed` is `false`; regeneration re-runs the mapper, which
+  replaces the stale summary and Appendix B. A marker left on an earlier
+  checklist stays until the submit companion rebuilds that checklist from the
+  regenerated map; it does not block that rebuild, it is not a failed check,
+  and this skill never removes it.
 - Once mapping has run, `Field map summary` is the checked surface, in the
   saved file and in the conversation: every `manual_entry` field in Appendix B
   appears in it with the same value, and every `missing_fields` entry appears
@@ -90,9 +93,9 @@ Every workpack MUST contain ALL of the following sections, in order. If a sectio
 4. **Scope** — tax year, workflow, taxpayer label (no name, BSN, or IBAN required), partner status, timestamp
 5. **Unsupported-case checks** — checklist confirming the case is within scope
 6. **Taxpayer profile summary** — the screened facts, one keyed row each with provenance: residency, taxpayer type, AOW status for 2025 (three-state value, transition month, single-person AOW entitlement), fiscal partner and partner AOW status, household composition (children at home, children's dates of birth, single-parent status), Box 2 screening, and business screening. No BSN, IBAN, or names
-7. **Documents and sources** — one row per document or chat value used: `ev_NNN | document as named by the user | type | tax year | owner | location (page/section) | values taken | status (extracted / needs review)`. A chat value's row is named `chat YYYY-MM-DD` with type `user_chat`. No file hashes, no full BSN, IBAN, policy, contract, or aanslag number, and no copied content beyond the short quote needed for provenance
+7. **Documents and sources** — one row per document or chat value used: `ev_NNN | document as named by the user (by provider and tax year instead when the name contains an identifier) | type | tax year | owner | location (page/section) | values taken | status (extracted / needs review)`. A chat value's row is named `chat YYYY-MM-DD` with type `user_chat`. No file hashes, no full BSN, IBAN, policy, contract, or aanslag number, and no copied content beyond the short quote needed for provenance
 8. **Sources used** — the `source_id`s from the consulted knowledge notes actually loaded for the annual workflow, one per line, identical to Appendix A `sources_loaded`
-9. **Filing status and late-filing exposure** — one of the four filing-route
+9. **Filing status and late-filing exposure** — one of the five filing-route
    labels, timing facts, route-specific potential penalty, and belastingrente
    review when applicable
 10. **Income notes** — all box 1 income categories (employment, pension, benefits, other)
@@ -179,9 +182,15 @@ workpack. First record exactly one evidence-backed route label:
 - `refund_claim_only`: record EUR 19 or more back and that neither mandatory
   no-letter test applies. Describe submission as a refund claim, not a mandatory
   invitation-based filing.
+- `no_letter_below_thresholds`: record the official result (less than EUR 58
+  to pay, including EUR 0, and less than EUR 19 back) and that the
+  scheme/assets test was answered and does not apply. State that none of the
+  reviewed tests makes filing mandatory and that submitting anyway is the
+  taxpayer's decision. No deadline, no late status, no penalty or interest
+  lines.
 - `filing_obligation_unresolved`: state which official calculation or
   scheme/assets facts remain open. Do not invent a deadline or classify the
-  taxpayer as late.
+  taxpayer as late. Never use it for a resolved below-threshold result.
 
 For `invited`, also record any granted uitsteldatum. "On time" means no
 late-filing **penalty** exposure; it must not promise zero belastingrente.
@@ -569,7 +578,7 @@ checklist may reject an impossible `review_ready` declaration but never promotes
 
 Appendix A is one fenced `yaml` block with exactly these keys:
 `workpack_format: nl-tax-workpack`, `workpack_version: "2.0"`,
-`plugin_version: "0.7.0"`, `workflow: annual_2025`, `tax_year: 2025`,
+`plugin_version: "0.8.0"`, `workflow: annual_2025`, `tax_year: 2025`,
 `created_at`, `updated_at` (ISO 8601), `save_consent`, `readiness`,
 `generation_confirmed`, `queued_workflow`, `sections`, and `sources_loaded`.
 
@@ -585,7 +594,8 @@ Appendix A is one fenced `yaml` block with exactly these keys:
   returns to `false` when a sourced fact changes afterwards; a mapped workpack
   with `generation_confirmed: false` carries the STALE line in its map and
   checklist sections.
-- `queued_workflow` is `null`, or the queued 2026 subflow value when the
+- `queued_workflow` is `null`, or the queued provisional subflow value
+  (`provisional_2026_<subflow>` or `provisional_2027_<subflow>`) when the
   taxpayer asked for both workflows.
 - Facts never live in the resume record; they live in the readable sections
   with provenance.
@@ -607,7 +617,7 @@ then re-run the check.
 - [ ] Sections appear in the order listed above
 - [ ] No section is empty (each has content or an explicit "not applicable" line), and no section still reads `Not yet reviewed.`
 - [ ] Filing status section reflects the user's stated filing situation
-- [ ] `Field map summary` and Appendix B hold either the mapper's output or exactly `not yet mapped`; `Manual-entry checklist` holds the submit companion's output or exactly `not requested`; a STALE line appears in them only while `generation_confirmed` is `false`
+- [ ] `Field map summary` and Appendix B hold either the mapper's output or exactly `not yet mapped`; `Manual-entry checklist` holds the submit companion's output or exactly `not requested`; a STALE line appears in `Field map summary` and Appendix B only while `generation_confirmed` is `false` (a STALE line left on an earlier `Manual-entry checklist` after regeneration is expected until the submit companion rebuilds it)
 - [ ] Appendix A is one fenced `yaml` block with the keys in Resume record, the eleven annual section keys, and `readiness` matching the STATUS banner
 
 ### Content
@@ -642,8 +652,10 @@ The workpack must contain **zero** matches for each forbidden token, evaluated
 case-insensitively:
 
 - `nl-tax-provisional-2026-workpack`
+- `nl-tax-provisional-2027-workpack`
 - `workspace/provisional/`
 - `provisional_2026` *(except the `queued_workflow` value in Appendix A)*
+- `provisional_2027` *(except the `queued_workflow` value in Appendix A)*
 - `voorlopige aanslag` *(except a document name the taxpayer gave in Documents and sources, or the "Not submission advice" reference to a follow-up VA, which is permitted only if explicitly flagged)*
 - `provisional rate`
 

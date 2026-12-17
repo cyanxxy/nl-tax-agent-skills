@@ -1,11 +1,13 @@
 # Rule note: Rates and credits for voorlopige aanslag 2026
 
-source_ids: bd_provisional_rates_2026, bd_box1_rates_2026, bd_fisin_2026_belastingberekening, bd_fisin_2026_heffingskortingen, bd_heffingskortingen_aow_2025_2026
+source_ids: bd_provisional_rates_2026, bd_box1_rates_2026, bd_fisin_2026_belastingberekening, bd_fisin_2026_heffingskortingen, bd_fisin_2026_box3, bd_iack_2026, bd_heffingskortingen_aow_2025_2026
 workflow: provisional_assessment
 tax_year: 2026
 status: active
 last_reviewed: "2026-07-16"
 review_status: reviewed
+review_basis: agent_verified
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -78,6 +80,14 @@ official filing environment applies its own percentage and remains binding.
 | 2 | More than EUR 38,883 up to and including EUR 78,426 | 37.56% |
 | 3 | More than EUR 78,426 | 49.50% |
 
+Source conflict: the box 1 tarieven page (`bd_box1_rates_2026`) prints 17.85%
+for the first bracket here; the FISIN 2026 belastingberekening page
+(`bd_fisin_2026_belastingberekening`), as read on 17 December 2026, prints
+35.75% in this table, the below-AOW rate. When this row applies to the
+taxpayer, it is a manual-review item: record both pages and figures and compare
+with the portal's calculation. Any estimate here uses the box 1 tarieven page
+and is marked as an estimate.
+
 ### Taxpayers at AOW age throughout 2026, born before 1 January 1946
 
 | Schijf | Taxable income | Rate |
@@ -88,9 +98,12 @@ official filing environment applies its own percentage and remains binding.
 
 ## Box 3 rates 2026 (provisional)
 
-| Parameter | Without fiscal partner | With fiscal partner |
+| Parameter | Without fiscal partner | Fiscal partner all year (combined) |
 |---|---:|---:|
 | Heffingsvrij vermogen | EUR 59,357 | EUR 118,714 |
+
+Source: FISIN 2026, chapter 13 (`bd_fisin_2026_box3`); the return percentages
+and the 36% rate below are in `bd_fisin_2026_belastingberekening`.
 
 | Category | Return percentage |
 |---|---:|
@@ -104,14 +117,17 @@ Over the calculated box 3 income, the provisional 2026 box 3 tax rate is 36%.
 
 Tax credits reduce the calculated tax. The following are the key credits used in the provisional assessment:
 
-Source note (checked 11 December 2026): the voorlopige-aanslag rates page
+Source note (checked 17 December 2026): the voorlopige-aanslag rates page
 (`bd_provisional_rates_2026`) has no year in its address and now shows the 2027
 figures only. The live source for the 2026 credit tables below is the Fiscale
 informatie 2026 heffingskortingen chapter (`bd_fisin_2026_heffingskortingen`),
 which prints the same algemene heffingskorting, arbeidskorting, ouderenkorting,
-alleenstaandeouderenkorting and jonggehandicaptenkorting figures. For the IACK
-it prints EUR 32,711 as the boundary where this note has EUR 32,710; the rate
-and the EUR 3,032 maximum are the same.
+alleenstaandeouderenkorting and jonggehandicaptenkorting figures. For the IACK,
+the IACK 2026 table page (`bd_iack_2026`) gives "tot en met EUR 32,710" for the
+middle band and EUR 3,032 from EUR 32,711, as this note does; FISIN 2026
+prints EUR 32,711 as the upper boundary of the middle band. The rate and the
+EUR 3,032 maximum are the same; only an arbeidsinkomen of exactly EUR 32,711
+is affected, and then it is a manual-review item.
 
 The tables below for algemene heffingskorting, arbeidskorting, and IACK are the
 published `below_all_year` tables. Do not apply them to `aow_all_year`. For
@@ -176,7 +192,7 @@ affected provisional result.
 ## Important caveats
 
 1. These are the rates the Belastingdienst applies when calculating the provisional assessment.
-2. The percentages for 2026 banktegoeden and schulden are provisional for the provisional assessment and are expected to be finalized for the definitive 2026 annual assessment.
+2. The box 3 percentages above are the 2026 figures FISIN 2026 prints. No live page cited here says whether the banktegoeden and schulden percentages can still change for the definitive 2026 assessment; the official form's figure governs.
 3. The 2026 rates differ from 2025 rates -- do not reuse 2025 values.
 
 ## Developer instruction
@@ -206,4 +222,6 @@ to alleenstaandeouderenkorting.
 - `bd_box1_rates_2026` — Box 1: uitleg en tarieven 2026, inclusief AOW-overgangsmaand: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
 - `bd_fisin_2026_belastingberekening` — Fiscale informatie 2026 -- Hoe wordt de belasting berekend?: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/belastingberekening
 - `bd_fisin_2026_heffingskortingen` — Fiscale informatie 2026, hoofdstuk 21 -- Heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen
+- `bd_fisin_2026_box3` — Fiscale informatie 2026, hoofdstuk 13 -- Bezittingen en schulden (box 3): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/bezittingen_en_schulden_box_3_
+- `bd_iack_2026` — Tabel inkomensafhankelijke combinatiekorting 2026: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2026
 - `bd_heffingskortingen_aow_2025_2026` — Heffingskortingen voor AOW-gerechtigden (ouderenkorting en alleenstaande-ouderenkorting): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/heffingskortingen_voor_aow_gerechtigden

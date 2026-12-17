@@ -3,12 +3,14 @@
 source_ids: bd_fisin_zvw_2027, bd_zvw_provisional_aanslag, bd_provisional_change_2027
 workflow: provisional_assessment
 tax_year: 2027
-status: preparation_only
+status: active
 last_verified: "2026-12-11"
-review_status: needs_review
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were read on 11 December 2026. No human content review
-has taken place, so this note supports draft preparation only.
+The official pages below were read and compared with this note by the agent on
+11 December 2026. No human or tax-professional review has taken place.
 
 ## Rule
 
@@ -31,13 +33,20 @@ a 2027 figure.
 |---|---|
 | Bijdrage Zvw paid through a (voorlopige) aanslag Zvw (ondernemers, freelancers, foreign pension, periodic payments without loonheffing such as partner alimony) | 5.02% |
 | Bijdrage Zvw withheld on pensioen, lijfrente and comparable uitkeringen | 5.02% |
-| Werkgeversheffing Zvw owed by the employer over loon; nothing is withheld from the employee for it | 6.27% |
+| Werkgeversheffing Zvw paid by the employer or benefits agency over loon uit loondienst and certain benefits | 6.27% |
 | Maximumbijdrage-inkomen | EUR 82,543 |
 
 These figures come from the Fiscale informatie 2027 Zvw chapter. The general
 "Percentages inkomensafhankelijke bijdrage Zvw" page still showed 2026 as its
-newest year on 11 December 2026, so the handbook chapter is the only consulted
+newest year on 17 December 2026, so the handbook chapter is the only consulted
 official page with the 2027 figures.
+
+The chapter's wording on the werkgeversheffing is not uniform: section 28.2.1
+says the employer or benefits agency pays the bijdrage through the
+werkgeversheffing, while the introduction to 28.2 says the employer "houdt de
+zogenoemde werkgeversheffing Zvw in op uw nettoloon". This note follows
+28.2.1: the werkgeversheffing is the employer's levy. The 5.02% bijdrage is
+withheld on pensioen, lijfrente and comparable uitkeringen (28.2.2).
 
 **Do not print a maximum bijdrage amount.** State the percentage and the
 ceiling and stop there; the Belastingdienst calculates the bijdrage on the
@@ -73,7 +82,7 @@ Zvw row.
 1. Quote the 2027 percentage (5.02%) and the maximumbijdrage-inkomen
    (EUR 82,543) from this note when explaining the bijdrage.
 2. Never tell a taxpayer that their loon carried an employee Zvw deduction.
-3. Never use the 2026 figures (4.85%, EUR 79,409) for 2027.
+3. Never use the 2026 figures (see the 2026 note) for 2027.
 
 ## Official sources
 

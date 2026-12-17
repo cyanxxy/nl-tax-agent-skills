@@ -9,6 +9,12 @@ The official form is **"Uitbetaling van mijn voorlopige aanslag stopzetten"**,
 found under Inkomstenbelasting in Mijn Belastingdienst. It is only visible once
 the voorlopige aanslag (the monthly refund) has actually been issued.
 
+> **Tax year.** This file is written with 2026 as the provisional tax year. For
+> a `provisional_2027_stopzetten` workpack apply
+> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved
+> from the skill directory): the cutoff is 1 October 2027 and every 2026 date
+> below takes its 2027 value from that file.
+
 **Hard deadline: stopzetten for 2026 must be done before 1 October 2026.** After
 that the form can no longer stop the 2026 refund; any difference is reconciled
 later, at the annual return when one is filed.

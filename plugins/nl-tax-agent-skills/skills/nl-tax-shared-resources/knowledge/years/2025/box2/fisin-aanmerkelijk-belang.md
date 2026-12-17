@@ -6,6 +6,8 @@ tax_year: 2025
 status: active
 last_reviewed: "2026-05-20"
 review_status: reviewed
+review_basis: agent_verified
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -24,10 +26,11 @@ as long as the total allocation is 100%.
 
 ## Excessive borrowing
 
-Excessive borrowing above EUR 500,000 from the taxpayer's own BV can create a
-fictitious regular benefit. The total counts the debts of the taxpayer, the
-fiscal partner and their verbonden personen, and the threshold is raised by
-fictitious regular benefits taken into account in earlier years. Flag this as a
+Excessive borrowing above EUR 500,000 from the taxpayer's own BV, measured on
+31 December 2025, can create a fictitious regular benefit. The total counts the
+debts of the taxpayer, the fiscal partner and their verbonden personen, and the
+threshold is raised by fictitious regular benefits taken into account in
+earlier years; repayments lower it again, to no less than EUR 500,000. Flag this as a
 manual review item and collect loan balance evidence for each of those persons
 before using any amount in the workpack.
 

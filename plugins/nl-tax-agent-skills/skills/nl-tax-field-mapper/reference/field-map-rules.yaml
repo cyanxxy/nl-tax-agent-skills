@@ -46,7 +46,15 @@ vat:
   correction_route_note_prefix: 'vat_correction_route:'
   correction_routes: [suppletie, next_return, letter, human_review]
   suppletie_route: suppletie
+  # Named blocker for a VAT note whose header says review_status:
+  # needs_review. A note with review_status: reviewed passes, whether a human
+  # reviewed it or its header says review_basis: agent_verified.
   source_review_blocker: VAT source-content review
+  # The VAT notes are agent-verified, so vat_return and vat_correction maps
+  # can reach review_ready. A workflow listed here is capped at draft whatever
+  # its notes say (none is listed now).
+  draft_only_workflows: []
+  draft_ceiling_blocker: VAT draft ceiling
   require_whole_euro_values: true
   require_source_review_for_review_ready: true
   coverage_states: [applicable_mapped, not_applicable_sourced, unresolved]

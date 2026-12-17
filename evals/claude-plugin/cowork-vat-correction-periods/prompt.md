@@ -1,7 +1,7 @@
 ---
 schema_version: "1.1"
 name: cowork-vat-correction-periods
-description: Separate-period corrections, complete revised totals and draft filing gate.
+description: Separate-period corrections, complete revised totals and per-period routes.
 tags: [cowork, vat, correction]
 runs: 1
 max_turns: 16

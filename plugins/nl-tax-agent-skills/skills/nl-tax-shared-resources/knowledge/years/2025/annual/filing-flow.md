@@ -6,6 +6,8 @@ tax_year: 2025
 status: active
 last_reviewed: "2026-07-16"
 review_status: reviewed
+review_basis: agent_verified
+last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -53,8 +55,9 @@ These are reference notes for workpack preparation -- not final tax advice.
 
 ## Filing deadline
 
-- Record one of these review labels after asking the taxpayer and checking the
-  completed-but-not-yet-submitted return in Mijn Belastingdienst. These labels
+- Record one of these five review labels after asking the taxpayer and checking
+  the completed-but-not-yet-submitted return in Mijn Belastingdienst
+  (`bd_annual_filing_obligation_2025` describes this check). These labels
   organize evidence; they are not an automatic decision engine:
   - `invited`: an aangiftebrief exists. Filing is mandatory and the applicable
     deadline is the date in the letter.
@@ -65,11 +68,20 @@ These are reference notes for workpack preparation -- not final tax advice.
     **EUR 19 or more back**, and neither mandatory no-letter test applies. The
     taxpayer may submit to claim the refund; do not describe this as an
     invitation-based filing obligation.
-  - `filing_obligation_unresolved`: no aangiftebrief exists and the return has
-    not been completed far enough to establish the payable/refund result, or
-    the asset/scheme facts are unresolved. Do not invent a deadline or label the
-    taxpayer late; ask them to complete the official calculation without
-    submitting and resolve the open facts.
+  - `no_letter_below_thresholds`: no aangiftebrief exists, the completed return
+    shows **less than EUR 58 to pay (including EUR 0)** and **less than EUR 19
+    back**, and the asset/scheme screen below has been answered and does not
+    apply. The official page names no filing obligation for this case, so no
+    deadline and no late status follow. Whether to submit anyway is the
+    taxpayer's decision; do not describe submitting as required or as a refund
+    claim.
+  - `filing_obligation_unresolved`: use only while a fact is still open: no
+    aangiftebrief exists and the return has not been completed far enough to
+    establish the payable/refund result, or the asset/scheme facts are not yet
+    answered. Do not invent a deadline or label the taxpayer late; ask them to
+    complete the official calculation without submitting and resolve the open
+    facts. Once every fact is answered, replace it with one of the other four
+    labels.
 - The separate asset/scheme screen makes filing mandatory without a letter when
   the taxpayer has a right to an income-dependent scheme (for example benefits
   or subsidized legal aid) and the relevant assets of the taxpayer, partner, or

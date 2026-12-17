@@ -52,8 +52,9 @@ workpack:
    relevant note(s) under `../nl-tax-shared-resources/knowledge/`, and cite
    their `source_ids` and inline `## Official sources` links.
 3. Answer from the selected note(s), not model memory. Keep annual and
-   provisional rules distinct, disclose `needs_review` on any draft note, and
-   state any manual-review or unsupported boundary the note sets.
+   provisional rules distinct, give the agent-verified notice or the
+   `needs_review` status that `../nl-tax-knowledge/SKILL.md` requires for the
+   note, and state any manual-review or unsupported boundary the note sets.
 4. Answer directly. A short offer to prepare later is fine, but do not ask
    screening questions unless the user then explicitly asks for preparation.
 
@@ -65,8 +66,11 @@ For the annual 2026 return, an annual M or C return for migration or
 nonresidence in 2025/2026, ICP, OSS/IOSS, or an attached extended workpack,
 read `reference/extended-routing.md` first and
 continue with its exact owner. It uses the shared declarative workflow-scope
-contract for identity and path checks. These owners collect draft evidence
-while source/form review remains open. The resident 2025/provisional helper
+contract for identity and path checks. ICP, OSS/IOSS and the 2025 M- and
+C-biljet are agent-verified workflows that can reach a review-ready workpack
+and a manual-entry checklist; annual 2026 and the 2026 M- and C-biljet
+collect draft evidence until their official forms are published. The
+resident 2025/provisional helper
 contracts and their terminal migration/nonresident labels do not apply to
 these separate owners.
 
@@ -79,8 +83,9 @@ contract. Then continue with `../nl-tax-vat-return/SKILL.md` or
 AOW, fiscal-partner, or Box 1–3 interview for VAT. VAT establishment and
 VAT-ondernemerschap are separate from IB residence and IB-ondernemerschap.
 If "ZZP tax return" is ambiguous, clarify income tax versus VAT before routing.
-VAT draft preparation is available while tax-content review is outstanding;
-the VAT owner enforces the source-review blocker before filing guidance.
+VAT return and correction preparation is agent-verified: the VAT owner tells
+the taxpayer once that the rules were checked by the agent against the
+official pages and not reviewed by a tax professional.
 Explicit ICP/OSS intent uses its own owner, not the ordinary VAT scope screen.
 
 ## User-facing boundary
@@ -210,7 +215,7 @@ Route to exactly one owner at a time:
 - `annual_2025`: the resident annual 2025 workflow.
 - `annual_2026`: the separate annual 2026 actual-evidence draft owner.
 - `international_<year>_<migration|nonresident>`: the international owner
-  for 2025 preparation or 2026 draft precollection.
+  for 2025 preparation (agent-verified rules) or 2026 draft precollection.
 - `icp_<year>_<period>` and `oss_<scheme>_<year>_<period>`: separate
   cross-border VAT owners with confirmed dimensions.
 - `vat_<year>_<period>` and `vat_correction_<year>_<period>`: the domestic
@@ -220,7 +225,7 @@ Route to exactly one owner at a time:
   workflow.
 - `provisional_2027_request`, `provisional_2027_change`,
   `provisional_2027_review`, or `provisional_2027_stopzetten`: the same
-  provisional workflow for tax year 2027, as a draft preview. Everything this
+  provisional workflow for tax year 2027 (agent-verified rules). Everything this
   skill and its references say about provisional 2026 screening, anchors,
   stopzetten routing and boundaries applies to 2027 with the differences in
   `../nl-tax-shared-resources/reference/provisional-tax-years.md`.
@@ -237,7 +242,7 @@ Route to exactly one owner at a time:
 
 Migration/nonresident cases instead use the international route above for
 annual M or C preparation only; their disputed classification remains a
-blocker inside that draft owner. A voorlopige aanslag 2026 request for a
+blocker inside that owner's workpack. A voorlopige aanslag 2026 request for a
 migrant or nonresident follows the terminal provisional boundary in section 1
 of `reference/unsupported-cases.md`.
 

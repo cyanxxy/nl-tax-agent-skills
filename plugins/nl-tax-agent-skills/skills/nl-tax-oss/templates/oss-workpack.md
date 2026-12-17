@@ -17,7 +17,9 @@ Not yet reviewed. Chat shows only filled sections and no Appendix A/B YAML.]
 This is the OSS/IOSS preparation workpack for one scheme and confirmed period.
 Keep it to resume. You (the taxpayer) or an authorized human check the genuine
 registration identifiers and personally perform all authenticated entry,
-signing and submission in Mijn Belastingdienst Zakelijk.
+signing and submission in Mijn Belastingdienst Zakelijk. The OSS/IOSS rules
+used here were read from the official Belastingdienst and European Commission
+pages and checked by the agent; they were not reviewed by a tax professional.
 
 ## Scope
 
@@ -148,7 +150,9 @@ not requested
 - [ ] I checked original filed figures, prior corrections and remaining deltas.
 - [ ] I kept negative country balances separate from other countries' payable.
 - [ ] I reconciled all current transactions once and excluded input VAT deductions.
-- [ ] I resolved source/form and special-treatment blockers.
+- [ ] I resolved every named source and special-treatment blocker.
+- [ ] I understand the OSS rules used here were checked by the agent against
+  the official sources and were not reviewed by a tax professional.
 - [ ] I checked every user-stated value and accepted assumption.
 - [ ] I will personally check the current form and its genuine registration/
   payment instructions in Mijn Belastingdienst Zakelijk before submission.
@@ -165,7 +169,7 @@ Belastingdienst Zakelijk. The assistant must not access or operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.7.0"
+plugin_version: "0.8.0"
 workflow: oss_<scheme>_<year>_<period>
 tax_year: null
 scheme: ""

@@ -23,9 +23,9 @@ model to read:
 
 - the documents you attach or select, such as a jaaropgaaf, mortgage statement,
   or bank overview, which contain personal and financial data;
-- for the draft VAT, ICP, and OSS workflows: sales and purchase invoices and
+- for the VAT, ICP, and OSS workflows: sales and purchase invoices and
   ledgers, which can include your customers' and suppliers' names, addresses,
-  and VAT numbers; for the draft M (migration) and C (nonresident) returns:
+  and VAT numbers; for the M (migration) and C (nonresident) returns:
   residence, insurance, and foreign-income records. The workpack keeps only
   aliases, countries, dates, and amounts from these documents;
 - the facts you state in the conversation; and
@@ -35,6 +35,12 @@ model to read:
 It reads only what you provide for your own tax preparation. It never asks for
 a BSN, an IBAN, DigiD details, passwords, verification codes, or portal
 sessions, and never opens Mijn Belastingdienst.
+
+A jaaropgaaf and many other tax documents show your BSN. The plugin does not
+copy it into the workpack, but it cannot stop your AI host from reading a
+document you share. You may cover or remove the BSN and other identifiers
+before sharing, or type the figures into the conversation instead of sharing
+the document.
 
 ## What the plugin stores
 
@@ -48,17 +54,18 @@ your working folder:
 
 - `workspace/nl-tax-annual-2025-workpack.md` for the annual 2025 return;
 - `workspace/nl-tax-provisional-2026-workpack.md` for the 2026 voorlopige
-  aanslag;
+  aanslag, and `workspace/nl-tax-provisional-2027-workpack.md` for the 2027
+  voorlopige aanslag;
 - `workspace/nl-tax-annual-2026-workpack.md` for the draft annual return 2026;
-- `workspace/nl-tax-vat-<year>-<period>-workpack.md` for a draft 2025/2026 VAT
+- `workspace/nl-tax-vat-<year>-<period>-workpack.md` for a 2025/2026 VAT
   return, and `workspace/nl-tax-vat-correction-<year>-<period>-workpack.md`
-  for a draft VAT correction;
-- `workspace/nl-tax-icp-<year>-<period>-workpack.md` for a draft ICP
+  for a VAT correction;
+- `workspace/nl-tax-icp-<year>-<period>-workpack.md` for an ICP
   declaration;
-- `workspace/nl-tax-oss-<scheme>-<year>-<period>-workpack.md` for a draft OSS
+- `workspace/nl-tax-oss-<scheme>-<year>-<period>-workpack.md` for an OSS
   or IOSS return; and
-- `workspace/nl-tax-international-<year>-<form>-workpack.md` for a draft M
-  (migration) or C (nonresident) return.
+- `workspace/nl-tax-international-<year>-<form>-workpack.md` for an M
+  (migration) or C (nonresident) return (2026: draft evidence collection).
 
 Each confirmed monthly, quarterly, or annual period, each OSS scheme, and each
 M or C form stays in its own file. The VAT adjustment helper writes no file.
@@ -113,6 +120,7 @@ period, scheme, or form:
 
 - `workspace/nl-tax-annual-2025-workpack.md`
 - `workspace/nl-tax-provisional-2026-workpack.md`
+- `workspace/nl-tax-provisional-2027-workpack.md`
 - `workspace/nl-tax-annual-2026-workpack.md`
 - `workspace/nl-tax-vat-<year>-<period>-workpack.md`
 - `workspace/nl-tax-vat-correction-<year>-<period>-workpack.md`

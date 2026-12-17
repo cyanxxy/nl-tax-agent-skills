@@ -1,6 +1,6 @@
 ---
 name: nl-tax-vat-return
-description: "Prepares a draft 2025 or 2026 Dutch btw-aangifte (VAT return) workpack for one period of a ZZP'er or eenmanszaak: reconciles sales and purchase invoices, output VAT and voorbelasting, reverse charge (verlegd), KOR, private use, and EU sales into the aangifte rubrieken for manual entry. Use when the user wants to prepare a monthly, quarterly, or yearly VAT return for filing. For a question about how a VAT rule works, use nl-tax-knowledge. Draft-only while its sources await human review."
+description: "Prepares a 2025 or 2026 Dutch btw-aangifte (VAT return) workpack for one period of a ZZP'er or eenmanszaak: reconciles sales and purchase invoices, output VAT and voorbelasting, reverse charge (verlegd), KOR, private use, and EU sales into the aangifte rubrieken for manual entry. Use when the user wants to prepare a monthly, quarterly, or yearly VAT return for filing. For a question about how a VAT rule works, use nl-tax-knowledge. Rules checked by the agent against official sources, not by a tax professional. Never logs in or submits."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[2025|2026] [Q1-Q4|M01-M12|Y]"
 allowed-tools: Read Glob Grep
@@ -33,6 +33,23 @@ VAT preparation is separate from the annual income-tax return and its profit.
   assigned by the Belastingdienst. Never infer filing frequency, a deadline,
   VAT entrepreneurship, or KOR participation from turnover, KvK registration,
   or income-tax ondernemer status.
+- **Agent-verified rules.** Tell the taxpayer once, before the first figures:
+  "The VAT rules I use were read from the official Belastingdienst pages and
+  checked by the agent. They have not been reviewed by a tax professional.
+  Where two official pages disagree I will say so." Never describe that check
+  as a human review. A source conflict that a note records (two official
+  pages that disagree) becomes a manual review item only when it affects a
+  fact, figure, date or route in this taxpayer's case; otherwise leave it
+  out. Record both pages and their figures. The item is cleared when the
+  taxpayer records, with provenance, the figure the official form or the
+  portal calculation shows, or when a sourced answer shows it does not
+  apply. While it is open, the affected field is `manual_review_required`,
+  and the checklist lists it under **Blockers** with the instruction to
+  compare the portal's figure with both pages; the rest of the checklist is
+  still produced. An open source-conflict item does not by itself keep a
+  workpack or field map at `draft`. Never compute silently with one of two
+  conflicting figures: name the page used and mark the result as an
+  estimate.
 - **Source-governed VAT treatment.** Use the knowledge notes for rates,
   timing, rounding, deduction and rubrics; never recall them from memory.
   Standard transactions and confirmed foreign-supplier services are supported.
@@ -66,10 +83,13 @@ environment variables or shell discovery.
 
 The flow names the knowledge notes required for the active topic. Read only
 those notes and use their `source_ids` header and inline `## Official sources`
-section. A missing named resource blocks that topic. An unreviewed note or missing
-source-content attestation permits draft preparation only; it blocks
-`review_ready` and a manual-entry checklist. Never invent a review or infer
-it from a successful URL fetch or hash check.
+section. A missing named resource blocks that topic. The VAT notes are
+agent-verified (`review_status: reviewed`, `review_basis: agent_verified`),
+which supports `review_ready` and a manual-entry checklist. A note whose
+header says `needs_review` permits draft preparation only, as the named
+`VAT source-content review` blocker. A note's status comes from its header:
+never change it because a page was fetched or a sum was rechecked in the
+conversation.
 
 For an attached workpack, check Appendix A format/version, workflow
 `vat_<year>_<period>`, `tax_year`, and `period` before resuming. If the exact
@@ -119,8 +139,8 @@ filled Markdown sections without Appendix A/B YAML. The owner computes the
 rubric rollup; `../nl-tax-field-mapper/SKILL.md` alone authors the Field map
 summary and Appendix B (`workflow: vat_return`, with this year and period).
 A source or treatment blocker stays visible in both workpack and map; no
-check promotes a draft. Ask for a checklist only when the map and source
-review gates pass; `../nl-tax-submit-companion/SKILL.md` alone writes it
+check promotes a draft. Offer a checklist only when the map is
+`review_ready`; `../nl-tax-submit-companion/SKILL.md` alone writes it
 after an explicit request or acceptance of its immediately preceding offer.
 
 After a changed sourced fact, set `generation_confirmed: false`, reset

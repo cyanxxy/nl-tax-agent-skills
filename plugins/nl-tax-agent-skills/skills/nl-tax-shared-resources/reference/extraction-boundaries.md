@@ -75,6 +75,7 @@ other output:
 | Personal medical details | Extract total amounts only (e.g. `totaal zorgkosten: 1200`), never diagnoses, treatments, or provider names beyond the insurer |
 | Passwords or PINs | Never extract, never store |
 | Photos of identity documents | Note only that an identity document is present — do not extract details |
+| An identifier inside a filename or a provenance quote | Name the document by provider and tax year, and leave the identifier out of the quote |
 
 ---
 

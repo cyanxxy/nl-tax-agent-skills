@@ -7,18 +7,27 @@ reference that matches the owner's workflow identity.
 
 For `vat_return`/`vat_correction`, use `reference/vat-field-map.md` as the
 matching field reference and the period-specific path in the shared contract.
-The same load/build/gap/show/save order below applies. VAT source review is a
-readiness blocker; do not offer a filing checklist until it is resolved.
+The same load/build/gap/show/save order below applies. The VAT notes are
+agent-verified; a note marked `needs_review` is the `VAT source-content
+review` readiness blocker, and no filing checklist is offered while the map
+is draft.
 
 For the extended identities (ICP, OSS/IOSS, international M-biljet or
 C-biljet, and annual 2026), select the exact year, period, scheme or form and
 the corresponding field reference: `reference/cross-border-field-map.md`,
 `reference/international-field-map.md` or `reference/annual-2026-field-map.md`.
 The existing reviewed resident 2025 and provisional 2026 instructions below
-apply only to those schemas. The extended scopes keep their draft readiness
-ceiling and their conceptual dimensions; taxpayer confirmation never
-substitutes for human source-content review or exact schema review. Their only
-save path is the one `../nl-tax-shared-resources/reference/workflow-scopes.yaml`
+apply only to those schemas. Each extended scope keeps the readiness ceiling
+`workflow-scopes.yaml` gives its tax year: `review_ready` for ICP, OSS/IOSS
+and the 2025 M- and C-biljet (agent-verified), `draft` for annual 2026 and
+the 2026 M- and C-biljet (forms not published). For `international`, read
+the per-year keys (`maximum_readiness` and `checklist_allowed` are keyed by
+tax year): `review_ready_tax_years` and `checklist_tax_years` hold 2025
+only, and `draft_tax_years` holds 2026, which stays draft with its
+`draft_tax_year_blocker`. Annual 2026 keeps the `review_blocker` named
+there. Taxpayer confirmation never publishes a form or changes a note's
+`review_status`. Their only save path is the one
+`../nl-tax-shared-resources/reference/workflow-scopes.yaml`
 gives for the confirmed identity (section 8).
 
 ## Contents
@@ -104,9 +113,10 @@ false answer, or non-applicability.
 Do not merge annual and provisional data, cross-reference one map as a source
 for the other, or create an alternate output. An annual 2026 map records
 actual year-end evidence under its own conceptual `annual2026.` prefix and
-keeps its annual schema review blocker. An international M-biljet or C-biljet
-map never inherits the resident 2025 schema or a resident entitlement.
-Annual 2025 may map supplied
+keeps its blocker `Annual 2026 source and annual schema review` (the
+`review_blocker` that `workflow-scopes.yaml` names). An international
+M-biljet or C-biljet map never inherits the resident 2025 schema or a
+resident entitlement. Annual 2025 may map supplied
 actual-return inputs; provisional 2026 must contain only estimates or explicit
 baselines and the explanatory note that werkelijk rendement is not part of the
 provisional workflow.
@@ -132,8 +142,9 @@ Each mapped field uses the template and these attributes:
 | `manual_review_required` | `true` when taxpayer verification is required. |
 | `notes` | Entry mode, warnings, and context. |
 
-The annual 2025 internal routing records, all annual 2026/international rows and
-OSS calculated totals also carry
+The annual 2025 internal routing records, all annual 2026 and international
+2026 rows, 2025 M/C rows of Kind `calculated` or `worksheet`, and OSS
+calculated totals also carry
 `entry_mode: internal_routing`. All ordinary records have portal/checklist entry
 semantics from the annual reference; internal routing records are excluded from
 the summary table and the manual-entry checklist.
@@ -213,8 +224,8 @@ Readiness: draft | Mapped from sources: 14 | Missing: 2 | Review flags: 3
 ```
 
 - One row per portal field; exclude `internal_routing` records.
-  An `internal_routing` gap (all annual 2026 and international rows) is never
-  a `MISSING - enter manually` row; list it beneath the table as
+  An `internal_routing` gap (all annual 2026 and international 2026 rows) is
+  never a `MISSING - enter manually` row; list it beneath the table as
   `Open question Qnnn — draft fact, not a portal field`.
 - Print a double-entry fact once per screen path, as the annual reference
   requires.
@@ -277,11 +288,11 @@ rows. Regeneration after a changed fact rebuilds the map the same way.
 
 ## 9. Report and offer the checklist
 
-For a provisional 2027 map (always draft), and for a draft VAT, ICP, OSS,
-international or annual 2026 map with
-source-review, schema or scope blockers, report the draft status and the
-precise blocker. Do not offer a checklist with entry values; the checklist
-offer below applies only after those gates clear.
+For a draft VAT, ICP, OSS, international or annual 2026 map, report the
+draft status and the precise blocker (an unpublished 2026 form, a
+`needs_review` note, or an open treatment, reconciliation or scope item). Do
+not offer a checklist with entry values; the checklist offer below applies
+only to a `review_ready` map of those workflows.
 
 End the turn in two to four sentences with:
 
@@ -292,13 +303,14 @@ End the turn in two to four sentences with:
 Then check the workflow state before offering the human-only manual-entry
 checklist:
 
-- If this is the annual map and provisional 2026 is `queued`, suppress the
+- If this is the annual map and a provisional workflow (2026 or 2027) is
+  `queued`, suppress the
   checklist question unless the user explicitly requested that checklist in
   the current request. Say only, as a non-question, that the annual checklist
   remains available on request, then return to the annual workflow for the
   handoff. That availability notice cannot make a later bare “yes” checklist
   authorization.
-- Otherwise, when no VAT or extended-scope review gate above applies, offer the
+- Otherwise, when no VAT or extended-scope gate above applies, offer the
   checklist, asking one yes/no question per reply. When
   the owning workflow's save offer is still due, it comes first in its own
   reply and the checklist offer comes in the reply after that; otherwise offer

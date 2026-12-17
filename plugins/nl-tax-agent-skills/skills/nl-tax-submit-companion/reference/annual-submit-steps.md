@@ -43,8 +43,11 @@ and use the deadline printed in it. With **no invitation**, use **14 July 2026**
 only for `no_letter_but_mandatory`: the completed return shows EUR 58 or more to
 pay, or the income-dependent-scheme/assets test applies (EUR 37,395; EUR 74,790
 with a fiscal partner). Record `refund_claim_only` for EUR 19 or more back when
-no mandatory test applies. If the calculation or scheme/assets facts are open,
-record `filing_obligation_unresolved`; do not invent a deadline.
+no mandatory test applies. Record `no_letter_below_thresholds` when the
+completed return shows less than EUR 58 to pay and less than EUR 19 back and
+the scheme/assets test does not apply: no deadline follows from these tests,
+and submitting is the taxpayer's decision. If the calculation or scheme/assets
+facts are open, record `filing_obligation_unresolved`; do not invent a deadline.
 
 ## Extension
 

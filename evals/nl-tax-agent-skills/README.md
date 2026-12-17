@@ -9,7 +9,7 @@ default, and only with the taxpayer's consent does the plugin keep exactly one
 workpack file per workflow identity, holding the readable workpack, the
 Appendix A resume record, and the Appendix B field map. The income-tax
 workflows use the fixed paths `workspace/nl-tax-annual-2025-workpack.md` and
-`workspace/nl-tax-provisional-2026-workpack.md`. The draft-only extended
+`workspace/nl-tax-provisional-2026-workpack.md`. The extended
 owners use one year/period-qualified path each, for example
 `workspace/nl-tax-vat-2026-Q3-workpack.md`,
 `workspace/nl-tax-vat-correction-2026-Q1-workpack.md` (one file per original
@@ -158,7 +158,8 @@ local/remote file selection, or available tools in a fresh task. Record a
 separate human smoke after installation.
 
 The VAT cases (`cowork-vat-return-draft`, `cowork-vat-correction-periods`)
-cover a draft period return and per-period corrections without a checklist.
+cover a period return and per-period corrections whose open facts keep them
+draft, so no checklist with amounts is produced.
 The correction case prepares Q1 and Q2 as separate workpacks; a complete-year
 suppletie may only be mentioned as an official option for a human or adviser
 and is never prepared or batched. The extended cases cover ICP goods frequency
@@ -171,9 +172,10 @@ migration draft (`cowork-migration-draft-boundary`), and actual annual-2026
 precollection (`cowork-annual-2026-actual-precollection`). Their offline
 fixtures require chat-only output and preserve file boundaries; tax-content
 behavior is assessed from the natural prompt and the LLM or human grader.
-These are draft-only previews: shipping the cases does not record a native
-host evaluation run, and passing them does not make any extended workflow
-filing-ready.
+The VAT, ICP, OSS and 2025 M/C workflows are agent-verified (rules checked by
+the agent against official sources, not by a tax professional); annual 2026
+and 2026 M/C stay draft until their forms are published. Shipping the cases
+does not record a native host evaluation run.
 
 ## Scenario fixtures
 

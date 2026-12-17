@@ -1,14 +1,19 @@
 # Rule note: Own home for voorlopige aanslag 2027
 
-source_ids: bd_fisin_2027_eigen_woning, bd_fisin_2027_belastingberekening, bd_provisional_request_2027, bd_provisional_change_2027, bd_woz_value_provisional_2027
+source_ids: bd_fisin_2027_eigen_woning, bd_fisin_2027_belastingberekening, bd_provisional_request_2027, bd_provisional_change_2027, bd_woz_value_provisional_2027, bd_eigenwoningforfait_2027, bd_own_home_deduction_cap_2027, bd_tariefsaanpassing_aftrekposten
 workflow: provisional_assessment
 tax_year: 2027
-status: preparation_only
+status: active
 last_verified: "2026-12-11"
-review_status: needs_review
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
-The official pages below were read on 11 December 2026. No human content review
-has taken place, so this note supports draft preparation only.
+The official pages below were read and compared with this note by the agent on
+11 December 2026. No human or tax-professional review has taken place.
+The source conflicts this note names were rechecked on 17 December 2026; the
+general eigenwoningforfait page and the 2027 tariefsaanpassing percentage had
+been published by then and are recorded below.
 
 ## Rule
 
@@ -36,31 +41,33 @@ Belastingdienst form performs the binding calculation.
 | More than EUR 25,000 up to and including EUR 50,000 | 0.20% |
 | More than EUR 50,000 up to and including EUR 75,000 | 0.25% |
 | More than EUR 75,000 up to and including EUR 1,370,000 | 0.35% |
-| More than EUR 1,370,000 | EUR 4,950 + 2.35% of the WOZ value above EUR 1,370,000 |
+| More than EUR 1,370,000 | EUR 4,950 (Fiscale informatie) or EUR 4,925 (general page) + 2.35% of the WOZ value above EUR 1,370,000 |
 
-**The top row is reproduced as published and does not connect to the row
-above it.** 0.35% of EUR 1,370,000 is EUR 4,795, while the Fiscale informatie
-2027 own-home chapter prints a fixed amount of EUR 4,950. That chapter is the
-only consulted 2027 page with the table; the general eigenwoningforfait page
-still shows 2026 as its newest year. For a WOZ value above EUR 1,370,000,
-record the eigenwoningforfait as a manual portal review item and let the
-official form calculate it.
+**The fixed amount in the top row conflicts three ways.** The Fiscale
+informatie 2027 own-home chapter (`bd_fisin_2027_eigen_woning`) prints
+EUR 4,950; the general eigenwoningforfait page (`bd_eigenwoningforfait_2027`)
+prints EUR 4,925; and 0.35% of EUR 1,370,000, the end of the row above, is
+EUR 4,795. The two pages agree on every other row. For a WOZ value above
+EUR 1,370,000, name both pages and figures, record the eigenwoningforfait as
+a manual portal review item, and let the official form calculate it.
 
 Use the own home's **WOZ value with peildatum 1 January 2026** for the 2027
 provisional assessment. This is on the WOZ-beschikking the municipality issues
-in early 2027; a request made before that letter arrives uses a
-taxpayer-reviewed estimate. If the taxpayer buys the home during 2027, the
-official change page says to estimate the value from what comparable homes
-were worth on 1 January of the previous year, or to use a recent
-taxatierapport. Label it as an estimate. Do not substitute the Box 3 peildatum
-of 1 January 2027 for this own-home WOZ date.
+in early 2027; the help checklist also accepts the OZB assessment the
+municipality sends in 2027. If neither has arrived yet, record the value as a
+taxpayer estimate and a manual-review item. If the taxpayer buys the home
+during 2027, the official change page says to estimate the value from what
+comparable homes were worth on 1 January of the previous year, or to use a
+recent taxatierapport. Label it as an estimate. Do not substitute the Box 3
+peildatum of 1 January 2027 for this own-home WOZ date.
 
 ## Aftrek wegens geen of geringe eigenwoningschuld
 
 For 2027, 67.067% of the difference between the eigenwoningforfait and total
 deductible own-home costs is taken into account as the aftrek wegens geen of
-geringe eigenwoningschuld (2026: 71.867%). The published 2027 example is
-EUR 300 x 67.067% = EUR 201.
+geringe eigenwoningschuld (2026: 71.867%), per the Fiscale informatie 2027
+chapter and the general eigenwoningforfait page. The published 2027 example
+is EUR 300 x 67.067% = EUR 201.
 
 Flag the calculation for manual review if the taxpayer has no or low total
 deductible own-home costs.
@@ -68,14 +75,14 @@ deductible own-home costs.
 ## Tariefsaanpassing eigen woning 2027
 
 If box 1 income before deductions is higher than EUR 80,819 in 2027, the
-tariefsaanpassing can reduce the benefit from deductible own-home costs.
+tariefsaanpassing reduces the benefit from deductible own-home costs.
 
-- The consulted 2027 pages give the EUR 80,819 threshold but do not print the
-  2027 tariefsaanpassing percentage or the resulting maximum deduction rate.
-  The pages that state those figures still show 2026 as their newest year. Do
-  not state a 2027 percentage and do not reuse the 2026 one.
+- The 2027 tariefsaanpassing percentage is 11.48%: in the highest bracket the
+  deduction of mortgage interest and other own-home costs is limited to
+  38.02% (2026: 11.94% and 37.56%), per `bd_own_home_deduction_cap_2027` and
+  `bd_tariefsaanpassing_aftrekposten`. Do not reuse the 2026 figures.
 - The official form calculates the correction; the workpack flags likely
-  applicability and shows the threshold.
+  applicability and shows the threshold and percentage.
 - Keep the correction in a separate review table; it does not change
   `box1_own_home_balance`.
 
@@ -115,3 +122,6 @@ or annuitair within 30 years.
 - `bd_provisional_request_2027` — In 4 stappen zelf online een voorlopige aanslag 2027 aanvragen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-4-stappen-zelf-voorlopige-aanslag-aanvragen
 - `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
 - `bd_woz_value_provisional_2027` — Hulp bij de voorlopige aanslag -- wat neemt u mee?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hulp-bij-de-voorlopige-aanslag-wat-neemt-u-mee
+- `bd_eigenwoningforfait_2027` — Eigenwoningforfait - wat is het en hoe bereken ik het? (2027): https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait
+- `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning
+- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen

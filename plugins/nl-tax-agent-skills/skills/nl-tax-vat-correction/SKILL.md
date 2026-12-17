@@ -1,6 +1,6 @@
 ---
 name: nl-tax-vat-correction
-description: "Prepares a draft btw-aangifte correction (suppletie) workpack for one already filed 2025 or 2026 Dutch VAT period of a ZZP'er or eenmanszaak: what was filed, what it should have been, the difference per rubriek, and whether a separate correction or the next return applies. Use when the user found a mistake in a VAT return they already submitted and wants to correct it. For a question about how a VAT correction rule works, use nl-tax-knowledge. Draft-only while its sources await human review."
+description: "Prepares a btw-aangifte correction (suppletie) workpack for one already filed 2025 or 2026 Dutch VAT period of a ZZP'er or eenmanszaak: what was filed, what it should have been, the difference per rubriek, and whether a separate correction or the next return applies. Use when the user found a mistake in a VAT return they already submitted and wants to correct it. For a question about how a VAT correction rule works, use nl-tax-knowledge. Rules checked by the agent against official sources, not by a tax professional. Never logs in or submits."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[2025|2026] [original period Q1-Q4|M01-M12|Y]"
 allowed-tools: Read Glob Grep
@@ -39,6 +39,23 @@ review. Support exactly 2025/2026 Netherlands-established eenmanszaak or ZZP per
   never prepares it, never batches periods into one workpack, and never
   records it under `Y`; record it as a human-review route. Each corrected
   period gets its own workpack.
+- **Agent-verified rules.** Tell the taxpayer once, before the first figures:
+  "The VAT rules I use were read from the official Belastingdienst pages and
+  checked by the agent. They have not been reviewed by a tax professional.
+  Where two official pages disagree I will say so." Never describe that check
+  as a human review. A source conflict that a note records (two official
+  pages that disagree) becomes a manual review item only when it affects a
+  fact, figure, date or route in this taxpayer's case; otherwise leave it
+  out. Record both pages and their figures. The item is cleared when the
+  taxpayer records, with provenance, the figure the official form or the
+  portal calculation shows, or when a sourced answer shows it does not
+  apply. While it is open, the affected field is `manual_review_required`,
+  and the checklist lists it under **Blockers** with the instruction to
+  compare the portal's figure with both pages; the rest of the checklist is
+  still produced. An open source-conflict item does not by itself keep a
+  workpack or field map at `draft`. Never compute silently with one of two
+  conflicting figures: name the page used and mark the result as an
+  estimate.
 - **Source-driven routing.** Load correction rules, thresholds and timing
   from the VAT knowledge notes; do not embed them here or recall from memory.
   Calculate and screen the VAT delta separately for each original period.
@@ -83,10 +100,12 @@ on vendor-specific environment variables.
 
 Read only the flow's knowledge notes for the active topic and use their
 `source_ids` header and inline `## Official sources` section. A missing named resource
-blocks the topic. A `needs_review` note, missing source-content attestation,
-or unreviewed rubric schema permits only draft preparation; no
-`review_ready` or manual-entry checklist until content review. Fetching an
-official page or checking a hash cannot create an attestation.
+blocks the topic. The VAT notes are agent-verified (`review_status:
+reviewed`, `review_basis: agent_verified`), which supports `review_ready` and
+a manual-entry checklist. A note whose header says `needs_review` permits
+only draft preparation, as the named `VAT source-content review` blocker. A
+note's status comes from its header: fetching an official page or rechecking
+a sum in the conversation never changes it.
 
 Resume an attached workpack only after Appendix A format/version,
 `workflow: vat_correction_<year>_<period>`, `tax_year`, and `period` agree.

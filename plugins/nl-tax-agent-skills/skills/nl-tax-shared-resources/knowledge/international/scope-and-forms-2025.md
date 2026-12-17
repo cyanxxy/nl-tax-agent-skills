@@ -1,17 +1,21 @@
 # Rule note: 2025 migration and nonresident return scope
 
-source_ids: bd_intl_m_return, bd_intl_c_return, bd_intl_m_notes_2025, bd_intl_c_notes_2025, bd_intl_partial_foreign_liability, bd_intl_refund_interest
+source_ids: bd_intl_m_return, bd_intl_c_return, bd_intl_m_notes_2025, bd_intl_c_notes_2025, bd_intl_partial_foreign_liability, bd_intl_refund_interest, bd_intl_fisin_2025_revisierente, bd_odb_ihz_biljetten_2025
 workflow: all
 tax_year: 2025
-status: preparation_only
-last_verified: "2026-10-02"
-review_status: needs_review
+status: active
+last_verified: "2026-12-17"
+last_agent_verified: "2026-12-17"
+review_status: reviewed
+review_basis: agent_verified
 
 This note covers the 2025 aangifte inkomstenbelasting for a migration year
-(aangifte M) and for a nonresident (aangifte C). These official public
-sources were researched on 2 October 2026. Human
-tax-content and exact form-schema review remain outstanding. Use this note
-for draft preparation, not a final liability or form-entry instruction.
+(aangifte M) and for a nonresident (aangifte C). The official sources
+below were read and compared with this note by the agent on 16 and 17
+December 2026. No human or tax-professional review has taken place. Where two
+official sources disagree, this note says so and the point is a manual review
+item. The note supports preparation of the 2025 M or C return; it never
+computes the final liability, which the Belastingdienst sets.
 
 ## Return and filing basis
 
@@ -42,7 +46,7 @@ human-confirmation item (C 2025 self-requested-return last date).
 The 2025 C explanation says that belastingrente can apply when the return is
 filed after 1 May 2026 and refers to the website for the detailed rules. A
 refund alone does not establish a right to interest. The specific refund
-guidance (bd_intl_refund_interest, checked on 4 October 2026) requires all of
+guidance (bd_intl_refund_interest) requires all of
 the following when a refund assessment is issued: tax is refunded, the return
 is accepted unchanged, the Belastingdienst took more than 13 weeks after
 receiving the return to issue the assessment, and the assessment was issued
@@ -79,11 +83,17 @@ Both the M and the C explanation convert income and expenses at the bank
 exchange rate on the date the income or expense occurred, never at the
 preparation date. The C explanation calls this the bankkoers (middenkoers);
 the M explanation refers to the website of the European Central Bank (ECB)
-to look up the bank rate. For Box 3 items both explanations use the ECB rate
+to look up the bank rate. For Box 3 items the M explanation uses the ECB rate
 on the relevant dates: the valuation dates (1 January or a later immigration
 date; 31 December or an earlier emigration date), the purchase, sale or
-payment days, and for dividends the day of receipt. Where the explanation
-allows it, a monthly ECB rate may replace the day rate. Record per item the
+payment days, and for dividends the day of receipt; a monthly ECB rate may
+replace the day rate where it allows. The C explanation names the ECB day or
+monthly rate only for interest paid on foreign-currency loans (questions 31
+and 32); use the bankkoers (middenkoers) for other C items. For a
+foreign-currency own-home loan in the Specificatie lening eigen woning (C
+questions 46 and 47, M question 80) both explanations use the rate on the
+loan's start date and allow the average exchange rate of De Nederlandsche
+Bank (DNB). Record per item the
 original amount, currency, rate, rate date, rate source and EUR derivation.
 An unresolved conversion or period treatment remains a draft gap.
 
@@ -122,7 +132,13 @@ lijfrente aanspraak at emigration almost always produces one. The question
 also covers pension or lijfrente capital moved to a foreign insurer during
 2025, a kapitaalverzekering, spaarrekening or beleggingsrecht eigen woning
 whose value at emigration exceeds its exemption, and an aanmerkelijk belang
-held at the emigration date (treated as a fictitious disposal). Whether the
+held at the emigration date (treated as a fictitious disposal). It further
+covers a share-merger, split or legal-merger benefit that cannot be rolled
+over (question 95h), moving the effective management (werkelijke leiding) of
+a company in which the taxpayer holds an aanmerkelijk belang out of the
+Netherlands, and an aanmerkelijk belang a nonresident acquires through
+matrimonial property law or inheritance; for that last case the explanation
+tells the taxpayer to contact the BelastingTelefoon Buitenland. Whether the
 value in economic transactions (waarde economisch verkeer) or the paid
 premiums applies depends on the applicable tax treaty. The explanation also
 says that filing an M return counts as a request for deferral of payment
@@ -130,7 +146,10 @@ says that filing an M return counts as a request for deferral of payment
 an EU or EEA member state in 2025 gives unconditional and automatic deferral.
 
 Collect the existence, type and provider category of each such position at
-the emigration date, without policy or contract numbers. Valuation, treaty
+the emigration date, without policy or contract numbers. The paper M form
+(bd_odb_ihz_biljetten_2025) prints "Naam verzekeraar" and "Polisnummer" on
+the lines of questions 95a to 95f; the taxpayer writes those on the form
+personally and they are never collected here. Valuation, treaty
 basis and the deferral outcome remain named review items. Do not calculate
 the conserverende aanslag. A pension or lijfrente buy-out (afkoop) or another
 breach of its conditions in 2025 can also trigger revisierente (question 94),
@@ -142,20 +161,38 @@ asks nonresidents about revisierente (question 59) and te conserveren
 inkomen (question 60). Question 60 covers a lijfrente that continues with a
 non-admitted foreign insurer after immigration, a pension or lijfrente moved
 to a foreign insurer in connection with international work, onward emigration
-((door)emigratie), and a substantial interest acquired by a nonresident. The
+((door)emigratie), a substantial interest acquired by a nonresident, and
+stakingswinst treated as conserved income on request or after a death. The C
+explanation tells a taxpayer in one of these situations to contact the
+BelastingTelefoon Buitenland. The
 2025 M explanation's questions 95c, 95e and 95f cover pension or lijfrente
 capital placed with a foreign insurer during 2025, in the resident or the
 nonresident period, so they also apply in an immigration year. Revisierente
-(M question 94) applies to any 2025 pension or lijfrente buy-out or breach of
-its conditions, not only on emigration. For an immigration-year M return and
+(M question 94, C question 59) applies to a 2025 pension or lijfrente buy-out
+or breach of its conditions, not only on emigration, except where the
+explanations say none is due: a lijfrente buy-out under the regeling afkoop
+kleine lijfrenten (not more than EUR 5,429), an old-regime lijfrente, a small
+pension buy-out, or a lijfrente buy-out because of arbeidsongeschiktheid
+(conditions apply). Record the event and the claimed exception; do not decide
+it. For an immigration-year M return and
 for every C return, ask each of these items; an item is not applicable only
 with a sourced answer for that item.
+
+Manual review item (2025 small-pension buy-out limit): the official 2025
+sources disagree on the yearly pension amount below which a pension buy-out
+carries no revisierente. The M explanation (bd_intl_m_notes_2025, question
+94) prints EUR 613.52; the C explanation (bd_intl_c_notes_2025, question 59)
+and the 2025 Fisin chapter on revisierente (bd_intl_fisin_2025_revisierente)
+print EUR 592.51. Name both figures and their sources and leave the choice to
+the Belastingdienst or an adviser.
 
 ## Runtime instruction
 
 Confirm the full-year timeline without copying addresses or identifiers.
 An annual resident workpack is evidence to reconfirm, not an M/C substitute.
-No source-content attestation is created by this research. All portal,
+Research or a page fetch during a conversation never changes this note's
+review status, and agent verification is never described as a human review.
+All portal,
 certification, paper-return and payment actions belong to a human.
 
 ## Official sources
@@ -166,3 +203,5 @@ certification, paper-return and payment actions belong to a human.
 - bd_intl_c_notes_2025: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_c_biljet_ib3161t51fd.pdf
 - bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel
 - bd_intl_refund_interest: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_ontvangen_bij_inkomstenbelasting
+- bd_intl_fisin_2025_revisierente: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/revisierente
+- bd_odb_ihz_biljetten_2025: https://odb.belastingdienst.nl/wp-content/uploads/2026/05/IHZ-VPB-Biljetten-2025-v07.zip

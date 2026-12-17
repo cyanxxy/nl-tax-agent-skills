@@ -2,6 +2,8 @@
 
 > **STATUS: DRAFT — N deferred section(s) — not for filing.**
 > Source/treatment/reporting review blockers: [none / named blockers].
+> Rules basis: read from the official Belastingdienst pages and checked by the
+> agent; not reviewed by a tax professional.
 
 > **Provenance:** `F:ev_NNN` document; `U:"quote" (YYYY-MM-DD)` chat;
 > `A:ID` accepted assumption; `?` missing; `C:formula` from sourced rows.
@@ -158,8 +160,10 @@ not requested
 - [ ] I checked the threshold for this original period and the discovery timeline.
 - [ ] I confirmed the target period for a small correction or the exact suppletie
   period/form; I did not substitute differences for corrected full totals.
-- [ ] I resolved source-content, treatment, reconciliation and route blockers;
-  unresolved items keep this workpack draft.
+- [ ] I resolved every named source, treatment, reconciliation and route
+  blocker; unresolved items keep this workpack draft.
+- [ ] I understand the VAT rules used here were checked by the agent against
+  the official pages and were not reviewed by a tax professional.
 - [ ] I checked all chat values, assumptions and open questions.
 - [ ] I will perform reporting and any payment steps personally using the genuine
   instructions in Mijn Belastingdienst Zakelijk or the official notice.
@@ -176,7 +180,7 @@ operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.7.0"
+plugin_version: "0.8.0"
 workflow: vat_correction_<year>_<period>
 tax_year: null
 period: ""

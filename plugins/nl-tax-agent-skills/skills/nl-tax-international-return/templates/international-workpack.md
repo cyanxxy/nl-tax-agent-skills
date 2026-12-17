@@ -2,7 +2,9 @@
 
 > **STATUS: DRAFT — N deferred section(s) — not for filing.**
 > Source/form/treatment blockers: [named blockers].
-> [For 2026: 2026 precollection only — final annual M/C schema not established.]
+> Rules basis: read from the official Belastingdienst pages and forms and
+> checked by the agent; not reviewed by a tax professional.
+> [For 2026: 2026 precollection only — the 2026 M/C form is not published.]
 
 > **Provenance:** `F:ev_NNN` document; `U:"quote" (YYYY-MM-DD)` chat;
 > `A:ID` accepted factual assumption; `?` missing; `C:formula` sourced calculation.
@@ -181,7 +183,10 @@ not requested
 - [ ] I resolved tax/treaty residence, qualification and income-statement issues.
 - [ ] I checked insurance periods separately from income-tax treatment.
 - [ ] I reviewed source-country rights, relief, deductions and partner facts.
-- [ ] I reconciled permitted calculations and resolved source/form review gaps.
+- [ ] I reconciled permitted calculations and resolved every named source or
+  form gap.
+- [ ] I understand the rules used here were checked by the agent against the
+  official pages and forms and were not reviewed by a tax professional.
 - [ ] I understand that 2026 precollection cannot become a final M/C entry map.
 - [ ] I will perform authenticated filing actions personally.
 
@@ -196,7 +201,7 @@ yourself in Mijn Belastingdienst. The assistant must not access or operate it.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.7.0"
+plugin_version: "0.8.0"
 workflow: international_<year>_<form>
 tax_year: null
 return_form: ""

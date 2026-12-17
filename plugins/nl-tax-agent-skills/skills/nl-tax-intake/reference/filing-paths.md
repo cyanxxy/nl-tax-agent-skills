@@ -28,7 +28,9 @@ choose the clearest conversational order.
   opens or operates the authenticated portal. The official result gives one of
   these labels: `no_letter_but_mandatory` (EUR 58 or more to pay, or the
   separate income-dependent-scheme/assets test), `refund_claim_only` (EUR 19 or
-  more back, with no mandatory test), or `filing_obligation_unresolved`. The
+  more back, with no mandatory test), `no_letter_below_thresholds` (less than
+  EUR 58 to pay and less than EUR 19 back, with the scheme/assets test answered
+  and not applicable), or `filing_obligation_unresolved` (a fact still open). The
   first no-letter route carries the **14 July 2026** guardrail. These are
   review labels based on the official result, not an automated eligibility
   decision.
@@ -51,8 +53,8 @@ choose the clearest conversational order.
   evidence stays distinct from forecasts until final annual evidence exists.
 - **Owner:** `../nl-tax-annual-return-2026/SKILL.md`. A separate actual-return
   draft, not the provisional 2026 estimate workflow.
-- **Boundary:** Source/form review and outstanding year-end evidence keep
-  preparation draft; no opening date, deadline or final annual portal
+- **Boundary:** The unpublished 2026 return form and outstanding year-end
+  evidence keep preparation draft; no opening date, deadline or final annual portal
   inventory is assumed. Resident 2025 helper/rate contracts do not apply.
 
 ## Migration / Nonresident Annual 2025 or 2026
@@ -60,8 +62,9 @@ choose the clearest conversational order.
 - **Direction:** Establish residence intervals and the migration or full-year
   nonresident form, then prepare evidence with international classification
   questions. Use `reference/extended-routing.md` and its international owner.
-- **Boundary:** 2025 M/C preparation is available; 2026 is precollection until
-  its final annual form is reviewed. Neither route is automatically terminal.
+- **Boundary:** 2025 M/C preparation is available (agent-verified rules and
+  paper-form field references); 2026 is precollection until its final annual
+  form is published. Neither route is automatically terminal.
   A voorlopige aanslag 2026 for a migrant or nonresident is not this route: it
   follows the terminal provisional boundary in section 1 of
   `reference/unsupported-cases.md`.

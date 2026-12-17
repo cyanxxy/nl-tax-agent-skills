@@ -28,7 +28,8 @@ questions to specialist review.
 Use the matching year's ICP explanation only; do not load the other year's
 PDF source into Sources used. Record every applicable source actually relied
 upon once in Sources used and Appendix A `sources_loaded`. Keep required
-review/freshness blockers visible; successful access is never attestation.
+review/freshness blockers visible; successful access never changes a note's
+review status.
 
 For shared evidence read
 `../nl-tax-shared-resources/reference/evidence-types.md` and
@@ -45,8 +46,13 @@ status, annual permit if relevant, goods turnover in the current and previous
 four quarters, KOR/exemption and any special transactions. Apply the note's
 threshold test using sourced goods totals only. A VAT quarter does not prove
 an ICP quarter; a services declaration may have different coverage from goods.
-Nonstandard two-month transitions stay blocked until specifically reviewed.
-Record a sourced deadline and flag overdue/unresolved filing for the human.
+Nonstandard two-month transitions stay blocked as the named blocker "ICP
+two-month transition period" for specialist review; never give them another
+period identity. Call-off stock transfers and their corrections (ICP rubrics 4
+and 5) are the named blocker "ICP call-off stock rubric 4/5". Record the
+confirmed rubric 1 answer (fiscale eenheid Ja/Nee; Nee for an eenmanszaak) for
+the checklist step, not as an amount row. Record a sourced deadline and flag
+overdue/unresolved filing for the human.
 
 Assign each distinct customer identity a stable alias such as customer_01.
 Ask the human to confirm actual-ID verification date/result and matching
@@ -73,12 +79,17 @@ different sections. Retain raw cents and any human-confirmed form precision/
 rounding instead of inheriting a domestic VAT rounding algorithm.
 
 Use owner fact IDs `icp.row.<alias>.goods_amount`,
-`icp.row.<alias>.services_amount`, and, only for a reviewed special case,
-`icp.row.<alias>.triangulation_amount`. Each row carries country and human-ID
+`icp.row.<alias>.services_amount`, and, only for an adviser-confirmed
+simplified ABC supply where the taxpayer is intermediary B,
+`icp.row.<alias>.triangulation_amount`; ABC supplies under the general rules
+are ordinary goods rows. Each row carries country and human-ID
 verification status/date as dimensions/provenance, and the stable customer
-alias as the `customer_alias` dimension. For multiple classified groups within
-one customer, use a distinct non-identifying row alias whose `customer_alias`
-names that customer; a row alias cannot fabricate another customer's identity. Do not invent a portal box label.
+alias as the `customer_alias` dimension. One customer has at most one row per
+kind per rubric (and per original period for corrections), holding its period
+total. A distinct non-identifying row alias whose `customer_alias` names that
+customer is only for another kind or rubric; a row alias cannot fabricate
+another customer's identity. Count the rows per rubric: more than 100 is the
+named blocker "ICP rubric line limit". Do not invent a portal box label.
 
 ## Earlier statement errors
 
@@ -130,9 +141,9 @@ acceptance set generation_confirmed true and confirm complete, then run
 `reference/icp-output-contract.md`. Invoke
 `../nl-tax-field-mapper/SKILL.md` with `icp_declaration`, year/period, row facts,
 dimensions, correction facts, source blockers and owner readiness. It alone
-produces the checked map. Pending human source review keeps readiness draft
-even if arithmetic balances. Follow any due save offer separately; a checklist
-offer comes only after permitted source/map gates.
+produces the checked map. A required note marked `needs_review` keeps
+readiness draft even if arithmetic balances. Follow any due save offer separately; a checklist
+offer comes only for a `review_ready` map.
 
 ## Historical correction facts
 
