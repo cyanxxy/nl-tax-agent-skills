@@ -1,6 +1,6 @@
 ---
 name: nl-tax-oss
-description: "Prepares a 2025 or 2026 OSS return (Union or non-Union scheme) or IOSS return for EU distance sales and cross-border services to consumers: confirms the scheme, applies each destination country's VAT rates, handles corrections, and keeps each country's liability separate. Use when the user sells to consumers in other EU countries and files through the One Stop Shop. For a question about how an OSS rule works, use nl-tax-knowledge. Rules checked by the agent against official sources, not by a tax professional. Never logs in or submits."
+description: "Prepares one 2025 or 2026 Union or non-Union OSS return or monthly IOSS return. Use for btw-melding éénloketsysteem, invoerregeling, afstandsverkopen or cross-border consumer sales."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[union|non-union|ioss] [2025|2026] [Q1-Q4|M01-M12]"
 allowed-tools: Read Glob Grep
@@ -50,9 +50,6 @@ non-Union and IOSS registrations, figures and files separate. Use
 
 ## Start, resources and resume
 
-After any context compaction or summary, read the files named below again,
-plus any internal helper module in use, before your next reply.
-
 Read `../nl-tax-shared-resources/runtime-contract.md`
 and `../nl-tax-shared-resources/runtime-workpack-files.md` then
 `reference/oss-flow.md`. Resolve bundled paths relative to this skill directory
@@ -90,8 +87,7 @@ workpack and writes nothing.
 
 ## Saving, ownership and generation
 
-Follow the shared start/pause/post-generation save offers, each at most once,
-as its own reply with one yes/no question. Load `templates/oss-workpack.md`
+Follow shared consent rules. Load `templates/oss-workpack.md`
 and `reference/oss-output-contract.md` at first save or final generation.
 First save includes all established facts/gaps; only this scheme/year/period
 file is updated after changed facts/statuses. File save_consent is a record,

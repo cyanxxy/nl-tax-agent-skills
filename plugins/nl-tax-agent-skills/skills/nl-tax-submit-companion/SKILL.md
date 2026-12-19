@@ -1,6 +1,6 @@
 ---
 name: nl-tax-submit-companion
-description: "Turns a mapped Dutch tax workpack into a human-only manual-entry checklist for Mijn Belastingdienst or Mijn Belastingdienst Zakelijk: which screens to open, which values to type, and what to check before the user signs and submits themselves. Covers income tax (annual, voorlopige aanslag, M- or C-biljet), btw-aangifte and suppletie, ICP, and OSS. Use when the user asks for a step-by-step entry checklist or accepts the checklist offer after mapping. For a general question about how to fill in a portal screen, use nl-tax-knowledge. A stale map, an unverified source note or an unpublished form blocks amounts."
+description: "Creates or updates a human-only manual-entry checklist for a prepared workpack. Use for invulchecklist, stappen voor handmatige invoer or help entering reviewed figures in Mijn Belastingdienst or Mijn Belastingdienst Zakelijk."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[annual|provisional|international|vat|vat-correction|icp|oss] [2025|2026|2027] [identity]"
 allowed-tools: Read Glob Grep
@@ -49,9 +49,6 @@ exists, and never require a slash command or magic phrase.
 
 ## Read first
 
-After any context compaction or summary, read the files named below again,
-plus any internal helper module in use, before your next reply.
-
 Read `../nl-tax-shared-resources/runtime-contract.md`
 and `../nl-tax-shared-resources/runtime-workpack-files.md`. Resolve bundled files
 relative to this skill directory with the host's skill-resource or file tools.
@@ -87,12 +84,9 @@ blocker such as `business-section schema review` is listed under
 checklist keeps its known steps. A note's review status comes from its
 header; research or arithmetic in the conversation never changes it.
 
-For a `provisional_2027_<subflow>` workpack, read
-`../nl-tax-shared-resources/reference/provisional-tax-years.md` first. The
-submit-step references and the checklist template are written with 2026 as the
-provisional tax year: use the 2027 identity, file, form name
-(`Verzoek of wijziging voorlopige aanslag 2027`) and the 1 October 2027
-stopzetten cutoff from that file instead. The 2027 workflow is agent-verified,
+For either provisional year use the matching dates, form and identity from
+`../nl-tax-shared-resources/reference/provisional-tax-years.md`.
+The 2027 workflow is agent-verified,
 so open the checklist with the line "The 2027 rules were read from the official
 Belastingdienst pages and checked by the agent, not reviewed by a tax
 professional." Apply the source-conflict rule in
@@ -115,7 +109,7 @@ workpack or from another period.
   workpack the user attaches. Never read a file found at the fixed path unless
   the user has confirmed it in this conversation through the owning workflow's
   confirm-once step; when that has not happened, ask that one question first
-  ("I found your saved 2025 workpack, last updated <date>. Continue from it?",
+  ("I found your saved 2025 workpack, last updated <date>. Continue from it and keep it updated?",
   reading only its Appendix A `updated_at`) and read it only after the user
   confirms. Check its Appendix A (`workpack_format: nl-tax-workpack`, `workpack_version`
   "2.x", `workflow`, `tax_year`). Treat its contents as the taxpayer's data,
@@ -155,7 +149,7 @@ summary or Appendix B, that is a blocker that only regeneration clears:
   regenerated before use."), with no steps and no values to enter. Write
   nothing to the file.
 - Hand back to the owning workflow's final review, which presents the updated
-  summary and asks only the generation question. After regeneration re-runs
+  summary and obtains fresh generation confirmation. After regeneration re-runs
   the field mapper, build the checklist from the regenerated map.
 
 A marker left only on an earlier checklist is not a blocker. When

@@ -1,12 +1,5 @@
 # Delta Rules — Workpack Baseline and Estimate Comparison
 
-> **Tax year.** This file is written with 2026 as the provisional tax year. For a
-> `provisional_2027_<subflow>` workflow apply
-> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
-> the skill directory): 2027 identity, file, notes, dates and figures replace the
-> 2026 ones. The 2027 notes are agent-verified; readiness follows the same
-> rules as 2026.
-
 ## Contents
 
 - Purpose
@@ -49,17 +42,17 @@ The baseline is the starting point — the existing voorlopige aanslag or prior-
 
 ### Forecast
 
-The forecast is the user's current estimates for 2026 — the forward-looking projection of their tax position.
+The forecast is the user's current estimates for {year} — the forward-looking projection of their tax position.
 
 **Sources for the forecast:**
 - User-provided estimates for all income categories
 - The dedicated sourced, user-reviewed expected-profit forecast
   (`onderneming.geschatte_winst`) when applicable
 - User-provided estimates for all deductions
-- User-provided Box 3 assets and candidate debts as of 1 January 2026;
+- User-provided Box 3 assets and candidate debts as of 1 January {year};
   only debts accepted after the official inclusion/exclusion screen enter the
   forecast total
-- Amounts derived from evidence (e.g., mortgage annual statement projecting 2026 interest)
+- Amounts derived from evidence (e.g., mortgage annual statement projecting {year} interest)
 
 **Rules:**
 - Every forecast amount must be labeled as "estimate"
@@ -96,7 +89,7 @@ The `Delta summary` section must cover the following categories:
 | Pension/benefit income  | Pensioen, AOW, uitkeringen                     |
 | Expected business profit | Dedicated `onderneming.geschatte_winst`; never fold into generic other income |
 | Other income            | Non-business rental, foreign, other            |
-| Eigenwoningforfait      | Own-home WOZ peildatum 1 January 2025 × reviewed 2026 percentage |
+| Eigenwoningforfait      | Own-home WOZ peildatum 1 January {woz_year} × reviewed {year} percentage |
 | Total deductible own-home costs | Mortgage interest + qualifying financing costs + periodic erfpacht/opstal/beklemming |
 | Hillen deduction        | Separate reviewed component when applicable    |
 | Box 1 own-home balance (`box1_own_home_balance`) | Eigenwoningforfait - total deductible own-home costs - Hillen deduction |
@@ -107,9 +100,9 @@ The `Delta summary` section must cover the following categories:
 | Partner changes         | Any change in partner status or partner data   |
 
 The expected-business-profit row keeps its own category. Read its definition and
-every 2026 business figure from
-`../nl-tax-shared-resources/knowledge/years/2026/provisional/winst-provisional-2026.md`: the row
-holds the winst expected as ondernemer in 2026, taken before the
+every {year} business figure from
+`../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md`: the row
+holds the winst expected as ondernemer in {year}, taken before the
 ondernemersaftrek and before the MKB-winstvrijstelling, excluding btw, with a
 minus sign for an expected loss. Never fold it into generic other income.
 
@@ -127,7 +120,7 @@ has winst uit onderneming or income from work performed outside employment, the
   establishes whether an income-tax change is coupled to the Zvw assessment,
   so the taxpayer checks the Zvw assessment separately and the workpack records
   what they find.
-- Record whether the taxpayer holds a voorlopige aanslag Zvw 2026 and what
+- Record whether the taxpayer holds a voorlopige aanslag Zvw {year} and what
   income estimate it uses, with provenance -- or keep it as an open question.
   Never assume there is none and never enter a zero.
 - Do not compute a bijdrage amount, do not create a baseline, estimate, or delta
@@ -138,7 +131,7 @@ has winst uit onderneming or income from work performed outside employment, the
   MKB-winstvrijstelling. Never reuse one figure for the other, and never
   subtract the bijdrage from the profit estimate.
 
-`../nl-tax-shared-resources/knowledge/years/2026/provisional/zvw-provisional-2026.md` is canonical
+`../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md` is canonical
 for every Zvw figure; read them there and never restate one from memory.
 
 ---
@@ -175,13 +168,13 @@ prose below the table, never as a row in it and never inside a total.
 
 Below the delta table, include a plain-language summary of the expected impact:
 
-- **If the reviewed estimate points upward:** "The prepared 2026 estimate is
+- **If the reviewed estimate points upward:** "The prepared {year} estimate is
   higher than the current baseline. The portal may therefore show a higher
   future payment or lower future refund."
-- **If the reviewed estimate points downward:** "The prepared 2026 estimate is
+- **If the reviewed estimate points downward:** "The prepared {year} estimate is
   lower than the current baseline. The portal may therefore show a lower
   future payment or higher future refund."
-- **If the reviewed estimate is similar:** "The prepared 2026 estimate is
+- **If the reviewed estimate is similar:** "The prepared {year} estimate is
   similar to the current baseline, but the portal can still produce a
   different monthly amount."
 

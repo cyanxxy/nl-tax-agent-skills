@@ -5,32 +5,27 @@ If not applicable, state that explicitly. Preserve manual review and do not
 include annual deduction or final-tax calculations.]
 
 Definition confirmed with the taxpayer before the amount was recorded: the winst
-expected as ondernemer in 2026, **before** the ondernemersaftrek and **before**
+expected as ondernemer in {year}, **before** the ondernemersaftrek and **before**
 the MKB-winstvrijstelling, excluding the btw payable and the btw reclaimable,
-with a minus sign for an expected loss. It is the only business figure the 2026
+with a minus sign for an expected loss. It is the only business figure the {year}
 form asks for; the Belastingdienst applies the ondernemersaftrek and the
-MKB-winstvrijstelling itself. Every 2026 business figure is read from
-`../nl-tax-shared-resources/knowledge/years/2026/provisional/winst-provisional-2026.md`.
+MKB-winstvrijstelling itself. Every {year} business figure is read from
+`../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md`.
 
 ### Rollover check
 
 | Item | Value | Src |
 |------|-------|-----|
-| 2026 voorlopige aanslag extended automatically or opened pre-filled | [yes / no / unknown] | [F/U/?] |
-| Year whose figures the current 2026 voorlopige aanslag rests on | [year / unknown] | [F/U/?] |
-| Profit estimate the current 2026 voorlopige aanslag uses | EUR [amount / unknown] (from-baseline) | [F/U/B/?] |
-| Still the taxpayer's own best estimate for 2026 | [yes / no / unknown] | [F/U/?] |
+| {year} voorlopige aanslag extended automatically or opened pre-filled | [yes / no / unknown] | [F/U/?] |
+| Year whose figures the current {year} voorlopige aanslag rests on | [year / unknown] | [F/U/?] |
+| Profit estimate the current {year} voorlopige aanslag uses | EUR [amount / unknown] (from-baseline) | [F/U/B/?] |
+| Still the taxpayer's own best estimate for {year} | [yes / no / unknown] | [F/U/?] |
 | Reasoning still uses an earlier year's zelfstandigenaftrek | [yes / no / unknown] | [F/U/?] |
-| Finding | [carried-over zelfstandigenaftrek above the 2026 amount in `winst-provisional-2026.md` / no rollover issue found / unresolved] | C:review |
+| Finding | [carried-over zelfstandigenaftrek above the {year} amount in `winst-provisional-{year}.md` / no rollover issue found / unresolved] | C:review |
 
-A carried-over zelfstandigenaftrek above the 2026 amount overstates the
-deduction, so too little is paid through the year and the difference is owed
-when the final 2026 assessment is made up. Leave an unanswered row as `?` and
-list it under Missing information; never assume and never enter a zero. A change
-made to the previous year's voorlopige aanslag after the cut-off date stated in
-the tax year's winst note (`winst-provisional-2026.md`, or
-`winst-provisional-2027.md` for 2027) is not carried into the new year
-automatically.
+[Use the applicable profit and change notes. Flag outdated assumptions in
+the taxpayer's estimate and verify any late change against the actual baseline.
+Keep unknowns open. Avoid inferring which deduction the authority applied.]
 
 ### Zvw companion -- separate voorlopige aanslag Zorgverzekeringswet
 
@@ -40,9 +35,9 @@ from work outside employment reported."]
 
 | Item | Value | Src |
 |------|-------|-----|
-| Voorlopige aanslag Zorgverzekeringswet 2026 received | [yes / no / unknown] | [F/U/?] |
+| Voorlopige aanslag Zorgverzekeringswet {year} received | [yes / no / unknown] | [F/U/?] |
 | Income estimate that voorlopige aanslag Zvw uses | EUR [amount / unknown] (from-baseline) | [F/U/B/?] |
-| Still matches the taxpayer's own 2026 expectation | [yes / no / unknown] | [F/U/?] |
+| Still matches the taxpayer's own {year} expectation | [yes / no / unknown] | [F/U/?] |
 | Handling | separate aanslag, separate change route -- manual review | C:review |
 
 You (the taxpayer) receive two aanslagen: one for the inkomstenbelasting/premie
@@ -53,7 +48,7 @@ assessment is not established in the reviewed sources. You therefore check the
 Zvw assessment separately, and this workpack records what you find.
 
 - [ ] You (the taxpayer) also check your voorlopige aanslag Zorgverzekeringswet
-  2026 in Mijn Belastingdienst and change it through its own route if its
+  {year} in Mijn Belastingdienst and change it through its own route if its
   estimate is no longer right.
 
 The Zvw base is the belastbare winst -- a different figure from
@@ -63,7 +58,7 @@ subtracted from the profit estimate. This section reports the Zvw alongside the
 income-tax dataset and never inside it: no bijdrage amount, no Zvw row in the
 income-tax form, and no Zvw instalment, deadline, payment, or refund timing.
 Percentages and the maximumbijdrage-inkomen are read from
-`../nl-tax-shared-resources/knowledge/years/2026/provisional/zvw-provisional-2026.md`; the
+`../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md`; the
 Belastingdienst calculates the bijdrage.
 
 The income-tax field map contains no Zvw field or value: no Zvw `field_id`,

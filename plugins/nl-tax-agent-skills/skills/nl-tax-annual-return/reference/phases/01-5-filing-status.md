@@ -7,7 +7,7 @@ extension routing. Do not load `late-filing.md` yet.
 
 ### 1.5.1 Determine filing status
 
-Ask the user in one batch (at most 3 questions):
+Establish any missing facts that affect filing status.
 
 1. Have you already filed the 2025 return and, if so, on what date?
 2. Did you receive an invitation letter (aangiftebrief), what deadline does it show, and did you request extension through the applicable route? If granted, what is the uitsteldatum?

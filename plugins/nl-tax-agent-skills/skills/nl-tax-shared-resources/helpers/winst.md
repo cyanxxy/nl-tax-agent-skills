@@ -1,5 +1,14 @@
 # Helper: Winst uit onderneming
 
+## Contents
+
+- Boundaries that always apply
+- Inputs and references
+- Do
+- Handoffs
+- Question packet
+- Never
+
 Background helper with two modes that are never blended:
 
 - **Annual 2025 profit determination:** determine the belastbare winst uit

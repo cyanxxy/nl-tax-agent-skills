@@ -1,5 +1,9 @@
 ## Phase 1 — Pre-flight checks
 
+**Contents**
+
+Scope · Residency · Taxpayer type · Household · Documents · Box 2 · Sources
+
 Before collecting any workpack content, verify all prerequisites are met. Take
 intake's screened facts from the conversation, or from the Taxpayer profile
 summary of an attached or found annual workpack. Nothing here writes a file;
@@ -92,7 +96,7 @@ Contents:
   missing, derive it from the sourced date of birth with
   `../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md`; never use a
   yes/no AOW answer as the three-state result.
-- If any of these are missing or unknown and the workflow needs them for credits screening (Phase 5.5), ask the user now, in one batch of up to 3 questions. Do not ask for BSNs or names.
+- If any of these are missing or unknown and the workflow needs them for credits screening (Phase 5.5), clarify the relevant gaps. Do not ask for BSNs or names.
 - Record the answers as Taxpayer profile summary rows with `U:` provenance and
   the date stated. Nothing is written back to intake.
 

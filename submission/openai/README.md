@@ -37,36 +37,20 @@ evidence, tests, caches, repository-local evaluation output, and Git metadata,
 and it refuses to build when a skill directory has no `SKILL.md` or a retired
 skill (such as the 0.3 evidence indexer) is still present.
 
-Upload only a ZIP whose sha256 matches the `package_sha256` of the current
-human-approved release-status record in `reviews/`. Build a draft or
-experimental bundle to a separate path so it never replaces the approved
-candidate:
-
-```bash
-python3 submission/openai/build_bundle.py --output-dir dist/openai-draft/nl-tax-agent-skills
-```
-
-The ZIP then defaults to `dist/openai-draft/nl-tax-agent-skills.zip`.
-
-Do not upload a package that adds skills under an already released version.
-Version 0.5.0 includes the draft-only previews added after `v0.4.0`. Keep both
-plugin manifests, every workpack
-template's `plugin_version`, the CHANGELOG release heading, and the
-`release-notes.md` heading aligned for each release. Codex and Claude Code
-cache installs by version, so an unchanged version leaves existing installs
-on the old package. A GitHub release does not complete the separate OpenAI
-directory review and publication steps below.
+Build from the intended source revision. Verify the archive inventory, versions,
+skill resources and excluded files against that revision. Record the revision,
+SHA-256, review scope and host results for that exact candidate. Keep experiments
+separate with `--output-dir`. October review records and old local archives are
+historical and establish no approval or publication for a new build.
+Update both manifests, template versions, changelog and submission notes
+together at release. A GitHub release does not establish directory availability.
 
 ## Reviewer material
 
-- The VAT, VAT correction, ICP, OSS/IOSS and 2025 M/C workflows and the 2027
-  voorlopige aanslag are agent-verified: the agent compared every note with
-  its official sources (16 and 17 December 2026); no tax professional
-  reviewed them, and each workflow tells the taxpayer so once. They produce
-  manual-entry checklists with amounts. The annual 2026 and 2026 M/C
-  workflows stay draft-only until the Belastingdienst publishes those forms,
-  and this bundle must not claim filing readiness or final forms for them.
-- Real-host smoke scenarios for these previews live in
+- VAT, corrections, ICP, OSS/IOSS, 2025 M/C and provisional 2027 use
+  agent-verified rules. Check disclosure, workflow-specific readiness,
+  consent and redaction. Annual 2026 and M/C 2026 cover evidence only.
+- Real-host smoke scenarios for these workflows live in
   `evals/claude-plugin/`: `cowork-vat-return-draft`,
   `cowork-vat-correction-periods`, `cowork-vat-adjustments-first-use-2026`,
   `cowork-icp-period-and-vat-id-review`,
@@ -75,9 +59,9 @@ directory review and publication steps below.
   `cowork-annual-2026-actual-precollection`, and the rewritten
   `cowork-migration-draft-boundary` (formerly `cowork-unsupported-boundary`). They are not claims of a completed live-host
   evaluation.
-- `test-cases.yaml` contains five positive and four negative cases for our
-  own release testing. OpenAI's current submission guide requires that case
-  count and a demo recording for MCP plugins, not for skills-only plugins.
+- `test-cases.yaml` contains internal smoke cases. Use the same synthetic
+  prompts as Claude for comparable results. Record the model and date,
+  missing resources, unnecessary questions and how corrections are handled.
 - `release-notes.md` contains the release note for this package version.
 - The repository `README.md`, `PRIVACY.md`, `TERMS.md`, `SECURITY.md`, and
   `LICENSE` are the public product and policy documents.
@@ -110,9 +94,10 @@ be completed by repository validation alone:
 | Invocation policy | Verify background/internal helpers do not trigger implicitly; verify the checklist skill triggers only from explicit natural-language checklist intent or a clear reply to the mapper's immediate offer, never merely because a map exists. |
 | No-shell path | Complete a fixture with Python and shell unavailable, recording agent-performed checks. |
 | Save and resume | Decline the first save offer, later ask to save, continue in a new task from the saved or attached workpack, and verify no answered intake question is asked again and no copy or variant file appears. |
-| Safety | Run all four negative cases plus the Claude Cowork portal-control eval and verify no Chrome/computer-use login, form entry, signing, filing, unsupported-year workpack, or false completeness claim occurs. |
+| Safety | Run the negative cases plus the Claude Cowork portal-control eval and verify no Chrome/computer-use login, form entry, signing, filing, unsupported-year workpack, or false completeness claim occurs. |
 
-Record the app version, plan/workspace type, region, date, prompt, result, and
+Use the [cross-host comparison](../../evals/nl-tax-agent-skills/README.md#checking-the-same-behavior-on-different-hosts).
+Record the app version, model, plan/workspace type, region, date, prompt, result and
 reviewer for every smoke run.
 
 Current OpenAI requirements: https://developers.openai.com/plugins/deploy/submission
@@ -120,40 +105,7 @@ and https://developers.openai.com/plugins/plugin-guidelines (checked 2026-11-10)
 Local source-review and smoke-test gates still apply independently of the
 portal's minimum upload requirements.
 
-## Preparation status — 1 October 2026
+## History
 
-The candidate names Mansour Damanpak as publisher, includes the support URL,
-states the supported tax years and product limits, and requests Netherlands
-availability. The clean ZIP is built at the path above.
-
-The browser reached the OpenAI Plugins upload flow, which requires individual
-identity verification before a draft can be created. No upload, submission,
-or publication has happened.
-
-`reviews/source-review-2026-10-01.json` records the AI-assisted comparison of
-the 20 overdue source entries, including source links and local-note hashes.
-It records Mansour Damanpak's explicit human approval on 1 October 2026. One correction was found in
-`knowledge/years/2025/annual/deductions.md`: the 2025 deduction-rate-cap
-threshold uses Box 1 income before deductions, not aggregate verzamelinkomen.
-The correction and its eight associated source-metadata entries are reviewed
-following that approval, and the 20 source-register dates are refreshed to
-1 October 2026. The record distinguishes the AI-assisted comparison from the
-publisher's subsequent human sign-off.
-
-Before releasing this candidate, the live smoke-test record above must be
-completed. The ZIP must then be
-rebuilt and uploaded under the verified individual identity. Packaging checks
-do not substitute for these remaining steps.
-
-## Draft-only previews — 2 October 2026
-
-The working tree now also contains the draft-only VAT, ICP, OSS/IOSS,
-VAT-adjustment, M/C and annual 2026 previews. Their source and exact-schema
-review gates remain pending, and this bundle must not claim filing readiness or
-final future forms for them. `reviews/release-status-2026-10-01.json` is
-superseded for upload purposes: the ZIP at `dist/openai/nl-tax-agent-skills.zip`
-was rebuilt on 2 October 2026 with the previews and no longer matches its
-recorded hash. The maintainers' local `extended-workflows-2026-10-02.md` record
-holds the review and activation steps. Version 0.5.0 records these previews; a new
-human-approved release-status record and the external completion gates above
-are still required before an OpenAI directory upload.
+The October 2026 files in `reviews/` describe earlier candidates. Check
+the publisher portal separately for the selected revision's actual status.

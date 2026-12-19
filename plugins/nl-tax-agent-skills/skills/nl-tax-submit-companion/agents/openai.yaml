@@ -11,7 +11,7 @@
 # carries that narrow trigger.
 interface:
   display_name: "Dutch Tax Manual-entry Checklist"
-  short_description: "Human-only portal checklist from a reviewed tax workpack."
+  short_description: "Create an invulchecklist for manual entry from a workpack."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#21468B"

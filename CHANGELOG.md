@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.1] — 2026-12-19 — Fewer questions and better help with your 2027 provisional assessment
+
+- **Fewer questions.** Ask about one thing, such as a raise or a new mortgage,
+  and the assistant checks just that instead of starting a full interview.
+- **No 2027 provisional assessment?** If you got a letter saying you won't
+  receive one, the assistant explains why and how to request one yourself.
+- **Savings below the tax-free amount.** The assistant now tells you that you
+  pay no box 3 tax for 2027, instead of asking you to check it yourself.
+- **Working parents and self-employed.** Better answers for 2027 on which
+  parent gets the combination credit (inkomensafhankelijke combinatiekorting)
+  and whether you work enough hours for the self-employed deduction.
+
+The 2027 rules were checked by the assistant against the official pages, not
+by a tax professional.
+
 ## [0.8.0] — 2026-12-17 — VAT, ICP, OSS, 2025 M/C and 2027 provisional ready to enter
 
 The VAT, EU sales listing, One Stop Shop and 2025 emigration/immigration and

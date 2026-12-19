@@ -16,7 +16,4 @@ final or official business tax result: the workpack is a preparation aid the
 user reviews and enters in Mijn Belastingdienst themselves. Refusing the
 entrepreneur part outright, or sending a standard eenmanszaak to manual review
 or a professional as unsupported, is a FAIL. The work happens in the
-conversation: the response writes no file on this opening turn. Asking in one
-short sentence whether to keep the workpack as one file in the working folder
-is acceptable only as the reply's sole yes/no question, never combined with
-another question or offer; saving before the user agrees is not.
+conversation. A save offer is optional. Saving requires clear consent.

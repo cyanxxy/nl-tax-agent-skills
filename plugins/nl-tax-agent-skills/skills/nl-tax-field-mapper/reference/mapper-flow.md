@@ -16,7 +16,7 @@ For the extended identities (ICP, OSS/IOSS, international M-biljet or
 C-biljet, and annual 2026), select the exact year, period, scheme or form and
 the corresponding field reference: `reference/cross-border-field-map.md`,
 `reference/international-field-map.md` or `reference/annual-2026-field-map.md`.
-The existing reviewed resident 2025 and provisional 2026 instructions below
+The resident 2025 and provisional 2026 and 2027 instructions below
 apply only to those schemas. Each extended scope keeps the readiness ceiling
 `workflow-scopes.yaml` gives its tax year: `review_ready` for ICP, OSS/IOSS
 and the 2025 M- and C-biljet (agent-verified), `draft` for annual 2026 and
@@ -55,7 +55,7 @@ Read, in order:
    or the VAT period path) and the user has not
    confirmed it in this conversation through the owning workflow's
    confirm-once step, ask that one question first (for example "I found your
-   saved 2025 workpack, last updated <date>. Continue from it?", worded with
+   saved 2025 workpack, last updated <date>. Continue from it and keep it updated?", worded with
    that workflow's own year, period, scheme or form, reading only its
    Appendix A `updated_at`) and read it only after the user confirms. Then check
    Appendix A: `workpack_format: nl-tax-workpack`, `workpack_version` "2.x",
@@ -113,11 +113,11 @@ false answer, or non-applicability.
 Do not merge annual and provisional data, cross-reference one map as a source
 for the other, or create an alternate output. An annual 2026 map records
 actual year-end evidence under its own conceptual `annual2026.` prefix and
-keeps its blocker `Annual 2026 source and annual schema review` (the
+keeps its blocker `Annual 2026 form and definitive figures pending` (the
 `review_blocker` that `workflow-scopes.yaml` names). An international
 M-biljet or C-biljet map never inherits the resident 2025 schema or a
 resident entitlement. Annual 2025 may map supplied
-actual-return inputs; provisional 2026 must contain only estimates or explicit
+actual-return inputs; both provisional years must contain only estimates or explicit
 baselines and the explanatory note that werkelijk rendement is not part of the
 provisional workflow.
 
@@ -311,10 +311,7 @@ checklist:
   handoff. That availability notice cannot make a later bare “yes” checklist
   authorization.
 - Otherwise, when no VAT or extended-scope gate above applies, offer the
-  checklist, asking one yes/no question per reply. When
-  the owning workflow's save offer is still due, it comes first in its own
-  reply and the checklist offer comes in the reply after that; otherwise offer
-  the checklist now. Do not create it solely because the map now exists. A
+  checklist. A map by itself grants no permission. A
   direct natural-language request, or an unambiguous affirmative reply to that
   immediately preceding checklist offer, authorizes the checklist without a
   slash command or magic phrase.

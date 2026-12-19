@@ -1,6 +1,6 @@
 ---
 name: nl-tax-field-mapper
-description: "Maps a confirmed Dutch tax workpack to the matching Mijn Belastingdienst or Mijn Belastingdienst Zakelijk fields, with each value's source and every missing or blocked field: annual 2025 and 2026, voorlopige aanslag 2026 and 2027, btw-aangifte, suppletie, opgaaf ICP, OSS/IOSS, and M- or C-biljet. Use when a workpack has been generated in this conversation or attached, and the user or the owning workflow asks for its field map. For a general question about which field or rubriek an item belongs in, use nl-tax-knowledge."
+description: "Maps a confirmed Dutch tax workpack to fields for manual entry. Use for a veldoverzicht, veldkoppeling, field map or regeneration after a correction. For a general field-location question use nl-tax-knowledge."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[annual|provisional|vat|vat-correction|icp|oss|international] [year] [period|form]"
 allowed-tools: Read Glob Grep
@@ -119,9 +119,6 @@ a change is mapped as a change. If no reviewed workpack exists, say it must be
 prepared first and offer to continue the matching owning workflow.
 
 ## Read first
-
-After any context compaction or summary, read the files named below again,
-plus any internal helper module in use, before your next reply.
 
 Read [`../nl-tax-shared-resources/runtime-contract.md`](../nl-tax-shared-resources/runtime-contract.md)
 and [`../nl-tax-shared-resources/runtime-workpack-files.md`](../nl-tax-shared-resources/runtime-workpack-files.md),
@@ -251,17 +248,13 @@ After the map is composed or updated:
   in the current request. Say, as a non-question, that the annual checklist
   remains available on request, then return to the annual workflow for the
   provisional handoff. A later bare "yes" is never acceptance of that notice.
-- Otherwise, unless this is an annual 2026 map (name `Annual 2026 source and
-  annual schema review` and make no offer), an international 2026 map (name
+- Otherwise, unless this is an annual 2026 map (name `Annual 2026 form and definitive figures pending` and make no offer), an international 2026 map (name
   `International 2026 form not published` and make no offer) or a VAT, ICP,
   OSS/IOSS or 2025 M/C map that is still `draft` (name its blocker and make no
   offer), offer to create the human-only manual-entry checklist. A resident annual 2025 or provisional 2026 or 2027
   map-level blocker such as `business-section schema review` does not suppress
-  the offer, because the checklist lists it under Blockers. Ask one
-  yes/no question per reply. When the owning workflow's save offer is still
-  due, it comes first in its own reply and the checklist offer comes in the
-  reply after that; otherwise offer the checklist now. Do not create it merely
-  because a map exists. If the user already asked for it in the current
+  the offer, because the checklist lists it under Blockers. Only make a checklist
+  with clear authorization. If the taxpayer already asked for it in the current
   request, or gives an unambiguous affirmative reply to the immediately
   preceding checklist offer, continue into the checklist without a slash
   command or a second wording formula.

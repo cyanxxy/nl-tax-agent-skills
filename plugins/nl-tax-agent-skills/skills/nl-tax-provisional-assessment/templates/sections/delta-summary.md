@@ -21,7 +21,7 @@ not require a delta calculation".]
 | Pension/benefit income | EUR           | [F/U/B/?]      | EUR              | [F/U/A/?]     | EUR           |       |
 | Expected business profit (`onderneming.geschatte_winst`) | EUR | [F/U/B/?] | EUR | [F/U/A/?] | EUR | [N/A if no enterprise] |
 | Other income           | EUR           | [F/U/B/?]      | EUR              | [F/U/A/?]     | EUR           |       |
-| Eigenwoningforfait (WOZ peildatum 1 January 2025) | EUR | [F/U/B/?] | EUR | [F/U/A/?] | EUR | |
+| Eigenwoningforfait (WOZ peildatum 1 January {woz_year}) | EUR | [F/U/B/?] | EUR | [F/U/A/?] | EUR | |
 | Total deductible own-home costs | EUR | [F/U/B/?] | EUR | [F/U/A/?] | EUR | mortgage interest + financing costs + periodic rights |
 | Hillen deduction       | EUR           | [F/U/B/?]      | EUR              | [F/U/A/?]     | EUR           | [if applicable] |
 | Box 1 own-home balance (`box1_own_home_balance`) | EUR | [F/U/B/?] | EUR | [F/U/A/?] | EUR | EWF - deductible costs - Hillen |
@@ -47,7 +47,7 @@ and the delta is calculated only where both baseline and current estimate are
 available.
 
 Zvw companion: [where applicable, whether a separate voorlopige aanslag
-Zorgverzekeringswet 2026 exists and what income estimate it uses, as recorded
+Zorgverzekeringswet {year} exists and what income estimate it uses, as recorded
 in the `Winst uit onderneming forecast` section; otherwise N/A]. It has its own
 change route and is never a row in this table or part of a total.
 
@@ -55,9 +55,9 @@ change route and is never a row in this table or part of a total.
 
 [Reviewed possible future payment/refund direction, or `uncertain`; never a cash-flow prediction]
 
-- If the reviewed estimate points upward: "The prepared 2026 estimate is higher than the current baseline. The portal may therefore show a higher future payment or lower future refund."
-- If the reviewed estimate points downward: "The prepared 2026 estimate is lower than the current baseline. The portal may therefore show a lower future payment or higher future refund."
-- If the reviewed estimate is similar: "The prepared 2026 estimate is similar to the current baseline, but the portal can still produce a different monthly amount."
+- If the reviewed estimate points upward: "The prepared {year} estimate is higher than the current baseline. The portal may therefore show a higher future payment or lower future refund."
+- If the reviewed estimate points downward: "The prepared {year} estimate is lower than the current baseline. The portal may therefore show a lower future payment or higher future refund."
+- If the reviewed estimate is similar: "The prepared {year} estimate is similar to the current baseline, but the portal can still produce a different monthly amount."
 
 These are review directions, not predicted cash flows. The Belastingdienst
 performs its own recalculation from the complete dataset you submit; only the

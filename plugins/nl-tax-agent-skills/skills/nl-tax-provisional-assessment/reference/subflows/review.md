@@ -1,11 +1,8 @@
 ## Review subflow
 
-> **Tax year.** This file is written with 2026 as the provisional tax year. For a
-> `provisional_2027_<subflow>` workflow apply
-> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
-> the skill directory): 2027 identity, file, notes, dates and figures replace the
-> 2026 ones. The 2027 notes are agent-verified; readiness follows the same
-> rules as 2026.
+For a narrow check use just the relevant evidence and year note. A complete
+review workpack covers the applicable topics below. These are coverage
+prompts, so skip anything already settled.
 
 ### Conversational review checkpoints
 
@@ -31,8 +28,8 @@
    - Deductions: started/stopped alimentatie, changed premiums, other
    - Credits: IACK, ouderenkorting, alleenstaandeouderenkorting, and jonggehandicaptenkorting facts requiring manual review. Alleenstaandeouderenkorting concerns entitlement to an AOW pension for a single person, not children or single-parent status.
    - Box 2: expected dividends, share sales, costs, dividend withholding tax, or partner allocation changed
-   - Box 3: corrections to the estimated asset or qualifying debt values on 1 January 2026; apply the official debt inclusion/exclusion screen, and remember that later-year changes do not change the 2026 box 3 peildatum
-   - AOW: below all year, reaches during 2026, or AOW all year. For a
+   - Box 3: corrections to the estimated asset or qualifying debt values on 1 January {year}; apply the official debt inclusion/exclusion screen, and remember that later-year changes do not change the {year} box 3 peildatum
+   - AOW: below all year, reaches during {year}, or AOW all year. For a
      transition, record the month and review the live portal result rather than
      selecting a whole-year table.
 3. **Comparison** — for each category, note whether the current voorlopige aanslag figure still matches reality

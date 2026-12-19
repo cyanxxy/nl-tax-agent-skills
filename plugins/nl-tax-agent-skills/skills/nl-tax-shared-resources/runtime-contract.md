@@ -33,6 +33,9 @@ variables are optional implementation details, not workflow requirements.
   `nl-tax-shared-resources/`, sits side by side. If a sibling folder is
   missing, report that the plugin was installed incompletely instead of
   answering from memory.
+- For a path containing `{year}`, use the active tax year and the exact
+  filenames in the provisional year table. Never substitute years in source
+  material, examples or evidence.
 - Use the host's skill-resource or file-reading capability to read bundled
   files. Do not make shell access the discovery path for plugin resources: a
   shell may run in an isolated environment that cannot see the installed
@@ -51,12 +54,10 @@ variables are optional implementation details, not workflow requirements.
 - Internal domain helpers (`../nl-tax-shared-resources/helpers/*.md`) are
   read-only modules, not standalone skills. When the owning workflow's flow
   file names a helper, read that helper file inline via `Read` and apply its
-  checks and question-packet rules. The owning workflow keeps the conversation,
-  the facts, and the readiness decision; helpers never write.
-- Read every resource you open in full. Do not preview a named resource with a
-  partial read (for example only its first lines) and act on the preview. Long
-  resources start with a `Contents` list; use it to find the section, then read
-  that section completely.
+  checks. The owning workflow keeps the conversation,
+  the facts, and the readiness decision. Helpers never write.
+- Read the applicable section in full. Follow its source links for the
+  active topic. Recover only the relevant material after context loss.
 - For a tax-rule lookup, `../nl-tax-shared-resources/knowledge-index.md` is the
   topic map for every bundled note. Use it to choose the note, then open only
   that note; each note carries its `source_ids` header and inline `## Official
@@ -90,14 +91,10 @@ variables are optional implementation details, not workflow requirements.
   text tool. Record what was taken from it as a row in the workpack's
   `## Documents and sources` table (see
   `../nl-tax-shared-resources/reference/extraction-boundaries.md`).
-- The first time a workflow asks for documents, or the user offers one, say
-  once in one or two sentences: the workflow needs only amounts, dates, payer
-  or provider names and the tax year; the user may cover or remove the BSN and
-  other identifiers (IBAN, policy, contract or aanslag numbers, medical
-  details) before sharing; and typing the figures instead of sharing the
-  document is always accepted. The plugin cannot remove anything from a
-  document after the host has read it, so do not suggest otherwise. Do not
-  repeat this notice, and never make redaction a condition for continuing.
+- Before inviting an upload, offer typed figures or advise redacting BSNs,
+  IBANs, reference numbers, customer identifiers and unrelated personal
+  details first. For healthcare expenses use relevant totals without clinical
+  records. The AI host processes shared inputs even without file saving.
 - Typed figures are ordinary `U:` values. Ask only for the figures the active
   phase needs, and name the document and field where the user finds each one.
 - Never repeat an identifier from a shared document, its filename, or a pasted
@@ -116,11 +113,12 @@ checklist file.
 
 ### Saving, stale outputs, and resume
 
-Save consent, the one-question-per-reply rule, showing the workpack, stale
-outputs, the one-file-per-workflow rule, and resuming a saved workpack live in
-`../nl-tax-shared-resources/runtime-workpack-files.md`. Every workflow that
-offers to save, writes, shows, marks stale, or resumes a workpack reads that
-file at the start, right after this one.
+Use `../nl-tax-shared-resources/runtime-workpack-files.md` by topic.
+Consult consent before any save offer, the resume section before resuming,
+and the relevant output, ownership or stale rules before generating, writing
+or handling a correction. No write or download without consent in this
+conversation. Use a safe document label and typed amounts or redacted
+documents. Never reproduce identifiers, including in quotes or filenames.
 
 ## Human-only authenticated portal boundary
 
@@ -170,7 +168,7 @@ evidence and treaty questions. The 2025 route is agent-verified and maps to
 the question numbers of the published 2025 paper M- and C-biljet. The 2026
 route is precollection until the 2026 M and C forms are published; it has no
 manual-entry output. Old
-resident 2025 box-helper computations and provisional 2026 field maps do not
+resident 2025 box-helper computations and provisional field maps do not
 govern either extended owner; use their named notes and separate inventories.
 Bounded calculations require accepted classification and complete sourced
 inputs; unresolved treaty, qualification, valuation or insurance facts remain
@@ -201,15 +199,14 @@ the 2025 M- and C-biljet. For such a workflow:
   complete workpack can reach `review_ready`. The manual-entry checklist
   follows its workflow's own gate in the submit companion (VAT and the
   extended workflows need a `review_ready` map);
-- A source conflict that a note records (two official pages that disagree)
+- A source conflict recorded in a note (including inconsistent passages on one page)
   becomes a manual review item only when it affects a fact, figure, date or
-  route in this taxpayer's case; otherwise leave it out. Record both pages and
-  their figures. The item is cleared when the taxpayer records, with
+  route in this taxpayer's case; otherwise leave it out. Record both published versions or passages and their values. The item is cleared when the taxpayer records, with
   provenance, the figure the official form or the portal calculation shows, or
   when a sourced answer shows it does not apply. While it is open, the
   affected field is `manual_review_required`, and the checklist lists it under
-  **Blockers** with the instruction to compare the portal's figure with both
-  pages; the rest of the checklist is still produced. An open source-conflict
+  **Blockers** with the instruction to compare the portal result with both
+  published values; the rest of the checklist is still produced. An open source-conflict
   item does not by itself keep a workpack or field map at `draft`. Never
   compute silently with one of two conflicting figures: name the page used and
   mark the result as an estimate.
@@ -321,35 +318,9 @@ authorization for the assistant to make or recommend the taxpayers' choice.
 
 ## Structured user input
 
-- For a finite-choice question or short screening batch, prefer a host-provided
-  structured-input control when it is available and returns the selected values
-  to this same conversation. This may be a native multiple-choice question tool
-  or an inline form with a supported follow-up callback.
-- Capability-check before use. A return-capable control must deliver its
-  selections to the same conversation. A visual that can display controls but
-  cannot return the answers to the conversation is not an input surface. In
-  that case, use the ordinary short chat-question fallback instead of asking
-  the taxpayer to copy values out of the visual.
-- Treat a returned structured answer exactly like a typed chat reply: record
-  `source: user_chat`, the returned wording as `quote`, and `stated_at`. Never
-  record a selection before it has returned to the agent.
-- Keep controls limited to the questions already due in the workflow. Do not
-  collect names, BSN, credentials, or unrelated facts, and do not make an
-  interactive UI a prerequisite for CLI, mobile, or accessibility use.
-
-Host-specific selection:
-
-- **Claude chat or Cowork:** prefer Claude's native interactive-input surface
-  for multiple-choice or multi-select questions when the host presents it.
-  Do not use a custom HTML visual as a Cowork answer form: Cowork visuals may be
-  interactive on screen without returning a click as a conversational reply.
-  Treat the Claude Code tool named `AskUserQuestion` as not a guaranteed Cowork
-  API; capability-check and keep the chat fallback.
-- **Claude Code:** use `AskUserQuestion` when it is exposed. Respect its current
-  one-to-four-question and two-to-four-option bounds, splitting a larger choice
-  into a follow-up question.
-- **Codex:** use a native structured-input control or inline form only when its
-  submit action posts a follow-up message into the same task.
+Use ordinary chat or a host control whose answer returns to this conversation.
+Choose what to ask, group and recap from the evidence and the taxpayer's
+goal. Credit only answers actually received. Keep consent unambiguous.
 
 ## Invisible orchestration
 
@@ -362,9 +333,7 @@ mapper. When the user's existing request already authorizes the next
 preparation step, continue naturally instead of asking them to activate an
 internal skill or repeat the request.
 
-Saving is the exception: it is visible and consented. Ask before the first
-save, in a reply that asks nothing else, say where the file is when it is first
-written, and do not announce each routine update after that.
+Make the first save visible and say where the file is. Respect withdrawals.
 
 ## Sequential annual-to-provisional requests
 
@@ -384,18 +353,9 @@ owning workflow active at a time:
   solely because a declared workflow-specific manual-review blocker applies
   still counts as mapped. If annual questions remain deferred or mapping fails,
   keep annual active and provisional queued; never partially switch ownership.
-- At the handoff, if the user has not opted in and has not said not to ask
-  again, the handoff reply's only question is the save offer, covering both
-  files. It is the annual generation-point offer and also counts as the
-  provisional first-checkpoint offer, so provisional does not repeat it.
-  Otherwise the handoff reply asks the first provisional question. Either way,
-  continue into provisional collection without a new activation phrase, and
-  mention the available annual manual-entry checklist only as a non-question
-  sentence, so a bare "yes" answers only the question just asked.
-- Provisional starts its own file only with consent. Consent given for the
-  annual file extends to the provisional file only if the user said so or
-  confirms in one short question, asked as the provisional first-checkpoint
-  offer.
+- Continue naturally into the requested provisional task. Saving either file
+  requires permission covering that file. A joint offer can name both.
+  Keep checklist authorization separate. Do not repeat an answered offer.
 - When provisional collection starts, `queued_workflow` is cleared: if the
   annual workpack is saved, the annual workflow sets it to `null` in that
   record as its last write before provisional becomes active.
@@ -406,7 +366,7 @@ owning workflow active at a time:
   after annual is complete, ask once whether to continue with that provisional
   workflow; never start it silently.
 - Keep year-specific facts, rates, notes, sources, statuses, and files
-  separate. Annual actuals may inform a 2026 estimate only after the taxpayer
+  separate. Annual actuals may inform a provisional estimate only after the taxpayer
   reviews or states that estimate with provisional provenance; never copy an
   annual amount into provisional facts automatically.
 

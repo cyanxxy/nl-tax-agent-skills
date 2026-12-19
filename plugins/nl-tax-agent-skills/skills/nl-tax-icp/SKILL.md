@@ -1,6 +1,6 @@
 ---
 name: nl-tax-icp
-description: "Prepares a 2025 or 2026 Dutch opgaaf ICP (intracommunautaire prestaties, EU sales listing) for one period: EU business customers by alias and VAT-ID check, goods versus services, corrections to earlier periods, and reconciliation with rubriek 3b of the btw-aangifte. Use when the user supplies goods or services to business customers in other EU countries and needs to file or correct the ICP declaration. For a question about how an ICP rule works, use nl-tax-knowledge. Rules checked by the agent against official sources, not by a tax professional. Never logs in or submits."
+description: "Prepares a Dutch EU sales listing for one 2025 or 2026 period. Use for opgaaf ICP voorbereiden, intracommunautaire prestaties or reconciling VAT rubric 3b with EU business sales."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[2025|2026] [Q1-Q4|M01-M12]"
 allowed-tools: Read Glob Grep
@@ -49,11 +49,9 @@ different questions.
 
 ## Start, resources and resume
 
-After any context compaction or summary, read the files named below again,
-plus any internal helper module in use, before your next reply.
-
-Read `../nl-tax-shared-resources/runtime-contract.md`
-and `../nl-tax-shared-resources/runtime-workpack-files.md`, then
+Apply `../nl-tax-shared-resources/runtime-contract.md` by topic. Consult
+`../nl-tax-shared-resources/runtime-workpack-files.md` for consent, resume and
+outputs when relevant. For preparation use
 `reference/icp-flow.md`. Resolve bundled paths relative to this skill's
 directory through the host's resource/file tools; `workspace/...` is relative
 to the user's selected working folder. Do not use vendor environment variables
@@ -92,9 +90,7 @@ user-named workpack and write nothing.
 
 ## Saving and ownership
 
-Follow the start/pause/post-generation save offers in
-`../nl-tax-shared-resources/runtime-workpack-files.md`,
-each at most once and as its own reply with one yes/no question. At first
+Follow shared consent rules. At first
 save or final generation, read `templates/icp-workpack.md` and
 `reference/icp-output-contract.md`. First save includes everything established
 so far and every open gap. Only the current year/period file is updated after

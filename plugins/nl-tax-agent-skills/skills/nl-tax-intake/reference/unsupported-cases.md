@@ -12,7 +12,7 @@ Migration/nonresident 2025/2026 now uses
 with agent-verified rules; 2026 M/C and annual 2026 support draft evidence
 collection until their forms are published. Sections 1, 2, 4 and 5 are preparation routes
 for the annual M or C return (sections 1, 2 and 5) or the annual business section
-(section 4), not terminal outcomes. The provisional 2026 boundary at the end of
+(section 4), not terminal outcomes. The provisional assessment boundary at the end of
 section 1 stays terminal. Only genuinely terminal cases follow these steps:
 
 1. Tell the user clearly, in chat, which part of their situation is not
@@ -50,18 +50,12 @@ section 1 stays terminal. Only genuinely terminal cases follow these steps:
 - **Review:** 2026 is precollection until the 2026 M form is published; 2025
   uses agent-verified rules and the 2025 paper-form question numbers, and the
   owner says so once. Never reuse the resident map.
-- **Provisional 2026 boundary:** A request, change, review or stopzetten of
-  the voorlopige aanslag 2026 for a taxpayer who emigrates or immigrates in
-  2026, or who lives abroad, is the unsupported residency/migration path for
-  the provisional workflow (`../nl-tax-provisional-assessment/SKILL.md`). It is
-  terminal there: prepare no provisional workpack and no stopzetten checklist,
-  and follow the terminal steps at the top of this file. Tell the taxpayer to
-  adjust or stop the voorlopige aanslag personally or with a tax adviser; the
-  Belastingdienst emigration checklist asks a taxpayer who receives or pays
-  monthly amounts to adjust it. Offer the
-  `international_2026_<migration|nonresident>` precollection only as a
-  separate annual-evidence workflow that the user explicitly asks for; it does
-  not change or stop the voorlopige aanslag.
+- **Provisional boundary for 2026 and 2027.** A move into or out of the
+  Netherlands during the assessment year, or living abroad, requires
+  residency review. Prepare no provisional workpack or stop checklist.
+  The taxpayer or adviser checks how to adjust the assessment. A move alone
+  does not establish a right to stop a refund. Keep any supported annual
+  M/C request separate. No 2027 annual workpack is available.
 
 ## 2. Non-Resident Taxpayer (C-biljet / Kwalificerende Buitenlandse Belastingplichtige)
 
@@ -118,10 +112,10 @@ the top of this file to a business case before checking the lists here.
 
 ## 6. Complex Box 2 Substantial-Interest Cases
 
-- **Supported standard preparation:** A full-year resident individual in an active `annual_2025` or `provisional_2026` workflow may include standard Box 2 preparation for an aanmerkelijk belang, including regular benefits such as dividends, disposal benefits such as share-sale profit, dividend withholding tax credit, loss carry-forward fields, and fiscal-partner Box 2 allocation.
+- **Supported standard preparation:** A full-year resident individual in an active `annual_2025`, `provisional_2026` or `provisional_2027` workflow may include standard Box 2 preparation for an aanmerkelijk belang, including regular benefits such as dividends, disposal benefits such as share-sale profit, dividend withholding tax credit, loss carry-forward fields, and fiscal-partner Box 2 allocation.
 - **Route label:** `manual_review`
 - **Manual review / unsupported boundary:** Within the legacy resident
-  2025/provisional 2026 owner, complex valuation, death, restructurings,
+  2025 or provisional 2026/2027 owner, complex valuation, death, restructurings,
   informal capital, non-arm's-length transfers and corporate-tax-heavy DGA
   questions retain their existing manual-review boundary. Immigration,
   emigration or nonresident annual preparation uses the international owner,

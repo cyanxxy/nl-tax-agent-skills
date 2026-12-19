@@ -1,5 +1,9 @@
 ## Phase 2A — Winst uit onderneming
 
+**Contents**
+
+Classification · Inputs and profit chain · Equity check · Losses · Forms and mapping · Boundaries
+
 Prepare the business section for an IB-ondernemer with an eenmanszaak and derive
 the belastbare winst uit onderneming, which feeds the box 1 income total in
 Phase 2. If the taxpayer has no onderneming, emit the canonical "not applicable"

@@ -1,6 +1,6 @@
 # Rule note: Box 2 provisional assessment 2027
 
-source_ids: bd_fisin_aanmerkelijk_belang_2027, bd_fisin_2027_belastingberekening, bd_box2_income_ab_guidance
+source_ids: bd_fisin_aanmerkelijk_belang_2027, bd_fisin_2027_belastingberekening, bd_box2_income_ab_guidance, rijk_2027_changes_dec16
 workflow: provisional_assessment
 tax_year: 2027
 status: active
@@ -9,8 +9,9 @@ last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
-The official pages below were read and compared with this note by the agent on
-11 December 2026. No human or tax-professional review has taken place.
+Targeted agent check, 19 December 2026 — Excessive borrowing paragraphs and government summary.
+
+The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
 The source conflict this note names was rechecked on 17 December 2026 and was
 unchanged on the official page.
 
@@ -61,8 +62,10 @@ calculation.
 The Fiscale informatie 2027 aanmerkelijk-belang chapter contradicts itself on
 the 2027 threshold for excessive borrowing from the own BV: its text refers to
 having borrowed more than EUR 500,000 on 31 December 2027, and its threshold
-paragraph states EUR 420,000. Do not present either amount as the 2027
-threshold. The total counts the debts of the taxpayer, the fiscal partner and
+paragraph states EUR 420,000. The 16 December government summary (`rijk_2027_changes_dec16`) and the
+chapter's worked example support EUR 420,000 as the new base threshold.
+Disclose the conflicting passage. Prior fictitious benefits and repayments
+can change the personal threshold, so do not assume it equals the base. The total counts the debts of the taxpayer, the fiscal partner and
 their verbonden personen to the own BV. When that total is more than
 EUR 420,000 at year-end, name both figures from the chapter, record the facts
 (who owes what, earlier fictitious regular benefits, repayments, own-home
@@ -79,3 +82,4 @@ Do not reuse the 2026 rates. Do not automate portal access or submission.
 - `bd_fisin_aanmerkelijk_belang_2027` — Fiscale informatie 2027, hoofdstuk 14 -- Aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/aanmerkelijk_belang
 - `bd_fisin_2027_belastingberekening` — Fiscale informatie 2027, hoofdstuk 29 -- Hoe wordt de belasting berekend?: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening
 - `bd_box2_income_ab_guidance` — Inkomsten uit aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang
+- `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027

@@ -2,7 +2,9 @@
 
 Prepare Dutch tax workpacks and look up source-cited Dutch tax rules with an AI assistant. The assistant reads your documents, asks only for missing facts, shows its arithmetic, and maps values for manual entry in Mijn Belastingdienst (or Mijn Belastingdienst Zakelijk).
 
-> **Preparation aid, not tax advice.** This plugin never logs in, operates a browser, signs, or submits anything, and its figures are not official calculations. You check every amount and file yourself.
+> **Preparation aid, not tax advice.** You check the figures and handle all portal access, signing and submission. The assistant may consult public official guidance without sharing your data.
+>
+> **Before sharing documents**, cover BSNs, account and reference numbers, customer identifiers and unrelated personal details, or type the relevant figures instead. Your AI host processes what you share. Never share credentials.
 
 ## Install
 
@@ -30,9 +32,11 @@ Install all 13 skills together — every workflow reads the shared tax notes in 
   npx skills add cyanxxy/nl-tax-agent-skills --skill '*'
   ```
 
+Account installs can sync to Claude Code 2.1.273+ with the same Claude account. The optional reviewer runs in Cowork, Claude Code and chats on the unified Claude experience; other claude.ai chats ignore it. In ChatGPT, ask a workspace admin about marketplace imports. Public directory status is unconfirmed.
+
 ## How to use it
 
-Attach your documents (*jaaropgaaf*, mortgage statement, bank overview, ZZP accounts, or VAT ledgers) and ask in plain Dutch or English:
+Type the relevant figures or attach redacted documents (*jaaropgaaf*, mortgage statement, bank overview, ZZP accounts, or VAT ledgers) and ask in plain Dutch or English:
 
 - *"Help me prepare my 2025 Dutch income-tax workpack. My jaaropgaaf and mortgage statement are attached."*
 - *"I have my pre-filled 2025 VIA open. Help me verify just my eigen woning."*
@@ -50,25 +54,27 @@ What happens:
 |---|:---:|---|
 | Annual income tax (*aangifte IB*) | 2025 | Box 1 (wages, *eigen woning*), Box 2, Box 3 (*forfaitair* vs. *werkelijk rendement*), deductions, credits, neutral fiscal-partner splits |
 | Winst uit onderneming (*eenmanszaak* / ZZP) | 2025 | Ondernemer test, *urencriterium*, KIA, *zelfstandigen-* and *startersaftrek*, *MKB-winstvrijstelling*, Zvw reminder; *resultaat uit overige werkzaamheden* for non-ondernemer freelancers |
-| Voorlopige aanslag | 2026 / 2027 | Request, change (full dataset re-entry), review, *stopzetten*, expected ZZP profit, and checking the automatic 2027 assessment |
+| Voorlopige aanslag | 2026 / 2027 | Request, change (full dataset re-entry), review, *stopzetten*, expected ZZP profit, and checking a renewed 2027 assessment |
 | Btw-aangifte & suppletie | 2025 / 2026 | Sales/purchase reconciliation, reverse charge, KOR screening, VAT adjustments (private use, car, pro-rata, *herziening*, property, BUA, margin), and single-period corrections |
 | Opgaaf ICP & OSS / IOSS | 2025 / 2026 | One workpack per period and scheme (Union/non-Union quarterly, IOSS monthly); customer VAT IDs kept as aliases you enter yourself |
 | M-biljet & C-biljet | 2025 | Migration year (emigration/immigration) and nonresident returns, mapped to the question numbers of the 2025 forms |
 | Annual return 2026, M-biljet & C-biljet 2026 | 2026 | Evidence collection only, until the Belastingdienst publishes the 2026 forms |
-| Tax rule questions | 2025–2027 | Sourced answers with official links, including year-end 2026 dates, room rental, home care for a disabled relative, and *erfbelasting*, *schenkbelasting* and WKR basics |
+| Tax rule questions | 2025–2027 | Official links for supported topics. For 2027, provisional rules, room rental, family care and selected year-end dates. WKR, gift and inheritance tax basics cover 2025–2026. |
 
-Every rule cites its official Belastingdienst or EU source. The VAT, ICP, OSS, M/C and 2027 rules were checked against those sources by the agent, not by a tax professional; the assistant tells you this once and names any point where two official pages disagree.
+The agent checked the 2027 provisional, VAT, ICP, OSS and 2025 M/C rules against official sources. A tax professional did not review those checks. The assistant flags conflicting guidance when it affects your case.
+
+Provisional requests and changes include a field map. Reviews give you questions to check, and stopping a refund gives you an outcome and applicable human steps. Neither requires a map. Entry amounts for VAT, ICP, OSS and 2025 M/C require a review-ready map. Evidence collection alone gives no entry amounts.
 
 **Boundaries:**
 - **Box 3:** Annual 2025 compares *forfaitair* and *werkelijk rendement* for review (the Belastingdienst runs the binding comparison). Provisional 2026 and 2027 use *forfaitair* only.
 - **Stopzetten:** Refunds only (until 1 October of the tax year). If you pay monthly and the amount is wrong, use **change** instead.
-- **Out of scope** (routed to manual review or blocked): VOF, *maatschap*, CV profit shares, BV/DGA profit, *staking*, reserves (*herinvesteringsreserve*, *oudedagsreserve*), *agrarisch*, *zeevarenden*, deceased returns (*F-biljet*), corporate/foreign tax, and tax year 2027 outside the *voorlopige aanslag*.
+- **Out of scope** (routed to manual review or blocked): VOF, *maatschap*, CV profit shares, BV/DGA profit, *staking*, reserves (*herinvesteringsreserve*, *oudedagsreserve*), *agrarisch*, *zeevarenden*, deceased returns (*F-biljet*), corporate/foreign tax, and 2027 workpacks other than the *voorlopige aanslag*.
 
 ## Saving & permissions
 
 - **Runs:** Nothing. Pure Markdown and YAML — no scripts, hooks, MCP servers, or shell commands.
 - **Reads:** Bundled tax notes plus the documents and saved workpacks you share.
-- **Writes:** Nothing by default. Only after your consent (offered at your first progress checkpoint, at a pause, or after generation, or whenever you ask *"save my workpack"*), it keeps one Markdown file per workflow/period/scheme/form under `workspace/` — or provides a download when there is no persistent folder. Skills pre-approve only read/search tools, so the plugin never approves a write itself; whether your host asks before writing depends on its permission settings. Say *"stop saving"* anytime; it never copies, moves, edits, or deletes your documents. Consent is per conversation: in a new session it confirms before resuming or replacing a file.
+- **Writes:** Nothing by default. Only after your consent, it keeps one Markdown file per workflow/period/scheme/form under `workspace/` — or provides a download when there is no persistent folder. Skills pre-approve only read/search tools, so the plugin never approves a write itself; whether your host asks before writing depends on its permission settings. Say *"stop saving"* anytime; it never copies, moves, edits, or deletes your documents. Consent is per conversation: in a new session it confirms before resuming or replacing a file.
 - **Fetches:** Nothing by default. When a workflow requires a freshness check, the assistant (or the optional Claude-only read-only `nl-tax-specialist-reviewer` subagent) may read public official pages such as belastingdienst.nl without sending taxpayer data.
 - **Never:** Asks for or records a BSN, IBAN, DigiD, policy/*aanslag* number, or customer VAT ID (cover them before sharing a document if you prefer, or type the figures instead: your AI host reads whatever a shared document contains); sends your data to any third party; or opens any authenticated tax portal.
 
@@ -76,7 +82,7 @@ Your AI host processes the conversation and shared documents under its own terms
 
 ## Skills
 
-Plain language works on every host. To invoke a skill directly, use `/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex, or `@` in ChatGPT.
+Ask in Dutch or English on a host that supports the complete plugin. To invoke a skill directly, use `/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex, or `@` in ChatGPT.
 
 | Skill | Optional arguments | Role |
 |---|---|---|

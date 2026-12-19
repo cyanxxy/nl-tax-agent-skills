@@ -8,9 +8,8 @@ or the previous checklist; never as a separate file. Never copy a value from
 a stale map or from the previous checklist; when a sourced fact changes after
 generation, the owning workflow adds the STALE line at the top of this
 section, and only regeneration followed by a new checklist request removes it.
-A rebuilt checklist replaces the previous one, STALE line included. Written
-with 2026 as the provisional tax year: for a provisional_2027_<subflow>
-workpack use the 2027 identity, form name and dates from
+A rebuilt checklist replaces the previous one, STALE line included. For provisional workpacks
+use the matching year, identity, form and dates from
 ../nl-tax-shared-resources/reference/provisional-tax-years.md. Replace every
 [bracketed] instruction; drop subsections that do not apply. -->
 

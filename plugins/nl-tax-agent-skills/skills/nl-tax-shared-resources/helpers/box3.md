@@ -1,5 +1,13 @@
 # Helper: Box 3 Savings and Investments
 
+## Contents
+
+- Boundaries
+- Canonical knowledge sources
+- Asset & debt classification gate
+- Arithmetic verification protocol
+- Question packet format
+
 Internal read-only helper module for `nl-tax-annual-return` and
 `nl-tax-provisional-assessment`. Returns Box 3 asset/debt classification,
 step-by-step arithmetic, comparison notes, and open-question packets to the
@@ -10,18 +18,16 @@ owning workflow. Writes nothing.
 - **Only inside an owning workflow.** Apply only when `nl-tax-annual-return` or
   `nl-tax-provisional-assessment` is active. Never persist files, workpacks,
   field maps, or checklists.
-- **Provisional 2026 is fictitious-only (HARD RULE).** Never collect,
-  calculate, offer, or ask for werkelijk rendement in any provisional 2026 flow.
-  Keep the two strings distinct:
-  - *In-workpack explanatory line:* `Werkelijk rendement is not part of provisional 2026.`
-  - *Conversational redirect when asked:* `Werkelijk rendement may become relevant when filing the annual 2026 return in 2027.`
+- Both provisional years use fictitious return only. Keep actual returns out
+  of collection and calculations. Use the year table's explanatory line
+  and answer any annual follow-up separately.
 - **Annual 2025 two-method rule:** explain both the fictitious (forfaitair)
   calculation and the optional actual-return (werkelijk rendement) comparison.
   Supplying actual-return data is a data-supply choice, NOT a method election —
   Mijn Belastingdienst computes both and applies the more favorable amount.
   Never recommend or elect a method.
 - **Annual and provisional stay separate.** Peildatum 1 January 2025 actuals
-  belong to annual 2025; 1 January 2026 estimates belong to provisional 2026.
+  belong to annual 2025. Provisional estimates use 1 January of the assessment year.
 - **Human-only portal & no identifiers.** Follow
   `../nl-tax-shared-resources/runtime-contract.md`: never operate Mijn
   Belastingdienst or record BSN, IBAN, full account numbers,
@@ -79,8 +85,10 @@ saved workpack.
 
 ### Fictitious return (6 official Belastingdienst steps — show each line)
 
-Read all parameters from the canonical note (`fictitious.md` for 2025;
-`box3-provisional.md` for 2026), then print every intermediate line:
+Use the annual fictitious note or the active provisional year's Box 3 note
+for parameters and display conventions. If the base after the
+allowance is zero or negative, use EUR 0: no box 3 tax is due on the fictitious
+return and steps 5 and 6 are not needed.
 
 1. `aftrekbare_schulden = max(0, qualifying_schulden - drempel_schulden)`
    *(Apply threshold only after qualifying debts are summed.)*
@@ -92,9 +100,8 @@ Read all parameters from the canonical note (`fictitious.md` for 2025;
    - **Annual 2025 convention:** express as a percentage **truncated toward zero
      to 2 decimal places** (e.g. `53.189% -> 53.18%`), matching official 2025
      examples.
-   - **Provisional 2026 convention:** official 2026 guidance mentions 3 decimals
-     in text and 2 decimals in examples; state explicitly which convention was
-     used and note that the live portal/beschikking is authoritative.
+   - For a provisional share follow the active year's `box3-provisional.md`.
+     Convert a displayed percentage back to a fraction before multiplication.
 6. `box3_income = belastbaar_rendement * aandeel_in_rendementsgrondslag`
    `box3_tax = box3_income * box3_tax_rate`.
 

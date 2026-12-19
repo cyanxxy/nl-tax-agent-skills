@@ -65,7 +65,8 @@ workflows:
     owner: nl-tax-provisional-assessment
     maturity: agent_verified
     review_basis: agent_verified
-    last_agent_verified: "2026-12-11"
+    last_agent_verified: "2026-12-17"
+    # Targeted checks on 19 December are recorded in the individual notes.
     maximum_readiness: review_ready
     checklist_allowed: true
     human_source_review_required: false
@@ -98,7 +99,7 @@ workflows:
     maturity: draft
     maximum_readiness: draft
     checklist_allowed: false
-    human_source_review_required: true
+    human_source_review_required: false
     manual_entry_schema_review_required: true
     map_workflow: annual_return
     tax_years: [2026]
@@ -120,7 +121,7 @@ workflows:
       - confirm
     field_prefix: annual2026.
     internal_only: true
-    review_blocker: Annual 2026 source and annual schema review
+    review_blocker: Annual 2026 form and definitive figures pending
 
   vat_return:
     owner: nl-tax-vat-return

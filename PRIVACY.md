@@ -16,6 +16,15 @@ data.
   working folder, until you delete it.
 - **Sends data elsewhere:** no.
 
+## Before you share anything
+
+Type only the relevant amounts or redact documents before sharing. Cover
+identifiers, account and reference numbers and customer details. For health
+expenses, provide relevant totals without diagnoses or medical records.
+Your AI host processes the input even when you choose to save nothing.
+The assistant may read public official guidance without sending taxpayer
+information. Authenticated portal work stays with you.
+
 ## What the plugin reads
 
 When you ask it to prepare a tax workpack, the plugin instructs the host's AI
@@ -35,12 +44,6 @@ model to read:
 It reads only what you provide for your own tax preparation. It never asks for
 a BSN, an IBAN, DigiD details, passwords, verification codes, or portal
 sessions, and never opens Mijn Belastingdienst.
-
-A jaaropgaaf and many other tax documents show your BSN. The plugin does not
-copy it into the workpack, but it cannot stop your AI host from reading a
-document you share. You may cover or remove the BSN and other identifiers
-before sharing, or type the figures into the conversation instead of sharing
-the document.
 
 ## What the plugin stores
 

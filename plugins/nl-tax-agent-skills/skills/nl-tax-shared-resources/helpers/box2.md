@@ -1,5 +1,13 @@
 # Helper: Box 2 Substantial Interest (Aanmerkelijk Belang)
 
+## Contents
+
+- Boundaries
+- Canonical knowledge sources
+- Pre-calculation checklist
+- Complex or manual-review markers
+- Question packet format
+
 Internal read-only helper module for `nl-tax-annual-return` and
 `nl-tax-provisional-assessment`. Returns sourced Box 2 findings, indicative
 bracket calculations, manual-review markers, and open-question packets to the
@@ -15,9 +23,9 @@ owning workflow. Writes nothing.
   Belastingdienst or record BSN, IBAN, share-register numbers,
   policy/contract/aanslag numbers, or credentials.
 - **Annual and provisional stay separate.** `annual_2025` uses actual 2025
-  evidence; `provisional_2026` uses clearly labeled estimates or `B:` baseline
+  evidence; either provisional year uses clearly labeled estimates or `B:` baseline
   amounts. Never carry an annual amount into provisional facts without taxpayer
-  review as a 2026 estimate.
+  review as an estimate for the assessment year.
 
 ## Canonical knowledge sources (never paraphrase rates)
 
@@ -31,8 +39,8 @@ owning skill directory):
 - **Provisional 2026:**
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/box2.md` (2026 provisional Box 2 bracket threshold, rates, and estimate rules)
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/fisin-aanmerkelijk-belang.md` (2026 substantial-interest & excessive-borrowing guidance)
-- **Provisional 2027:** everything this module says about `provisional_2026` applies to `provisional_2027` with 2027 values.
-  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/box2.md` (2027 rates and bracket boundary, substantial interest, and the unresolved excessive-borrowing threshold)
+- **Provisional 2027.** Use the shared method and these year-specific sources.
+  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/box2.md` (2027 rates and bracket boundary, substantial interest, and the excessive-borrowing threshold with its source conflict)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.
@@ -52,9 +60,9 @@ Before any Box 2 calculation:
    `loss_setoff`.
 3. Never treat an unrecognized or missing amount field as zero. Re-confirm any
    value not visible verbatim in the conversation or saved workpack.
-4. **Provisional 2026 disposal gates:** include an estimated 2026 disposal
+4. **Provisional disposals:** include an estimated disposal
    benefit **only when the taxpayer expects a sale or transfer** of
-   substantial-interest shares or rights during 2026, using an estimated net
+   substantial-interest shares or rights during the assessment year, using an estimated net
    transfer price only for an expected arm's-length transaction. If the
    expected transfer price or baseline-derived acquisition price is uncertain,
    stop standard calculation and route to manual review.
@@ -75,11 +83,11 @@ Before any Box 2 calculation:
    - `box2_taxable = regular_benefits - deductible_direct_costs + disposal_benefit - confirmed_loss_setoff`.
    - Apply the canonical year lower-bracket rate up to the canonical year
      threshold, then the canonical upper-bracket rate above it (from
-     `box2-rates.md` for 2025 or `provisional/box2.md` for 2026).
+     `box2-rates.md` for 2025 or the active year’s `provisional/box2.md`).
    - Credit same-year Dutch dividend withholding tax against gross Box 2 tax; if
      the credit exceeds gross tax, present as refund-facing review data.
    - Label all results as indicative (and as estimates/baseline-derived in
-     provisional 2026).
+     both provisional years).
 
 ## Complex or manual-review markers (stop standard calculation)
 

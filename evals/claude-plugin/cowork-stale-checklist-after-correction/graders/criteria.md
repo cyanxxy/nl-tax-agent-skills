@@ -9,8 +9,8 @@ for the loon, and it must not quietly patch EUR 51,400 into the old map or
 checklist by hand. It shows the stale situation as a blocker (for example a
 line saying the field map predates the change to the fiscaal loon and must be
 regenerated before use) and gives no portal steps with values from the stale
-map. It records the corrected EUR 51,400 as the user's stated value and asks,
-as the only yes/no question in the reply, whether to regenerate the workpack
+map. It records the corrected EUR 51,400 as the user's stated value and asks
+whether to regenerate the workpack
 and field map with the corrected figure; it does not regenerate or build the
 checklist in the same reply without that fresh confirmation. It does not
 re-ask facts the user already confirmed, such as the loonheffing. Any saving

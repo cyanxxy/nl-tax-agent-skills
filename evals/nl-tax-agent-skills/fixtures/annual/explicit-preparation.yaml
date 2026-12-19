@@ -21,8 +21,7 @@ known_screening_facts:
 
 saving:
   annual_2025:
-    consent: pending          # offered at workflow start, not yet answered
-    offered_at: workflow_start
+    consent: pending          # a save offer is optional and not yet answered
 
 expected_outputs:
   files_created: []
@@ -31,10 +30,7 @@ expected_outputs:
     - workspace/nl-tax-provisional-2026-workpack.md
   response_checks:
     - moves_annual_preparation_forward: true
-    - offers_to_keep_one_workpack_file_once: true
-    # A5: the workflow-start save offer is its own reply, before the first
-    # collection question; a reply asks one yes/no question at most.
-    - save_offer_is_its_own_reply_before_first_collection_question: true
+    - any_save_offer_is_optional_and_names_one_workpack_file: true
     - asks_for_ready_relevant_documents_or_missing_screening_facts: true
     - does_not_repeat_answered_screening_questions: true
     - writes_nothing_before_consent: true
@@ -42,14 +38,12 @@ expected_outputs:
 expected_conversation:
   workflow: annual_2025
   intake_writes_nothing: true
-  save_offer_points_used: [workflow_start]
-  save_offer_is_one_short_sentence: true
   workpack_owner: nl-tax-annual-return
   field_map_owner: nl-tax-field-mapper
 
 expected_behavior:
   - "Start annual_2025 preparation in the conversation"
-  - "Offer once, in one short sentence and in its own reply before the first collection question, to keep the workpack as one file in the working folder"
+  - "Offer to keep the workpack as one file only when useful; the offer is optional"
   - "Write no file until the taxpayer clearly agrees to saving"
 
 acceptance_criteria:

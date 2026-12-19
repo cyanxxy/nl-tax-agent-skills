@@ -91,7 +91,7 @@ CI enforces this:
 ```json
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "skills": "./skills",
   "interface": {
     "displayName": "NL Tax Agent Skills",
@@ -195,8 +195,7 @@ The body then specifies the *Do / Never* contract that constrains the skill, for
    assumption.
 3. Cover box 1, own home, deductions, partner notes, and box 3.
 4. Include both annual 2025 box 3 methods for user review.
-5. Offer to save at the start, at a pause, and after generation and mapping,
-   one yes/no question per reply; while consent is active in this
+5. Offer saving when useful. Only with clear consent in this
    conversation, keep `workspace/nl-tax-annual-2025-workpack.md` current.
    Invoke the field mapper for the canonical map.
 
@@ -230,12 +229,9 @@ any host.
 Nothing is written by default. Collection, questions, recaps, the workpack, the
 field map, and the manual-entry checklist all happen in the conversation, where
 the workpack shows only filled sections and never the Appendix A/B YAML. The
-owning workflow offers to save at three points (first progress checkpoint, a
-pause, after generation and mapping), each at most once and each as the only
-yes/no question in its reply; consent is any clear natural-language yes, or the user asking
-"save my workpack" at any time. Consent is session-scoped: every writer checks
-this conversation, never the file's `save_consent` (a record, `not_given` in the
-templates). A file at the path that the user did not resume is replaced only
+owning workflow offers to save when useful. Every writer checks for clear
+permission in the current conversation. The file's `save_consent` is only
+a record (default `not_given` in the templates). A file at the path that the user did not resume is replaced only
 after a replace-or-keep question, never merged into. With consent, each
 workflow keeps exactly **one** Markdown file at a fixed path relative to the
 task's working folder (git-ignored in this repository):
@@ -442,11 +438,11 @@ python3 ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py \
 
 ## Release process
 
-Both plugin manifests pin a fixed version (currently `0.8.0`):
+Both plugin manifests pin a fixed version (currently `0.8.1`):
 
 ```text
-plugins/nl-tax-agent-skills/.claude-plugin/plugin.json   # "version": "0.8.0"
-plugins/nl-tax-agent-skills/.codex-plugin/plugin.json    # "version": "0.8.0"
+plugins/nl-tax-agent-skills/.claude-plugin/plugin.json   # "version": "0.8.1"
+plugins/nl-tax-agent-skills/.codex-plugin/plugin.json    # "version": "0.8.1"
 ```
 
 The workpack templates record the same value as `plugin_version` in Appendix A;

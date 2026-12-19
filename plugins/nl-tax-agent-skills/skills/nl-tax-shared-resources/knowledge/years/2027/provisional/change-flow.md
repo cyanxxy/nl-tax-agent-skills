@@ -9,8 +9,9 @@ last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
-The official pages below were read and compared with this note by the agent on
-11 December 2026. No human or tax-professional review has taken place.
+Targeted agent check, 19 December 2026 — Both late-change pages.
+
+The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
 
 ## Rule
 

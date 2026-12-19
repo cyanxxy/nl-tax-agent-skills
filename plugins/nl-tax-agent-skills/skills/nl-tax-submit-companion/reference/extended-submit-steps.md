@@ -1,5 +1,9 @@
 # Extended workflow manual-entry gate
 
+**Contents**
+
+Blockers · Manual steps after mapping
+
 This reference applies to annual 2026, international migration/nonresident
 2025/2026, ICP and OSS/IOSS. Read
 `../nl-tax-shared-resources/reference/workflow-scopes.yaml` for the exact
@@ -19,7 +23,7 @@ entry read the per-year keys (`maximum_readiness` and `checklist_allowed` are
 keyed by tax year): only a year in `checklist_tax_years` (2025) can get a
 checklist; a year in `draft_tax_years` (2026) gets Blockers only, naming its
 `draft_tax_year_blocker`. Annual 2026 names its `review_blocker`
-(`Annual 2026 source and annual schema review`). Annual 2026 and
+(`Annual 2026 form and definitive figures pending`). Annual 2026 and
 international 2026 need year-end actual evidence and their published final
 form before any entry output; a provisional 2026 map is never a substitute.
 

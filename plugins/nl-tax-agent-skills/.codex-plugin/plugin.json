@@ -1,7 +1,7 @@
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.8.0",
-  "description": "Conversational, source-traceable Dutch tax workpacks for manual Mijn Belastingdienst entry.",
+  "version": "0.8.1",
+  "description": "Dutch tax preparation and sourced answers for 2025–2026 and the 2027 voorlopige aanslag. You file manually.",
   "author": {
     "name": "Mansour Damanpak",
     "url": "https://github.com/cyanxxy/nl-tax-agent-skills"
@@ -26,13 +26,14 @@
     "vat-adjustments",
     "migration",
     "nonresident",
-    "annual-2026"
+    "annual-2026",
+    "voorlopige-aanslag-2027"
   ],
   "skills": "./skills",
   "interface": {
     "displayName": "NL Tax Agent Skills",
     "shortDescription": "Conversational Dutch tax prep",
-    "longDescription": "Prepare Dutch individual income-tax information for manual entry in Mijn Belastingdienst, using ChatGPT Work, Codex, or Claude Cowork. Supports annual returns for 2025, provisional assessments for 2026 and 2027, ZZP VAT returns and corrections with VAT adjustments, ICP declarations, OSS and IOSS returns, and 2025 M (migration) and C (nonresident) income-tax returns, plus questions about the bundled rules for those years. The provisional 2027, VAT, ICP, OSS and M/C rules were checked by the agent against official sources, not by a tax professional, and the assistant says so. Organize the documents and figures you share, identify missing information, cite official sources, and prepare a workpack, field map, and optional manual-entry checklist. Resident annual 2026 and 2026 M/C returns are evidence collection only until their official forms are published. Nothing is saved unless you ask; then one workpack file per workflow (and per period or scheme for VAT, ICP and OSS) lets you resume later. Complex or unsupported situations are flagged for professional review. This is an informational preparation aid, not tax advice. It never logs in, files, signs, submits, or automates Mijn Belastingdienst.",
+    "longDescription": "Type figures or share redacted documents to prepare a 2025 Dutch return, a 2026 or 2027 provisional assessment, 2025–2026 VAT, ICP or OSS/IOSS, or a 2025 M/C return. The agent checked the 2027, VAT, ICP, OSS and M/C sources without professional review. Annual 2026 including M/C covers evidence only. Get sourced answers, review questions and, where applicable, a field map and manual checklist. Your host processes what you share. Saving requires your consent. You control all portal access, entry and submission. Preparation aid only.",
     "developerName": "Mansour Damanpak",
     "category": "Productivity",
     "capabilities": [
@@ -41,9 +42,9 @@
       "Source-Backed Guidance"
     ],
     "defaultPrompt": [
-      "Prepare my 2025 Dutch income-tax workpack.",
-      "Prepare a 2026 voorlopige aanslag workpack.",
-      "Read my jaaropgaven and help me prepare my 2025 return."
+      "Klopt mijn voorlopige aanslag 2027 na mijn salariswijziging?",
+      "Help me check my prefilled 2025 Dutch income-tax return.",
+      "Welke stukken mis ik voor mijn aangifte 2026?"
     ],
     "websiteURL": "https://github.com/cyanxxy/nl-tax-agent-skills",
     "supportURL": "https://github.com/cyanxxy/nl-tax-agent-skills/issues",
@@ -59,7 +60,7 @@
         "countries": [
           "NL"
         ],
-        "release_notes": "Initial OpenAI directory release. Conversational Dutch income-tax preparation for annual 2025 and provisional 2026, with source references, manual-entry field maps, and one optional saved workpack per workflow. Also prepares VAT returns and corrections, ICP, OSS/IOSS and 2025 migration/nonresident returns from rules the agent checked against official sources (not reviewed by a tax professional; the assistant says so), and collects annual 2026 and 2026 migration/nonresident evidence until those forms are published. No authentication, connected services, or tax-portal automation."
+        "release_notes": "Includes the 2027 voorlopige aanslag, 2025 annual and M/C returns, provisional 2026 and 2025–2026 VAT, ICP and OSS/IOSS. Annual 2026 and M/C 2026 cover evidence only. Agent verification is disclosed. Filing remains manual."
       }
     }
   }

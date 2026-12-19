@@ -11,10 +11,7 @@ choose the clearest conversational order.
 - Annual Return 2026
 - Migration / Nonresident Annual 2025 or 2026
 - ICP / OSS / IOSS
-- Voorlopige Aanslag 2026 — Request
-- Voorlopige Aanslag 2026 — Change
-- Voorlopige Aanslag 2026 — Review
-- Voorlopige Aanslag 2026 — Stopzetten
+- Voorlopige aanslag 2026 or 2027
 - Key Distinction
 - When the User is Unsure
 
@@ -65,7 +62,7 @@ choose the clearest conversational order.
 - **Boundary:** 2025 M/C preparation is available (agent-verified rules and
   paper-form field references); 2026 is precollection until its final annual
   form is published. Neither route is automatically terminal.
-  A voorlopige aanslag 2026 for a migrant or nonresident is not this route: it
+  A provisional assessment for a migrant or nonresident is not this route: it
   follows the terminal provisional boundary in section 1 of
   `reference/unsupported-cases.md`.
 
@@ -80,33 +77,14 @@ choose the clearest conversational order.
 - **Owner:** `reference/extended-routing.md` names the separate ICP/OSS owners.
   A domestic VAT return never substitutes for either declaration.
 
-## Voorlopige Aanslag 2026 — Request
+## Voorlopige aanslag 2026 or 2027
 
-- **Direction:** Forward-looking — what do you expect in 2026
-- **Timing:** Can be requested any time during 2026
-- **What the user needs:** Estimates for 2026 income, deductions, and credits
-- **Trigger phrases:** "voorlopige aanslag aanvragen", "request provisional assessment", "monthly refund"
-
-## Voorlopige Aanslag 2026 — Change
-
-- **Direction:** Forward-looking — updated expectations for 2026
-- **Prerequisite:** User already has a voorlopige aanslag for 2026
-- **What the user needs:** Updated estimates that differ from the original request
-- **Trigger phrases:** "voorlopige aanslag wijzigen", "change my provisional", "update my monthly payment"
-
-## Voorlopige Aanslag 2026 — Review
-
-- **Direction:** Forward-looking — verify current voorlopige aanslag is still correct
-- **Prerequisite:** User already has a voorlopige aanslag for 2026
-- **What the user needs:** Current voorlopige aanslag details and actual/expected 2026 figures
-- **Trigger phrases:** "klopt mijn voorlopige aanslag", "check my provisional", "is my monthly amount correct"
-
-## Voorlopige Aanslag 2026 — Stopzetten
-
-- **Direction:** Forward-looking — stop monthly refunds; payment corrections go through wijzigen
-- **Prerequisite:** User already has a voorlopige aanslag for 2026
-- **What the user needs:** Confirmation that they want to stop; understanding of consequences
-- **Trigger phrases:** "voorlopige aanslag stopzetten", "stop my provisional", "stop monthly refund"
+Establish the assessment year and whether an assessment has been issued for
+that year. An earlier assessment is no proof of renewal. See the request
+note for a non-renewal letter. A request uses estimates, a review compares
+an existing assessment, and a change verifies all applicable categories.
+Stopzetten concerns a monthly refund before the cutoff. A taxpayer who pays
+and needs a correction uses change.
 
 ## Key Distinction
 
@@ -117,20 +95,10 @@ choose the clearest conversational order.
 
 - **Annual = actuals:** What happened in the requested 2025 or 2026 year.
   Annual 2026 collected before year-end remains an actual-evidence draft.
-- **Provisional = forward-looking:** What do you expect in 2026 (estimates, projection-based)
+- **Provisional** uses the taxpayer's estimates for 2026 or 2027.
 
-## When the User is Unsure
+## When the user is unsure
 
-For ambiguous 2026 income-tax intent, ask whether the user wants actual
-annual-return evidence preparation or a provisional estimate. When the user is
-choosing between the resident annual return 2025 and the voorlopige aanslag
-2026, ask: "Do you want to look back at what happened in 2025, or plan
-ahead for 2026?" Do not turn explicit annual 2026 intent into provisional.
-
-- If looking back at 2025 → Annual return 2025
-- If planning ahead for 2026 → Voorlopige aanslag 2026 (then determine subflow: request, change, review, or stopzetten)
-- If both → Settle the 2026 subflow, start with the annual return 2025, and
-  queue provisional 2026. After the annual workpack is generated and mapped,
-  continue into the queued subflow without asking for a new activation phrase.
-  Annual actuals may inform a later estimate only after the taxpayer reviews or
-  states that provisional estimate; never copy them automatically.
+Clarify annual actuals versus provisional estimates when that distinction
+matters. For a combined annual 2025 and provisional request, retain the
+requested provisional year and intent under the shared handoff contract.

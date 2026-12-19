@@ -1,17 +1,4 @@
-# Winst uit onderneming -- Provisional 2026 Expected-Profit Forecast
-
-> **Tax year.** Written for the 2026 forecast. The same output contract, questions
-> and exclusions apply to a 2027 voorlopige aanslag: the field is the full-year
-> 2027 forecast, and every figure comes from
-> `../nl-tax-shared-resources/knowledge/years/2027/provisional/winst-provisional-2027.md`
-> and `zvw-provisional-2027.md` in the same folder, never from the 2026 notes.
-
-source_ids: bd_provisional_request_2026, bd_provisional_change_2026
-workflow: provisional_assessment
-tax_year: 2026
-status: active
-review_status: reviewed
-last_reviewed: "2026-08-15"
+# Expected business profit for provisional 2026 and 2027
 
 ## Contents
 
@@ -24,25 +11,18 @@ last_reviewed: "2026-08-15"
 ## Scope
 
 This reference supports one preparation-only value in a request or change of a
-2026 voorlopige aanslag: the taxpayer's reviewed full-year expected-profit
+{year} voorlopige aanslag: the taxpayer's reviewed full-year expected-profit
 forecast for the portal section `Winst uit onderneming`.
 
-Two reviewed knowledge notes are canonical here and own every figure:
-
-- `../nl-tax-shared-resources/knowledge/years/2026/provisional/winst-provisional-2026.md` -- the
-  meaning of the single business field, what the form does and does not contain,
-  the items the invulhulp says the estimate must take into account, and the
-  rollover trap on a carried-forward estimate.
-- `../nl-tax-shared-resources/knowledge/years/2026/provisional/zvw-provisional-2026.md` -- the
-  bijdrage Zorgverzekeringswet and the separate voorlopige aanslag Zvw.
-
-Read both there and never restate a figure from memory. Do not load annual
+Use the active column of
+`../nl-tax-shared-resources/reference/provisional-tax-years.md` for the
+profit and Zvw notes. Read those two notes and never restate a figure from memory. Do not load annual
 entrepreneur material, annual rates, or an annual profit chain for this flow.
 
 ## Output contract
 
 - Field id: `onderneming.geschatte_winst`
-- Meaning: the taxpayer's best current forecast of full-year 2026 business
+- Meaning: the taxpayer's best current forecast of full-year {year} business
   profit, entered in the `Winst uit onderneming` section.
 - Position in the chain: the winst **before** the ondernemersaftrek and **before**
   the mkb-winstvrijstelling. Never reduce the estimate by those items first --
@@ -67,7 +47,7 @@ Ask for the expected full-year profit, the period covered by current
 bookkeeping, known changes for the remaining months, and confirmation that the
 result is the taxpayer's reviewed best estimate. Then ask about each item the
 invulhulp lists that plausibly applies to this taxpayer, reading that list from
-`winst-provisional-2026.md`. If the user has no supportable forecast, leave the
+`winst-provisional-{year}.md`. If the user has no supportable forecast, leave the
 field missing; never invent a zero, and never assume an item is nil because the
 taxpayer did not mention it.
 
@@ -94,7 +74,7 @@ flow with the most practical value for an ondernemer.
   present the income-tax estimate as the Zvw base, and do not compute the
   belastbare winst in this flow.
 - Read the percentage and the maximumbijdrage-inkomen from
-  `zvw-provisional-2026.md`. Do not print a maximum bijdrage amount and do not
+  `zvw-provisional-{year}.md`. Do not print a maximum bijdrage amount and do not
   predict what the aanslag will say.
 - Return the Zvw only as a companion note and separate human check. Never return
   a Zvw field or value for the income-tax field map: no Zvw `field_id`, label,

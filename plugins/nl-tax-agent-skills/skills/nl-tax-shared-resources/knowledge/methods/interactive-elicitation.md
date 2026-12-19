@@ -32,54 +32,12 @@ helpers under `../nl-tax-shared-resources/helpers/`.
 Internal domain helpers return their questions to the owning workflow, which asks
 them in the main conversation.
 
-## Core principles
+## Evidence and consent
 
-1. **Ask, don't assume.** When required information is missing, ask the user
-   for it. Never silently insert a placeholder value into a workpack.
-2. **Ask one focused thing at a time.** Group at most 2-3 closely related
-   questions per turn. Do not dump a 20-question survey on the user.
-3. **Don't re-ask what is established.** Before asking, check the conversation,
-   the documents already read, and any attached or confirmed saved workpack. If
-   a fact is already established there with provenance, use it.
-4. **Two paths for every input.** Accept either (a) a document the user shares
-   in the conversation or has in the selected working folder, or (b) a value
-   the user states in chat. Both are valid sources. Never require a document
-   when the active workflow permits a chat value.
-5. **Nothing is written by default.** Collection, questions, recaps, the
-   workpack, the field map, and the checklist happen in the conversation. The
-   owning workflow offers to save only at the natural points the runtime
-   contract names, each at most once; after "don't ask again" it stops
-   offering. Consent is session-scoped: a skill writes only while save consent
-   is active in this conversation, never because a file records
-   `save_consent: given`. After consent it keeps the one workpack file current
-   at the end of every turn that changes a sourced fact, an open question, a
-   section status, the field map, or the checklist. Showing the workpack never
-   writes: without consent it appears as Markdown in the reply, with only
-   filled sections and no Appendix A or B YAML.
-6. **One yes/no question per reply.** Never put two yes/no offers, or a
-   question plus an offer, in the same reply, so a bare "yes" is unambiguous.
-   Offer saving at the first natural progress checkpoint (not before helping on
-   turn 1), at a pause, or after generation and mapping; a return-capable
-   structured control with clearly separate choices may combine them.
-7. **Keep exact figures safe from compaction.** After each completed section,
-   show a compact "Confirmed so far" recap for that section: each value with its
-   provenance code, citing a document by name with its ev ID (for example
-   `F:ev_003 (jaaropgaaf ING 2025)`). If a previously established figure is no
-   longer visible verbatim in the conversation or the saved workpack,
-   re-confirm it with the user; never reconstruct an amount from memory or a
-   summary.
-8. **Confirm before generation.** Do not assemble the final workpack until final
-   review, when the user has clearly authorized generation in natural language
-   and all blocking questions are resolved. Never require a magic phrase.
-9. **Surface gaps, don't hide them.** Items the user could not answer become
-   entries in `## Open questions` and `## Missing information`, not silent
-   zeros.
-10. **Prefer return-capable controls.** For finite choices, use a native
-    multiple-choice control or compact form when the active host can return its
-    selections to this same conversation. If that capability is absent or
-    uncertain, ask the same short questions in chat. A display-only visual is
-    never a substitute for a reply.
-
+Use the taxpayer's existing facts and accept typed amounts or redacted
+evidence. Consult `../nl-tax-shared-resources/runtime-workpack-files.md`
+before a save offer, resume, generation, correction or write. Reconfirm
+amounts lost to context compaction instead of reconstructing them.
 ## Provenance for every recorded value
 
 Every recorded value carries a source type and the matching workpack
@@ -87,7 +45,7 @@ provenance code:
 
 | Source type | Code | Record |
 |---|---|---|
-| `file` | `F:<evidence_id>` | Read from a document the user shared. Add one row to `## Documents and sources` with the next unused `ev_NNN` ID (`ev_001`, `ev_002`, …; never renumber), the document as the user named it, type, tax year, owner, location (page/section), values taken, and status (`extracted` / `needs review`). |
+| `file` | `F:<evidence_id>` | Read from a document the user shared. Add one row to `## Documents and sources` with the next unused `ev_NNN` ID (`ev_001`, `ev_002`, …; never renumber), a safe document label, type, tax year, owner, location (page/section), values taken, and status (`extracted` / `needs review`). |
 | `user_chat` | `U:"<short quote>" (<YYYY-MM-DD>)` | Stated by the user in chat or returned by a structured-input control. Keep the short verbatim `quote` and `stated_at` date, add a `Documents and sources` row of type `user_chat` when the value is used, named `chat YYYY-MM-DD`, and list it in `## User-stated values index`. |
 | `calculated` | `C:<formula>` | Determined from sourced inputs plus a reviewed rule. Record `calculated_from`; it needs no separate user confirmation. |
 | `assumption` | `A:<assumption_id>` | A default the user explicitly accepted because the value was not fully determined. Record it in `## Assumptions` with an A-ID. |
@@ -122,9 +80,9 @@ record` as one fenced `yaml` block:
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.0"
-workflow: annual_2025            # or provisional_2026_request|change|review|stopzetten
-tax_year: 2025                   # 2026 for provisional
+plugin_version: "0.8.1"
+workflow: annual_2025            # or provisional_{year}_{subflow}
+tax_year: 2025                   # 2026 or 2027 for provisional
 created_at: ""                   # ISO 8601
 updated_at: ""
 save_consent: not_given         # not_given in the template; given in the written file (a record, never an authorization)
@@ -161,46 +119,6 @@ sources_loaded: []               # reviewed source_ids consulted for THIS workfl
   section; never infer absence from a blank.
 - The owning workflow updates `updated_at` whenever it writes the file.
 
-## Question-asking pattern
-
-When a skill needs a value, use this judgment-led pattern. The numbered items
-are provenance and continuity checks, not a prescribed interview sequence; skip
-or reorder them when the conversation has already supplied the fact:
-
-1. **Check what is established.** Is the fact already in the conversation, a
-   document already read, or the attached workpack? If yes, use it.
-2. **Check documents.** Can a document the user shared answer it? If yes, read
-   it, add or update its `Documents and sources` row, and record `F:`.
-3. **Ask the user.** For finite choices, capability-check and prefer a
-   return-capable structured-input control. Otherwise ask in plain language
-   with at most two clarifying examples. When a document can answer the
-   question, say the user may share it or state the value in chat.
-4. **Record the answer** in its section with provenance and update the section
-   status. If the workpack is saved, update the file at the end of the turn.
-5. **Handle "I don't know".** If the user cannot answer:
-   - If a sensible default exists, propose it and confirm before applying. On
-     confirmation, record it as an assumption with an A-ID.
-   - If no default is acceptable, record `?`, add an M-ID under
-     `Missing information`, keep the Q-ID open, set the section `deferred`,
-     and continue with the next question.
-6. **Never block the whole flow on one missing answer.** Defer it and move on.
-7. **Never resolve a conflict silently.** When a document and a chat value
-   disagree, or two documents conflict, keep both sources, mark the row
-   `needs review`, describe the conflict, and ask which value controls.
-
-## Batching rules
-
-- Initial intake may present its four short screening questions (residency,
-  taxpayer type, living status, workflow choice) in one compact return-capable
-  form. If the host's native question control allows at most four options per
-  question, ask annual-versus-2026 first and ask the four 2026 subflows only
-  after the user chooses 2026. If no return-capable control is available, use
-  the ordinary short chat batch.
-- After intake, default to one section per turn (for example "let's do
-  employment income"), with at most 3 sub-questions in that turn.
-- If the user pastes a long block of facts or shares several documents at once,
-  take everything you can in one go and ask only for what is still missing.
-
 ## Workpack generation gate
 
 Before assembling the final workpack, whether it is delivered in the
@@ -221,10 +139,7 @@ conversation or written to the saved file:
    wording. Do not reuse an opening preparation request or an unrelated
    affirmative answer as final generation consent. If context is ambiguous, ask
    one short clarification. Record the confirmation in the `confirm` section
-   and set `generation_confirmed: true`. Keep the generation question the only
-   question in that reply. If the user has not opted in to saving, the save
-   offer comes after generation and mapping, in its own reply; a checklist
-   offer comes in the reply after that.
+   and set `generation_confirmed: true`. Saving is a separate decision.
 4. If unresolved blocking gaps remain, do not generate the workpack. If only
    nonblocking deferred items remain, generate only when the active workflow's
    output contract permits a draft/review-ready status banner and the user has
