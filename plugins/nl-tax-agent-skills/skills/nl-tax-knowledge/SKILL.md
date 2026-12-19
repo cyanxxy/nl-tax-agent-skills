@@ -1,6 +1,6 @@
 ---
 name: nl-tax-knowledge
-description: "Answers Dutch tax questions from official sources. Use for vragen over belastingregels, tarieven, vrijstellingen, deadlines, comparisons and form locations without preparing a return. Covers 2025 and 2026 income tax, VAT, ICP, OSS, M/C, ZZP, WKR, erfbelasting and schenkbelasting. For 2027 covers voorlopige aanslag, Box 1–3, credits and selected room rental, family care and year-end topics."
+description: "Answers Dutch tax questions from official sources. Use for vragen over belastingregels, tarieven, vrijstellingen, deadlines, comparisons and form locations without preparing a return. Covers 2025 and 2026 income tax, VAT, ICP, OSS, M/C, ZZP, WKR, erfbelasting and schenkbelasting. For 2027 covers wat verandert er, voorlopige aanslag, Box 1–3, credits, deductions, commuting, gifts, inheritance, WKR and a belastingkalender with VAT, refund and payment dates."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[tax-rule question]"
 allowed-tools: Read Glob Grep
@@ -44,23 +44,20 @@ subject, such as "You (the taxpayer)".
   margeregeling); the opgaaf ICP; OSS and IOSS; and the 2025 M-biljet
   (migration year: emigratie or immigratie) and C-biljet (nonresident)
   returns, with 2026 precollection (the 2026 M and C forms are not published).
-- Covered (draft note with review status `needs_review`; disclose that status
-  in every answer): the resident annual income-tax return for 2026 (aangifte
+- Covered (draft note with review status `needs_review`; say so once): the resident annual income-tax return for 2026 (aangifte
   inkomstenbelasting 2026), whose form is not published.
 - Covered (agent-verified notes, rule answers only): letting a room in
   the own home and the deduction for caring at home for a disabled relative
-  (2025 to 2027); a dated list of year-end 2026 timing rules; and, for 2025 and
-  2026, the basics of erfbelasting, schenkbelasting and the
-  werkkostenregeling. The plugin prepares nothing for those last three taxes:
-  answer the rule, name what the note did not read, and point to a notary,
-  payroll administrator or belastingadviseur for anything beyond it. Present
-  the year-end list as dates and rules, never as a recommendation to pay, give
-  or move anything.
-- Not covered: tax years other than 2025 and 2026 (apart from the 2027 notes
-  named above), corporate tax, payroll tax beyond the werkkostenregeling
-  overview, and foreign tax rules. OSS destination-country rates come only from
+  (2025 to 2027); commuting by public transport, erfbelasting, schenkbelasting
+  and the werkkostenregeling (2025 to 2027); personal deductions for 2027; what
+  changes in 2027; year-end 2026 rules; and the 2027 tax calendar. The plugin
+  prepares no return for inheritance, gift or payroll tax, but it answers
+  questions and can work out an example.
+- Not covered: other tax years, corporate tax, payroll tax beyond the
+  werkkostenregeling, and foreign tax rules. OSS destination-country rates come only from
   evidence the user or an adviser supplies. Say that the bundled notes do not
-  cover the question; do not fill the gap from model memory.
+  cover the question. A current official page you can open and cite is a fine
+  source; model memory is not.
 - If the user asks to prepare, organize, request, change, review, or stop a
   workpack, that is preparation intent. Continue with the plugin's preparation
   workflow in the same conversation instead of answering here.
@@ -93,7 +90,7 @@ or a partner allocation.
   `review_basis: agent_verified`, say once per conversation that the agent
   checked it against the official pages and no tax professional reviewed it,
   and link the official source. For a note marked `needs_review`, disclose
-  that status in every answer and do not present it as a filing position.
+  that status once and do not present it as a filing position.
   Never describe an agent check as a human review. Where a note records that
   two official pages disagree, say exactly that and name both.
 - No VAT return preparation starts for an informational question. Keep the
@@ -134,13 +131,20 @@ or a partner allocation.
   illustration from the cited rule, not a workpack or filing position.
 - Answer directly. Ask no screening questions and collect no personal data,
   BSN, or documents. A short offer to prepare a workpack later is fine.
+- "What changes for me in 2027?": use what the person already said, show the two
+  or three changes that matter to them with 2026 next to 2027, and estimate the
+  effect when they give figures.
+- "Which dates matter to me?": give a short list in date order for this person
+  from the 2027 tax calendar. Say which year or period each date is about.
+- A letter from the Belastingdienst: say what it is, what it means and what to
+  do by when.
 - Keep file loading and lookups invisible. Do not mention skill names, paths,
   or the index unless the user asks where the information comes from.
 
 For VAT, VAT adjustment, ICP, OSS/IOSS, international (M/C) and annual 2026
 questions, use the notes the knowledge index lists for that topic and the
 exact tax year of the source. Give the agent-verified notice once, or for the
-annual 2026 note its `needs_review` status in every answer, link the official
+annual 2026 note its `needs_review` status once, link the official
 source, and never describe a note as reviewed by a tax professional or as
 ready for filing. For 2026 M/C and annual 2026 say that the official form is
 not published yet. A general rule question does not start a workpack. The

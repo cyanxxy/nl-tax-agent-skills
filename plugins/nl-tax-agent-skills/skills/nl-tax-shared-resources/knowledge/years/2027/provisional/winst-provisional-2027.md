@@ -1,6 +1,6 @@
 # Rule note: Winst uit onderneming in the voorlopige aanslag 2027
 
-source_ids: ola_va2027_schatting_winst, ola_va2027_winst_als_ondernemer, bd_fisin2027_h8, bd_fisin_2027_belastingberekening, bd_provisional_review_2027, bd_provisional_change_2027, bd_provisional_carryover_2027, bd_provisional_annual_renewal, bd_tariefsaanpassing_aftrekposten, bd_own_home_deduction_cap_2027
+source_ids: ola_va2027_schatting_winst, ola_va2027_winst_als_ondernemer, bd_fisin2027_h8, bd_fisin_2027_belastingberekening, bd_provisional_review_2027, bd_provisional_change_2027, bd_provisional_carryover_2027, bd_provisional_annual_renewal, bd_tariefsaanpassing_aftrekposten, bd_own_home_deduction_cap_2027, bd_fisin_2027_winst_verlies
 workflow: provisional_assessment
 tax_year: 2027
 status: active
@@ -86,12 +86,17 @@ Notes on these rows:
   `bd_tariefsaanpassing_aftrekposten` and `bd_own_home_deduction_cap_2027`. Do
   not reuse the 2026 figures. The Belastingdienst calculates the reduction
   itself.
-- Business mileage is outside the sources covered by this note. Do not
-  infer a per-kilometre amount from a previous year.
 - The chapter gives no 2027 table for the kleinschaligheidsinvesteringsaftrek
   (only the EUR 450 minimum per asset). Investeringsaftrek stays an item the
   taxpayer estimates inside the one profit figure.
 - Box 1 brackets and heffingskortingen for 2027 live in `rates-and-credits.md`.
+
+## Business kilometres with a private vehicle
+
+Driving for the business with a private car, motorcycle or bicycle is a
+business cost of EUR 0.25 per km in 2027, fuel and insurance included. Unlike
+the figures in the table above, it does lower the profit estimate. Example:
+10,000 km is EUR 2,500 less profit.
 
 ## THE ROLLOVER TRAP FOR 2027
 
@@ -174,3 +179,4 @@ stops. Stopping with stakingswinst is a manual-review item.
 - `bd_provisional_annual_renewal` — Moet ik ieder jaar opnieuw een voorlopige aanslag aanvragen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/moet-ik-ieder-jaar-opnieuw-een-maandelijkse-voorlopige-aanslag-aanvragen
 - `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
 - `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning
+- `bd_fisin_2027_winst_verlies` — Fiscale informatie 2027 -- Winst-en-verliesrekening en balans: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/winst_en_verliesrekening_en_balans

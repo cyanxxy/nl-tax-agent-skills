@@ -228,6 +228,8 @@ affected provisional result.
   entitlement is unresolved, check it with the SVB and keep the workpack item
   under manual review.
 - Jonggehandicaptenkorting: EUR 938.
+- Heffingskorting groene beleggingen: 0.1% of the exempt green investments. The
+  exemption is at most EUR 200, or EUR 400 with a fiscal partner.
 
 ## Other 2027 parameters on the consulted pages
 

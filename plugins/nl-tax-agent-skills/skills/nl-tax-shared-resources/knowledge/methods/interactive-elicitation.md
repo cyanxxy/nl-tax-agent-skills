@@ -80,7 +80,7 @@ record` as one fenced `yaml` block:
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.1"
+plugin_version: "0.8.5"
 workflow: annual_2025            # or provisional_{year}_{subflow}
 tax_year: 2025                   # 2026 or 2027 for provisional
 created_at: ""                   # ISO 8601

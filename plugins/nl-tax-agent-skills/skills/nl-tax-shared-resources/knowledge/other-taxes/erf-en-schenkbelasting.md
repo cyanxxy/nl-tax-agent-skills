@@ -1,8 +1,8 @@
-# Rule note: Erfbelasting and schenkbelasting (inheritance and gift tax), 2025 and 2026
+# Rule note: Erfbelasting and schenkbelasting (inheritance and gift tax), 2025 to 2027
 
-source_ids: bd_erfbelasting_tarieven_2026, bd_erfbelasting_tarieven_2025, bd_erfbelasting_vrijstelling_2026, bd_erfbelasting_vrijstelling_2025, bd_erfbelasting_pensioenimputatie, bd_erfbelasting_aangiftetermijn, bd_erfbelasting_belastingrente, bd_erfbelasting_aangifteplicht, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_vrijstelling_2025, bd_schenken_dure_studie, bd_schenkbelasting_aangiftetermijn, bd_belastingrente_percentages
+source_ids: bd_erfbelasting_tarieven_2026, bd_erfbelasting_tarieven_2025, bd_erfbelasting_vrijstelling_2026, bd_erfbelasting_vrijstelling_2025, bd_erfbelasting_pensioenimputatie, bd_erfbelasting_aangiftetermijn, bd_erfbelasting_belastingrente, bd_erfbelasting_aangifteplicht, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_vrijstelling_2025, bd_schenken_dure_studie, bd_schenkbelasting_aangiftetermijn, bd_belastingrente_percentages, bd_successie_tariefblad_2027, rijk_2027_changes_dec16
 workflow: knowledge_only
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_verified: "2026-12-17"
 last_agent_verified: "2026-12-17"
@@ -11,7 +11,8 @@ review_basis: agent_verified
 
 The official pages below were read on 11 December 2026 and compared with this
 note again by the agent on 17 December 2026. No human or tax-professional
-review has taken place.
+review has taken place. The 2027 amounts come from the definitive tariff sheet of
+15 December 2026, read on 19 December 2026.
 
 ## Scope of this note
 
@@ -19,15 +20,14 @@ This note answers rule questions only. The plugin has no inheritance-tax or
 gift-tax workflow: it prepares no aangifte erfbelasting or schenkbelasting, no
 workpack, no field map and no checklist for these taxes. Valuing an estate, a
 will, a business succession (BOR) and any planning question go to a notary or
-belastingadviseur. No 2027 amounts were published on the pages read; do not
-state any.
+belastingadviseur.
 
 ## Erfbelasting rates
 
 | Value of the inheritance | Partner, children | Grandchildren and further descendants | Other heirs |
 |---|---:|---:|---:|
-| 2026: up to EUR 158,669 | 10% | 18% | 30% |
-| 2026: from EUR 158,669 | 20% | 36% | 40% |
+| 2026 and 2027: up to EUR 158,669 | 10% | 18% | 30% |
+| 2026 and 2027: from EUR 158,669 | 20% | 36% | 40% |
 | 2025: up to EUR 154,197 | 10% | 18% | 30% |
 | 2025: from EUR 154,197 | 20% | 36% | 40% |
 
@@ -40,15 +40,15 @@ is received; the filing pages go by the year of death.
 
 ## Erfbelasting exemptions
 
-| Heir | 2026 | 2025 |
-|---|---:|---:|
-| Spouse, registered partner or cohabiting partner | EUR 828,035 | EUR 804,698 |
-| Child, foster child or stepchild | EUR 26,230 | EUR 25,490 |
-| Grandchild | EUR 26,230 | EUR 25,490 |
-| Great-grandchild | EUR 2,769 | EUR 2,690 |
-| Child with a disability (conditions apply) | EUR 78,671 | EUR 76,453 |
-| Parent (one amount for the parent and the parent's partner together when both inherit) | EUR 62,110 | EUR 60,359 |
-| Any other heir, for example a sister or friend | EUR 2,769 | EUR 2,690 |
+| Heir | 2027 | 2026 | 2025 |
+|---|---:|---:|---:|
+| Spouse, registered partner or cohabiting partner | EUR 849,564 | EUR 828,035 | EUR 804,698 |
+| Child, foster child or stepchild | EUR 26,912 | EUR 26,230 | EUR 25,490 |
+| Grandchild | EUR 26,912 | EUR 26,230 | EUR 25,490 |
+| Great-grandchild | EUR 2,841 | EUR 2,769 | EUR 2,690 |
+| Child with a disability (conditions apply) | EUR 80,717 | EUR 78,671 | EUR 76,453 |
+| Parent (one amount for the parent and the parent's partner together when both inherit) | EUR 63,725 | EUR 62,110 | EUR 60,359 |
+| Any other heir, for example a sister or friend | EUR 2,841 | EUR 2,769 | EUR 2,690 |
 
 The disabled-child exemption requires that the child will probably earn less
 than half of what a person without a disability earns in suitable work over
@@ -59,7 +59,8 @@ child's living costs. The child's own income counts in that second test.
 
 A partner pays no erfbelasting on a lijfrente or pension received because of
 the death, but the partner exemption is reduced by half of the value of those
-future entitlements. For 2026 at least EUR 213,915 of the exemption remains.
+future entitlements. At least EUR 213,915 of the exemption remains in 2026, and
+EUR 219,477 in 2027.
 The value is the annual payment times an age factor, less 30% latent income
 tax. The page gives the age-factor table and an example (EUR 12,000 a year at
 age 64: factor 10, value EUR 84,000, reduction EUR 42,000). AOW and Anw have no
@@ -85,12 +86,12 @@ effect. The 2025 minimum is not stated on the page read.
 
 ## Schenkbelasting exemptions
 
-| Exemption | 2026 | 2025 |
-|---|---:|---:|
-| Yearly, parents to a child | EUR 6,908 | EUR 6,713 |
-| Yearly, any other recipient | EUR 2,769 | EUR 2,690 |
-| One-off increased, free purpose, recipient aged 18 to 40 | EUR 33,129 | EUR 32,195 |
-| One-off increased, expensive study, recipient aged 18 to 40 | EUR 69,009 | EUR 67,064 |
+| Exemption | 2027 | 2026 | 2025 |
+|---|---:|---:|---:|
+| Yearly, parents to a child | EUR 7,088 | EUR 6,908 | EUR 6,713 |
+| Yearly, any other recipient | EUR 2,841 | EUR 2,769 | EUR 2,690 |
+| One-off increased, free purpose, recipient aged 18 to 40 | EUR 33,991 | EUR 33,129 | EUR 32,195 |
+| One-off increased, expensive study, recipient aged 18 to 40 | EUR 70,804 | EUR 69,009 | EUR 67,064 |
 
 - Partners, for example both parents, count as one giver.
 - Up to the yearly exemption no schenkbelasting is due and no return is needed.
@@ -109,8 +110,12 @@ effect. The 2025 minimum is not stated on the page read.
   arose before the gift.
 - The one-off increased exemption for the own home no longer exists from
   1 January 2024.
-- The gift-tax rate tables were not read; do not state gift-tax percentages
-  from this note.
+- **Rates above the exemption (2027 tariff sheet):** the same as for
+  inheritance: 10% and 20% for a child or partner, 18% and 36% for a
+  grandchild, 30% and 40% for others, with the boundary at EUR 158,669.
+- **Papieren schenking:** a new gift on paper, where the giver keeps the money
+  and the recipient gets it at the giver's death, is no longer possible from
+  2027 (government summary of 16 December 2026).
 
 ## Filing the aangifte schenkbelasting
 
@@ -123,9 +128,9 @@ schenkbelasting.
 - Answer the rule question, state the tax year, name the official page, and
   say once that the agent checked this note against the official pages and
   no tax professional reviewed it.
-- Do not calculate a person's inheritance or gift tax as an outcome; the
-  official tool and the aangifte do that. Do not recommend when or how much to
-  give.
+- With a value and a relationship you can show an example calculation: subtract
+  the exemption, then apply the rates. Call it an estimate. The person decides
+  whether and when to give.
 - A gift or inheritance received is relevant to an income-tax workpack only
   through the assets held on 1 January (box 3). Never create an income-tax
   field for it.
@@ -151,3 +156,5 @@ year. Do not treat each parent as a separate giver.
 - `bd_schenken_dure_studie` — Hoe zit het met belastingvrij schenken voor een studie?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/schenken-voor-een-dure-studie
 - `bd_schenkbelasting_aangiftetermijn` — Wanneer moet mijn aangifte schenkbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn
 - `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente
+- `bd_successie_tariefblad_2027` — Tariefblad 2027 erf- en schenkbelasting, definitief 15 december 2026: https://odb.belastingdienst.nl/wp-content/uploads/2026/12/Fiscale-jaargegevens-Erfbelasting-en-Schenkbelasting-2027.pdf
+- `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027

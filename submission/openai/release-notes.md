@@ -1,4 +1,4 @@
-# OpenAI Plugin Directory release 0.8.1
+# OpenAI Plugin Directory release 0.8.5
 
 NL Tax Agent Skills is a skills-only plugin for preparing source-traceable Dutch
 individual income-tax workpacks for manual Mijn Belastingdienst entry. It

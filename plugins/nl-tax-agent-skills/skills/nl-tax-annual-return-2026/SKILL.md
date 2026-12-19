@@ -1,6 +1,6 @@
 ---
 name: nl-tax-annual-return-2026
-description: "Organizes actual evidence for a resident Dutch annual return for 2026. Use for aangifte 2026 voorbereiden, collecting year-end statements or resuming draft annual evidence. Monthly forecasts belong to the provisional skill."
+description: "Gets a person ready for the resident Dutch annual return for 2026. Use for aangifte 2026 voorbereiden, welke stukken mis ik, what do I still need, collecting year-end statements, reconciling figures or an early estimate. Monthly forecasts belong to the provisional skill."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[2026]"
 allowed-tools: Read Glob Grep
@@ -13,7 +13,8 @@ Apply `../nl-tax-shared-resources/runtime-contract.md` by topic. Consult
 `../nl-tax-shared-resources/runtime-workpack-files.md` for consent, resume and
 outputs when relevant. For preparation use
 `reference/annual-2026-flow.md`. This owner has a separate year and file from
-annual 2025 and provisional 2026. Never substitute their rates or field maps.
+annual 2025 and provisional 2026. Their forecasts and field maps do not carry
+over.
 
 ## Boundaries
 
@@ -41,13 +42,29 @@ annual 2025 and provisional 2026. Never substitute their rates or field maps.
   valuation, complex business computations or social insurance remain named
   blockers; do not fill them with resident assumptions.
 
+## What a useful first answer looks like
+
+Tell the person what is already complete, what is missing and where to get it.
+`reference/evidence-2026.md` lists the documents per situation and the checks
+that catch mistakes. Use only the parts that fit. For "what do I still need?",
+that list is the whole answer; a workpack can come later.
+
+When the figures are there, give an early estimate: wages, own home and credits
+with the 2026 brackets and credits, and the profit chain from the annual note.
+The official 2026 brackets and credits are in
+`../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md`
+and the own-home rules in `own-home.md` beside it. Label it an estimate. With
+business profit, show the Zvw contribution as its own line, because it comes on
+top of income tax; the rate and ceiling are in `zvw-provisional-2026.md` beside
+it. For Box 3 show the fictitious return with the provisional percentages and say that
+the final ones for savings and debts are still to come.
+
 ## Start and resume
 
-Fresh start: if the user wants a 2026 estimate, or wants to request, change,
-review or stop (stopzetten) a voorlopige aanslag 2026, continue with
-`../nl-tax-provisional-assessment/SKILL.md` in the same conversation instead;
-that is the time-relevant 2026 action while the year is still open, and this
-owner prepares the annual return that is filed after the year ends. If intake
+Fresh start: an estimate of the 2026 return belongs here. If the user wants to
+request, change, review or stop (stopzetten) a voorlopige aanslag 2026,
+continue with `../nl-tax-provisional-assessment/SKILL.md` in the same
+conversation instead. If intake
 screening has not happened and the tax year, full-year residence or
 living-taxpayer scope is unclear, hand back to `../nl-tax-intake/SKILL.md` for
 only the missing screening questions; never restart a completed intake and

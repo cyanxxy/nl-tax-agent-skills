@@ -153,7 +153,14 @@ the differences between the 2026 and 2027 workflows, see
 | How to change one for 2027 | change, wijzigen, complete dataset, 15 October, 20 November | `../nl-tax-shared-resources/knowledge/years/2027/provisional/change-flow.md` |
 | How to stop one for 2027 | stopzetten, stop, refund, 1 October 2027 | `../nl-tax-shared-resources/knowledge/years/2027/provisional/stopzetten-flow.md` |
 | When to review one for 2027 | check, controleren, too high, too low, form screens | `../nl-tax-shared-resources/knowledge/years/2027/provisional/review-flow.md` |
-| Refund and payment timing 2027 | teruggaaf, termijnen, 11 instalments, 1 March 2027 | `../nl-tax-shared-resources/knowledge/years/2027/provisional/refund-payment-timing.md` |
+| Refund and payment timing 2027 | teruggaaf, betaaldatums, termijnen, 11 instalments, 11 January, 1 March 2027 | `../nl-tax-shared-resources/knowledge/years/2027/provisional/refund-payment-timing.md` |
+
+### 2027 beyond the voorlopige aanslag (agent-verified)
+
+| Topic | Key terms | Note |
+|---|---|---|
+| What changes in 2027 | wat verandert er in 2027, veranderingen, 2026 versus 2027, employee, homeowner, family, zzp, investor, BV, papieren schenking | `../nl-tax-shared-resources/knowledge/years/2027/changes-2027.md` |
+| Personal deductions 2027 | giften, zorgkosten, drempel, partneralimentatie, lijfrente, jaarruimte, reserveringsruimte, AOV, studiekosten | `../nl-tax-shared-resources/knowledge/years/2027/personal-deductions.md` |
 
 ## VAT returns and corrections 2025/2026 (agent-verified)
 
@@ -179,6 +186,7 @@ manual-entry checklist.
 | Mortgage interest and own-home costs | hypotheekrenteaftrek, mortgage interest, bijleenregeling, temporarily two homes | `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` |
 | Letting a room or the own home 2025 to 2027 (agent-verified) | kamerverhuurvrijstelling, kamerverhuur, room rental, tijdelijke verhuur, 70%, Airbnb, vakantieverhuur | `../nl-tax-shared-resources/knowledge/own-home/kamerverhuurvrijstelling.md` |
 | Care at home for a disabled relative 2025 to 2027 (agent-verified) | weekenduitgaven voor gehandicapten, tijdelijk verblijf thuis, ernstig gehandicapte, Wlz-instelling, mentor, curator | `../nl-tax-shared-resources/knowledge/deductions/weekenduitgaven-gehandicapten.md` |
+| Commuting by public transport 2025 to 2027 (agent-verified) | reisaftrek, openbaar vervoer, ov, woon-werkverkeer, OV-chipkaart, reisverklaring | `../nl-tax-shared-resources/knowledge/deductions/reisaftrek-openbaar-vervoer.md` |
 | State-pension age | AOW-leeftijd, AOW age, pension | `../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md` |
 | Authorization and representation | machtigen, authorization, representation | `../nl-tax-shared-resources/knowledge/security/machtigen.md` |
 
@@ -191,6 +199,7 @@ recommends an action. Check each date against the current date.
 
 | Topic | Key terms | Note |
 |---|---|---|
+| Tax calendar 2027 | belastingkalender, deadlines 2027, btw-aangifte datum, betaaldatum, 15e van de maand, wanneer betalen, 11 januari, Q4 2026 | `../nl-tax-shared-resources/knowledge/deadlines/tax-calendar-2027.md` |
 | Year-end 2026 and the start of 2027 | year-end, eindejaar, before 31 December, deadline, 1 January, peildatum, lijfrente betalen, giften, ambtshalve vermindering, 5 jaar terug, 1 maart, belastingrente | `../nl-tax-shared-resources/knowledge/deadlines/year-end-2026.md` |
 
 ## Other taxes, rule answers only (agent-verified)
@@ -199,13 +208,13 @@ These notes answer rule questions about taxes the plugin does not prepare.
 There is no workflow, workpack, field map or checklist for them. They were
 read from official pages on 11 December 2026 and checked against them by the
 agent on 17 December 2026 (`review_basis: agent_verified`; no tax
-professional reviewed them), cover 2025 and 2026 only, and say what they did
-not read.
+professional reviewed them), cover 2025 to 2027, and say what they did not
+read. The 2027 figures were added on 19 December 2026.
 
 | Topic | Key terms | Note |
 |---|---|---|
-| Inheritance and gift tax 2025/2026 | erfbelasting, schenkbelasting, erfenis, schenking, vrijstelling, tarief, pensioenimputatie, aangifte erfbelasting, 20 maanden, 1 maart | `../nl-tax-shared-resources/knowledge/other-taxes/erf-en-schenkbelasting.md` |
-| Werkkostenregeling 2025/2026 | werkkostenregeling, WKR, vrije ruimte, eindheffing, gerichte vrijstelling, nihilwaardering, reiskostenvergoeding | `../nl-tax-shared-resources/knowledge/other-taxes/werkkostenregeling.md` |
+| Inheritance and gift tax 2025 to 2027 | erfbelasting, schenkbelasting, erfenis, schenking, vrijstelling, tarief, pensioenimputatie, aangifte erfbelasting, papieren schenking, 20 maanden, 1 maart | `../nl-tax-shared-resources/knowledge/other-taxes/erf-en-schenkbelasting.md` |
+| Werkkostenregeling and expat ruling 2025 to 2027 | werkkostenregeling, WKR, vrije ruimte, eindheffing, gerichte vrijstelling, nihilwaardering, reiskostenvergoeding, thuiswerkvergoeding, expatregeling, 27%, 30%-regeling | `../nl-tax-shared-resources/knowledge/other-taxes/werkkostenregeling.md` |
 
 ## Legal basis (structural orientation only)
 
@@ -237,7 +246,7 @@ The VAT adjustment, ICP, OSS and international notes were read against their
 cited official sources and checked by the agent on 17 December 2026
 (`review_basis: agent_verified`); no tax professional reviewed them, so say
 that once in an answer that uses them. The annual 2026 note is still a draft
-(`needs_review`): disclose that status in every answer. Keep the exact tax
+(`needs_review`): say so once. Keep the exact tax
 year, OSS scheme, and M or C form of the question. Each note records the year
 of its authorities and inline official links, including the
 investment-services and IOSS customs changes that apply only from 2026.
