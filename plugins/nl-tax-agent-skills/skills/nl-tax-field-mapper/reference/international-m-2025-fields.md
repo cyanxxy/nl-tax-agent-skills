@@ -1,5 +1,9 @@
 # M-biljet 2025 — paper-form field reference
 
+**Contents**
+
+Voorblad and residence periods · Boxes 1–3 · Deductions and credits · Insurance · Paper-form limits
+
 Source: the official paper form *Aangifte Inkomstenbelasting, Premie
 volksverzekeringen, Inkomensafhankelijke bijdrage Zvw 2025* — **M-biljet**
 (form code printed on the last page: `IB 326 - 2Z51PL`; 76 PDF pages: cover,

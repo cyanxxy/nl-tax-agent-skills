@@ -1,11 +1,10 @@
-# Voorlopige Aanslag Workpack — 2026
+# Voorlopige Aanslag Workpack — {year}
 
-<!-- Fill note, never rendered: for a provisional_2027_<subflow> workflow write 2027 in this title, in every tax-year heading, path, peildatum and Appendix A identity below, per ../nl-tax-shared-resources/reference/provisional-tax-years.md. The 2027 notes are agent-verified; readiness follows the same rules as 2026. -->
+<!-- Fill the active year, WOZ reference year, source IDs and subflow using the shared provisional year table. -->
 
 > **STATUS: {DRAFT — N open section(s) | COMPLETE DRAFT FOR REVIEW} — not for filing.** Replace `N` with the number of applicable sections not yet `complete` or `chat_only`; use "COMPLETE DRAFT FOR REVIEW" only when Appendix A `readiness` is `review_ready`. This workpack is never submission advice; you (the taxpayer) or an authorized human make every request, change, or stop manually in Mijn Belastingdienst.
 
-[For a provisional_2027_<subflow> workflow only, add this line; omit it for 2026:]
-> The 2027 rules were read from the official Belastingdienst pages and checked by the agent, not reviewed by a tax professional.
+[For agent-verified workflows only, add the disclosure from the output contract.]
 
 > **Provenance convention.** Every numeric line in this workpack records its source in a `Src` column or inline `Src:` note.
 > Source codes:
@@ -20,8 +19,8 @@
 
 ## How to use this file
 
-- This is your own working file for the 2026 voorlopige aanslag; you decide where it is kept and when it is deleted.
-- To continue later, attach this file to a new conversation or keep it in your working folder as `workspace/nl-tax-provisional-2026-workpack.md`.
+- This is your own working file for the {year} voorlopige aanslag; you decide where it is kept and when it is deleted.
+- To continue later, attach this file to a new conversation or keep it in your working folder as `workspace/nl-tax-provisional-{year}-workpack.md`.
 - Filing is always manual: you (the taxpayer) or an authorized human request, change, or stop the voorlopige aanslag in Mijn Belastingdienst.
 
 ## Contents
@@ -61,7 +60,7 @@
 
 | Field            | Value                                |
 |------------------|--------------------------------------|
-| Tax year         | 2026                                 |
+| Tax year         | {year}                                 |
 | Workflow         | Voorlopige aanslag ([subflow])       |
 | Fiscal partner   | [yes/no/unresolved]                  |
 | Created          | [YYYY-MM-DD]                         |
@@ -69,7 +68,7 @@
 
 ## Unsupported-case checks
 
-- [ ] Dutch resident for all of 2026, with no migration planned: [yes/no] -- **moving abroad** needs a **residency review** and is **not a categorical stopzetten reason**
+- [ ] Dutch resident for all of {year}, with no migration planned: [yes/no] -- **moving abroad** needs a **residency review** and is **not a categorical stopzetten reason**
 - [ ] Individual taxpayer -- non-business individual or recognised IB business form: [yes/no]
 - [ ] Living taxpayer: [yes/no]
 - [ ] No non-resident, treaty-heavy, or foreign-pension treaty issue: [yes/no]
@@ -78,7 +77,7 @@
 If residency, individual-taxpayer status, living status, or the
 non-resident/treaty check is "no", this workpack should not be prepared; the
 case is outside supported scope. A recognised IB business form is in scope:
-for 2026 the workpack carries only its sourced, user-reviewed expected-profit
+for {year} the workpack carries only its sourced, user-reviewed expected-profit
 forecast (`onderneming.geschatte_winst`), never annual accounts or
 entrepreneur deductions.
 
@@ -103,13 +102,13 @@ can point to a row. No name, BSN, or IBAN is needed; do not record them.]
 | `residency.full_year_nl_resident` | [yes / no -- moving or living abroad: terminal residency boundary, stop] | [F/U/?] |
 | `taxpayer.type` | [non-business individual / individual with a recognised IB business form] | [F/U/?] |
 | `person.date_of_birth` | [date] | [F/U/?] |
-| `person.aow_by_tax_year.2026.status` | [below_all_year / reaches_during_year / aow_all_year] | [C:aow_rule(person.date_of_birth) / F/U/?] |
-| `person.aow_by_tax_year.2026.transition_month` | [1..12 / n/a] | [C/F/U/?] |
+| `person.aow_by_tax_year.{year}.status` | [below_all_year / reaches_during_year / aow_all_year] | [C:aow_rule(person.date_of_birth) / F/U/?] |
+| `person.aow_by_tax_year.{year}.transition_month` | [1..12 / n/a] | [C/F/U/?] |
 | `partner.has_fiscal_partner` | [yes / no / unresolved] | [F/U/?] |
 | `partner.partner_date_of_birth` | [date / n/a] | [F/U/?] |
-| `partner.aow_by_tax_year.2026.status` | [below_all_year / reaches_during_year / aow_all_year / n/a] | [C/F/U/?] |
-| `partner.aow_by_tax_year.2026.transition_month` | [1..12 / n/a] | [C/F/U/?] |
-| `household.children_at_home_count` | [count and ages in 2026, for credit review / none] | [U/?] |
+| `partner.aow_by_tax_year.{year}.status` | [below_all_year / reaches_during_year / aow_all_year / n/a] | [C/F/U/?] |
+| `partner.aow_by_tax_year.{year}.transition_month` | [1..12 / n/a] | [C/F/U/?] |
+| `household.children_at_home_count` | [count and ages in {year}, for credit review / none] | [U/?] |
 | `box2.has_aanmerkelijk_belang` | [yes/no] | [F/U/?] |
 | `routing.complex_box2_screening` | [standard / manual_review / not applicable] | [U/?] |
 | `business.has_onderneming` | [yes/no] | [F/U/?] |
@@ -131,14 +130,14 @@ here.]
 
 | ID | Document (as you named it) | Type | Tax year | Owner | Location | Values taken | Status |
 |----|----------------------------|------|----------|-------|----------|--------------|--------|
-| ev_001 | [e.g. "VA 2026 letter" / chat YYYY-MM-DD] | [voorlopige_aanslag_beschikking / jaaropgaaf / woz_beschikking / hypotheek_jaaroverzicht / jaaroverzicht_bank / user_chat / other] | [2025/2026] | [taxpayer/partner/joint] | [page/section, or chat] | [values taken] | [extracted / needs review] |
+| ev_001 | [e.g. "VA {year} letter" / chat YYYY-MM-DD] | [voorlopige_aanslag_beschikking / jaaropgaaf / woz_beschikking / hypotheek_jaaroverzicht / jaaroverzicht_bank / user_chat / other] | [actual evidence year] | [taxpayer/partner/joint] | [page/section, or chat] | [values taken] | [extracted / needs review] |
 
 ## Sources used
 
-[List exactly the reviewed `source_id`s consulted for provisional 2026, one per
+[List exactly the reviewed `source_id`s consulted for provisional {year}, one per
 line; this list equals Appendix A `sources_loaded`. Do not copy annual 2025
 IDs; an ID used by both workflows appears here only if it was consulted
-independently for provisional 2026.]
+independently for provisional {year}.]
 
 - [source_id_1]
 - [source_id_2]
@@ -160,7 +159,7 @@ An **unsolicited** VA based on earlier data **may be issued**, but is **not guar
 
 ## Current-year estimates
 
-### Estimated employment income 2026
+### Estimated employment income {year}
 
 | Item                        | Amount (estimate) | Src |
 |-----------------------------|-------------------|-----|
@@ -169,7 +168,7 @@ An **unsolicited** VA based on earlier data **may be issued**, but is **not guar
 | Bonuses/other               | EUR               | [F/U/A/?] |
 | **Total employment income** | EUR               | C:sum |
 
-### Estimated pension/benefit income 2026
+### Estimated pension/benefit income {year}
 
 | Item                               | Amount (estimate) | Src |
 |------------------------------------|-------------------|-----|
@@ -182,22 +181,22 @@ An **unsolicited** VA based on earlier data **may be issued**, but is **not guar
 
 | Item | Value | Src / handling |
 |------|-------|----------------|
-| AOW status in 2026 | [below_all_year / reaches_during_year / aow_all_year] | [Taxpayer profile summary / C:aow_note / ?] |
+| AOW status in {year} | [below_all_year / reaches_during_year / aow_all_year] | [Taxpayer profile summary / C:aow_note / ?] |
 | AOW transition month | [1..12 / N/A] | [Taxpayer profile summary / C:aow_note / ?] |
 | Rate/credit handling | [whole-year non-AOW table / manual portal transition / whole-year AOW table] | [C:review] |
 
 For `reaches_during_year`, do not use either whole-year table or interpolate a
 credit. Record the month and use the live `Verzoek of wijziging voorlopige
-aanslag 2026` result as a manual-review item.
+aanslag {year}` result as a manual-review item.
 
-### Estimated other income 2026
+### Estimated other income {year}
 
 | Item                       | Amount (estimate) | Src |
 |----------------------------|-------------------|-----|
 | Other income sources       | EUR               | [F/U/A/?] |
 | **Total other income**     | EUR               | C:sum |
 
-### Expected profit from enterprise 2026
+### Expected profit from enterprise {year}
 
 [If no enterprise: "Not applicable -- no expected profit from enterprise reported."]
 
@@ -209,7 +208,7 @@ This is the taxpayer's sourced, user-reviewed forecast only. Do not substitute
 a generic other-income field. Do not prepare annual accounts, entrepreneur
 deductions, a bijdrage Zvw amount, cessation profit, or final tax.
 
-The amount is the winst expected as ondernemer in 2026, taken **before** the
+The amount is the winst expected as ondernemer in {year}, taken **before** the
 ondernemersaftrek and **before** the MKB-winstvrijstelling, excluding the btw
 payable and the btw reclaimable, with a minus sign for an expected loss. State
 that definition to the taxpayer before recording the amount. See the `Winst uit
@@ -246,7 +245,7 @@ voorlopige aanslag Zorgverzekeringswet.
 
 ## Own-home estimate
 
-### Estimated mortgage interest deduction 2026
+### Estimated mortgage interest deduction {year}
 
 | Item                                  | Amount (estimate) | Src |
 |---------------------------------------|-------------------|-----|
@@ -255,28 +254,28 @@ voorlopige aanslag Zorgverzekeringswet.
 | Periodic erfpacht/opstal/beklemming   | EUR               | [F/U/A/B/?] |
 | **Total deductible own-home costs**   | EUR               | C:sum |
 
-### Estimated eigenwoningforfait 2026
+### Estimated eigenwoningforfait {year}
 
 | Item                                  | Amount (estimate) | Src |
 |---------------------------------------|-------------------|-----|
-| WOZ-waarde (peildatum 1 January 2025) | EUR               | [F/U/A/B/?] |
-| Eigenwoningforfait percentage         |                   | C:from_2026_table |
+| WOZ-waarde (peildatum 1 January {woz_year}) | EUR               | [F/U/A/B/?] |
+| Eigenwoningforfait percentage         |                   | C:[applicable source ID] |
 | Eigenwoningforfait amount            | EUR               | C:woz*pct |
 | Hillen deduction, if applicable       | EUR               | [C:reviewed_formula/?] |
 | **Box 1 own-home balance** (`box1_own_home_balance`) | EUR | C:eigenwoningforfait-total_deductible_own_home_costs-hillen_deduction |
 | **Estimated Box 1 income after own-home balance** | EUR | C:income_before_own_home+box1_own_home_balance |
 
 The WOZ date above is the own-home WOZ peildatum. Do not replace it with the
-Box 3 asset/debt peildatum of 1 January 2026. Preserve every component even if
+Box 3 asset/debt peildatum of 1 January {year}. Preserve every component even if
 the live portal groups or labels them differently.
 
 ## Box 2 provisional estimate
 
-[If `box2.has_aanmerkelijk_belang` is `no`, emit: `Not applicable — no substantial interest in 2026 (Src: profile.box2.has_aanmerkelijk_belang).` If applicable, load `templates/sections/box2-provisional.md` and fill that section here.]
+[If `box2.has_aanmerkelijk_belang` is `no`, emit: `Not applicable — no substantial interest in {year} (Src: profile.box2.has_aanmerkelijk_belang).` If applicable, load `templates/sections/box2-provisional.md` and fill that section here.]
 
 ## Box 3 provisional estimate
 
-> Werkelijk rendement is not part of provisional 2026.
+> Werkelijk rendement is not part of provisional {year}.
 
 [The agent classifies rows from reviewed facts and the provisional Box 3
 reference. Do not infer categories from names or keywords. Only accepted rows
@@ -298,7 +297,7 @@ totals below.]
 Check trail: `check_performed_by: "checked_by_agent"`. Preserve this
 trail and both tables even when there are no rejected rows.
 
-### Assets on 1 January 2026
+### Assets on 1 January {year}
 
 #### Categorie I — Banktegoeden
 
@@ -337,16 +336,16 @@ a total.
 
 | Item                                  | Amount            | Src |
 |---------------------------------------|-------------------|-----|
-| Heffingsvrij vermogen (single)        | EUR [from `../nl-tax-shared-resources/knowledge/years/2026/provisional/box3-provisional.md`] | C:from_2026_table |
-| Heffingsvrij vermogen (partners)      | EUR [from `box3-provisional.md`] | C:from_2026_table |
+| Heffingsvrij vermogen (single)        | EUR [from `../nl-tax-shared-resources/knowledge/years/{year}/provisional/box3-provisional.md`] | C:[applicable source ID] |
+| Heffingsvrij vermogen (partners)      | EUR [from `box3-provisional.md`] | C:[applicable source ID] |
 | Applied heffingsvrij vermogen         | EUR               | C:depends_on_partner_status |
 
 ### Drempel schulden
 
 | Item                                  | Amount            | Src |
 |---------------------------------------|-------------------|-----|
-| Drempel schulden (single)             | EUR [from `box3-provisional.md`] | C:from_2026_table |
-| Drempel schulden (partners)           | EUR [from `box3-provisional.md`] | C:from_2026_table |
+| Drempel schulden (single)             | EUR [from `box3-provisional.md`] | C:[applicable source ID] |
+| Drempel schulden (partners)           | EUR [from `box3-provisional.md`] | C:[applicable source ID] |
 | Aftrekbare schulden after threshold   | EUR               | C:debts-threshold |
 
 ### Provisional fictitious return calculation
@@ -357,28 +356,25 @@ a total.
 | Total Categorie II (overige bezittingen) | EUR            | C:above |
 | Total Categorie III (schulden)        | EUR               | C:above |
 | Aftrekbare schulden after threshold   | EUR               | C:above |
-| Belastbaar rendement: I x [bank %] + II x [other-assets %] - aftrekbare schulden x [debt %] (2026 provisional percentages from `box3-provisional.md`) | EUR | C:formula |
+| Belastbaar rendement: I x [bank %] + II x [other-assets %] - aftrekbare schulden x [debt %] ({year} provisional percentages from `box3-provisional.md`) | EUR | C:formula |
 | Rendementsgrondslag: I + II - aftrekbare schulden | EUR      | C:formula |
 | Grondslag sparen en beleggen          | EUR               | C:formula |
-| Aandeel in rendementsgrondslag        | [portal result / labeled workpack estimate] | C:formula; [2- or 3-decimal display convention recorded] |
+| Aandeel in rendementsgrondslag        | [portal result / labeled workpack estimate] | C:formula; [active year's display convention] |
 | **Box 3 income**                      | EUR (estimate/from-baseline) | C:formula |
-| Box 3 tax rate                        | [from `box3-provisional.md`] | C:from_2026_table |
+| Box 3 tax rate                        | [from `box3-provisional.md`] | C:[applicable source ID] |
 | **Box 3 tax**                         | EUR (estimate/from-baseline) | C:formula |
 
-The official 2026 publication says 3 decimals in the general instruction but
-uses 2 decimals in its worked examples. Do not claim either display convention
-is the binding portal algorithm; the live portal calculation and resulting
-beschikking are authoritative.
+[Use the year's Box 3 rounding convention. If the base is zero or negative, use EUR 0 and leave out the share step.]
 
 ## Deductions estimate
 
-### Estimated alimentatie 2026
+### Estimated alimentatie {year}
 
 | Item                                  | Amount (estimate) | Src |
 |---------------------------------------|-------------------|-----|
 | Alimentatie (alimony)                 | EUR               | [F/U/A/B/?] |
 
-### Estimated other deductions 2026
+### Estimated other deductions {year}
 
 | Item                                  | Amount / handling | Src |
 |---------------------------------------|-------------------|-----|
@@ -391,7 +387,7 @@ beschikking are authoritative.
 
 ### Fiscal-partner allocation
 
-[If no fiscal partner in 2026: "Not applicable -- no fiscal partner."]
+[If no fiscal partner in {year}: "Not applicable -- no fiscal partner."]
 
 | Item | Scenario A | Scenario B | Estimated effect vs Scenario A | Src |
 |------|------------|------------|--------------------------------|-----|
@@ -407,11 +403,7 @@ do, the allocation stays unresolved. The official portal calculation is binding.
 
 [For the **change** subflow only. For request / review / stopzetten, replace this section's body with an explicit "N/A — not applicable for this subflow" line; do not omit the heading.]
 
-> Prepare and verify the complete dataset; the change form requires all applicable categories, not only the changed item.
-
-The portal may offer to pre-fill figures from the most recent annual return; it
-does not carry forward the current voorlopige-aanslag figures. Whether the form
-opens blank or pre-filled, you (the taxpayer) verify every applicable category.
+You verify all applicable categories, even unchanged items. Check any prefilled data against the current estimates.
 
 ## Open questions
 
@@ -493,17 +485,17 @@ portal check or action is performed personally, never by the assistant.
 - [ ] All income estimates are reasonable and based on current knowledge
 - [ ] Expected business profit, when applicable, is included in the Box 1 rollup and change delta rather than only shown in a side section
 - [ ] The business estimate was recorded as the winst before ondernemersaftrek and before MKB-winstvrijstelling, excluding btw, with a minus sign for an expected loss
-- [ ] The rollover check was completed for an automatically extended or pre-filled 2026 voorlopige aanslag
+- [ ] Any prior estimate was checked against the taxpayer’s current {year} forecast
 - [ ] The separate voorlopige aanslag Zorgverzekeringswet was raised, with its own change route, no bijdrage amount, and no Zvw field or value inside the income-tax dataset
-- [ ] Deduction estimates are based on the current situation for 2026
+- [ ] Deduction estimates are based on the current situation for {year}
 - [ ] AOW status uses below_all_year / reaches_during_year / aow_all_year; a transition month uses the manual portal result
 - [ ] IACK, ouderenkorting, alleenstaandeouderenkorting, and jonggehandicaptenkorting reviewed manually unless exact reviewed sources are registered; alleenstaandeouderenkorting is based on a single-person AOW pension entitlement, not single-parent status
 - [ ] Zorgkosten threshold manual review completed if relevant
 - [ ] Lijfrente limit manual review completed if relevant
 - [ ] Box 2 estimates are labeled estimate or from-baseline, if applicable
-- [ ] Box 3 assets reflect the position as of 1 January 2026
+- [ ] Box 3 assets reflect the position as of 1 January {year}
 - [ ] Box 3 debts passed the official inclusion/exclusion screen; unresolved debts stay outside accepted totals
-- [ ] Box 3 rounding display notes the published 3-decimal/2-decimal inconsistency and defers to the portal/beschikking
+- [ ] Box 3 rounding follows the {year} Box 3 note; the portal result and beschikking are binding
 - [ ] Box 3 uses the provisional fictitious method
 - [ ] For change subflow: all data has been entered, not just the changed items
 - [ ] All `U:` user-chat values reviewed for accuracy
@@ -532,9 +524,9 @@ appendices.]
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.0"
-workflow: provisional_2026_request   # provisional_2026_request | provisional_2026_change | provisional_2026_review | provisional_2026_stopzetten
-tax_year: 2026
+plugin_version: "0.8.1"
+workflow: "provisional_{year}_{subflow}"
+tax_year: null  # fill with the integer assessment year, 2026 or 2027
 created_at: ""                       # ISO 8601
 updated_at: ""
 save_consent: not_given              # not_given in the template; given in the written file
@@ -553,7 +545,7 @@ sections:                            # keep only the keys that apply to the subf
   partner_allocation: {status: not_started, open: []}      # request / change / review
   stopzetten_direction: {status: not_started, open: []}    # stopzetten
   confirm: {status: not_started, open: []}                 # all
-sources_loaded: []                   # equals Sources used; provisional 2026 only
+sources_loaded: []                   # equals Sources used; provisional {year} only
 ```
 
 Status values: `not_started | in_progress | complete | chat_only | deferred`.

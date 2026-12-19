@@ -1,5 +1,9 @@
 ## Phase 5.5 — Credits screening
 
+**Contents**
+
+Employment income · IACK · Older and disabled taxpayers · Unused credit · Output
+
 Entry gate: load this file only after deductions is `complete`, `chat_only`, or
 explicitly `deferred` with its open item recorded. Never preload this phase
 while a deductions question is awaiting the user's reply.

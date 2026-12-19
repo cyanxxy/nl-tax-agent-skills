@@ -1,31 +1,8 @@
-# Provisional Assessment Field Reference (Voorlopige Aanslag 2026)
-
-> **Tax year.** This file is written with 2026 as the provisional tax year. For a
-> `provisional_2027_<subflow>` workflow apply
-> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
-> the skill directory): the same field inventory is used with `tax_year: 2027`, the 2027
-> peildata and the 2027 notes. The 2027 notes are agent-verified; readiness
-> follows the same rules as 2026.
-
-source_ids: bd_provisional_request_2026, bd_box3_2026_provisional, bd_provisional_rates_2026, bd_eigenwoningforfait_2025_2026, bd_hypotheekrenteaftrek_conditions
-workflow: provisional_assessment
-tax_year: 2026
-status: active
-last_reviewed: "2026-07-06"
-review_status: reviewed
-
-This reference defines the known fields in the Dutch voorlopige aanslag request or change form for tax year 2026. Portal-prefilled personal rows are documented for portal awareness but are omitted from field-map output. Amounts are forward-looking 2026 estimates or explicitly labeled baseline values -- not annual actuals from a completed year. The provisional assessment has fewer fields and less detail than the annual return.
-
-This map is preparation-only. The taxpayer or an authorized human performs all
-authenticated portal entry, review, signing, sending, or changes; the assistant
-must not access or operate Mijn Belastingdienst.
-
-> **Provenance / freshness.** Labels reflect the 2026 Mijn Belastingdienst voorlopige aanslag as described in the cited Belastingdienst guidance (source_ids above); section names and field placement can change between filing seasons — confirm against the live portal before relying on exact label text.
-
----
+# Provisional assessment field reference
 
 ## Contents
 
+- Published 2027 screen headings
 - Key Differences from Annual Return
 - Personal Data (Persoonsgegevens)
 - Income Estimates (Geschat inkomen) — Box 1
@@ -36,19 +13,48 @@ must not access or operate Mijn Belastingdienst.
 - Deduction Estimates (Geschatte aftrekposten)
 - Fields NOT Present in Provisional
 
+Use the active column of `../nl-tax-shared-resources/reference/provisional-tax-years.md`.
+The field IDs below are internal. Dutch labels and placements in the inventory
+are descriptive unless supported by the year's guidance. Omit prefilled
+personal rows. Flag uncertain placement for the taxpayer to verify. Never
+invent a portal field or an amount for an unsupported component.
+
+The 2026 inventory was reviewed on 6 July 2026 using
+`bd_provisional_request_2026`, `bd_box3_2026_provisional`, `bd_provisional_rates_2026`,
+`bd_eigenwoningforfait_2025_2026` and `bd_hypotheekrenteaftrek_conditions`.
+
+## Published 2027 screen headings
+
+Agent check on 19 December 2026 against
+[Belastingdienst change guidance](https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen)
+(`bd_provisional_review_2027` in the 2027 `review-flow.md`).
+These headings establish destinations only. They do not verify individual
+control labels or every row of the 2026 inventory.
+
+| Topic | Published Dutch destination |
+|---|---|
+| Home purchase | Woningen en andere onroerende zaken |
+| Financing costs on purchase | Hypotheken en andere schulden → Geschatte financieringskosten |
+| Mortgage interest changes | Hypotheken en andere schulden |
+| Salary | Inkomsten uit loondienst |
+| Business profit | Winst uit onderneming |
+| Pension or benefits | Pensioen en andere uitkeringen |
+
+---
+
 ## Key Differences from Annual Return
 
 1. **Amounts are estimates or explicit baselines** -- evidence can support a
-   projection, but every current amount remains a taxpayer-reviewed 2026
+   projection, but every current amount remains a taxpayer-reviewed {year}
    estimate; a carried beschikking amount stays labeled `from-baseline`.
 2. **Fewer detail fields** -- the provisional form asks for totals, not breakdowns per employer or per account.
-3. **Box 3 explanatory note only** -- use this note and no input fields: "Werkelijk rendement is not part of provisional 2026."
+3. **Box 3 explanatory note only** -- use this note and no input fields: "Werkelijk rendement is not part of provisional {year}."
 4. **Dates differ by section** -- Box 3 assets and qualifying debts use
-   peildatum 1 January 2026; the own-home WOZ value uses peildatum
-   **1 January 2025**.
+   peildatum 1 January {year}; the own-home WOZ value uses peildatum
+   **1 January {woz_year}**.
 5. **Prior-year facts are only baselines** -- evidence may support a
    forward-looking estimate, but do not copy a prior-year amount as if it were
-   a 2026 actual or unchanged forecast without taxpayer review.
+   a {year} actual or unchanged forecast without taxpayer review.
 
 ---
 
@@ -77,7 +83,7 @@ must not access or operate Mijn Belastingdienst.
 | `onderneming.geschatte_winst` | Geschatte winst uit onderneming | Expected profit from enterprise | Winst uit onderneming | conditional | Sourced, user-reviewed estimate / baseline; manual review required |
 
 ### Notes on income estimates
-- These are the taxpayer's best estimates for the full year 2026. They may be based on current employment contracts, recent jaaropgaven, or known upcoming changes.
+- These are the taxpayer's best estimates for the full year {year}. They may be based on current employment contracts, recent jaaropgaven, or known upcoming changes.
 - The portal asks for total amounts, not per-employer breakdowns.
 - **Business profit forecast:** use only `onderneming.geschatte_winst` for a
   sourced, user-reviewed full-year forecast in the `Winst uit onderneming`
@@ -86,10 +92,10 @@ must not access or operate Mijn Belastingdienst.
   profit, or final tax. Preserve it in the workpack's Box 1 rollup and change
   delta even though the field map keeps it as its own portal section.
 - **What that one figure means.** The form asks for the profit the taxpayer
-  expects to earn as ondernemer in 2026, taken **before** the ondernemersaftrek
+  expects to earn as ondernemer in {year}, taken **before** the ondernemersaftrek
   and **before** the mkb-winstvrijstelling, **excluding** the btw payable and
   the btw reclaimable, and entered with a **minus sign** when a loss is
-  expected. `../nl-tax-shared-resources/knowledge/years/2026/provisional/winst-provisional-2026.md`
+  expected. `../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md`
   is canonical for this semantic; never restate it from memory. An estimate that
   has already been reduced by an ondernemersfaciliteit is too low, because the
   portal applies those itself. There is exactly one business figure on the form:
@@ -107,10 +113,10 @@ must not access or operate Mijn Belastingdienst.
   human** change that assessment through its own route. It is never mapped: the
   income-tax field map MUST contain no Zvw field or value, including no Zvw
   `field_id`, label, note, amount, baseline, estimate, or manual-entry row.
-  `../nl-tax-shared-resources/knowledge/years/2026/provisional/zvw-provisional-2026.md` is
+  `../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md` is
   canonical; its payment terms and timing are not established there, so route a
   timing question to manual review rather than reusing the income-tax dates.
-- If the taxpayer reaches AOW age during 2026, preserve the reviewed transition
+- If the taxpayer reaches AOW age during {year}, preserve the reviewed transition
   month in the workpack and use the live portal result for affected rates and
   credits. Do not select a whole-year table from a legacy yes/no AOW flag.
 - Alleenstaandeouderenkorting concerns entitlement to an AOW pension for a
@@ -122,12 +128,12 @@ must not access or operate Mijn Belastingdienst.
 
 | field_id | Label (NL) | Label (EN) | Section | Required | Evidence Type |
 |---|---|---|---|---|---|
-| `eigenwoning.geschatte_woz_waarde` | WOZ-waarde met peildatum 1 januari 2025 | Own-home WOZ value with reference date 1 Jan 2025 | Eigen woning | conditional | 2026 `woz_beschikking` or reviewed estimate for a 2026 purchase |
+| `eigenwoning.geschatte_woz_waarde` | WOZ-waarde met peildatum 1 januari {woz_year} | Own-home WOZ value with reference date 1 Jan {woz_year} | Eigen woning | conditional | {year} `woz_beschikking` or reviewed estimate for a {year} purchase |
 | `eigenwoning.geschatte_hypotheekrente` | Geschatte hypotheekrente | Estimated mortgage interest | Eigen woning | conditional | Current mortgage terms / `hypotheek_jaaroverzicht` |
 
 ### Notes on own-home estimates
-- Use the WOZ value with peildatum 1 January 2025, normally shown on the
-  municipal WOZ-beschikking issued in early 2026. For a 2026 purchase without
+- Use the WOZ value with peildatum 1 January {woz_year}, normally shown on the
+  municipal WOZ-beschikking issued in early {year}. For a {year} purchase without
   that value, retain a reviewed estimate and manual-review note; do not carry
   the Box 3 peildatum into the own-home section.
 - Mortgage interest estimate is typically the annual interest based on current mortgage terms.
@@ -142,7 +148,7 @@ must not access or operate Mijn Belastingdienst.
 
 ## Box 2 Estimates (Geschat aanmerkelijk belang)
 
-All Box 2 values in a provisional 2026 field map are estimates or from-baseline values. Do not present them as annual actuals.
+All Box 2 values in a provisional {year} field map are estimates or from-baseline values. Do not present them as annual actuals.
 
 | field_id | Label (NL) | Label (EN) | Section | Required | Evidence Type |
 |---|---|---|---|---|---|
@@ -164,30 +170,28 @@ All Box 2 values in a provisional 2026 field map are estimates or from-baseline 
 
 | field_id | Label (NL) | Label (EN) | Section | Required | Evidence Type |
 |---|---|---|---|---|---|
-| `box3.geschatte_banktegoeden` | Geschatte banktegoeden op 1 januari 2026 | Estimated bank balances on 1 Jan 2026 | Box 3 — Bezittingen | conditional | Recent bank statements / estimate |
-| `box3.geschatte_overige_bezittingen` | Geschatte overige bezittingen op 1 januari 2026 | Estimated other assets on 1 Jan 2026 | Box 3 — Bezittingen | conditional | Recent portfolio / estimate |
+| `box3.geschatte_banktegoeden` | Geschatte banktegoeden op 1 januari {year} | Estimated bank balances on 1 Jan {year} | Box 3 — Bezittingen | conditional | Recent bank statements / estimate |
+| `box3.geschatte_overige_bezittingen` | Geschatte overige bezittingen op 1 januari {year} | Estimated other assets on 1 Jan {year} | Box 3 — Bezittingen | conditional | Recent portfolio / estimate |
 | `box3.geschatte_groene_beleggingen_spaartegoeden` | Geschatte groene beleggingen en groene spaartegoeden | Estimated green investments and green savings | Box 3 — Vrijstellingen | optional | Recent green fund / bank statements |
 | `box3.geschat_contant_geld` | Geschat contant geld en cadeaubonnen | Estimated cash and gift cards | Box 3 — Bezittingen | optional | User estimate |
-| `box3.geschatte_schulden` | Geschatte kwalificerende schulden op 1 januari 2026 | Estimated qualifying Box 3 debts on 1 Jan 2026 | Box 3 — Schulden | conditional | Accepted rows after official debt inclusion/exclusion screen; unresolved rows require manual review |
+| `box3.geschatte_schulden` | Geschatte kwalificerende schulden op 1 januari {year} | Estimated qualifying Box 3 debts on 1 Jan {year} | Box 3 — Schulden | conditional | Accepted rows after official debt inclusion/exclusion screen; unresolved rows require manual review |
 
 ### Box 3 note
 
-Use only this explanatory note: "Werkelijk rendement is not part of provisional 2026."
+Use only this explanatory note: "Werkelijk rendement is not part of provisional {year}."
 
 Never add provisional field IDs or labels for werkelijk-rendement inputs, calculations, or method choices.
 
 ### Notes on box 3 estimates
-- Peildatum for the provisional 2026 is 1 January 2026.
+- Peildatum for the provisional {year} is 1 January {year}.
 - Only the fictitious return method (forfaitair rendement) applies. The portal computes the fictitious return from the asset estimates.
 - The heffingsvrij vermogen is applied automatically by the portal.
 - Green investments/savings and cash must be identifiable separately because exemptions can change the amount included in banktegoeden or overige bezittingen.
 - A debt does not qualify merely because it is not an own-home mortgage. Record
   type and purpose, exclude Box 1/2 debts and published exclusions, and do not
   map unresolved debt into the accepted total.
-- The official 2026 Box 3 page says 3 decimals in the general aandeel step but
-  displays 2 decimals in examples. The workpack can show a labeled review
-  estimate with its display convention; the live portal and resulting
-  beschikking are authoritative.
+- Calculation checks use the active year's Box 3 note. Keep calculated
+  returns and review-only estimates out of entry amounts.
 
 ---
 
@@ -208,7 +212,7 @@ Never add provisional field IDs or labels for werkelijk-rendement inputs, calcul
   calculated scenario, or assistant-generated comparison cannot select it; keep
   the field unresolved otherwise.
 - Confirmed allocation values are provisional cash-flow inputs. The taxpayer
-  chooses the final allocation again in the annual 2026 return.
+  chooses the final allocation again in the annual {year} return.
 - Confirmed Box 2 allocation values must total 100% when shown for fiscal partners.
 
 ---
@@ -234,8 +238,8 @@ The following annual return fields have no equivalent in the provisional assessm
 
 | Annual field_id | Reason not in provisional |
 |---|---|
-| `box3.werkelijk_rendement_*` | Werkelijk rendement is not part of provisional 2026 |
-| `onderneming.*` other than `onderneming.geschatte_winst` | Only the dedicated expected-profit forecast is supported in provisional 2026 |
+| `box3.werkelijk_rendement_*` | Werkelijk rendement is not part of provisional {year} |
+| `onderneming.*` other than `onderneming.geschatte_winst` | Only the dedicated expected-profit forecast is supported in provisional {year} |
 | `onderneming.zelfstandigenaftrek` / `onderneming.startersaftrek` / `onderneming.ondernemersaftrek_totaal` / `onderneming.mkb_winstvrijstelling` / `onderneming.kleinschaligheidsinvesteringsaftrek` | Entrepreneur deductions are never entered or computed in a provisional workpack; the Belastingdienst applies them itself |
 | `aftrek.zorgkosten` | Rolled into general estimated deductions |
 | `aftrek.giften_anbi` | Rolled into general estimated deductions |

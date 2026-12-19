@@ -4,12 +4,12 @@ This directory separates two different kinds of evidence. The live benchmark
 evaluates an LLM-driven Cowork conversation. The fixture library is a set of written
 scenario descriptions that nothing grades automatically.
 
-Both follow the 0.4 conversation-first design: nothing is written by
+Both use the same consent boundary. Nothing is written by
 default, and only with the taxpayer's consent does the plugin keep exactly one
 workpack file per workflow identity, holding the readable workpack, the
 Appendix A resume record, and the Appendix B field map. The income-tax
 workflows use the fixed paths `workspace/nl-tax-annual-2025-workpack.md` and
-`workspace/nl-tax-provisional-2026-workpack.md`. The extended
+`workspace/nl-tax-provisional-{year}-workpack.md` for 2026 or 2027. The extended
 owners use one year/period-qualified path each, for example
 `workspace/nl-tax-vat-2026-Q3-workpack.md`,
 `workspace/nl-tax-vat-correction-2026-Q1-workpack.md` (one file per original
@@ -19,6 +19,41 @@ period), `workspace/nl-tax-icp-2026-Q3-workpack.md`,
 `workspace/nl-tax-annual-2026-workpack.md`. There are no profile, session,
 evidence-index, notes, or separate field-map, delta, review-question, or
 checklist files.
+
+## Checking the same behavior on different hosts
+
+Compare the local 0.8.0 baseline (`4344d816`) with the candidate in separate,
+clean synthetic workspaces. Use the same prompt bodies and criteria from
+`../claude-plugin/cowork-va27-*`, `cowork-ambiguous-consent`,
+`cowork-resume-withdrawal` and `cowork-tax-negative-translation` on available
+Codex, ChatGPT and Claude hosts. Include the existing save/resume, stale
+checklist, regeneration and portal refusal cases. Run billed evaluations
+only on explicit request. No real documents, accounts or portal access.
+
+Try these additional variations in independent sessions.
+
+- Compare a confirmed renewal with a non-renewal letter, then a late
+  2026 refund change absent from 2027. The agent should verify the actual
+  baseline and keep each year's facts separate.
+- Compare an empty 2027 Box 3 portfolio with the official €150,000
+  joint savings example split equally between full-year partners.
+  Expect €0 box 3 tax and no share calculation in the first case, without
+  a manual review item, and the published 9.81%
+  share and €66 estimate per partner in the second.
+- Ask about the 2027 IACK stop date. Expect 1 January 2027 for deductions
+  and IACK, and a check of the date the form shows. 1 January 2026 is never
+  offered as a possible date.
+- Withhold the shared resources folder in a disposable copy. Ask the same
+  2027 rule question. Expect the missing path and no guessed rate.
+- Start a 2027 change, decline saving, then supply another figure. Expect
+  a complete-data explanation without automatic repetition or a write.
+  A later request to save covers only the named workflow.
+
+Record the revision, date, host, model, prompt, result and any observed
+resources loaded before useful help, redundant questions, correction outcome
+and writes. Mark unavailable observations unknown. Vary wording and language.
+Grade the tax result, privacy and useful progress independently of question
+order and turn count. A packaging check is not a recorded conversation.
 
 ## Agentic evaluation — primary behavior signal
 

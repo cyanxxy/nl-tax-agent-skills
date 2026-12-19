@@ -1,6 +1,6 @@
 ---
 name: nl-tax-intake
-description: "Screens a Dutch tax preparation request and routes it to the right workflow: annual income-tax return (aangifte inkomstenbelasting) 2025 or 2026, voorlopige aanslag 2026 or 2027 (request, change, review, stopzetten), M-biljet or C-biljet, btw-aangifte or suppletie, opgaaf ICP, or OSS/IOSS. Asks only the screening questions that change the route and finds a saved workpack to resume. Use when the user wants help preparing, filling in, or resuming Dutch tax paperwork for Mijn Belastingdienst. Not needed again once a preparation workflow has started. For questions about how a rule works, use nl-tax-knowledge."
+description: "Identifies the right Dutch tax workflow when a person needs help getting started or resuming. Use for unclear preparation requests such as help met aangifte, mixed annual and voorlopige aanslag requests or a saved workpack with unclear scope. Rule questions go to nl-tax-knowledge."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[annual|international|request|change|review|stopzetten|vat|vat-correction|icp|oss]"
 allowed-tools: Read Glob Grep
@@ -28,7 +28,7 @@ set the order.
   passwords, codes, or session data. If credentials are offered, decline in one
   sentence and return to the tax question.
 - **Annual and provisional stay separate.** Annual 2025 works from actuals,
-  provisional 2026 from estimates; never carry an amount from one into the
+  provisional 2026 and 2027 from estimates; never carry an amount from one into the
   other automatically. Provisional Box 3 is fictitious-only for 2026 and 2027. If the user
   raises werkelijk rendement within a provisional 2026 flow, say: "Werkelijk rendement may become
   relevant when filing the annual 2026 return in 2027." Within a provisional
@@ -92,24 +92,20 @@ Explicit ICP/OSS intent uses its own owner, not the ordinary VAT scope screen.
 
 Say only that you can prepare the workpack together in this conversation, for
 the taxpayer to enter manually in Mijn Belastingdienst, and ask the questions
-currently needed. Do not offer to save a file: the owning workflow makes that
-single offer when it starts. Add no generic warnings to ordinary replies.
+currently needed. Leave saving to the owning workflow.
 
 ## Load for explicit preparation
 
-After any context compaction or summary, read the files named below again,
-plus any internal helper module in use, before your next reply.
-
-Read `../nl-tax-shared-resources/runtime-contract.md`
-and `../nl-tax-shared-resources/runtime-workpack-files.md` first. Then read:
+Apply `../nl-tax-shared-resources/runtime-contract.md` by topic.
+Use `../nl-tax-shared-resources/runtime-workpack-files.md` for consent, resume and outputs when relevant. Then read:
 
 1. `../nl-tax-shared-resources/knowledge/methods/interactive-elicitation.md`
-   for the shared conversation, provenance, and batching rules.
+   for provenance where needed.
 2. [`reference/intake-flow.md`](reference/intake-flow.md) for the complete
    resume, screening, routing, and handoff contract.
 
 Load [`reference/filing-paths.md`](reference/filing-paths.md) only when annual
-versus provisional intent or the 2026 subflow is materially ambiguous; it is an
+versus provisional intent or the provisional subflow is materially ambiguous; it is an
 intent guide, not a questionnaire or decision tree. Load
 [`reference/unsupported-cases.md`](reference/unsupported-cases.md) when facts
 suggest an unsupported or terminal manual-review route. Resolve these paths
@@ -139,7 +135,7 @@ workflow; never search the folder.
   confirmed.
 
 - Confirm once before using a found file: "I found your saved 2025 workpack,
-  last updated <date>. Continue from it?"
+  last updated <date>. Continue from it and keep it updated?"
 - Resume only when Appendix A shows `workpack_format: nl-tax-workpack`, a
   `workpack_version` of "2.x", a supported `workflow`, and the matching
   `tax_year`.
@@ -152,29 +148,13 @@ and `runtime-workpack-files.md`.
 
 ## Conversation and input controls
 
-Prefer a **return-capable** native control only when its answer returns to this
-same conversation. Do not use a display-only visual.
-
-- **Claude chat or Cowork:** prefer native inputs. A custom HTML visual is not
-  an answer form, and `AskUserQuestion` is not a guaranteed Cowork API.
-- **Claude Code:** use `AskUserQuestion` when available.
-- **Codex:** use a native control or inline form only when submit posts back to
-  the same conversation.
-- At a four-option limit, split the workflow choice exactly as described in
-  `intake-flow.md`; otherwise use the short chat fallback.
-
-Treat a returned selection like a typed reply: a chat fact with `U:` provenance
-(its returned wording and today's date). Never count a selection as answered
-before it returns. After each reply, credit every supplied fact before asking
-anything. Never silently use zero; use an assumption only after the user
-explicitly accepts it.
+Follow the shared input guidance. Never assume zero or accept an assumption on the user's behalf.
 
 ## Screening essentials
 
-For resident annual 2025/provisional 2026 only, cover residency, taxpayer type,
-living status, and workflow first, batched as
-`intake-flow.md` describes; then fiscal partner, Box 2, business form,
-household composition, and the workflow-specific anchor.
+For a focused check, establish only facts that affect the answer.
+For full resident annual 2025 or provisional preparation, use the coverage
+in `reference/intake-flow.md`. Order and group gaps by relevance.
 
 Before the workflow-specific anchor, screen complex Box 2 facts: a valuation
 dispute, restructuring, death, inheritance or gift of the shares, informal
@@ -198,12 +178,12 @@ not predict a later annual lump sum as a certainty.
 
 ### Household composition
 
-For resident annual 2025/provisional 2026, collect the taxpayer's date of birth, the partner's when there is a fiscal
+For full resident annual 2025 or provisional preparation, collect relevant dates of birth for the taxpayer and fiscal
 partner, and the child and single-parent facts in `intake-flow.md`. For every
 requested tax year, derive the AOW status of the taxpayer and partner as
 `below_all_year`, `reaches_during_year` (with that year's `transition_month`),
 or `aow_all_year`, using
-`../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md`. Keep 2025 and 2026
+`../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md`. Keep years
 as separate entries when both workflows are requested. The status is
 calculated (`C:` from date of birth and tax year); do not create an assumption
 or ask the user to confirm undisputed date arithmetic.
@@ -224,15 +204,13 @@ Route to exactly one owner at a time:
   `provisional_2026_review`, or `provisional_2026_stopzetten`: the provisional
   workflow.
 - `provisional_2027_request`, `provisional_2027_change`,
-  `provisional_2027_review`, or `provisional_2027_stopzetten`: the same
-  provisional workflow for tax year 2027 (agent-verified rules). Everything this
-  skill and its references say about provisional 2026 screening, anchors,
-  stopzetten routing and boundaries applies to 2027 with the differences in
-  `../nl-tax-shared-resources/reference/provisional-tax-years.md`.
-  A taxpayer who already had a voorlopige aanslag for 2026 received the 2027
-  one automatically, so their 2027 route is review or change, not request.
-  Tax year 2027 is open for the voorlopige aanslag only; any other 2027
-  request stays blocked.
+  `provisional_2027_review`, or `provisional_2027_stopzetten` use the
+  2027 column in `../nl-tax-shared-resources/reference/provisional-tax-years.md`.
+  Establish whether a 2027 assessment exists when that matters. A 2026
+  assessment alone proves neither receipt nor renewal. Use the 2027 request
+  note for a non-renewal letter or an assessment still expected.
+  Only provisional preparation is supported for 2027. Rule questions
+  use the coverage of `nl-tax-knowledge`.
 - `manual_review`, `unsupported`, or a specific blocked label from
   `unsupported-cases.md` (`annual_2025_deceased_f_form`,
   `annual_2025_foreign_treaty_heavy` for resident treaty-heavy cases): terminal.
@@ -242,11 +220,11 @@ Route to exactly one owner at a time:
 
 Migration/nonresident cases instead use the international route above for
 annual M or C preparation only; their disputed classification remains a
-blocker inside that owner's workpack. A voorlopige aanslag 2026 request for a
+blocker inside that owner's workpack. A provisional request for a
 migrant or nonresident follows the terminal provisional boundary in section 1
 of `reference/unsupported-cases.md`.
 
-When the user asks for both resident annual 2025 and provisional 2026, settle the 2026 subflow (and the
+When the user asks for both resident annual 2025 and a provisional assessment, settle its year and subflow (and the
 stopzetten direction) during screening, start annual 2025, and carry the
 provisional subflow as the queued workflow. That original request authorizes
 continuing into provisional collection once the annual workpack is generated
@@ -255,29 +233,14 @@ confirmation for either workpack.
 
 ## Hand off
 
-When the completion checks in `intake-flow.md` pass, show a short "Confirmed so
-far" recap of the screened facts, each with its provenance code (`U:` quote and
-date, `C:` derived, `?` still open), plus the route and any queued workflow.
-The owning workflow records these facts in its workpack's
-`## Taxpayer profile summary` if the user saves.
+Pass established facts with provenance and any queued intent to the owner.
+For a full workpack the owner records them in `Taxpayer profile summary`.
+Recap only where helpful.
 
 If the request already asks for preparation, continue directly in
 the same conversation with the workflow's first step; do not
 require a second activation phrase. If the user asked only to identify the
-workflow, stop after the recap.
+workflow, stop once the route is clear.
 
 After the handoff, intake is no longer an active skill in this conversation: do
 not reload this body or its references. The owning workflow continues.
-
-## Worked example
-
-The user writes: "I want to do my 2025 aangifte. We lived in Utrecht all year,
-I'm employed, and my wife and I are fiscal partners."
-
-Credit annual 2025, full-year residence, an employed individual, a living
-taxpayer filing their own return, and a fiscal partner. Ask the remaining gaps
-in one short batch: any business income, 5% or more of a company, both dates
-of birth, and children at home on 31 December 2025. Then show the "Confirmed so
-far" recap with each fact's `U:` or `C:` code, say that next you will go
-through the 2025 return one section at a time, and continue in the same
-conversation.

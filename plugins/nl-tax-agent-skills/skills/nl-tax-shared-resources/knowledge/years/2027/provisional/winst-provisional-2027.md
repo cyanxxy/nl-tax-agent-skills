@@ -9,8 +9,9 @@ last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
-The official pages below were read and compared with this note by the agent on
-11 December 2026. No human or tax-professional review has taken place.
+Targeted agent check, 19 December 2026 — Hours conditions (`bd_fisin2027_h8`) and conflicting late-change guidance. The two va2027 online help pages were read again and match the field description below.
+
+The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
 
 ## Rule
 
@@ -64,6 +65,13 @@ from `onderneming.geschatte_winst`.**
 | Urencriterium | at least 1,225 hours |
 | Verlaagd urencriterium (startersaftrek bij arbeidsongeschiktheid) | at least 800 hours, but not more than 1,225 |
 
+Under section 8.9 of `bd_fisin2027_h8`, the ordinary hours test also
+requires spending more time on the business than on other work combined.
+That comparison does not apply if the person was not an entrepreneur in
+at least one of 2022–2026. A mid-year start does not reduce the 1,225 hours.
+For pregnancy interruption, the unworked hours over 16 weeks count. Hours
+alone do not establish entitlement to a deduction.
+
 Notes on these rows:
 
 - The startersaftrek is not abolished for 2027 but is reduced to a token
@@ -78,9 +86,8 @@ Notes on these rows:
   `bd_tariefsaanpassing_aftrekposten` and `bd_own_home_deduction_cap_2027`. Do
   not reuse the 2026 figures. The Belastingdienst calculates the reduction
   itself.
-- The consulted 2027 pages do not print a 2027 per-kilometre amount for
-  business use of a private vehicle; the "Veranderingen inkomstenbelasting
-  2027" pages did not exist on 11 December 2026. Do not state a 2027 amount.
+- Business mileage is outside the sources covered by this note. Do not
+  infer a per-kilometre amount from a previous year.
 - The chapter gives no 2027 table for the kleinschaligheidsinvesteringsaftrek
   (only the EUR 450 minimum per asset). Investeringsaftrek stays an item the
   taxpayer estimates inside the one profit figure.
@@ -88,10 +95,9 @@ Notes on these rows:
 
 ## THE ROLLOVER TRAP FOR 2027
 
-Perform this check explicitly for every ondernemer.
+Check any earlier basis used for a forecast. A new applicant may have no prior assessment.
 
-A taxpayer who already had a voorlopige aanslag does not request a new one;
-the Belastingdienst extends it automatically for 2027. A 2027 assessment that
+A 2027 assessment that
 was sent and never changed rests on 2025 data, and the online form offers to
 pre-fill the data from the return over 2025. Either way the 2027 profit figure
 can rest on an earlier year.
@@ -117,7 +123,7 @@ For a starter the fall in the startersaftrek makes that difference large.
 Frame it as a check, never as a finding about how the Belastingdienst
 calculated the assessment.
 
-**The check.** Ask:
+**Relevant facts when an assessment exists**
 
 1. Which year's figures does the current voorlopige aanslag 2027 rest on?
 2. What profit estimate does it use, and is it still the taxpayer's own best

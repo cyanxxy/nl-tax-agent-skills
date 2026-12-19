@@ -1,6 +1,6 @@
 ---
 name: nl-tax-knowledge
-description: "Answers questions about how Dutch tax rules work in 2025 and 2026, and for the 2027 voorlopige aanslag, from bundled, source-cited notes: Box 1 (wages, eigen woning, hypotheekrenteaftrek), Box 2 (aanmerkelijk belang), Box 3 (heffingsvrij vermogen, werkelijk rendement), heffingskortingen, fiscaal partner, voorlopige aanslag, ZZP and winst uit onderneming, btw/VAT, KOR, ICP, OSS, emigration or nonresident rules, year-end deadlines, and the basics of erfbelasting, schenkbelasting and the werkkostenregeling. Names the year and official source, says when a note was checked by the agent rather than a tax professional, and writes no files. Use when the user asks what a rule, rate, threshold, or deadline is rather than asking to prepare a return."
+description: "Answers Dutch tax questions from official sources. Use for vragen over belastingregels, tarieven, vrijstellingen, deadlines, comparisons and form locations without preparing a return. Covers 2025 and 2026 income tax, VAT, ICP, OSS, M/C, ZZP, WKR, erfbelasting and schenkbelasting. For 2027 covers voorlopige aanslag, Box 1–3, credits and selected room rental, family care and year-end topics."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[tax-rule question]"
 allowed-tools: Read Glob Grep

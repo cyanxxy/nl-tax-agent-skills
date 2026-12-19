@@ -1,5 +1,14 @@
 # Helper: Box 1 Income and Own Home (Eigen Woning)
 
+## Contents
+
+- Boundaries
+- Canonical knowledge sources
+- Evidence & input gates
+- Box 1 income classification & screening
+- Own-home
+- Question packet format
+
 Internal read-only helper module for `nl-tax-annual-return` and
 `nl-tax-provisional-assessment`. Returns sourced Box 1 income and eigen woning
 findings, arithmetic checks, and open-question packets to the owning workflow.
@@ -33,9 +42,9 @@ owning skill directory):
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md` (2026 provisional brackets, AOW transition rates, credits)
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/own-home.md` (2026 WOZ peildatum 1 Jan 2025, 2026 forfait, cap rate, Hillen percentage)
   - `../nl-tax-shared-resources/knowledge/own-home/eigenwoningforfait.md` and `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply)
-- **Provisional 2027:** everything this module says about provisional 2026 applies with 2027 values.
+- **Provisional 2027.** Use the shared method and these year-specific sources.
   - `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` (2027 provisional brackets, AOW transition rates, credits)
-  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/own-home.md` (WOZ peildatum 1 Jan 2026, 2027 forfait table, Hillen percentage; the 2027 tariefsaanpassing percentage is not published)
+  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/own-home.md` (WOZ peildatum 1 Jan 2026, 2027 forfait table, Hillen percentage, including the sourced high-income deduction cap)
   - `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply). Do not use `eigenwoningforfait.md` for 2027: it carries the 2025 and 2026 tables only.
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
@@ -52,8 +61,8 @@ Appendix A `sources_loaded`.
 2. **Annual 2025:** a document closes a gap only when its row is `extracted`
    (not `needs review`) and its tax year is `2025` (flag a wrong-year
    jaaropgaaf as an anomaly and exclude it).
-3. **Provisional 2026:** year-end evidence (jaaropgaaf 2026, hypotheek
-   jaaroverzicht 2026) is not required. Label every figure as an estimate or
+3. **Provisional {year}:** year-end evidence (jaaropgaaf {year}, hypotheek
+   jaaroverzicht {year}) is not required. Label every figure as an estimate or
    baseline (`B:`) with its source and any uncertainty note; preserve supplied
    precision or whole euros without inventing arbitrary rounding.
 
@@ -75,13 +84,13 @@ Appendix A `sources_loaded`.
 - **Benefits:** UWV (WW, WIA, WAO, Ziektewet), SVB (AOW, Anw), and municipal
   benefits (bijstand) are taxable Box 1 income. **AKW (kinderbijslag) is NOT
   taxable Box 1 income** — never include it.
-- **Provisional 2026 estimates:**
+- **Provisional {year} estimates:**
   - *Employment:* estimate `fiscaal loon` from YTD payroll plus remaining pay
     (account for raises, job changes, leave, holiday-allowance double-counting,
     bonuses/13th month; or use latest jaaropgaaf as a labeled baseline and ask
-    about material 2026 changes).
-  - *Pensions & benefits:* use a 2026 payment schedule when available, or
-    annualise current taxable payments noting known 2026 changes. For an AOW
+    about material {year} changes).
+  - *Pensions & benefits:* use the active year’s payment schedule when available, or
+    annualise current taxable payments noting known {year} changes. For an AOW
     transition year, use the actual start month — never multiply a post-start
     monthly payment by 12. For UWV benefits (WW, WIA), note that WW typically
     decreases or expires during the year; mark all pension/benefit estimates as
@@ -132,7 +141,7 @@ Appendix A `sources_loaded`.
   amount does not itself forfeit deduction (including aflossingsvrij); test any
   loan increase separately.
 - **WOZ peildatum:** annual 2025 uses peildatum **1 January 2024**; provisional
-  2026 uses peildatum **1 January 2025** (if unavailable, use latest notice only
+  2026 uses **1 January 2025** and provisional 2027 uses **1 January 2026** (if unavailable, use latest notice only
   as a clearly labeled fallback estimate with a review item).
 - **Deductible vs non-deductible:** deductible = mortgage interest paid +
   qualifying one-off mortgage financing costs (advice, mortgage-deed notary/
@@ -141,15 +150,15 @@ Appendix A `sources_loaded`.
   insurance, maintenance/renovation, purchase costs (overdrachtsbelasting,
   purchase broker, purchase deed).
 
-- **Provisional 2026 mortgage-interest projection by loan type:**
+- **Provisional {year} mortgage-interest projection by loan type:**
   - *Annuity (`annuitair`):* interest decreases each year as principal is repaid —
-    use the lender's 2026 schedule if available, or estimate from remaining
+    use the lender's {year} schedule if available, or estimate from remaining
     balance and interest rate.
   - *Linear (`lineair`):* estimate from remaining balance minus annual principal
     repayment, multiplied by the interest rate.
   - *Interest-only (`aflossingsvrij`, pre-2013 qualifying):* use current annual
     interest.
-  - Flag uncertainty if the interest rate is variable or resets during 2026.
+  - Flag uncertainty if the interest rate is variable or resets during {year}.
 
 ### Arithmetic parity check (show every line explicitly)
 

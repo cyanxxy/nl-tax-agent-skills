@@ -1,12 +1,5 @@
 # Provisional Output Contract — Required Sections and Validation Rules
 
-> **Tax year.** This file is written with 2026 as the provisional tax year. For a
-> `provisional_2027_<subflow>` workflow apply
-> `../nl-tax-shared-resources/reference/provisional-tax-years.md` (resolved from
-> the skill directory): 2027 identity, file, notes, dates and figures replace the
-> 2026 ones. The 2027 notes are agent-verified; readiness follows the same
-> rules as 2026.
-
 ## Contents
 
 - Purpose
@@ -42,7 +35,7 @@ This document defines the mandatory sections, labeling requirements, and validat
   sections, with no template fill notes, no bracketed instructions, and no
   Appendix A or Appendix B YAML (the field map appears as its summary table).
 - The only file this workflow may write is
-  `workspace/nl-tax-provisional-2026-workpack.md`, and only while save consent
+  `workspace/nl-tax-provisional-{year}-workpack.md`, and only while save consent
   is active in this conversation (a fresh yes, a found file the user confirmed
   resuming, or an attached copy the user agreed to keep saving). Appendix A
   `save_consent` records that decision; it never authorizes a write. Update it
@@ -132,7 +125,7 @@ contains these top-level sections in this order:
 
 Sections not applicable to the current subflow must be explicitly marked as "N/A — not applicable for [subflow]" rather than omitted.
 
-`Taxpayer profile summary` holds residency, taxpayer type, 2026 AOW status
+`Taxpayer profile summary` holds residency, taxpayer type, {year} AOW status
 and transition month (taxpayer and partner), fiscal partner, household,
 Box 2 screening, and business screening, each with provenance, and no BSN,
 IBAN, or names. `Documents and sources` holds one row per document or chat
@@ -168,7 +161,7 @@ promotes `draft`.
 For a `provisional_2027_<subflow>` workpack only, the line directly below the
 STATUS banner reads: "The 2027 rules were read from the official
 Belastingdienst pages and checked by the agent, not reviewed by a tax
-professional." A 2026 workpack has no such line. A 2027 source conflict
+professional." A reviewed 2026 workpack has no such line. A 2027 source conflict
 follows the source-conflict rule in
 `../nl-tax-shared-resources/runtime-contract.md` (section "Agent-verified
 workflows"): an open item is listed in Open questions with its field
@@ -180,7 +173,7 @@ workflows"): an open item is listed in Open questions with its field
 
 Every monetary amount in the workpack MUST be labeled with one of:
 
-- **estimate** — a forward-looking projection provided by the taxpayer for 2026
+- **estimate** — a forward-looking projection provided by the taxpayer for {year}
 - **from-baseline** — a value carried from an existing voorlopige aanslag or prior-year data
 
 Do NOT present any amount without a label. Unlabeled amounts create ambiguity about whether they are actuals, estimates, or inherited values.
@@ -195,15 +188,15 @@ full-year forecast in the portal section `Winst uit onderneming`:
 from-baseline label, and manual review. Do not use the generic Box 1
 other-income field as a business-profit substitute.
 
-`../nl-tax-shared-resources/knowledge/years/2026/provisional/winst-provisional-2026.md` is
-canonical for this field and for every 2026 business figure named anywhere in
+`../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md` is
+canonical for this field and for every {year} business figure named anywhere in
 this contract. Read each figure there; never restate one from memory.
 
 **Confirmed field semantics -- REQUIRED.** The workpack MUST record the estimate
 on exactly these terms, and the agent MUST state them to the taxpayer before the
 amount is recorded:
 
-- the winst the taxpayer expects to earn as ondernemer in 2026;
+- the winst the taxpayer expects to earn as ondernemer in {year};
 - taken **before** the ondernemersaftrek and **before** the
   MKB-winstvrijstelling -- an estimate already reduced by either one is too low;
 - excluding the btw payable and the btw reclaimable;
@@ -213,7 +206,7 @@ amount is recorded:
 The provisional workpack MUST NOT prepare annual profit-and-loss or balance
 accounts, zelfstandigenaftrek, startersaftrek, ondernemersaftrek,
 MKB-winstvrijstelling, KIA, a bijdrage Zvw amount, cessation profit, or final
-tax. The 2026 form has no amount field for any of them. Complex forms and events
+tax. The {year} form has no amount field for any of them. Complex forms and events
 route to terminal manual review.
 
 When a forecast applies, it MUST also appear as its own row in the change
@@ -230,8 +223,8 @@ delta and in the Box 1 income-before-own-home rollup. A workpack that records
 
 ## Voorlopige aanslag Zorgverzekeringswet -- REQUIRED companion item
 
-`../nl-tax-shared-resources/knowledge/years/2026/provisional/zvw-provisional-2026.md` is canonical
-for the 2026 percentage, the maximumbijdrage-inkomen, and every other figure in
+`../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md` is canonical
+for the {year} percentage, the maximumbijdrage-inkomen, and every other figure in
 this section. Read them there; never restate one from memory, and never multiply
 the percentage by the ceiling.
 
@@ -242,17 +235,17 @@ Zorgverzekeringswet without waiting to be asked, and MUST record:
 - that such a taxpayer receives **two** aanslagen -- one for the
   inkomstenbelasting/premie volksverzekeringen and a separate one for the
   bijdrage Zvw -- and may hold a separate **voorlopige aanslag
-  Zorgverzekeringswet 2026** alongside the income-tax one;
+  Zorgverzekeringswet {year}** alongside the income-tax one;
 - that the voorlopige aanslag Zvw has its **own change route**. No reviewed
   source establishes whether a change to the income-tax voorlopige aanslag is
   coupled to the Zvw assessment, so the taxpayer must check the Zvw assessment
   separately and the workpack records what they find;
 - the answer to the direct question "Have you (the taxpayer) received a
-  voorlopige aanslag Zorgverzekeringswet for 2026, and what income estimate does
+  voorlopige aanslag Zorgverzekeringswet for {year}, and what income estimate does
   it use?", with provenance -- or an open row in Missing information when the
   taxpayer does not know. Never assume there is none and never enter a zero;
 - a human-subject action line, for example: "You (the taxpayer) also check your
-  voorlopige aanslag Zorgverzekeringswet 2026 in Mijn Belastingdienst and change
+  voorlopige aanslag Zorgverzekeringswet {year} in Mijn Belastingdienst and change
   it separately if its estimate is no longer right.";
 - that the Zvw base is the belastbare winst, a different figure from
   `onderneming.geschatte_winst`, which is taken before the ondernemersaftrek and
@@ -276,35 +269,10 @@ workpack companion section and the human review action.
 
 ## Rollover-trap check -- REQUIRED
 
-A voorlopige aanslag 2026 that the Belastingdienst extended automatically, or
-that opened pre-filled from an earlier return, rests on an earlier year's
-figures. No reviewed source states that a carried-over business estimate is
-recalculated for the new year's ondernemersaftrek, and the zelfstandigenaftrek
-has fallen sharply between the two years -- both amounts are in
-`winst-provisional-2026.md`. A 2026 calculation still resting on the older,
-higher zelfstandigenaftrek overstates the deduction, so the taxpayer pays too
-little through the year and owes the difference when the final 2026 assessment
-is made up.
-
-For every taxpayer whose 2026 voorlopige aanslag was extended automatically or
-opened pre-filled, the workpack MUST record the answers to:
-
-1. Which year's figures does the current voorlopige aanslag 2026 rest on?
-2. What profit estimate does it use, and is that still the taxpayer's own best
-   estimate for 2026?
-3. Does the taxpayer's own reasoning about the amount still use a
-   zelfstandigenaftrek from an earlier year?
-
-Flag any calculation that still rests on a zelfstandigenaftrek above the 2026
-amount in `winst-provisional-2026.md`, and put the finding in words the taxpayer
-can act on. An unanswered question stays an open row in Missing information;
-never fill the gap with an assumption and never enter a zero.
-
-A change made to the previous year's voorlopige aanslag (2025 for a 2026
-workpack, 2026 for a 2027 workpack) after the cut-off date stated in the tax
-year's winst note is not carried into the new year automatically. Where the
-taxpayer made such a late correction, re-derive the estimate from their own
-current forecast rather than assuming it followed.
+For prefill or renewal, record the year underlying the baseline and compare
+any profit with the taxpayer's own forecast and reasoning. Use the year's
+profit note for deduction changes. Do not infer the authority used an older
+deduction. Check late corrections under the year's change note.
 
 ---
 
@@ -322,17 +290,15 @@ The workpack MUST be rejected if any of the following are true:
 - The workpack offers any method choice for box 3
 - Box 3 calculation uses any method other than the three-category fictitious return
 
-If the user asks about werkelijk rendement, answer in the conversation with:
-"Werkelijk rendement may become relevant when filing the annual 2026 return in
-2027." Do not add that exchange to the workpack as an input or option.
+Answer questions about actual return using the annual redirect in the year table. Keep that exchange outside the workpack.
 
 ### Required box 3 structure
 
 The box 3 section MUST follow this structure:
 
-1. Categorie I: Banktegoeden — amount as of 1 January 2026
-2. Categorie II: Overige bezittingen — amount as of 1 January 2026
-3. Categorie III: qualifying Box 3 schulden — amount as of 1 January 2026,
+1. Categorie I: Banktegoeden — amount as of 1 January {year}
+2. Categorie II: Overige bezittingen — amount as of 1 January {year}
+3. Categorie III: qualifying Box 3 schulden — amount as of 1 January {year},
    after the official inclusion/exclusion screen. A generic non-own-home debt
    is not accepted automatically; unresolved debts remain manual-review rows
    outside the totals
@@ -344,17 +310,13 @@ The box 3 section MUST follow this structure:
 9. Box 3 income
 10. Box 3 tax at the rate from `box3-provisional.md`
 
-The official 2026 page says 3 decimals in its general step but shows 2 decimals
-in worked examples. If a review estimate displays the aandeel, the workpack
-MUST identify the convention used and state that the live portal calculation
-and resulting beschikking are authoritative; it must not claim either display
-rule is the binding portal algorithm.
+Use the year's Box 3 note for rounding and for a zero or negative base. Show the supported steps and label estimates.
 
 ### Required box 3 note
 
 Every workpack with a box 3 section MUST include:
 
-> Werkelijk rendement is not part of provisional 2026.
+> Werkelijk rendement is not part of provisional {year}.
 
 No additional werkelijk-rendement input instructions, fields, calculations, or method-choice wording may be added.
 
@@ -362,7 +324,7 @@ No additional werkelijk-rendement input instructions, fields, calculations, or m
 
 ## Box 2 validation rule
 
-Standard Box 2 provisional preparation is supported for `provisional_2026` request and change flows.
+Standard Box 2 provisional preparation is supported for `provisional_{year}` request and change flows.
 
 The workpack and field map may include:
 
@@ -401,18 +363,7 @@ entry is the final check. Review and stopzetten produce no field map.
 
 ### Full re-entry reminder — REQUIRED
 
-Every change-subflow workpack MUST include this reminder:
-
-> Prepare and verify the complete dataset; the change form requires all applicable categories, not only the changed item.
-
-The reminder must appear:
-- In the workpack body (not just in footnotes or appendices)
-- Before the field map summary section
-
-The portal may offer to pre-fill figures from the most recent annual return, but
-it does not carry forward the current voorlopige-aanslag figures. Whether the
-form opens blank or pre-filled, the workpack covers every applicable category.
-Never claim that omitted values default to zero.
+Explain before the map that the taxpayer verifies all applicable categories even if unchanged. Use the active change note for the prefill year. Omission never establishes zero.
 
 ### Delta summary — REQUIRED
 
@@ -444,15 +395,15 @@ complete dataset again; the review itself produces no field map.
 
 ## Stopzetten validation rules
 
-Moving abroad requires residency review and is **not a categorical stopzetten reason**. A workpack must apply the provisional 2026 migration boundary in section 1 of `../nl-tax-intake/reference/unsupported-cases.md` (terminal for the provisional workflow) rather than producing a stopzetten outcome solely from the move. That boundary does not send the voorlopige aanslag to the international M/C owner: an annual M or C precollection draft cannot change or stop a voorlopige aanslag.
+Moving abroad requires residency review and is **not a categorical stopzetten reason**. A workpack must apply the provisional {year} migration boundary in section 1 of `../nl-tax-intake/reference/unsupported-cases.md` (terminal for the provisional workflow) rather than producing a stopzetten outcome solely from the move. That boundary does not send the voorlopige aanslag to the international M/C owner: an annual M or C precollection draft cannot change or stop a voorlopige aanslag.
 
 For review/change context, an **unsolicited** VA from earlier data **may be issued**, but it is **not guaranteed**; do not present a later VA as automatic.
 
 ### Current-date cutoff gate -- REQUIRED
 
-Before writing stopzetten instructions, compare the current date to 2026-10-01.
-If the current date is on or after 2026-10-01, the workpack MUST NOT include a
-stopzetten checklist. It must state that the 2026 stopzetten cutoff has passed
+Before writing stopzetten instructions, compare the current date to {year}-10-01.
+If the current date is on or after {year}-10-01, the workpack MUST NOT include a
+stopzetten checklist. It must state that the {year} stopzetten cutoff has passed
 and route the user to review/change or to a separate filing-status review and,
 when a return will be filed, annual settlement.
 
@@ -479,16 +430,13 @@ If the user currently PAYS a monthly amount and the amount is incorrect:
 - The workpack MUST redirect to the change subflow
 - The workpack MUST NOT provide stopzetten guidance for payment correction
 - The workpack MUST explain that stopping payments does not reduce the tax obligation and can create arrears under the current beschikking
-- Record the redirect before continuing: the subflow becomes change (in the conversation and, when saved, in the `Subflow` heading and Appendix A `workflow: provisional_2026_change`); the payment baseline goes into `Existing baseline, if any` with provenance and `baseline` is `in_progress`; `stopzetten_direction` is `complete` with the route `change VA (payment case)` recorded in `Stopzetten outcome`; `confirm` returns to `not_started` and `generation_confirmed` to `false`. This avoids returning to stopzetten on the next turn.
+- Record the redirect before continuing: the subflow becomes change (in the conversation and, when saved, in the `Subflow` heading and Appendix A `workflow: provisional_{year}_change`); the payment baseline goes into `Existing baseline, if any` with provenance and `baseline` is `in_progress`; `stopzetten_direction` is `complete` with the route `change VA (payment case)` recorded in `Stopzetten outcome`; `confirm` returns to `not_started` and `generation_confirmed` to `false`. This avoids returning to stopzetten on the next turn.
 
 ### Refund user guidance — REQUIRED
 
 If the user currently RECEIVES a monthly refund:
 
-- The workpack MUST include a manual checklist for the official Mijn Belastingdienst stopzetten process
-- For deductions and IACK, it MUST state that the stop is retroactive to
-  1 January 2026 and show already-received amounts as a possible repayment
-  controlled by a separate Belastingdienst notice
+- Include human steps only after receipt and before the cutoff. Record the component's effect from the year's stopzetten note. Keep repayment of amounts already received under a separate notice.
 - For the algemene heffingskorting, it MUST record the chosen first day of the
   month and describe the payment effect as prospective from that selected/next
   payment month
@@ -500,21 +448,11 @@ If the user currently RECEIVES a monthly refund:
 ## Sources used section — REQUIRED
 
 Every workpack MUST list exactly the `source_id` values consulted for
-provisional 2026, one per line, and that list MUST equal Appendix A
+provisional {year}, one per line, and that list MUST equal Appendix A
 `sources_loaded`. Do not copy IDs from the annual workflow; the same ID may
 appear in both workpacks only when it was independently consulted for both.
 This provides traceability and allows a check against the knowledge base.
 
-### Example
-
-```
-## Sources used
-- bd_box3_2026_provisional
-- bd_provisional_request_2026
-- bd_provisional_rates_2026
-```
-
----
 
 ## Not submission advice section -- REQUIRED
 
@@ -535,8 +473,8 @@ Do not expand it into generic credential boilerplate.
 
 `Appendix A — Resume record` is one fenced `yaml` block with
 `workpack_format: nl-tax-workpack`, `workpack_version: "2.0"`,
-`plugin_version: "0.8.0"`, `workflow: provisional_2026_<subflow>`,
-`tax_year: 2026`, `created_at`, `updated_at`, `save_consent`, `readiness`,
+`plugin_version: "0.8.1"`, `workflow: provisional_{year}_<subflow>`,
+`tax_year: {year}`, `created_at`, `updated_at`, `save_consent`, `readiness`,
 `generation_confirmed`, `queued_workflow: null`, `sections`, and
 `sources_loaded`. `save_consent` defaults to `not_given` in the template and is
 `given` in the written file; it is a record, never an authorization to write. `sections` uses the provisional keys from
@@ -570,10 +508,8 @@ Before delivering any workpack, verify (`check_performed_by: checked_by_agent`):
 - [ ] The separate voorlopige aanslag Zorgverzekeringswet is raised as a
   companion item with its own change route, no bijdrage amount is computed, and
   no Zvw row enters the income-tax dataset
-- [ ] The rollover-trap check was performed when the 2026 voorlopige aanslag was
-  extended automatically or opened pre-filled, and any zelfstandigenaftrek above
-  the 2026 amount was flagged
-- [ ] Own-home review shows the 1 January 2025 WOZ peildatum and all components of `box1_own_home_balance`
+- [ ] Prior estimates and possible changes to entrepreneur deductions checked where applicable
+- [ ] Own-home review shows the 1 January {woz_year} WOZ peildatum and all components of `box1_own_home_balance`
 - [ ] IACK, ouderenkorting, alleenstaandeouderenkorting, jonggehandicaptenkorting, zorgkosten thresholds, and lijfrente limits are manual-review items unless exact reviewed sources and required inputs are registered
 - [ ] Partner allocation scenarios are traceable and none is ranked or selected; the split is recorded only after both partners choose it
 - [ ] Change subflow includes the full re-entry reminder
@@ -583,9 +519,9 @@ Before delivering any workpack, verify (`check_performed_by: checked_by_agent`):
 - [ ] Stopzetten cutoff was evaluated against the current date before any checklist was included
 - [ ] Stopzetten routes payment users to change subflow
 - [ ] Stopzetten distinguishes retroactive deductions/IACK from the prospective monthly algemene-heffingskorting stop, keeps prior repayment in a separate notice, and treats annual filing as a separate question
-- [ ] Sources used lists exactly the provisional 2026 source IDs and equals Appendix A `sources_loaded`
+- [ ] Sources used lists exactly the provisional {year} source IDs and equals Appendix A `sources_loaded`
 - [ ] Not submission advice section is present before the appendices
 - [ ] Open questions, Missing information, and Assumptions sections are present; Assumptions holds only user-accepted assumptions
 - [ ] Human review checklist is present
-- [ ] Nothing was written except `workspace/nl-tax-provisional-2026-workpack.md`, and only while save consent was active in this conversation
+- [ ] Nothing was written except `workspace/nl-tax-provisional-{year}-workpack.md`, and only while save consent was active in this conversation
 - [ ] A missing baseline field is `unknown` with a non-blocking note in the Delta summary, not an assumption or a Missing information row

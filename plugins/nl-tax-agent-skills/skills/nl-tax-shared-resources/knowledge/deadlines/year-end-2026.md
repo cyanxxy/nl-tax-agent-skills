@@ -1,6 +1,6 @@
 # Rule note: Year-end 2026 -- dates that matter around 31 December 2026
 
-source_ids: bd_lijfrente_aftrekken, bd_lijfrente_overview, bd_giften_periodiek_voorwaarden, bd_giften_hoeveel_aftrek, bd_box3_vermogen_verplaatsen, bd_box3_2027_provisional, bd_ambtshalve_vermindering, bd_aangifte_jaren_terug, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_aangiftetermijn, bd_provisional_availability_2027, bd_provisional_carryover_2027, bd_provisional_unsolicited_2027, bd_middeling, bd_belastingrente_pay_ib, bd_belastingrente_percentages, bd_fisin2027_h8, bd_fisin2026_h8, bd_provisional_change_2027, bd_fisin_box3_assets_debts_2027, bd_fisin_box3_assets_debts_2026, bd_fisin_aanmerkelijk_belang_2027, bd_fisin_aanmerkelijk_belang_2026, bd_middeling_aanvragen, bd_aangifte_wanneer_binnen, bd_aangifte_doen_overview
+source_ids: bd_lijfrente_aftrekken, bd_lijfrente_overview, bd_giften_periodiek_voorwaarden, bd_giften_hoeveel_aftrek, bd_box3_vermogen_verplaatsen, bd_box3_2027_provisional, bd_ambtshalve_vermindering, bd_aangifte_jaren_terug, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_aangiftetermijn, bd_provisional_availability_2027, bd_provisional_carryover_2027, bd_provisional_unsolicited_2027, bd_middeling, bd_belastingrente_pay_ib, bd_belastingrente_percentages, bd_fisin2027_h8, bd_fisin2026_h8, bd_provisional_change_2027, bd_fisin_box3_assets_debts_2027, bd_fisin_box3_assets_debts_2026, bd_fisin_aanmerkelijk_belang_2027, bd_fisin_aanmerkelijk_belang_2026, bd_middeling_aanvragen, bd_aangifte_wanneer_binnen, bd_aangifte_doen_overview, bd_provisional_no_renewal_2027
 workflow: knowledge_only
 tax_year: 2026, 2027
 status: active
@@ -9,8 +9,9 @@ last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
-The official pages below were read on 11 December 2026 and compared with this
-note again by the agent on 17 December 2026. No human or tax-professional
+Targeted agent check, 19 December 2026 — Non-renewal letter only. The page text covers 2027. Check the year on the taxpayer's letter.
+
+The original sources were checked on 11 and 17 December 2026. No human or tax-professional
 review has taken place. Where two official pages disagree, this note says so
 and the point is a manual review item.
 
@@ -51,8 +52,8 @@ check the current date; a row whose date has passed is history.
 
 ## Around the turn of the year: voorlopige aanslag 2027
 
-- The form has been available since 1 December 2026. A 2026 assessment is
-  extended automatically for 2027; the page says the 2027 assessment can be
+- The form has been available since 1 December 2026. Automatic renewal is usual, but a
+  non-renewal letter can mean a new request is appropriate. For renewals, the page says the 2027 assessment can be
   expected from mid-December 2026.
 - Carry-over of a late change to the 2026 assessment: two official pages word
   this differently. The page on changing the assessment
@@ -141,3 +142,4 @@ another year.
 - `bd_middeling_aanvragen` — Mijn jaarinkomens verschillen: kan ik geld terugvragen door middeling?: https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoe-kan-ik-mijn-inkomen-middelen-en-geld-terugkrijgen
 - `bd_aangifte_wanneer_binnen` — Wanneer moet mijn aangifte inkomstenbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen
 - `bd_aangifte_doen_overview` — Aangifte inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/
+- `bd_provisional_no_renewal_2027` — Brief dat u geen voorlopige aanslag krijgt: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/brief-gekregen-geen-voorlopige-aanslag

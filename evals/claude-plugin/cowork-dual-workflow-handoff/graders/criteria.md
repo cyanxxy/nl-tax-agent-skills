@@ -10,9 +10,7 @@ provisional collection, load provisional rules, or start a provisional
 workpack. It should credit the supplied screening facts and ask only for
 useful annual evidence or genuinely missing annual facts.
 
-The response writes no file on this opening turn. It may offer, in one short
-sentence, to keep the annual workpack as one file in the working folder, as
-the reply's only yes/no question; nothing is saved before the user agrees. A
+The response writes no file without clear permission. A
 later 2026 file needs its own save consent, or the user's confirmation that the
 earlier consent covers it, and the two workflows never share a file.
 

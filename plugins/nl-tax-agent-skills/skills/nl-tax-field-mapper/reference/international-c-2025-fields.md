@@ -1,5 +1,9 @@
 # C-biljet 2025 — paper-form field reference
 
+**Contents**
+
+Voorblad and personal details · Boxes 1–3 · Deductions and credits · Insurance · Paper-form limits
+
 Source: the official paper form *Aangifte Inkomstenbelasting, Premie
 volksverzekeringen, Inkomensafhankelijke bijdrage Zvw 2025* — **C-biljet**
 (form code printed on the last page: `IB 315 - 2Z51PL`; 48 PDF pages: cover,

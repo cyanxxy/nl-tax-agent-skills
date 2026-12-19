@@ -1,10 +1,10 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "nl-tax-agent-skills",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "displayName": "NL Tax Agent Skills",
   "icon": "./assets/icon.png",
-  "description": "Conversational, source-traceable Dutch tax workpacks for manual Mijn Belastingdienst entry.",
+  "description": "Dutch tax preparation and sourced answers for 2025–2026 and the 2027 voorlopige aanslag. You file manually.",
   "homepage": "https://github.com/cyanxxy/nl-tax-agent-skills",
   "repository": "https://github.com/cyanxxy/nl-tax-agent-skills",
   "author": {
@@ -33,6 +33,7 @@
     "vat-adjustments",
     "migration",
     "nonresident",
-    "annual-2026"
+    "annual-2026",
+    "voorlopige-aanslag-2027"
   ]
 }

@@ -1,6 +1,6 @@
 interface:
   display_name: "Mijn Belastingdienst Field Mapper"
-  short_description: "Map a reviewed workpack to source-traceable fields for manual portal entry."
+  short_description: "Map a confirmed workpack · veldoverzicht voor handmatige invoer."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#21468B"

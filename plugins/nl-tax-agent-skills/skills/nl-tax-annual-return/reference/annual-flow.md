@@ -41,10 +41,7 @@ Load this common index when the annual workflow starts. Then load exactly one ac
 
 These direct links are the phase-resource allowlist. Do not inventory the
 plugin, scan sibling skills, or search inactive phases for possible question
-IDs. If the current user reply completes Phase N, the same turn may load and
-act in Phase N+1. Once the response asks an unresolved question from Phase
-N+1, stop reading workflow resources; Phase N+2 cannot be loaded until a later
-reply completes or defers the active Phase N+1 work.
+IDs. Cover the relevant topics as evidence becomes available.
 
 ## Section status
 
@@ -87,18 +84,11 @@ from silence. Each section's open Q-IDs sit beside its status.
   `own-home.md`, `box2.md`, `partner.md`) only when the taxpayer consents to
   saving or the generation gate opens; load the output contract only after the
   generation gate opens in Phase 10.
-- Preserve the phase order and all requirements in the linked phase files when
-  building a full workpack. For **VIA verify-and-complete**, confirm pre-filled
-  items quickly against documents and prioritize un-prefilled sections. For a
+- Cover all applicable phase requirements for a full workpack. For a VIA check, verify prefilled
+  items against documents and prioritize un-prefilled sections. For a
   **Focused section** request, run only the requested phase and helper and
   deliver a sourced section summary in chat (never pretend a single-section
   review is a complete return workpack).
-- Ask one yes/no question per reply. Offer saving at the first natural progress
-  checkpoint (after crediting the first shared document or completing the first
-  section), at a pause, or after generation and mapping, as that reply's sole
-  yes/no question (a return-capable structured control with clearly separate
-  choices may combine them). Never pair an offer with another offer or a
-  question.
 - Write only while save consent is active in this conversation; the file's
   `save_consent` value is a record, never an authorization.
 
@@ -110,10 +100,7 @@ For every active phase:
    open and revisit them only when the user resumes them or during the final
    missing-information review.
 2. Check the conversation, the Taxpayer profile summary facts, and the
-   documents already shared before asking anything. Ask at most three closely
-   related questions. When every question comes from one document, such as a
-   mortgage statement or jaaropgaaf, a single batch may contain up to six
-   fields.
+   documents already shared. Group related gaps as useful.
 3. Accept a document or a chat answer. Read a shared document yourself, assign
    its canonical type from
    `../nl-tax-shared-resources/reference/evidence-types.md`, extract only what
@@ -133,12 +120,7 @@ For every active phase:
    same turn. When the workpack is saved, update the file at the end of that
    turn.
 
-When a section becomes `complete` or `chat_only`, end the reply with a compact
-"Confirmed so far" recap for that section: each value with its provenance
-code, citing a document by name with its ev ID (for example
-`F:ev_003 (jaaropgaaf ING 2025)`). If a previously established figure is no longer visible verbatim in the
-conversation or the saved workpack, re-confirm it with the user; never
-reconstruct an amount from memory or a summary.
+Reconfirm amounts that are no longer visible in chat or the saved workpack.
 
 `chat_only` is a complete input path, not a gap. List chat-sourced values in the
 workpack's User-stated values index and Human review checklist. Use an

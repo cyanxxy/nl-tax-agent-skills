@@ -143,13 +143,13 @@ the differences between the 2026 and 2027 workflows, see
 
 | Topic | Key terms | Note |
 |---|---|---|
-| Rates and credits 2027 | box 1 rates 2027, schijven, heffingskortingen, arbeidskorting, ouderenkorting, AOW month table | `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` |
+| Rates and credits 2027 | box 1 rates 2027, schijven, heffingskortingen, arbeidskorting, ouderenkorting, IACK, gelijke inkomens, AOW month table | `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` |
 | Own home 2027 | eigenwoningforfait 2027, WOZ peildatum 1 januari 2026, Hillen, tariefsaanpassing | `../nl-tax-shared-resources/knowledge/years/2027/provisional/own-home.md` |
 | Box 2 in 2027 | box 2 rates 2027, aanmerkelijk belang, excessive borrowing | `../nl-tax-shared-resources/knowledge/years/2027/provisional/box2.md` |
 | Box 3 in 2027 | heffingsvrij vermogen 2027, forfaitair rendement, peildatum 1 januari 2027 | `../nl-tax-shared-resources/knowledge/years/2027/provisional/box3-provisional.md` |
-| Expected business profit 2027 | winst uit onderneming, zelfstandigenaftrek 2027, startersaftrek 2027, rollover | `../nl-tax-shared-resources/knowledge/years/2027/provisional/winst-provisional-2027.md` |
+| Expected business profit 2027 | winst uit onderneming, zelfstandigenaftrek 2027, startersaftrek 2027, urencriterium, rollover | `../nl-tax-shared-resources/knowledge/years/2027/provisional/winst-provisional-2027.md` |
 | Zvw contribution 2027 | bijdrage Zvw 2027, maximumbijdrage-inkomen, voorlopige aanslag Zorgverzekeringswet | `../nl-tax-shared-resources/knowledge/years/2027/provisional/zvw-provisional-2027.md` |
-| How to request one for 2027 | request, aanvragen, automatic renewal, 1 December 2026, unsolicited | `../nl-tax-shared-resources/knowledge/years/2027/provisional/request-flow.md` |
+| How to request one for 2027 | request, aanvragen, automatic renewal, geen voorlopige aanslag, non-renewal letter, 1 December 2026, unsolicited | `../nl-tax-shared-resources/knowledge/years/2027/provisional/request-flow.md` |
 | How to change one for 2027 | change, wijzigen, complete dataset, 15 October, 20 November | `../nl-tax-shared-resources/knowledge/years/2027/provisional/change-flow.md` |
 | How to stop one for 2027 | stopzetten, stop, refund, 1 October 2027 | `../nl-tax-shared-resources/knowledge/years/2027/provisional/stopzetten-flow.md` |
 | When to review one for 2027 | check, controleren, too high, too low, form screens | `../nl-tax-shared-resources/knowledge/years/2027/provisional/review-flow.md` |

@@ -1,5 +1,12 @@
 # Helper: VAT Adjustments
 
+## Contents
+
+- Boundaries
+- Resources and evidence
+- Calculation protocol
+- Return packet
+
 Read-only helper for an owning VAT-return or VAT-correction workflow. Return
 bounded adjustment calculations, findings, and missing questions to that owner.
 The owner asks the taxpayer, reconciles amounts, and decides what belongs in its

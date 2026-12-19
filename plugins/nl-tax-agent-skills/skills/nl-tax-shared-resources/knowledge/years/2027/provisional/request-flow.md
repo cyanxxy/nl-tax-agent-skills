@@ -1,6 +1,6 @@
 # Rule note: How to request a voorlopige aanslag 2027
 
-source_ids: bd_provisional_landing_2027, bd_provisional_request_2027, bd_provisional_availability_2027, bd_provisional_annual_renewal, bd_provisional_unsolicited_2027, bd_provisional_carryover_2027
+source_ids: bd_provisional_landing_2027, bd_provisional_request_2027, bd_provisional_availability_2027, bd_provisional_annual_renewal, bd_provisional_unsolicited_2027, bd_provisional_carryover_2027, bd_provisional_no_renewal_2027
 workflow: provisional_assessment
 tax_year: 2027
 status: active
@@ -9,8 +9,9 @@ last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
-The official pages below were read and compared with this note by the agent on
-11 December 2026. No human or tax-professional review has taken place.
+Targeted agent check, 19 December 2026 — Non-renewal letter only. The page text covers 2027. Check the year on the taxpayer's letter.
+
+The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
 
 ## Rule
 
@@ -23,9 +24,11 @@ amount and timing. All amounts entered are ESTIMATES for the year 2027.
 
 - The form `Voorlopige aanslag 2027` is available from 1 December 2026. A
   request or change is possible from that date.
-- A taxpayer who had a voorlopige aanslag for 2026 does not request a new one:
-  the Belastingdienst extends it automatically for 2027. That taxpayer checks
-  the 2027 assessment (review subflow) and changes it if needed.
+- Renewal is usual. A 2026 assessment alone does not establish that a 2027
+  assessment was issued. A taxpayer with a `geen voorlopige aanslag` letter
+  can request one if appropriate (`bd_provisional_no_renewal_2027`). Distinguish
+  a letter still expected from a confirmed non-renewal. Review or change an
+  existing 2027 assessment instead of requesting a duplicate.
 - The official pages give three different dispatch moments for the
   automatically extended 2027 assessment: from the beginning of December 2026
   (`bd_provisional_annual_renewal`), from mid-December 2026
@@ -115,8 +118,7 @@ list; unresolved debts do not enter accepted totals -- see
 
 ## Developer instruction
 
-1. First establish whether a 2026 voorlopige aanslag existed. If it did, the
-   2027 one is extended automatically: route to review or change, not request.
+1. Establish whether there is already an assessment **for 2027**.
 2. Cover each applicable portal step progressively; this is not a fixed
    interview order.
 3. For box 3, follow `box3-provisional.md` -- fictitious method only.
@@ -137,3 +139,4 @@ Do not use 2026 rates, peildata or the 2026 form name for a 2027 request.
 - `bd_provisional_annual_renewal` — Moet ik ieder jaar opnieuw een voorlopige aanslag aanvragen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/moet-ik-ieder-jaar-opnieuw-een-maandelijkse-voorlopige-aanslag-aanvragen
 - `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag
 - `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt
+- `bd_provisional_no_renewal_2027` — Brief dat u geen voorlopige aanslag krijgt: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/brief-gekregen-geen-voorlopige-aanslag

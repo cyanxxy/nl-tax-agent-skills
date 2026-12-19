@@ -1,6 +1,6 @@
 # Rule note: Rates and credits for voorlopige aanslag 2027
 
-source_ids: bd_provisional_rates_2027, bd_fisin_2027_belastingberekening, bd_fisin_2027_heffingskortingen, bd_fisin_2027_premie_volksverzekeringen, bd_box1_rates_2027, bd_labour_tax_credit_2027, bd_iack_2027, bd_tariefsaanpassing_aftrekposten, bd_own_home_deduction_cap_2027
+source_ids: bd_provisional_rates_2027, bd_fisin_2027_belastingberekening, bd_fisin_2027_heffingskortingen, bd_fisin_2027_premie_volksverzekeringen, bd_box1_rates_2027, bd_labour_tax_credit_2027, bd_iack_2027, bd_tariefsaanpassing_aftrekposten, bd_own_home_deduction_cap_2027, rijk_2027_changes_dec16, rijk_2027_income
 workflow: provisional_assessment
 tax_year: 2027
 status: active
@@ -9,9 +9,10 @@ last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
-The official pages below were read and compared with this note by the agent on
-11 December 2026. No human or tax-professional review has taken place.
-The source conflicts this note names were rechecked on 17 December 2026; the
+Targeted agent check, 19 December 2026 — First bracket, AOW months, employment and combination credit tables, IACK conditions and deduction adjustment. The differences described below persist.
+
+The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
+Earlier source conflicts were checked on 17 December 2026. The
 2027 tariefsaanpassing percentage and a second AOW month table had been
 published by then and are recorded below. The live Mijn
 Belastingdienst calculation and the resulting beschikking are binding.
@@ -41,6 +42,12 @@ AOW flag:
 | 1 | Up to and including EUR 39,337 | 35.84% |
 | 2 | More than EUR 39,337 up to and including EUR 80,819 | 38.02% |
 | 3 | More than EUR 80,819 | 49.50% |
+
+Source remark: one government news item (`rijk_2027_changes_dec16`) prints
+EUR 37,337 for the first bracket. The government's own rate table
+(`rijk_2027_income`) and every Belastingdienst page cited here print
+EUR 39,337, so read the news item as a misprint. This is not a manual review
+item; mention it only if the taxpayer quotes EUR 37,337.
 
 The 35.84% first-bracket rate consists of 8.19% income tax plus 27.65% premie
 volksverzekeringen (AOW 17.90%, Anw 0.10%, Wlz 9.65%). The maximum premium
@@ -192,7 +199,13 @@ for at least six months of 2027. For a co-parent, the child must belong to the
 household on average 3 or more days a week (156 days a year). Keep the other
 conditions (no fiscal partner, or the lower arbeidsinkomen of the two; a
 partner of less than six months does not count) as facts to confirm, not
-assumptions.
+assumptions. For equal annual arbeidsinkomen only the older eligible partner
+gets IACK. If the child's death alone prevented six months of household
+membership, the other conditions still apply and the credit remains possible.
+For successive partners check each partnership's duration separately. In
+section 21.6 examples 2–3, a July–December partner counts along with the
+January–June partner, while an October–December partner is ignored. Compare
+annual employment incomes across all relevant partners, not just the last.
 
 ### Ouderenkorting
 
@@ -271,3 +284,5 @@ to alleenstaandeouderenkorting.
 - `bd_iack_2027` — Inkomensafhankelijke combinatiekorting 2027: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2027
 - `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
 - `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning
+- `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027
+- `rijk_2027_income` — Rijksoverheid, Belastingen voor inkomen: https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/belastingplan/plannen-kabinet-belastingen-voor-inkomen

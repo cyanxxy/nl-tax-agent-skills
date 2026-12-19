@@ -5,6 +5,44 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.1] — 2026-12-19 — Simpler conversations and 2027 provisional fixes
+
+The assistant now follows your question more closely instead of working
+through a fixed interview, and the 2027 provisional assessment rules were
+checked again.
+
+### Changed
+
+- **Less back-and-forth.** The assistant asks what your case needs, can check
+  just one change (such as a raise) without a full interview, and offers to
+  save only when that is useful. Nothing is saved without your permission.
+- **2026 and 2027 provisional assessments follow the same steps**, each with
+  its own rates, dates and file.
+- **Clearer advice before you share documents:** type the amounts, or cover
+  your BSN, account numbers and other personal details first.
+
+### Added
+
+- **Letter saying you get no 2027 provisional assessment.** The assistant
+  explains what it means and how you can still request one yourself.
+- More 2027 rules: which partner gets the combination credit
+  (inkomensafhankelijke combinatiekorting) when both earn the same or a child
+  dies during the year, the full hours test for the self-employed, and the
+  names of the screens where you enter a change.
+
+### Fixed
+
+- Savings below the 2027 box 3 allowance now simply give no box 3 tax.
+- Having had a 2026 provisional assessment no longer counts as proof that you
+  received one for 2027.
+- If you stop saving and then correct a figure, the assistant warns that the
+  saved file still shows the old one.
+
+### Good to know
+
+- The 2027 rules were checked by the assistant against the official pages on
+  11, 17 and 19 December 2026, not reviewed by a tax professional.
+
 ## [0.8.0] — 2026-12-17 — VAT, ICP, OSS, 2025 M/C and 2027 provisional ready to enter
 
 The VAT, EU sales listing, One Stop Shop and 2025 emigration/immigration and

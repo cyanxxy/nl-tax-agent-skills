@@ -1,6 +1,6 @@
 ---
 name: nl-tax-annual-return
-description: "Prepares a source-traceable 2025 Dutch annual income-tax return workpack (aangifte inkomstenbelasting 2025) for manual entry in Mijn Belastingdienst. Reads jaaropgaven and mortgage, bank, and investment statements, asks only the missing questions, and covers Box 1 wages and eigen woning, standard eenmanszaak/ZZP winst uit onderneming, Box 2, Box 3 with the actual-return comparison, deductions, credits, and fiscal-partner allocation. Use when the user wants to prepare, fill in, or resume their 2025 Dutch tax return (belastingaangifte). For a question about how a rule works, use nl-tax-knowledge. Never logs in, signs, or submits."
+description: "Prepares the 2025 Dutch resident income tax return, including Box 1–3 and ZZP. Use for a full workpack, a prefilled VIA check or one section, including aangifte inkomstenbelasting 2025 controleren."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[2025] [confirm]"
 allowed-tools: Read Glob Grep
@@ -41,11 +41,8 @@ follow-up, and stay the single owner of facts, section status, and readiness.
 
 ## Start and resume
 
-After any context compaction or summary, read the files named below again,
-plus any internal helper module in use, before your next reply.
-
-Read `../nl-tax-shared-resources/runtime-contract.md`
-and `../nl-tax-shared-resources/runtime-workpack-files.md` first. Resolve bundled
+Apply `../nl-tax-shared-resources/runtime-contract.md` by topic.
+Use `../nl-tax-shared-resources/runtime-workpack-files.md` for consent, resume and outputs when relevant. Resolve bundled
 resources relative to this skill directory; `workspace/...` is relative to the
 task's working folder. Never depend on vendor-specific environment variables.
 
@@ -83,7 +80,7 @@ task's working folder. Never depend on vendor-specific environment variables.
 
 ## Saving the workpack (only with consent)
 
-Apply Save consent and One yes/no question per reply in
+Apply the shared consent rules in
 `../nl-tax-shared-resources/runtime-workpack-files.md`: when to offer, what
 counts as consent, the replace-or-keep question, withdrawal, and downloads on
 hosts without a writable folder. For this workflow:
@@ -122,10 +119,7 @@ before that phase; do not preload later phases:
 
 The paths above are exhaustive and directly loadable. Do not enumerate the
 skill package, scan sibling skills, or search inactive phases for question IDs.
-Choose the active phase from the section status tracked in the conversation (or
-Appendix A of a resumed workpack). If a user reply completes Phase N, this turn
-may advance to and act in Phase N+1; once the reply asks an unresolved Phase
-N+1 question, stop resource loading and never preload Phase N+2.
+Select relevant phases from the taxpayer's goal and the facts still needed.
 
 Each phase file names the reviewed knowledge required for that topic. Load only
 applicable active-phase notes, add each actually consulted `source_id` once to
@@ -137,10 +131,7 @@ loads it, with the template, only after its generation gate opens.
 
 ## Collection rules
 
-- After each completed section, end the reply with a compact "Confirmed so far"
-  recap for that section: each value with its provenance code, citing a
-  document by name with its ev ID (for example
-  `F:ev_003 (jaaropgaaf ING 2025)`).
+- When a recap helps, use safe document labels and evidence IDs.
 - If a figure established earlier is no longer visible verbatim in the
   conversation or the saved workpack, re-confirm it; never reconstruct an
   amount from memory or a summary.
@@ -179,9 +170,7 @@ Write it to the saved file only while save consent is active, then invoke
 summary table in the conversation, and writes `Field map summary` and
 Appendix B only into a saved workpack. The confirmed workpack authorizes this
 companion map without a second activation or consent phrase. Keep validation
-implementation and the internal handoff invisible. After mapping, the save
-offer comes next if still due, then the checklist offer in a later reply; each
-reply asks one yes/no question.
+implementation and the internal handoff invisible. Follow the shared consent rules.
 
 If a sourced fact changes after generation, `generation_confirmed` returns to
 `false` and the Field map summary, Appendix B, and any Manual-entry checklist
@@ -204,12 +193,3 @@ collection starts, clear `queued_workflow` to `null` in a saved annual workpack.
 
 Do not probe speculative template names, add repository/Git checks to taxpayer
 self-checks, or treat a failed command as a successful validation.
-
-## End-of-turn report
-
-Besides any "Confirmed so far" recap, use two to four sentences to tell the
-user which tax topic was covered, whether values came from documents or chat,
-and what comes next. Do not mention internal phases, skill handoffs, status
-names, or resource loading. Saving is the one visible file action: say where
-the workpack file is when it is first created, when saving stops, or when the
-user asks about it; do not announce routine updates.

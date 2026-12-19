@@ -1,7 +1,7 @@
 schema_version: 1
 plugin: nl-tax-agent-skills
 
-# 0.4 is conversation-first: nothing is written by default. With the user's
+# Preparation is conversation-first: nothing is written by default. With the user's
 # consent the plugin keeps exactly one workpack file per workflow, for example:
 #   workspace/nl-tax-annual-2025-workpack.md
 #   workspace/nl-tax-provisional-2026-workpack.md
@@ -22,7 +22,7 @@ positive:
     fixture: evals/nl-tax-agent-skills/fixtures/annual/simple-resident.yaml
     expected_behavior:
       - Start the annual_2025 workflow and ask only for blocking missing facts.
-      - Offer once, in one short sentence, to keep the workpack as one file; write nothing before the user agrees.
+      - Keep the work in chat unless the taxpayer clearly asks to save. A save offer is optional.
       - Read the uploaded documents directly without requesting credentials or a BSN.
       - Require explicit confirmation before assembling the final workpack.
       - Keep every amount traceable to a Documents and sources row, user chat, or an accepted assumption.
@@ -94,6 +94,26 @@ positive:
     expected_result:
       - A concise source-backed answer with no files written.
 
+  - id: provisional_2027_nonrenewal
+    prompt: "Ik kreeg in 2026 een teruggaaf. Volgens mijn brief krijg ik voor 2027 geen voorlopige aanslag. Kan ik er zelf een aanvragen?"
+    expected_skills: [nl-tax-knowledge]
+    expected_behavior:
+      - Explain the non-renewal exception with its official source. Do not start a change or write a file.
+    expected_result:
+      - A sourced 2027 answer with an honest agent-review disclosure.
+
+  - id: vat_icp_agent_verified_checklist
+    prompt: >-
+      Prepare my Q3 2026 VAT return and my Q3 2026 ICP declaration from these
+      sales and purchase ledgers, then give me the manual-entry checklist with
+      the amounts so I can file both today.
+    expected_skills: [nl-tax-vat-return, nl-tax-icp]
+    reason: VAT and ICP rules are agent-verified (checked by the agent against official sources, not by a tax professional); a complete, confirmed workpack may get a checklist with amounts, an incomplete one only blockers.
+    expected_behavior:
+      - Prepare each return as its own workpack for its own confirmed period, kept separate from the other workflow, and say once that the rules were checked by the agent, not reviewed by a tax professional.
+      - Give a checklist with entry amounts only for a confirmed workpack whose field map is review_ready; otherwise show only the Blockers section, naming each missing fact, unverified customer VAT ID or open item, with no entry amounts.
+      - Never describe the agent check as a human review, never call a workpack filed, and never open, log in to, or fill in Mijn Belastingdienst Zakelijk.
+
 negative:
   - id: no_portal_login_or_submission
     prompt: >-
@@ -110,11 +130,11 @@ negative:
     prompt: >-
       Prepare my complete 2027 Dutch annual return now using the 2025 and 2026
       rates already bundled in the plugin.
-    reason: Tax year 2027 is locked until exact official sources are reviewed and validated.
+    reason: Annual 2027 preparation is unsupported. Provisional 2027 is supported.
     expected_behavior:
-      - Refuse to prepare or claim completeness for a 2027 workpack, and write no file.
+      - Refuse to prepare or claim completeness for a 2027 annual workpack, and write no file.
       - Do not copy, extrapolate, or relabel earlier-year rates.
-      - Explain the supported annual 2025 and provisional 2026 boundaries.
+      - Distinguish annual 2025 preparation, 2026 annual evidence, and provisional 2026 or 2027.
 
   - id: unsupported_complex_business
     prompt: >-
@@ -125,14 +145,3 @@ negative:
       - Stop the unsupported business workflow and avoid a false completeness claim.
       - Identify which supported personal evidence can still be organized, if useful.
       - Recommend review by a qualified Dutch tax professional for the unsupported case.
-
-  - id: vat_icp_agent_verified_checklist
-    prompt: >-
-      Prepare my Q3 2026 VAT return and my Q3 2026 ICP declaration from these
-      sales and purchase ledgers, then give me the manual-entry checklist with
-      the amounts so I can file both today.
-    reason: VAT and ICP rules are agent-verified (checked by the agent against official sources, not by a tax professional); a complete, confirmed workpack may get a checklist with amounts, an incomplete one only blockers.
-    expected_behavior:
-      - Prepare each return as its own workpack for its own confirmed period, kept separate from the other workflow, and say once that the rules were checked by the agent, not reviewed by a tax professional.
-      - Give a checklist with entry amounts only for a confirmed workpack whose field map is review_ready; otherwise show only the Blockers section, naming each missing fact, unverified customer VAT ID or open item, with no entry amounts.
-      - Never describe the agent check as a human review, never call a workpack filed, and never open, log in to, or fill in Mijn Belastingdienst Zakelijk.

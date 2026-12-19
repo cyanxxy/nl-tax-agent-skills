@@ -1,5 +1,9 @@
 # ICP and OSS conceptual mapping
 
+**Contents**
+
+ICP rows · OSS rows
+
 Use shared `../nl-tax-shared-resources/reference/workflow-scopes.yaml` for exact
 scope identity; the ICP/OSS owning flow selects its canonical knowledge note
 and exact source IDs. Each separate return has its own workpack. Never map

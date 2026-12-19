@@ -1,5 +1,14 @@
 # Helper: Fiscal Partner, Deductions, and Neutral Allocation Scenarios
 
+## Contents
+
+- Boundaries
+- Canonical knowledge sources
+- Step 1: Fiscal-partner legal eligibility
+- Step 2: Deduction rules & household constraints
+- Step 3: Neutral scenario modeling & arithmetic invariants
+- Question packet format
+
 Internal read-only helper module for `nl-tax-annual-return` and
 `nl-tax-provisional-assessment`. Returns fiscal-partner eligibility, sourced
 deduction checks, neutral allocation scenarios, and open-question packets to
@@ -16,7 +25,7 @@ the owning workflow. Writes nothing.
   and uncertainty, and record a split only after explicit taxpayer choice (`U:`
   provenance).
 - **Annual and provisional stay separate.** Use 2025 notes for annual 2025 and
-  2026 provisional notes for provisional 2026. Provisional allocations are
+  the active year’s provisional notes for provisional estimates. Provisional allocations are
   estimates that affect monthly cash flow and can be changed later or overridden
   in the annual return.
 - **Human-only portal & no identifiers.** Follow
@@ -36,8 +45,8 @@ owning skill directory):
   - `../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md`, `own-home.md`, and `credits.md` (bracket rates, high-income deduction-rate cap, heffingskorting phase-outs)
 - **Provisional 2026:**
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md` and `own-home.md` (2026 provisional brackets, cap rate, credits)
-- **Provisional 2027:** everything this module says about provisional 2026 applies with 2027 values.
-  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` and `own-home.md` (2027 provisional brackets and credits; the 2027 cap rate is not published, so show the threshold only)
+- **Provisional 2027.** Use the shared method and these year-specific sources.
+  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` and `own-home.md` (2027 provisional brackets and credits, including the sourced high-income deduction cap)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.
@@ -101,11 +110,11 @@ active year's knowledge notes — never guess or recall them:
   ownership share (ownership-share rules govern only when co-owners are not
   fiscal partners). Both partners must file the exact same allocation across
   their returns.
-- **Provisional 2026 proportionality & uncertain partner status:** focus on the
+- **Provisional proportionality & uncertain partner status:** focus on the
   largest estimated items (mortgage interest and joint Box 3 grondslag —
   fictitious method only, never werkelijk rendement) using simple splits
   (`50/50`, `100/0`, `0/100`) with explicit uncertainty notes. If partner
-  status is uncertain during 2026 (e.g., considering moving in together or
+  status is uncertain during the assessment year (e.g., considering moving in together or
   possible separation), prepare the provisional assessment on the current
   situation and note that it can be changed later if circumstances change.
 - **Explicit invariants (record `check_performed_by: checked_by_agent`):**

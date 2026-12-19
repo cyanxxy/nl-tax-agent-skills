@@ -9,8 +9,9 @@ last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
-The official pages below were read and compared with this note by the agent on
-11 December 2026. No human or tax-professional review has taken place.
+Targeted agent check, 19 December 2026 — Effective dates and cutoff. The page text covers 2027, although its browser title still says 2026.
+
+The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
 
 ## Rule
 
@@ -73,10 +74,11 @@ First identify what is being stopped; the effects are not interchangeable:
 - **Deductions / the refund based on deductions:** stopzetten works
   retroactively from **1 January 2027**.
 - **Inkomensafhankelijke combinatiekorting (IACK):** also retroactively from
-  **1 January 2027**. The official 2027 page prints "1 januari 2026" in the
-  sentence that covers the IACK, next to "1 januari 2027" for deductions and
-  for repayment; the 2026 date is read as an unupdated year. Have the taxpayer
-  confirm the effective date shown in the form.
+  **1 January 2027**. One sentence on the official 2027 page prints
+  "1 januari 2026" for deductions and the IACK together, while the rest of the
+  page uses 1 January 2027 for both (the deductions paragraph and the repayment
+  paragraph). Read the 2026 date as a year that was not updated. The taxpayer
+  confirms the effective date the form shows.
 - **Algemene heffingskorting:** can be stopped from the first day of any
   month. Treat the effect as prospective, not as the 1 January rule.
 - When the payout of deductions or the IACK is stopped later than 1 January
@@ -101,7 +103,7 @@ received in 2027 disappear.
 1. Determine whether the user receives a refund or makes payments.
 2. If receiving a refund: apply the current-date gates, then ask whether the
    refund is based on deductions, the IACK, or the general credit. Explain the
-   1 January 2027 retroactive or monthly prospective effect, and keep any
+   applicable effect above and keep any
    repayment of amounts already received separate from future cash flow.
 3. If making payments: route to CHANGING the voorlopige aanslag; do not offer
    stopzetten. Record the redirect before the next question: switch the

@@ -9,8 +9,9 @@ last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
-The official pages below were read and compared with this note by the agent on
-11 December 2026. No human or tax-professional review has taken place.
+Targeted agent check, 19 December 2026 — Allowance conflict, thresholds, two-decimal share and worked examples.
+
+The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
 The source conflicts this note names were rechecked on 17 December 2026 and
 were unchanged on the official pages.
 
@@ -112,14 +113,16 @@ overige bezittingen is already fixed.
    - Banktegoeden * 1.27%
    - Overige bezittingen * 6.38%
    - Aftrekbare schulden * 2.85%, subtracted from the asset returns
-   - Aftrekbare schulden = total accepted qualifying Box 3 debts minus the debt threshold
+   - Aftrekbare schulden = max(0, total accepted qualifying Box 3 debts minus the debt threshold)
 2. **Bereken de rendementsgrondslag**
    - Rendementsgrondslag = banktegoeden + overige bezittingen - aftrekbare schulden
 3. **Bereken de grondslag sparen en beleggen**
    - Grondslag sparen en beleggen = rendementsgrondslag - heffingsvrij vermogen
-   - The consulted pages give no example with a result of zero or less; if
-     that happens, record it as a manual portal review item rather than
-     computing box 3 tax
+   - If the result is negative or zero, use EUR 0 and no box 3 tax is due:
+     the box 3 chapter (`bd_fisin_box3_assets_debts_2027`) says tax is paid
+     only on the part above the heffingsvrij vermogen. Stop here; there is no
+     share to calculate. Only when the two published allowances above give
+     different outcomes does the allowance conflict apply.
 4. **Bereken het aandeel in de rendementsgrondslag**
    - Aandeel = taxpayer's share of the grondslag sparen en beleggen divided by
      the rendementsgrondslag, times 100. The 2027 page rounds this percentage
@@ -127,7 +130,7 @@ overige bezittingen is already fixed.
      that convention, but the live Mijn Belastingdienst calculation and the
      resulting beschikking are authoritative.
 5. **Bereken het voordeel uit sparen en beleggen**
-   - Box 3 income = belastbaar rendement * aandeel in de rendementsgrondslag
+   - Box 3 income = belastbaar rendement × (rounded percentage / 100)
 6. **Bereken hoeveel belasting moet worden betaald**
    - Box 3 tax = box 3 income * 36%
 

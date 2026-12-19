@@ -1,5 +1,9 @@
 ## Phase 10 — Workpack assembly
 
+**Contents**
+
+Confirmation · Assembly · Checks · Presentation and mapping · Handoff · Summary
+
 Contents:
 
 - 10.1 Generation gate
@@ -17,13 +21,7 @@ Do not generate the workpack until every applicable annual section is
 remains. A nonblocking deferred item may produce only the draft status allowed
 by the output contract.
 
-At final review, summarize the readiness status and what will be produced (the
-workpack and its field map), then ask a scoped question such as: "Shall I
-create the workpack and field map now?" Keep it the only question in that
-reply, so a bare "yes" cannot be read as consent to anything else. Ask one
-yes/no question per reply: never add the save offer or the checklist offer to
-this reply. A save offer that is still due comes after generation and mapping
-(10.6).
+At final review, summarize readiness and obtain clear confirmation of workpack generation and mapping.
 
 Accept natural-language confirmation when either:
 
@@ -165,23 +163,7 @@ blocker applies still counts as successful after a complete rollup.
 - Never copy an annual amount into provisional facts. An annual actual may
   inform a provisional estimate only after the taxpayer reviews or states that
   estimate.
-- If the taxpayer has not opted in to saving and has not said not to ask
-  again (an earlier "no" does not suppress this point), the handoff reply's
-  only question is the save offer, covering both files: "Want me to keep this
-  2025 workpack as a file in your working folder so you can pick up later, and
-  the <2026 or 2027> one too once we start it? Otherwise everything stays in
-  this conversation." This is the annual generation-point offer and also counts
-  as the provisional first-checkpoint offer, so the provisional workflow does
-  not repeat it; the first provisional question comes in the next reply. A
-  consent given earlier for the annual file extends to the provisional file
-  only if the user said so; otherwise the provisional workflow asks once, as
-  its first-checkpoint offer.
-- Do not ask an annual-checklist question at the handoff. State only that the
-  annual checklist remains available on request, then make the next actual
-  question a provisional-subflow question (after the save offer, when one is
-  due). A
-  bare "yes" can answer only the immediately preceding question; never
-  reinterpret it as annual-checklist authorization.
+- Keep any save offer explicit about which files it covers. Continue the requested provisional work without assuming consent to a checklist.
 
 ### 10.6 Summary to user
 
@@ -193,13 +175,7 @@ After generating:
 - Remind the user to review the human review checklist
 - Remind the user that you (the taxpayer) or an authorized human file through
   Mijn Belastingdienst
-- Ask one yes/no question per reply. When no provisional workflow is queued and the
-  save offer is still due (not opted in, no "don't ask again"), the reply after
-  generation and mapping asks only the save offer. The human-only manual-entry
-  checklist offer comes in the reply after that, or in this reply when no save
-  offer is due, and only after the field mapper reports success. An
-  unambiguous acceptance of the checklist offer counts as an explicit
-  natural-language checklist request.
+- Offer the checklist after successful mapping when applicable. Follow the shared consent rules.
 - When consent is active but the working folder may not outlast the session,
   or the host has no writable working folder, deliver the download now, after
   mapping, and tell the taxpayer to keep it to resume.

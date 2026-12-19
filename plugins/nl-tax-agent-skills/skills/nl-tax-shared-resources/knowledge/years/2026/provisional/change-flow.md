@@ -25,6 +25,14 @@ A change requires all applicable categories, not only the changed item. The port
 
 Official guidance states that all data must be present in the form, including data that does not change ("Houd er rekening mee dat u alle gegevens moet invullen. Ook de gegevens die niet wijzigen"), so the workpack must always cover the full dataset.
 
+## A late change to the 2025 assessment
+
+No live page states until when a change to the voorlopige aanslag 2025 was
+carried into 2026. If the taxpayer changed 2025 after 15 October 2025, do not
+assume the change followed: check whether it shows on the 2026 assessment and
+re-derive the 2026 estimate from the taxpayer's own current forecast. The
+cutoffs for a late 2026 change are in the 2027 `change-flow.md`.
+
 ## Common reasons to change
 
 - Salary increase or decrease

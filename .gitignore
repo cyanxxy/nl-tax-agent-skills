@@ -53,6 +53,10 @@ CLAUDE.md
 claude.md
 CLAUDE.local.md
 docs/
+# Own development only: local website and leftovers of the removed tooling
+/website/
+/tests/
+/tools/
 *.session.log
 *.local.md
 

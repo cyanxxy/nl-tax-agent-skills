@@ -9,9 +9,10 @@ last_agent_verified: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
-The official pages below were read and compared with this note by the agent on
-11 December 2026. No human or tax-professional review has taken place.
-The source conflicts this note names were rechecked on 17 December 2026; the
+Targeted agent check, 19 December 2026 — Upper forfait bracket, Hillen and high-income cap.
+
+The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
+Earlier source conflicts were checked on 17 December 2026. The
 general eigenwoningforfait page and the 2027 tariefsaanpassing percentage had
 been published by then and are recorded below.
 
@@ -43,11 +44,12 @@ Belastingdienst form performs the binding calculation.
 | More than EUR 75,000 up to and including EUR 1,370,000 | 0.35% |
 | More than EUR 1,370,000 | EUR 4,950 (Fiscale informatie) or EUR 4,925 (general page) + 2.35% of the WOZ value above EUR 1,370,000 |
 
-**The fixed amount in the top row conflicts three ways.** The Fiscale
+**Two official figures disagree.** The Fiscale
 informatie 2027 own-home chapter (`bd_fisin_2027_eigen_woning`) prints
 EUR 4,950; the general eigenwoningforfait page (`bd_eigenwoningforfait_2027`)
 prints EUR 4,925; and 0.35% of EUR 1,370,000, the end of the row above, is
-EUR 4,795. The two pages agree on every other row. For a WOZ value above
+EUR 4,795. This last number is an arithmetic cross-check, not a published
+base amount. The two pages agree on every other row. For a WOZ value above
 EUR 1,370,000, name both pages and figures, record the eigenwoningforfait as
 a manual portal review item, and let the official form calculate it.
 
