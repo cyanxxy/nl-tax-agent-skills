@@ -1,0 +1,19 @@
+name: Suggest a workflow or topic
+description: Ask for a tax situation, form or rule the plugin does not cover yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: situation
+    attributes:
+      label: Situation or form
+      description: "For example: VOF partners, a BV/DGA salary, the 2026 annual return once the form is out."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who it helps and how often it comes up
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources, if you know them
