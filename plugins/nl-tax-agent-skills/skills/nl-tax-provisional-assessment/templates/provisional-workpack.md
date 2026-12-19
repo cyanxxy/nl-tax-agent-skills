@@ -524,7 +524,7 @@ appendices.]
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.1"
+plugin_version: "0.8.5"
 workflow: "provisional_{year}_{subflow}"
 tax_year: null  # fill with the integer assessment year, 2026 or 2027
 created_at: ""                       # ISO 8601

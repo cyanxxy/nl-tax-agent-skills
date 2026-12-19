@@ -1,5 +1,8 @@
 # Annual 2026 flow
 
+These are coverage topics for a full workpack, in any order. For a quick "what
+do I still need?" use `reference/evidence-2026.md`.
+
 Load `../nl-tax-shared-resources/knowledge/years/2026/annual/preparation.md`
 and use its `source_ids` header and inline `## Official sources` links before
 tax treatment. Read only the
@@ -58,8 +61,9 @@ sessions.
    calculation; otherwise prepare evidence and leave a topic review blocker
    rather than recall rules.
 9. `reconciliation`: reconcile each box, prepayments and withholding, prior
-   decisions, remaining gaps and review status. Give no final assessment
-   estimate without complete reviewed rates, credits and annual schema. Saving
+   decisions, remaining gaps and review status. An early
+   estimate is fine when it is labelled and names what is still missing; it is
+   not the final assessment. Saving
    and resuming remain available.
 10. `confirm`: contextual review of the sourced draft and explicit confirmation
     to generate it; all review blockers remain. The field mapper alone owns the

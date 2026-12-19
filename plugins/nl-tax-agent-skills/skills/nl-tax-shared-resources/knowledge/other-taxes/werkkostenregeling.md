@@ -1,8 +1,8 @@
-# Rule note: Werkkostenregeling (WKR), 2025 and 2026
+# Rule note: Werkkostenregeling (WKR), 2025 to 2027
 
-source_ids: bd_wkr_overview, bd_fisin_2025_loon, bd_fisin_2026_loon, bd_fisin_2025_reisaftrek, bd_fisin_2026_reisaftrek
+source_ids: bd_wkr_overview, bd_fisin_2025_loon, bd_fisin_2026_loon, bd_fisin_2025_reisaftrek, bd_fisin_2026_reisaftrek, bd_loonheffingen_tarieven_2027
 workflow: knowledge_only
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_verified: "2026-12-17"
 last_agent_verified: "2026-12-17"
@@ -22,8 +22,9 @@ map and no checklist for it. The income-tax handbook gives an employee a
 werkkostenregeling deduction in the income-tax return only when no Dutch
 loonheffing is withheld on the wage; see "Link with the income-tax return".
 For the payroll rules only the overview page was read; the Handboek
-Loonheffingen was not. No 2027 figures were on the overview page; do not state
-any.
+Loonheffingen was not. The 2027 figures come from the official payroll
+tables of 10 December 2026, read on 19 December 2026. The tables say a few
+figures are only fixed at the end of 2026.
 
 ## Rule
 
@@ -37,6 +38,7 @@ vrijstellingen and nihilwaarderingen.
 
 | Year | Over the fiscal wage bill up to and including EUR 400,000 | Over the part above EUR 400,000 |
 |---|---:|---:|
+| 2027 | 2.16% | 1.18% |
 | 2026 | 2.00% | 1.18% |
 | 2025 | 2.00% | 1.18% |
 
@@ -65,14 +67,24 @@ Amounts stated on the page:
   amount was raised to EUR 0.25 per kilometre in May 2026 and that the
   EUR 0.02 increase may be paid retroactively. It gives no separate figure for
   January to April 2026.
-- The thuiswerkvergoeding amount per day is not stated on the page for any
-  year. Do not state one.
+- For 2027: EUR 0.25 per kilometre, EUR 2.50 per day working from home, and
+  EUR 7,750 for moving house for work.
+
+## Expat ruling (expatregeling, formerly 30%-regeling) in 2027
+
+An employer may pay up to 27% of the wage untaxed to an employee recruited from
+abroad with specific expertise, or 30% for someone under the transitional
+rules. Salary norms for 2027: EUR 53,887, or EUR 40,961 for someone under 30
+(transitional: EUR 49,262 and EUR 37,446). The wage that counts is capped at
+EUR 273,000. The choice for partial foreign tax liability in box 2 and box 3
+ends with tax year 2026; see `years/2026/annual/preparation.md`.
 
 ## Normbedragen and nihilwaarderingen
 
 - Fixed values (these are not targeted exemptions): a meal in the staff
   canteen EUR 4.05 in 2026 (EUR 3.95 in 2025); housing at the workplace
-  EUR 7.00 a day in 2026 (EUR 6.80 in 2025). The page also lists childcare
+  EUR 7.00 a day in 2026 (EUR 6.80 in 2025). In 2027 a meal is EUR 4.15 and
+  housing EUR 7.15 a day. The page also lists childcare
   (kinderopvang) under the normbedragen, without an amount.
 - Valued at nil, so they do not use the vrije ruimte: provisions at the
   workplace such as a desk or copier; refreshments at the workplace that are
@@ -118,8 +130,7 @@ Read in the income-tax handbook (Fiscale informatie) for 2025 and 2026:
 ## Common failure
 
 Do not tell an employee to deduct work costs in the income-tax return because
-the employer did not reimburse them. Do not state a per-day working-from-home
-amount or a 2027 percentage from this note.
+the employer did not reimburse them.
 
 ## Official sources
 
@@ -128,3 +139,4 @@ amount or a 2027 percentage from this note.
 - `bd_fisin_2026_loon` — Fiscale informatie 2026, hoofdstuk 2 -- Loon, pensioen, uitkeringen en afkoopsommen (2.5.1 Werkkostenregeling): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/loon_pensioen_uitkeringen_en_afkoopsommen
 - `bd_fisin_2025_reisaftrek` — Fiscale informatie 2025, hoofdstuk 3 -- Reisaftrek openbaar vervoer: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/reisaftrek_openbaar_vervoer
 - `bd_fisin_2026_reisaftrek` — Fiscale informatie 2026, hoofdstuk 3 -- Reisaftrek openbaar vervoer: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/reisaftrek_openbaar_vervoer
+- `bd_loonheffingen_tarieven_2027` — Tarieven, bedragen en percentages loonheffingen vanaf 1 januari 2027 (uitgave 1, 10 december 2026): https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf

@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.5] — 2026-12-19 — What changes in 2027, your tax dates and your 2026 return
+
+- **What changes for you in 2027.** Ask it and get the few changes that matter
+  to you, with 2026 next to 2027, whether you are employed, own a home, work
+  for yourself, invest or have a BV.
+- **Your tax dates.** Get a short list for your situation: VAT returns, monthly
+  refunds and payments for all of 2027.
+- **Got an assessment dated January 2027?** The assistant tells you to pay after
+  11 January, because an earlier payment may be sent back.
+- **Getting ready for your 2026 return.** See which documents you still miss and
+  where to get them, spot figures that do not add up, and get an early estimate.
+- **More 2027 answers:** gifts and inheritance, donations, healthcare costs,
+  partner maintenance, pension saving, commuting by public transport, business
+  kilometres, the expat ruling and the work-related costs scheme.
+- **Box 3 for 2027:** your share in an owners' association (VvE) and money held
+  by a notary now count at the lower savings rate.
+
+The 2027 rules were checked by the assistant against the official pages, not
+by a tax professional.
+
 ## [0.8.1] — 2026-12-19 — Fewer questions and better help with your 2027 provisional assessment
 
 - **Fewer questions.** Ask about one thing, such as a raise or a new mortgage,

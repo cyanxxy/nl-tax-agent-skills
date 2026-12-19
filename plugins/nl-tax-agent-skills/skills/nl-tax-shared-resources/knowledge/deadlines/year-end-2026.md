@@ -64,12 +64,14 @@ check the current date; a row whose date has passed is history.
   distinction between paying and receiving, and says the change will
   "probably" no longer be carried. Manual review item: for any change made
   after 15 October 2026, check whether it shows on the 2027 assessment.
-- An assessment with an amount to pay can be paid in at most 11 instalments;
+- An assessment to pay that was sent without a request can be paid in at most 11 instalments;
   the first must be received before 1 March 2027.
 
 See `years/2027/provisional/review-flow.md` and `change-flow.md`.
 
 ## Early 2027
+
+VAT, refund and payment dates for all of 2027 are in `tax-calendar-2027.md`.
 
 | Date | What |
 |---|---|

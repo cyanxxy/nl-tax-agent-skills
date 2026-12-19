@@ -69,9 +69,13 @@ treated as aftrekbare schulden.
 
 ### Categorie I -- Banktegoeden (savings and bank deposits)
 
-- Includes: savings accounts, current accounts, deposits, term deposits.
+- Includes: savings accounts, current accounts, deposits and term deposits, in
+  the Netherlands and abroad; premiedepots; the share in the reserves of a
+  vereniging van eigenaren (VvE); money held in the third-party account of a
+  notary or gerechtsdeurwaarder; and the taxable part of green savings.
 - Includes contant geld only for the amount above the cash exemption
-  (EUR 683 per person, EUR 1,366 for fiscal partners).
+  (EUR 683 per person, EUR 1,366 for fiscal partners). Minor children have
+  their own EUR 683.
 - Fictitious return percentage for 2027 provisional: **1.27%** (provisional).
 
 ### Categorie II -- Overige bezittingen (other assets)

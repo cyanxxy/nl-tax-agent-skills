@@ -44,8 +44,9 @@ annual M or C evidence, and only when the user asks for it separately.
 actual figures, the year, that the taxpayer is a living individual, and the
 residence scope. Then pass the household facts the user already supplied to
 the owner. The owner collects actual figures and separately labelled
-year-to-date evidence. A request for a 2026 estimate still belongs to the
-voorlopige aanslag workflow. Do not promise a final 2026 form layout, an
+year-to-date evidence. An early
+estimate of the 2026 return belongs to this owner; monthly payments or refunds
+belong to the voorlopige aanslag workflow. Do not promise a final 2026 form layout, an
 opening date or a deadline. Year-end evidence that is not yet available
 remains an open question.
 

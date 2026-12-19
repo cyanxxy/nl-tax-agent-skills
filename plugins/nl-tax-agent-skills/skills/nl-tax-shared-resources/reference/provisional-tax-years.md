@@ -47,6 +47,7 @@ and a complete workflow identity in Appendix A.
 | Own home | `years/2026/provisional/own-home.md` | `years/2027/provisional/own-home.md` |
 | Refund and payment timing | `years/2026/provisional/refund-payment-timing.md` | `years/2027/provisional/refund-payment-timing.md` |
 | Expected business profit | `years/2026/provisional/winst-provisional-2026.md` | `years/2027/provisional/winst-provisional-2027.md` |
+| Personal deductions | `years/2025/annual/deductions.md` for the method | `years/2027/personal-deductions.md` (2026 amounts included) |
 | Zvw companion | `years/2026/provisional/zvw-provisional-2026.md` | `years/2027/provisional/zvw-provisional-2027.md` |
 | Baseline and delta (VVA/EVA) | `years/2026/provisional/vva-eva-baseline-delta.md` | `years/2026/provisional/vva-eva-baseline-delta.md` for the shared method only |
 

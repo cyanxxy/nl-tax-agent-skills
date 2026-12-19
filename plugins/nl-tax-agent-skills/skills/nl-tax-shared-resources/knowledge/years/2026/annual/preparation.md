@@ -70,8 +70,7 @@ the official filing environment is binding. The belastingberekening table
 headed 'geboren op of na 1 januari 1946' under 'AOW-leeftijd al bereikt'
 prints 35.75% for the first band; that figure is the non-AOW rate and must
 never be used for a taxpayer who has reached AOW age. Withholding, credits,
-deductible-rate caps and Zvw remain separate from gross band tax. No final
-assessment computation is enabled by this note alone.
+deductible-rate caps and Zvw remain separate from gross band tax. An early estimate is fine when labelled as one.
 
 ## Box 2 and Box 3: transitional partial foreign tax liability
 

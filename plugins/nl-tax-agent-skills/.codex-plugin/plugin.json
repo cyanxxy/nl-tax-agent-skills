@@ -1,6 +1,6 @@
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.8.1",
+  "version": "0.8.5",
   "description": "Dutch tax preparation and sourced answers for 2025–2026 and the 2027 voorlopige aanslag. You file manually.",
   "author": {
     "name": "Mansour Damanpak",
@@ -33,7 +33,7 @@
   "interface": {
     "displayName": "NL Tax Agent Skills",
     "shortDescription": "Conversational Dutch tax prep",
-    "longDescription": "Type figures or share redacted documents to prepare a 2025 Dutch return, a 2026 or 2027 provisional assessment, 2025–2026 VAT, ICP or OSS/IOSS, or a 2025 M/C return. The agent checked the 2027, VAT, ICP, OSS and M/C sources without professional review. Annual 2026 including M/C covers evidence only. Get sourced answers, review questions and, where applicable, a field map and manual checklist. Your host processes what you share. Saving requires your consent. You control all portal access, entry and submission. Preparation aid only.",
+    "longDescription": "Type figures or share redacted documents to prepare a 2025 Dutch return, a 2026 or 2027 provisional assessment, 2025–2026 VAT, ICP or OSS/IOSS, or a 2025 M/C return. The agent checked the 2027, VAT, ICP, OSS and M/C sources without professional review. For 2026 returns it finds missing documents and gives an early estimate. It also answers questions, shows what changes in 2027 and lists your tax dates. Get sourced answers, review questions and, where applicable, a field map and manual checklist. Your host processes what you share. Saving requires your consent. You control all portal access, entry and submission. Preparation aid only.",
     "developerName": "Mansour Damanpak",
     "category": "Productivity",
     "capabilities": [
@@ -60,7 +60,7 @@
         "countries": [
           "NL"
         ],
-        "release_notes": "Includes the 2027 voorlopige aanslag, 2025 annual and M/C returns, provisional 2026 and 2025–2026 VAT, ICP and OSS/IOSS. Annual 2026 and M/C 2026 cover evidence only. Agent verification is disclosed. Filing remains manual."
+        "release_notes": "Includes the 2027 voorlopige aanslag, 2025 annual and M/C returns, provisional 2026 and 2025–2026 VAT, ICP and OSS/IOSS. Adds 2027 figures, a tax calendar and what-changes answers. Annual 2026 and M/C 2026 prepare evidence until the forms are published. Agent verification is disclosed. Filing remains manual."
       }
     }
   }

@@ -1,6 +1,6 @@
 # Rule note: Voorlopige aanslag 2027 — refund and payment timing
 
-source_ids: bd_provisional_refund_timing_2027, bd_provisional_unsolicited_2027
+source_ids: bd_provisional_refund_timing_2027, bd_provisional_unsolicited_2027, bd_va_refund_dates_2027, bd_va_january_payment_2027
 workflow: provisional_assessment
 tax_year: 2027
 status: active
@@ -43,7 +43,16 @@ to a first payment around the end of June, with the yearly amount spread over
 7 termijnen (June to December) of EUR 1,000 each and the last payment around
 15 December.
 
+## Payment dates in 2027
+
+Refunds are paid on 15 January, 15 February, 15 March, 15 April, 17 May,
+15 June, 15 July, 16 August, 15 September, 15 October, 15 November and
+15 December 2027 (`bd_va_refund_dates_2027`).
+
 ## Paying a voorlopige aanslag 2027
+
+Pay an assessment dated January 2027 after 11 January. An earlier payment may
+be sent back (`bd_va_january_payment_2027`).
 
 For a voorlopige aanslag 2027 the taxpayer did not request, the official page
 says it can be paid in at most 11 instalments, the first received before
@@ -74,3 +83,5 @@ one-payment situations applies.
 
 - `bd_provisional_refund_timing_2027` — Ik heb een voorlopige aanslag 2027 aangevraagd en ik krijg geld terug - hoe gaat dit?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-en-wanneer-krijg-ik-mijn-geld
 - `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag
+- `bd_va_refund_dates_2027` — Betaaldatums voorlopige aanslag: https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/betaaldatums-voorlopige-aanslag
+- `bd_va_january_payment_2027` — Betaal voorlopige aanslagen van januari pas na 11 januari: https://fiscaaldienstverleners.belastingdienst.nl/betaal-voorlopige-aanslagen-van-januari-pas-na-11-januari/

@@ -45,8 +45,10 @@ owning skill directory):
   - `../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md`, `own-home.md`, and `credits.md` (bracket rates, high-income deduction-rate cap, heffingskorting phase-outs)
 - **Provisional 2026:**
   - `../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md` and `own-home.md` (2026 provisional brackets, cap rate, credits)
+  - `../nl-tax-shared-resources/knowledge/years/2027/personal-deductions.md` for the 2026 gift, healthcare and lijfrente amounts in its 2026 columns
 - **Provisional 2027.** Use the shared method and these year-specific sources.
   - `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` and `own-home.md` (2027 provisional brackets and credits, including the sourced high-income deduction cap)
+  - `../nl-tax-shared-resources/knowledge/years/2027/personal-deductions.md` (gifts, healthcare costs, partner maintenance, lijfrente and AOV, with 2026 thresholds next to 2027)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.
@@ -89,7 +91,7 @@ active year's knowledge notes — never guess or recall them:
 - **Giften:** periodieke giften require a qualifying deed/written agreement
   (check canonical cap and older-agreement transition rule; record agreement
   date). Gewone giften use the combined household drempel and maximum from
-  `deductions.md` (apply any canonical cultural ANBI multiplier before drempel
+  the active year's deductions note (apply any canonical cultural ANBI multiplier before drempel
   and cap).
 - **Lijfrentepremie & AOV:** personal to the paying partner; jaarruimte and
   reserveringsruimte depend on that partner's own pension gap (state as fact;
