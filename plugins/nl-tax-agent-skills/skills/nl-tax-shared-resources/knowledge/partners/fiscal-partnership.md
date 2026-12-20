@@ -68,7 +68,9 @@ When a fiscal partner dies, the surviving partner can choose to be fiscal partne
 - Confirm civil status, registered address history, and which official condition applies.
 - If fiscal partnership is only part-year, ask whether the taxpayer intends to choose whole-year treatment.
 - For death, divorce, emigration, immigration, or multiple partner situations, flag the case for human review.
-- Do not infer an optimal allocation automatically; present source-backed allocation options and require taxpayer review.
+- Compare source-backed allocation options (you may name which evaluated split
+  gives the lowest combined estimated tax) and record a split only after the
+  partners' explicit choice.
 
 ## Official sources
 

@@ -71,23 +71,16 @@ as a checklist -- the left-to-right screen order of the winstaangifte is not
 published, so never present the rubrieken to the taxpayer as a numbered wizard
 sequence.
 
-## Deadlines (2025 return, filed in 2026)
+## Deadlines (2025 resident return, filed in 2026)
 
-- If an invitation letter (aangiftebrief) exists, use the deadline shown in it
-  and determine whether extension was requested through the applicable route.
-- With **no invitation**, only when the taxpayer establishes that tax is due,
-  use the conditional voluntary-filing guardrail of **14 July 2026**.
-  Extension is unavailable on the no-invitation branch.
-- For the standard online route, request extension **before 1 May 2026**; a
-  granted extension normally adds **4 months**, making the standard extended
-  date **1 September 2026**. If the invitation letter shows **another date**,
-  request by that letter date using the **official form** route and use the
-  granted uitsteldatum.
-- Otherwise the deadline is not established: do not invent one and verify the
-  position in Mijn Belastingdienst.
-- Late filers without uitstel should file as soon as possible; a fiscal adviser
-  can arrange becon-uitstel. Belastingrente and a verzuimboete may apply -- see
-  `../annual/late-filing.md`.
+Follow `../annual/filing-flow.md` for resident filing deadlines and expired-
+extension comparison against today's date (historical 2025 resident dates:
+online extension request **before 1 May 2026**, standard granted date
+**1 September 2026**, no-letter mandatory guardrail **14 July 2026**). Always
+compare the letter date or granted `uitsteldatum` against today's date: if an
+extension has already expired and the return is unfiled, treat it as late and
+advise filing as soon as possible. A fiscal adviser can arrange becon-uitstel.
+Belastingrente and a verzuimboete may apply -- see `../annual/late-filing.md`.
 
 ### Becon-uitstel through a fiscal adviser
 

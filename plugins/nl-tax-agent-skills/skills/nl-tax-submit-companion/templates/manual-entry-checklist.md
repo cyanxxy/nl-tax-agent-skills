@@ -5,9 +5,10 @@ workpack. Show the same content in the conversation. Write it into the saved
 workpack only while save consent is active in this conversation (checked in the
 conversation, never from the file's save_consent), replacing "not requested"
 or the previous checklist; never as a separate file. Never copy a value from
-a stale map or from the previous checklist; when a sourced fact changes after
-generation, the owning workflow adds the STALE line at the top of this
-section, and only regeneration followed by a new checklist request removes it.
+a stale map or from the previous checklist; when a fact affecting a mapped
+value, field, eligibility/allocation, or route changes after generation, the
+owning workflow adds the STALE line at the top of this section, and only
+regeneration followed by a new checklist request removes it.
 A rebuilt checklist replaces the previous one, STALE line included. For provisional workpacks
 use the matching year, identity, form and dates from
 ../nl-tax-shared-resources/reference/provisional-tax-years.md. Replace every
@@ -19,7 +20,7 @@ use the matching year, identity, form and dates from
 > send, or submit.
 
 Workflow: [annual_2025 / provisional_2026_request / provisional_2026_change / provisional_2026_review / provisional_2026_stopzetten / provisional_2027_request / provisional_2027_change / provisional_2027_review / provisional_2027_stopzetten / vat_<year>_<period> / vat_correction_<year>_<period> / icp_<year>_<period> / oss_<scheme>_<year>_<period> / international_2025_<migration|nonresident>]
-[For vat_*, vat_correction_*, icp_*, oss_* and international_2025_* workflows, add the line: "The rules were read from the official sources and checked by the agent, not reviewed by a tax professional." For provisional_2027_* workflows, add the line: "The 2027 rules were read from the official Belastingdienst pages and checked by the agent, not reviewed by a tax professional." Omit both for annual_2025 and provisional_2026_*.]
+[For vat_*, vat_correction_*, icp_*, oss_* and international_2025_* workflows, add the line: "The rules in these notes were checked earlier by the agent against the official sources, not reviewed by a tax professional." For provisional_2027_* workflows, add the line: "The 2027 rules in these notes were checked earlier by the agent against the official Belastingdienst pages, not reviewed by a tax professional." Omit both for annual_2025 and provisional_2026_*.]
 Prepared: [date]
 Based on: [workpack STATUS; field map readiness, or "no field map for this subflow"]
 
@@ -33,8 +34,11 @@ regeneration re-runs the field mapper. A STALE line only on the previous
 checklist is not a blocker: build this checklist from the current map and
 replace the previous one.
 Otherwise list every item that must be resolved first, each with its ID:
-- `MISSING - enter manually` rows and `manual_review_required` rows from the
-  Field map summary;
+- `MISSING - enter manually` rows and **unsettled** `manual_review_required`
+  rows from the Field map summary (rows whose value, choice, or tax treatment
+  is still open; confirmed `manual_review_required` rows such as a confirmed
+  expected-profit forecast or a confirmed partner split go under **Warnings**
+  as "check this" items instead);
 - blocking Q-IDs in Open questions and M-IDs in Missing information;
 - unconfirmed assumptions;
 - each open source-conflict item (two official pages that disagree), with the
@@ -55,8 +59,10 @@ review or stopzetten.]
 
 ### 2. Warnings
 
-[Low-confidence rows and user-accepted assumptions (A-IDs) you should verify
-while entering values.]
+[Confirmed `manual_review_required` rows to double-check in the portal (e.g.
+confirmed business profit forecast or confirmed partner split), low-confidence
+rows, non-material administrative checks (e.g. whether an earlier payment was
+booked), and user-accepted assumptions (A-IDs) to verify while entering values.]
 
 ### 3. Before you start
 

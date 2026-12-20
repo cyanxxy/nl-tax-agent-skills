@@ -12,9 +12,7 @@ This reference defines how workpack findings are mapped to submission form field
 The rule data behind this policy -- prohibitions, special identifiers, and
 readiness disqualifiers -- is canonical in
 [`field-map-rules.yaml`](field-map-rules.yaml). The agent applies that file
-directly through the checklist below; the repository's offline eval harness
-grades produced maps against the same file, so the runtime and the evals can
-never enforce different rules.
+directly through the checklist below.
 
 Only `nl-tax-field-mapper` creates or updates the field map. Owning workflow
 skills pass their reviewed workpack to the mapper; they never seed or rewrite
@@ -191,7 +189,7 @@ rows, so the mapper NEVER creates entries (in `fields` or `missing_fields`) for:
 
 This is the human-only authenticated-portal product boundary in
 `../nl-tax-shared-resources/runtime-contract.md`, regardless of host permissions. The
-`FM-STRUCTURE` check (and the repository grader) flags browser, Chrome,
+`FM-STRUCTURE` check flags browser, Chrome,
 computer-use, login/session, form-filling, clicking, signing, sending, or
 submission actions if they appear in either `fields` or
 `missing_fields`, because the mapper is preparation-only.
@@ -247,11 +245,12 @@ bullets below apply to it.
   for a figure the aangifte computes itself -- those belong in the workpack
   narrative as expectations the taxpayer checks on screen.
 
-### Provisional assessment 2026 fields
+### Provisional assessment 2026 and 2027 fields
 
 - All values are estimates by definition
 - NEVER include werkelijk rendement fields
-- Apply peildatum 1 January 2026 for box 3
+- Apply peildatum 1 January of the active provisional year (1 January 2026 for
+  2026; 1 January 2027 for 2027) for box 3
 - Map summary fields only (totals, not per-employer breakdowns)
 - Map exactly one business figure, `onderneming.geschatte_winst`, with the
   semantic documented in `provisional-field-map.md`. Never add another

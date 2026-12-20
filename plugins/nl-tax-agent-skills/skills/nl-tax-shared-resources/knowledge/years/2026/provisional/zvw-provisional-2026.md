@@ -16,9 +16,11 @@ aanslag, and -- the point with the most practical value in this whole flow -- th
 fact that there is a **separate voorlopige aanslag Zorgverzekeringswet with its
 own change route**. It is a companion to `winst-provisional-2026.md`, which owns
 the single income-tax profit estimate, and to `change-flow.md` and
-`request-flow.md`, which own the income-tax subflow mechanics. This note does not
-calculate a bijdrage amount and does not add a field to the income-tax
-voorlopige-aanslag dataset.
+`request-flow.md`, which own the income-tax subflow mechanics. This note does not add a field to the income-tax voorlopige-aanslag dataset.
+When the taxpayer explicitly asks how much to set aside, a clearly labelled
+rough planning estimate of the separate Zvw contribution (over estimated taxable
+profit after deductions, accounting for any loon against the shared ceiling)
+may be given strictly outside the field map.
 
 These are reference notes for workpack preparation -- not final tax advice.
 
@@ -175,7 +177,9 @@ is not a deductible one.
 Record the facts and route these to manual review; do not compute or predict them
 here:
 
-- The amount of the bijdrage Zvw, whether provisional or final.
+- The binding amount of the bijdrage Zvw (a rough set-aside planning estimate
+  outside the field map is permitted only when explicitly asked, clearly
+  labelled as an indicative estimate of the separate Zvw assessment).
 - Instalments, deadlines, and payment or refund timing for the voorlopige aanslag
   Zvw -- not established in the reviewed sources.
 - Any exception regime named in the 2026 Fiscale informatie chapter: militairen

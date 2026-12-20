@@ -22,7 +22,8 @@ The following items can be freely allocated between partners:
 | Persoonsgebonden aftrek, including eligible prior-year personal-deduction remainder for whole-year fiscal partners | [split totaling 100%] | [alternative split totaling 100%] | EUR [signed amount] | [C/U/A/?] |
 
 Taxpayer-selected allocations: [not selected / list each user-confirmed split]
--- Src: [U:?]. Do not rank, recommend, or automatically select a scenario.
+-- Src: [U:?]. Lowest-tax evaluated split may be named for review; partners
+choose before mapping (see `runtime-contract.md`).
 
 Items that CANNOT be allocated:
 - Arbeidskorting (personal, based on individual arbeidsinkomen)
@@ -39,7 +40,7 @@ than 100% across both. Part-year/separation eligibility remains manual review.
 - [ ] Verify that each scenario uses sourced rates and shows both partners' effects
 - [ ] Compare tariefsaanpassing impact on the eigen woning scenarios
 - [ ] Compare heffingskorting phase-out impact across the scenarios
-- [ ] Review box 3 scenarios without ranking or automatic selection
+- [ ] Review box 3 scenarios and confirm the partners' chosen split
 - [ ] Review Box 2 allocation if there is an aanmerkelijk belang
 - [ ] Record the taxpayers' explicit choice, or leave the allocation unresolved
 - [ ] I confirmed both partners will use the same taxpayer-selected box 3 allocation ratio

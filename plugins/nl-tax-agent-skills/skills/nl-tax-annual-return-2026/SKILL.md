@@ -9,7 +9,8 @@ allowed-tools: Read Glob Grep
 # Annual income tax 2026
 
 Prepare a resident annual 2026 return with sourced actual facts and open items.
-Apply `../nl-tax-shared-resources/runtime-contract.md` by topic. Consult
+Apply `../nl-tax-shared-resources/runtime-contract.md` and
+`../nl-tax-shared-resources/runtime-contract-extended.md` by topic. Consult
 `../nl-tax-shared-resources/runtime-workpack-files.md` for consent, resume and
 outputs when relevant. For preparation use
 `reference/annual-2026-flow.md`. This owner has a separate year and file from
@@ -101,11 +102,11 @@ Appendix A/B YAML. The owner writes sourced facts and sections;
 `../nl-tax-field-mapper/SKILL.md` alone writes the Field map summary and Appendix
 B with `workflow: annual_return`, `tax_year: 2026`. Until exact annual mapping
 is reviewed, use conceptual `annual2026.*` rows with `internal_routing`; do not
-present invented portal fields. `../nl-tax-submit-companion/SKILL.md` remains
-blocked from an entry checklist. On a changed fact reset `generation_confirmed`
-and `confirm`, and add the shared STALE line to an existing map/checklist.
-Fresh confirmation and remapping are required. Keep handoffs invisible to the
-user.
+present invented portal fields. `../nl-tax-submit-companion/SKILL.md` remains blocked from an entry checklist.
+If a fact affecting a mapped value, field, or eligibility changes after
+generation, reset `confirm` and follow `Stale outputs after a change` in
+`../nl-tax-shared-resources/runtime-workpack-files.md`. Keep handoffs
+invisible to the user.
 
 The current scope contract is
 `../nl-tax-shared-resources/reference/workflow-scopes.yaml`; load it with the

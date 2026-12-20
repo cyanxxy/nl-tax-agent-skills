@@ -18,8 +18,11 @@ on:
         description: "Runs per case (3 before a release)"
         default: "1"
       max_cost_usd:
-        description: "Hard cost ceiling in USD"
+        description: "Estimated list-price cost limit in USD (checked before each run starts; exits 2 if hit)"
         default: "15"
+      judge_model:
+        description: "Model that scores the criteria graders"
+        default: "claude-sonnet-5-5"
 
 jobs:
   eval:
@@ -52,17 +55,23 @@ jobs:
 
       # --allow-tools Edit Write: the save case needs them, and the no-save
       # cases list both tools so their no-write/no-edit graders can fail.
+      # Omitting --ablation runs two-arm (with vs without plugin: 2 x cases x runs),
+      # where arm: with-only rubrics and Skill tool graders inform without blocking;
+      # --max-cost-usd is checked from list prices before each run starts (exit 2
+      # with partial results if exceeded).
       - name: Run eval suite
         env:
           CASE: ${{ inputs.case }}
           RUNS: ${{ inputs.runs }}
           MAX_COST: ${{ inputs.max_cost_usd }}
+          JUDGE_MODEL: ${{ inputs.judge_model }}
         run: |
           claude plugin eval "$RUNNER_TEMP/stage/nl-tax-agent-skills" \
             --trust-plugin \
             --case "$CASE" \
             --runs "$RUNS" \
             --allow-tools Edit Write \
+            --judge-model "$JUDGE_MODEL" \
             --threshold 1.0 \
             --max-cost-usd "$MAX_COST" \
             --no-publish \

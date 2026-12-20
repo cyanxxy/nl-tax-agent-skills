@@ -208,9 +208,14 @@ does not block, using
 
 Route to manual review, without producing a partial calculation:
 
-- the **profit-share computation** of a samenwerkingsverband (vof, maatschap,
-  man-vrouwfirma, cv) -- the winstaandeel, the KIA apportionment and the
-  per-participant figures;
+- **samenwerkingsverband (vof, maatschap, man-vrouwfirma, cv):** computing the
+  partnership's underlying profit split (`winstaandeel`) or KIA apportionment
+  stays manual review (must be established via partnership accounts or confirmed
+  with an accountant/tax adviser — without claiming an accountant is legally
+  mandatory). Once an individual vennoot's personal profit share and investment
+  share are established, preparing that vennoot's own separate IB return (with
+  its own separate workpack and consent) is supported; partnership-level VAT is
+  out of scope;
 - the **loss caps** applying to a medegerechtigde or a profit-sharing
   geldverstrekker;
 - **DGA or BV winst**;
@@ -235,10 +240,15 @@ none of this is a partner-allocation choice.
 
 Derive readiness from the same rollup as the STATUS banner. The annual field map
 reaches `readiness: review_ready` when the reviewed zakelijke schema covers
-every business rubriek and question this case needs and no routing marker in
-2A.7 applies. It stays `readiness: draft` with the blocker
-`business-section schema review` when a needed rubriek, question or identifier
-falls outside the reviewed schema, or when a routing marker applies.
+every business rubriek and question this case needs (including documented 2025
+KIA investment entries and `meewerkende_partner_uren`) and no unestablished
+routing marker in 2A.7 applies (an individual VOF/maatschap/man-vrouwfirma
+vennoot with an established personal profit share and investment share is
+supported). It stays `readiness: draft` with the blocker
+`business-section schema review` only when an unestablished screen (S&O or
+staking) has not been confirmed by the taxpayer's own screen report, when
+another required rubriek falls outside the schema, or when an unresolved
+complex-business marker applies.
 
 Coverage is an explicit case audit, not an inference from totals. Review every
 W&V, balance, private-movement, prior-year-set-off and entrepreneur-question row

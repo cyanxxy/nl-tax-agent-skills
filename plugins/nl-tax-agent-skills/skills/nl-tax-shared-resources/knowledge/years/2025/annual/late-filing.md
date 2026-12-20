@@ -11,6 +11,10 @@ last_agent_verified: "2026-12-17"
 
 ## Rule
 
+**Resident returns (aangifte P) only.** For migration-year (`M-biljet`) and
+nonresident (`C-biljet`) deadlines and extension routes, do **not** apply the
+resident dates below; load `../../../international/scope-and-forms-2025.md`.
+
 A taxpayer's potential exposure depends on whether an aangiftebrief was issued.
 Do not merge the invited-return filing penalty with the separate no-letter
 failure-to-request penalty. The workpack records facts and possible exposure;
@@ -28,12 +32,15 @@ the Belastingdienst determines fault, applicability, and the amount.
   a deadline and do not classify the return as late.
 - Extension eligibility requires an invitation letter. With **no invitation**,
   extension is unavailable.
-- As of **16 July 2026**, the ordinary online request window that ended on
-  **1 May 2026** is closed; historically the request had to be made **before 1 May 2026**.
-  If extension was already granted, verify the
-  confirmation; the standard granted date is **1 September 2026** (4 months
-  extra).
-- If the invitation letter shows another date—a still-future date—the taxpayer may
+- **Compare the operative deadline (letter date or granted `uitsteldatum`)
+  against today's date** (see `filing-flow.md`). For 2025 resident returns,
+  ordinary online extension required a request **before 1 May 2026** and
+  granted **1 September 2026** (4 months extra). If the ordinary window or a
+  granted `uitsteldatum` has already passed and the return is still unfiled,
+  flag the return as **late** (expired extension), advise filing promptly, and
+  check for any *herinnering* or *aanmaning* rather than treating the past date
+  as still open.
+- If the invitation letter shows another still-future date, the taxpayer may
   request extension by that date using the official form route. If that printed
   date has passed, do not present extension as available.
 
@@ -104,7 +111,11 @@ When building the workpack for box 1 / overall filing status:
      eventual aanslag by its betaaltermijn to avoid invorderingsrente. State
      that any boete remains conditional and that belastingrente already set on
      the assessment is not reduced by paying faster.
-3. If uitstel was granted, note the granted uitsteldatum and the rente warning (interest still accrues after 1 July 2026 if tax is owed).
+3. If uitstel was granted and the granted `uitsteldatum` is **still in the
+   future**, note the granted `uitsteldatum` and the rente warning (interest
+   still accrues after 1 July 2026 if tax is owed). If the granted
+   `uitsteldatum` has **already passed** and the return is still unfiled,
+   classify the return as late (expired extension) and apply step 2 above.
 4. If the return was filed on time, mark the section "Filing status: on time. No
    late-filing penalty exposure." Do not promise zero belastingrente: flag that
    it can still apply if the Belastingdienst deviates from the filed return, and

@@ -39,23 +39,12 @@ review. Support exactly 2025/2026 Netherlands-established eenmanszaak or ZZP per
   never prepares it, never batches periods into one workpack, and never
   records it under `Y`; record it as a human-review route. Each corrected
   period gets its own workpack.
-- **Agent-verified rules.** Tell the taxpayer once, before the first figures:
-  "The VAT rules I use were read from the official Belastingdienst pages and
-  checked by the agent. They have not been reviewed by a tax professional.
-  Where two official pages disagree I will say so." Never describe that check
-  as a human review. A source conflict that a note records (two official
-  pages that disagree) becomes a manual review item only when it affects a
-  fact, figure, date or route in this taxpayer's case; otherwise leave it
-  out. Record both pages and their figures. The item is cleared when the
-  taxpayer records, with provenance, the figure the official form or the
-  portal calculation shows, or when a sourced answer shows it does not
-  apply. While it is open, the affected field is `manual_review_required`,
-  and the checklist lists it under **Blockers** with the instruction to
-  compare the portal's figure with both pages; the rest of the checklist is
-  still produced. An open source-conflict item does not by itself keep a
-  workpack or field map at `draft`. Never compute silently with one of two
-  conflicting figures: name the page used and mark the result as an
-  estimate.
+- **Agent-verified rules.** Follow `Agent-verified workflows` in
+  `../nl-tax-shared-resources/runtime-contract.md`: tell the taxpayer once,
+  before the first figures, that the VAT rules in these notes were checked
+  earlier by the agent against the official Belastingdienst pages and were not
+  reviewed by a tax professional, and apply the shared source-conflict rule
+  only when a conflict affects this taxpayer's case.
 - **Source-driven routing.** Load correction rules, thresholds and timing
   from the VAT knowledge notes; do not embed them here or recall from memory.
   Calculate and screen the VAT delta separately for each original period.
@@ -88,7 +77,8 @@ review. Support exactly 2025/2026 Netherlands-established eenmanszaak or ZZP per
 
 ## Start, resources, and resume
 
-Apply `../nl-tax-shared-resources/runtime-contract.md` by topic. Consult
+Apply `../nl-tax-shared-resources/runtime-contract.md` and
+`../nl-tax-shared-resources/runtime-contract-extended.md` by topic. Consult
 `../nl-tax-shared-resources/runtime-workpack-files.md` for consent, resume and
 outputs when relevant. For preparation use
 `reference/vat-correction-flow.md`. Resolve bundled paths relative to this
@@ -144,8 +134,9 @@ previous-balance row. Only
 `../nl-tax-submit-companion/SKILL.md` authors a permitted checklist after an
 explicit request or acceptance of its immediately preceding offer.
 
-Source, treatment, original-return, reconciliation, and stale-output blockers
-keep workpack/map draft and prevent checklist generation. After a sourced
-change, reset `confirm` and `generation_confirmed`, add the shared STALE line
-to existing map/checklist sections without changing their values, and require
-fresh confirmation and regeneration. Keep internal handoffs invisible.
+Material source, treatment, original-return, reconciliation, and stale-output
+blockers keep workpack/map draft and prevent checklist generation (non-material
+admin checks stay warnings). If a fact affecting a mapped value, field, or
+route changes after generation, reset `confirm` and follow `Stale outputs after
+a change` in `../nl-tax-shared-resources/runtime-workpack-files.md`. Keep
+internal handoffs invisible.

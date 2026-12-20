@@ -14,8 +14,8 @@ domestic VAT steps or suppletie threshold.
 ## Gate before entry values
 
 If the workpack is unconfirmed/stale, the map is `draft`, a note it uses has
-`review_status: needs_review`, or VAT period, special-case, KOR, deduction,
-or reconciliation blockers remain,
+`review_status: needs_review`, or a material VAT period, amount, original-return,
+special-case, KOR, deduction, or reconciliation blocker remains,
 show only **Blockers**, with no entry amounts or filing steps, and write no
 checklist. `VAT source-content review` is the blocker for a `needs_review`
 note; checks made in the conversation never clear it. A note with
@@ -24,11 +24,18 @@ note; checks made in the conversation never clear it. A note with
 instruction to show known steps for partial inputs. Return to the VAT owner
 for resolution.
 
-An open source-conflict item (two official pages that disagree, raised by the
-owner because it affects this case) does not trigger this gate. On a
-`review_ready` map, list it under **Blockers** with the instruction to compare
-the portal's figure with both pages, keep its row marked for manual review,
-and still produce the rest of the checklist.
+Two items do **not** trigger this gate:
+1. An open source-conflict item (two official pages that disagree, raised by
+   the owner because it affects this case) — on a `review_ready` map, list it
+   under **Blockers** with the instruction to compare the portal's figure with
+   both pages, keep its row marked for manual review, and still produce the
+   rest of the checklist.
+2. A non-material administrative check that cannot change any corrected rubric
+   amount, period, or correction route (for example, confirming whether a prior
+   return's payment was booked) — do **not** treat this as a draft blocker or
+   suppress reliable reconciled amounts; show the full corrected entry steps and
+   list the open administrative check prominently under **Warnings** (and in
+   the saved workpack so chat and file match).
 
 The VAT notes are agent-verified. Open the checklist with one line: the VAT
 rules were read from the official Belastingdienst pages and checked by the

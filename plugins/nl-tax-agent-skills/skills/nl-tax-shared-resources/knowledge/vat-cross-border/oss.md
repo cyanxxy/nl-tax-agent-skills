@@ -1,11 +1,11 @@
 # Rule note: OSS Union, non-Union and IOSS preparation
 
-source_ids: bd_oss_reporting, bd_oss_non_union, bd_oss_non_union_reporting, bd_oss_distance_threshold, bd_ioss_scope, eu_oss_scope, eu_oss_registration, eu_oss_declare_pay, eu_ioss_explanatory_notes, eu_ioss_customs_addendum_2026, eu_vat_directive_oss_currency, eu_oss_return_layout_2020_194, bd_vat_eu_countries
+source_ids: bd_oss_reporting, bd_oss_start_factsheet, bd_oss_non_union, bd_oss_non_union_reporting, bd_oss_distance_threshold, bd_ioss_scope, eu_oss_scope, eu_oss_registration, eu_oss_declare_pay, eu_ioss_explanatory_notes, eu_ioss_customs_addendum_2026, eu_vat_directive_oss_currency, eu_oss_return_layout_2020_194, bd_vat_eu_countries
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_verified: "2026-12-20"
+last_agent_verified: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -48,6 +48,23 @@ requirements and any applicable exception need confirmed evidence rather
 than an assumption. Keep registration identifiers in the human's records.
 The plugin does not enroll, deregister, change schemes or retroactively infer
 participation. Source: eu_oss_registration.
+
+**When OSS (Unieregeling) registration takes effect (`bd_oss_reporting`,
+`bd_oss_start_factsheet`):**
+- **Standard start date:** participation normally begins on the **first day of
+  the calendar quarter following** the quarter in which the registration
+  request is received.
+- **First supply / crossing the EUR 10,000 threshold (10th-day rule):** when an
+  entrepreneur makes their first covered EU B2C supply — or crosses the
+  EUR 10,000 threshold (destination-country VAT applies from the crossing
+  supply onward) — participation can take effect immediately from the date of
+  that supply if the Belastingdienst receives the OSS registration **no later
+  than the 10th day of the month following that supply**.
+- **If the 10th-day deadline is missed:** OSS starts only on the first day of
+  the next calendar quarter, and any intervening supplies taxed in another EU
+  country must be declared via direct VAT registration in the consumption
+  country (not retroactively in OSS). Keep this informational registration
+  guidance separate from preparing a registered OSS return.
 
 ## Destination and threshold screening
 
@@ -196,6 +213,7 @@ Source: eu_ioss_customs_addendum_2026, only when relevant to 2026.
 ## Official sources
 
 - bd_oss_reporting: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-melden-eenloketsysteem
+- bd_oss_start_factsheet: https://samenwerken.pleio.nl/file/download/2629198b-369c-467a-8e02-59440e042131/220708_factsheet_start_deelname_uniereregeling_eu_btw_eenloketsys_yju3vl4.pdf
 - bd_oss_non_union: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/internationaal/btw_voor_buitenlandse_ondernemers/e_commerce_en_diensten/ik_lever_diensten_-_de_niet-unieregeling/
 - bd_oss_non_union_reporting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/internationaal/btw_voor_buitenlandse_ondernemers/e_commerce_en_diensten/ik_lever_diensten_-_de_niet-unieregeling/niet-unieregeling_btw_melden_en_betalen/
 - bd_oss_distance_threshold: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-diensten-particulieren

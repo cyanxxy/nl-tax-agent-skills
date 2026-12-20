@@ -110,10 +110,7 @@ cost evidence in the left column. Add other private-use amounts in the same
 rubric. The owner aggregates at year end. Employee payments require
 cost/normal-value analysis; do not run the plain no-contribution formula.
 
-## Canonical repository parity data
-
-This data describes the rules above; repository graders read it and do not ship
-inside the installed plugin as executable code.
+## Summary parameters
 
 ```yaml
 vat_adjustment_policy:

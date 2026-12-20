@@ -50,7 +50,9 @@ exists, and never require a slash command or magic phrase.
 ## Read first
 
 Read `../nl-tax-shared-resources/runtime-contract.md`
-and `../nl-tax-shared-resources/runtime-workpack-files.md`. Resolve bundled files
+and `../nl-tax-shared-resources/runtime-workpack-files.md` (plus
+`../nl-tax-shared-resources/runtime-contract-extended.md` for VAT, ICP, OSS,
+international, or annual 2026). Resolve bundled files
 relative to this skill directory with the host's skill-resource or file tools.
 
 For annual 2026, international migration/nonresident 2025/2026, ICP or OSS/IOSS,
@@ -73,11 +75,16 @@ are not published: for those workpacks show only **Blockers**, with no entry
 amounts or filing steps, and write no checklist, even with save consent. Show
 only **Blockers** for a VAT, ICP, OSS/IOSS or 2025 M/C workpack as well while
 its map is `draft`, a note it uses has `review_status: needs_review`, or a
-named treatment, reconciliation or identity-verification blocker is open. An
+named treatment, amount, period, original-return, reconciliation or
+identity-verification blocker is open. An
 open source-conflict item (two official pages that disagree) is not such a
 blocker: under the source-conflict rule in
 `../nl-tax-shared-resources/runtime-contract.md` it is listed under
-**Blockers** while the rest of the checklist is still produced. For
+**Blockers** while the rest of the checklist is still produced. Likewise, an
+administrative check that cannot change any rubric amount, period, or
+correction route (such as confirming whether an earlier payment was booked) is
+not a draft blocker — list it under **Warnings** alongside the reliable
+checklist steps rather than suppressing the amounts. For
 resident annual 2025 and provisional 2026 and 2027, a map-level manual-review
 blocker such as `business-section schema review` is listed under
 **Blockers**, and the Partial inputs rule below still applies, so the
@@ -166,14 +173,19 @@ it with the taxpayer; never reconstruct an amount from memory or a summary.
 
 1. **Blockers (first).** Everything that must be resolved before the user opens
    Mijn Belastingdienst: a stale map or unconfirmed workpack (see above);
-   unresolved `MISSING - enter manually` rows and every
-   `manual_review_required` row from an applicable field map; blocking open
+   unresolved `MISSING - enter manually` rows; `manual_review_required` rows
+   whose value, choice, or tax treatment is still **unsettled** (for example an
+   unselected partner split or an unconfirmed business figure); blocking open
    questions (Q-IDs) and missing information (M-IDs); unconfirmed assumptions;
    review questions marked open or change-needed; and, for a voorlopige aanslag
    **change**, the reminder to "prepare and verify the complete dataset; the
    change form requires all applicable categories, not only the changed item".
-   If there are no blockers, say so explicitly. Never report a missing field
-   map as a blocker for review or stopzetten.
+   A `manual_review_required` row whose value or choice has already been
+   **confirmed** by the taxpayer (such as a confirmed expected business profit
+   forecast or a confirmed partner allocation) is **not** a blocker — keep its
+   `manual_review_required` flag and place it under **Warnings** as an ordinary
+   "check this in the portal" item. If there are no blockers, say so explicitly.
+   Never report a missing field map as a blocker for review or stopzetten.
 2. **Before you start.** What to have ready: the documents listed in
    `Documents and sources` and the workpack open beside the portal, plus the
    Field map summary when that workflow has one.
@@ -189,7 +201,9 @@ it with the taxpayer; never reconstruct an amount from memory or a summary.
    whether to sign and send personally.
 
 `templates/manual-entry-checklist.md` also carries three short parts: Warnings
-(low-confidence rows and assumptions the user already accepted), After sending, and the Authorization
+(confirmed `manual_review_required` rows to double-check in the portal,
+low-confidence rows, non-material admin checks such as payment-booking status,
+and assumptions the user already accepted), After sending, and the Authorization
 check. Keep them where the template places them; they never replace a blocker.
 Omit all three whenever only **Blockers** may be shown (a stale or unconfirmed
 map, and a draft workpack of the VAT, ICP, OSS/IOSS, international or annual

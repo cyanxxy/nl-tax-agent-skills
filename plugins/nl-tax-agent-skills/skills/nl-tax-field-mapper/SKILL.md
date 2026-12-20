@@ -121,7 +121,9 @@ prepared first and offer to continue the matching owning workflow.
 ## Read first
 
 Read [`../nl-tax-shared-resources/runtime-contract.md`](../nl-tax-shared-resources/runtime-contract.md)
-and [`../nl-tax-shared-resources/runtime-workpack-files.md`](../nl-tax-shared-resources/runtime-workpack-files.md),
+and [`../nl-tax-shared-resources/runtime-workpack-files.md`](../nl-tax-shared-resources/runtime-workpack-files.md)
+(plus [`../nl-tax-shared-resources/runtime-contract-extended.md`](../nl-tax-shared-resources/runtime-contract-extended.md)
+for VAT, ICP, OSS, international, or annual 2026),
 then all of [`reference/mapper-flow.md`](reference/mapper-flow.md), the
 operating procedure for inputs, the field record, gaps, readiness, checks,
 showing, and saving. It delegates field policy to:
@@ -133,7 +135,7 @@ showing, and saving. It delegates field policy to:
 - [`reference/annual-field-map.md`](reference/annual-field-map.md) for the 2025
   annual fields; or
 - [`reference/provisional-field-map.md`](reference/provisional-field-map.md)
-  for the 2026 provisional fields;
+  for the 2026 and 2027 provisional fields;
 - [`templates/field-map-template.yaml`](templates/field-map-template.yaml) for
   the v1.1 schema.
 - [`reference/vat-field-map.md`](reference/vat-field-map.md) for VAT return
@@ -156,7 +158,7 @@ resource or file tools.
 
 ## Mapping contract
 
-- Set `tax_year` explicitly for the reviewed resident schemas: `2025` with `annual_return`, or `2026` with
+- Set `tax_year` explicitly for the resident schemas: `2025` with `annual_return`, or `2026` or `2027` with
   `provisional_assessment`. Never leave it blank, `null`, or a placeholder.
   Use `2026` with `annual_return` only for the `annual_2026` identity.
   For `vat_return` or `vat_correction`, set year 2025/2026 and `period` to the

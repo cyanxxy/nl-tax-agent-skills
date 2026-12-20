@@ -2,7 +2,7 @@
 
 <!-- Fill the active year, WOZ reference year, source IDs and subflow using the shared provisional year table. -->
 
-> **STATUS: {DRAFT — N open section(s) | COMPLETE DRAFT FOR REVIEW} — not for filing.** Replace `N` with the number of applicable sections not yet `complete` or `chat_only`; use "COMPLETE DRAFT FOR REVIEW" only when Appendix A `readiness` is `review_ready`. This workpack is never submission advice; you (the taxpayer) or an authorized human make every request, change, or stop manually in Mijn Belastingdienst.
+> **STATUS: {DRAFT — N open section(s) — not for filing | READY FOR YOUR CHECK AND MANUAL ENTRY}.** Replace `N` with the number of applicable sections not yet `complete` or `chat_only`; use "READY FOR YOUR CHECK AND MANUAL ENTRY" (without "not for filing") when Appendix A `readiness` is `review_ready`. This workpack is a preparation aid; you (the taxpayer) or an authorized human make every request, change, or stop manually in Mijn Belastingdienst.
 
 [For agent-verified workflows only, add the disclosure from the output contract.]
 
@@ -23,8 +23,26 @@
 - To continue later, attach this file to a new conversation or keep it in your working folder as `workspace/nl-tax-provisional-{year}-workpack.md`.
 - Filing is always manual: you (the taxpayer) or an authorized human request, change, or stop the voorlopige aanslag in Mijn Belastingdienst.
 
+## Manual-entry checklist
+
+[Written only when you ask for a manual-entry checklist. Placed near the top
+so you find what to enter immediately. A checklist carrying a STALE line is
+never used until the map is regenerated and the checklist rebuilt.]
+
+not requested
+
+## Field map summary
+
+[Written by the field mapper for request/change. Until mapping runs: "not yet
+mapped". For review/stopzetten: "N/A — no field map is produced for this
+subflow."]
+
+not yet mapped
+
 ## Contents
 
+- Manual-entry checklist
+- Field map summary
 - Subflow: [request/change/review/stopzetten]
 - Scope
 - Unsupported-case checks
@@ -47,8 +65,6 @@
 - Missing information
 - Assumptions
 - User-stated values index
-- Field map summary
-- Manual-entry checklist
 - Human review checklist
 - Not submission advice
 - Appendix A — Resume record
@@ -449,33 +465,12 @@ All amounts are estimates unless explicitly tagged `B:` (baseline/from-baseline)
 
 ## User-stated values index
 
-[Cross-index every `U:` row so you can spot-check what was recorded from chat.]
+[Cross-index every `U:` row by reference to the workpack/field-map row — do not
+repeat the numeric amount here so edits stay minimal.]
 
-| Workpack row | Value | Quote | Stated at | Document row |
-|--------------|-------|-------|-----------|--------------|
-| [section/row] | [value] | "[verbatim quote]" | [YYYY-MM-DD] | [ev_NNN] |
-
-## Field map summary
-
-[Written by the field mapper for request/change. Until mapping runs: "not yet
-mapped". For review/stopzetten: "N/A — no field map is produced for this
-subflow." Once mapping has run, every manual-entry field in Appendix B appears
-here with the same value, and every missing field appears as a `MISSING -
-enter manually` row with its Q-ID. If a sourced fact changes after generation,
-the provisional workflow adds the line `STALE — predates the change to <fact>
-(<YYYY-MM-DD>); regenerate before use.` at the top of this section, of
-Appendix B, and of a requested checklist; only regeneration, which re-runs the
-field mapper, removes it.]
-
-not yet mapped
-
-## Manual-entry checklist
-
-[Written only when you ask for a manual-entry checklist. A checklist that
-carries the stale line is never used until the map is regenerated and the
-checklist rebuilt.]
-
-not requested
+| Workpack row / field_id | Quote | Stated at | Document row |
+|-------------------------|-------|-----------|--------------|
+| [section/row] | "[verbatim quote]" | [YYYY-MM-DD] | [ev_NNN] |
 
 ## Human review checklist
 
@@ -486,7 +481,7 @@ portal check or action is performed personally, never by the assistant.
 - [ ] Expected business profit, when applicable, is included in the Box 1 rollup and change delta rather than only shown in a side section
 - [ ] The business estimate was recorded as the winst before ondernemersaftrek and before MKB-winstvrijstelling, excluding btw, with a minus sign for an expected loss
 - [ ] Any prior estimate was checked against the taxpayer’s current {year} forecast
-- [ ] The separate voorlopige aanslag Zorgverzekeringswet was raised, with its own change route, no bijdrage amount, and no Zvw field or value inside the income-tax dataset
+- [ ] The separate voorlopige aanslag Zorgverzekeringswet was raised, with its own change route and no Zvw field or value inside the income-tax field map (any requested set-aside estimate is strictly outside the field map)
 - [ ] Deduction estimates are based on the current situation for {year}
 - [ ] AOW status uses below_all_year / reaches_during_year / aow_all_year; a transition month uses the manual portal result
 - [ ] IACK, ouderenkorting, alleenstaandeouderenkorting, and jonggehandicaptenkorting reviewed manually unless exact reviewed sources are registered; alleenstaandeouderenkorting is based on a single-person AOW pension entitlement, not single-parent status
@@ -524,7 +519,7 @@ appendices.]
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.5"
+plugin_version: "0.8.6"
 workflow: "provisional_{year}_{subflow}"
 tax_year: null  # fill with the integer assessment year, 2026 or 2027
 created_at: ""                       # ISO 8601

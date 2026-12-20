@@ -1,6 +1,6 @@
 ---
 name: nl-tax-annual-return
-description: "Prepares the 2025 Dutch resident income tax return, including Box 1–3 and ZZP. Use for a full workpack, a prefilled VIA check or one section, including aangifte inkomstenbelasting 2025 controleren."
+description: "Prepares the 2025 Dutch resident income tax return, including Box 1–3, ZZP, and fiscaal partner aftrekposten verdelen. Use for a full workpack, a prefilled VIA check or one section, including aangifte inkomstenbelasting 2025 controleren."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[2025] [confirm]"
 allowed-tools: Read Glob Grep
@@ -36,8 +36,11 @@ manual entry in Mijn Belastingdienst.
   sourced input; an assumption needs the user's explicit acceptance.
 
 This is an agent-led conversation, not a fixed interview or tax-decision
-engine. Credit facts and documents already supplied, ask the smallest useful
-follow-up, and stay the single owner of facts, section status, and readiness.
+engine. Use everything the taxpayer already gave, share any clear preliminary
+findings right away, and ask only the few highest-impact questions that change
+the next step (deferring section-specific gaps to their own phase instead of
+front-loading a long questionnaire). Stay the single owner of facts, section
+status, and readiness.
 
 ## Start and resume
 
@@ -140,13 +143,19 @@ loads it, with the template, only after its generation gate opens.
 - Standard eenmanszaak/ZZP support determines the belastbare winst uit
   onderneming from a finalized profit-and-loss statement and balance, following
   the ordered chain in `winstberekening-2025.md`, and feeds it into the Box 1
-  total. Recognise and route every other IB business form; never compute a
-  stakingswinst, a reserve movement, a terbeschikkingstellingsresultaat, a
-  medegerechtigde loss cap, or a per-vennoot winstaandeel.
-- The business field map reaches `review_ready` only for a straightforward
-  eenmanszaak whose reviewed zakelijke schema is complete; any other business
-  form, or a deduction screen the reviewed schema does not establish, keeps it
-  `draft` with the `business-section schema review` blocker.
+  total. For a vennoot in a VOF, maatschap, or man-vrouwfirma, preparing that
+  individual partner's own IB return (in their own separate workpack) is
+  supported once their personal profit share and any KIA share are established;
+  never compute an unestablished partnership profit split, stakingswinst,
+  reserve movement, terbeschikkingstellingsresultaat, or medegerechtigde loss
+  cap.
+- The business field map reaches `review_ready` for a straightforward
+  eenmanszaak (or an individual VOF/maatschap vennoot whose personal profit
+  share and investment share are established) when every applicable zakelijke
+  rubriek is resolved; KIA (`investeringen`) and `meewerkende_partner_uren` are
+  documented in 2025 help and do not keep the map at draft. For an unestablished
+  screen (S&O or staking), a taxpayer's screen report clears the screen blocker
+  for this case; otherwise it stays `draft` with `business-section schema review`.
 - Apply the three-state AOW review (`below_all_year`, `reaches_during_year`, or
   `aow_all_year`) and preserve a transition month where applicable.
 - Helpers and optional specialist reviewers return findings to the owner and
@@ -172,15 +181,11 @@ Appendix B only into a saved workpack. The confirmed workpack authorizes this
 companion map without a second activation or consent phrase. Keep validation
 implementation and the internal handoff invisible. Follow the shared consent rules.
 
-If a sourced fact changes after generation, `generation_confirmed` returns to
-`false` and the Field map summary, Appendix B, and any Manual-entry checklist
-become stale: show `STALE — predates the change to <fact> (<YYYY-MM-DD>);
-regenerate before use.` for each of them in the conversation and, when saved,
-at the top of each of those sections. On the map that line is a blocker for
-the submit companion, and only regeneration removes it: after fresh
-confirmation, regenerate the workpack and re-run the field mapper, which
-rebuilds the map from the recorded facts (Phase 10). The line on an earlier
-checklist goes when the companion rebuilds the checklist from that map.
+If a fact feeding a mapped value, field, eligibility/allocation decision, or
+route changes after generation, reset `confirm` and follow `Stale outputs after
+a change` in `../nl-tax-shared-resources/runtime-workpack-files.md` (an
+administrative update such as a *herinnering* or *aanmaning* that changes no
+mapped figure does not invalidate the map or checklist).
 
 When the user asked for both workflows, record the queued provisional subflow
 as `queued_workflow` (`provisional_2026_<subflow>` or

@@ -21,7 +21,7 @@
 
 rules_version: "1.0"
 
-# VAT identifier/reconciliation policy is shared by the agent and repo grader.
+# VAT identifier/reconciliation policy for the agent's checklist checks.
 # This records form shape and checks, not tax rates or eligibility decisions.
 vat:
   workflows: [vat_return, vat_correction]
@@ -64,7 +64,7 @@ vat:
 # Identifiers that carry special meaning
 # --------------------------------------------------------------------------
 special_ids:
-  # Provisional 2026 has exactly one business figure. Every other onderneming
+  # Provisional 2026 and 2027 have exactly one business figure. Every other onderneming
   # identifier and every entrepreneur deduction stays out of a provisional map.
   provisional_expected_profit: onderneming.geschatte_winst
   # Annual business routing hook -- a portal question, not a portal amount.
@@ -149,24 +149,28 @@ annual_business:
   internal_routing_ids:
     - business.legal_form
     - onderneming.routing.complex_case
-  # Only an eenmanszaak is prepared end to end. Every other IB business form
-  # is recognised and routed, which keeps its map draft for human review. An
-  # ABSENT legal form is a disqualifier too: an unanswered form question must
-  # not buy the review_ready that a stated "vof" would have blocked.
+  # An eenmanszaak is prepared end to end. An individual vennoot in a vof,
+  # maatschap, or man-vrouwfirma is also supported for their own separate IB
+  # return once their personal profit share (and any KIA apportionment) is
+  # established; an unestablished partnership profit split stays draft via
+  # complex_case_id. Every other IB business form stays draft for human review.
+  # An ABSENT legal form is a disqualifier too.
   legal_form_id: business.legal_form
   simple_legal_forms:
     - eenmanszaak
+    - vof_individual_established_share
+    - maatschap_individual_established_share
+    - man_vrouwfirma_individual_established_share
   complex_case_id: onderneming.routing.complex_case
-  # Deduction screens the reviewed zakelijke schema does not establish as
-  # form-computed. The Belastingdienst confirms the zelfstandigenaftrek (and
-  # the startersaftrek added to it) is applied automatically from the
-  # eligibility answers, but no reviewed page establishes that for the
-  # S&O-aftrek, the meewerkaftrek, the stakingsaftrek or the KIA. A case that
-  # claims one of those has an unestablished screen and stays draft.
+  # Deduction screens whose exact input is not yet established by reviewed
+  # 2025 online help. Live ih2025 help confirms both KIA (`investeringen`:
+  # asks for investment amount, date, and description — wkiainvbedr.htm) and
+  # meewerkaftrek ("Wij berekenen uw meewerkaftrek" — wa/meewerkaftrek.htm),
+  # so neither is listed here. Only S&O and staking remain unestablished; for
+  # those two, a taxpayer's report of what the screen asks clears the blocker
+  # for that case (without promoting it to universal schema).
   unestablished_screen_ids:
     - onderneming.vraag.so_verklaring
-    - onderneming.vraag.meewerkende_partner_uren
-    - onderneming.vraag.investeringen
     - onderneming.vraag.staking
   # The agent's coverage audit is recorded as map-level notes with this
   # prefix (see templates/field-map-template.yaml). A note reporting an

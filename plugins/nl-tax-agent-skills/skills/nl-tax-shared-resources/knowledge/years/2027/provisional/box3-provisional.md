@@ -129,14 +129,25 @@ overige bezittingen is already fixed.
      different outcomes does the allowance conflict apply.
 4. **Bereken het aandeel in de rendementsgrondslag**
    - Aandeel = taxpayer's share of the grondslag sparen en beleggen divided by
-     the rendementsgrondslag, times 100. The 2027 page rounds this percentage
-     to 2 decimals. A workpack may show a clearly labeled review estimate with
-     that convention, but the live Mijn Belastingdienst calculation and the
-     resulting beschikking are authoritative.
+     the rendementsgrondslag, times 100.
+   - **Prose vs worked-example convention:** The 2027 Belastingdienst page prose
+     says to round to 2 decimals (*"Rond af op 2 decimalen"*), while its worked
+     examples **truncate (cut)** to 2 decimals (for example `106,120 ÷ 332,800 ×
+     100 = 31.887%` is shown as **31.88%**). Follow the worked-example
+     truncation to 2 decimals for review estimates so results match the official
+     examples; note that the live Mijn Belastingdienst calculation and resulting
+     beschikking remain authoritative.
 5. **Bereken het voordeel uit sparen en beleggen**
-   - Box 3 income = belastbaar rendement × (rounded percentage / 100)
+   - Box 3 income = belastbaar rendement × (truncated percentage / 100)
 6. **Bereken hoeveel belasting moet worden betaald**
-   - Box 3 tax = box 3 income * 36%
+   - Direct Box 3 tax = box 3 income * 36%
+   - **Downstream effect on `algemene heffingskorting`:** Box 3 income raises
+     `verzamelinkomen`. When `verzamelinkomen` falls in the 2027 AHK phase-out
+     range (**EUR 30,910 to EUR 80,819**), each euro of Box 3 income also
+     reduces the general tax credit by **6.340%** (below AOW age; **3.174%** at
+     AOW age; see `rates-and-credits.md`). When answering how much Box 3 costs
+     in total, show both the 36% direct Box 3 tax and the lower general tax
+     credit.
 
 ### Published check values
 

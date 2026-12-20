@@ -80,7 +80,7 @@ record` as one fenced `yaml` block:
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.5"
+plugin_version: "0.8.6"
 workflow: annual_2025            # or provisional_{year}_{subflow}
 tax_year: 2025                   # 2026 or 2027 for provisional
 created_at: ""                   # ISO 8601
@@ -145,13 +145,13 @@ conversation or written to the saved file:
    output contract permits a draft/review-ready status banner and the user has
    given the clear contextual confirmation above; apply that output contract's
    exact status wording.
-5. If a sourced fact changes after generation, `generation_confirmed` returns
-   to `false`, and the field map summary, Appendix B, and any manual-entry
-   checklist are marked with the line `STALE — predates the change to <fact>
-   (<YYYY-MM-DD>); regenerate before use.` A stale map or checklist is never a
-   source for a value. Regenerate only after fresh contextual confirmation;
-   the field mapper then rebuilds the map from the recorded facts, because an
-   unsaved or stale map is not state.
+5. If a changed fact feeds a mapped value, field, eligibility/allocation
+   decision, tax year, or route after generation, apply `Stale outputs after a
+   change` in `../nl-tax-shared-resources/runtime-workpack-files.md` (reset
+   `generation_confirmed` to `false` and mark existing map and checklist
+   sections `STALE`). Administrative updates that change no mapped value or
+   route (such as a *herinnering* or *aanmaning* reminder letter) do not
+   invalidate the map or checklist.
 
 ## Readiness authority
 

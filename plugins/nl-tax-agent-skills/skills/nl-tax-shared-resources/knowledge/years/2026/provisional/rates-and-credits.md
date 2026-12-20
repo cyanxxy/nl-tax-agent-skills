@@ -1,13 +1,13 @@
 # Rule note: Rates and credits for voorlopige aanslag 2026
 
-source_ids: bd_provisional_rates_2026, bd_box1_rates_2026, bd_fisin_2026_belastingberekening, bd_fisin_2026_heffingskortingen, bd_fisin_2026_box3, bd_iack_2026, bd_heffingskortingen_aow_2025_2026
+source_ids: bd_provisional_rates_2026, bd_box1_rates_2026, bd_fisin_2026_belastingberekening, bd_fisin_2026_heffingskortingen, bd_fisin_2026_box3, bd_iack_2026, bd_credit_payout, bd_heffingskortingen_aow_2025_2026
 workflow: provisional_assessment
 tax_year: 2026
 status: active
 last_reviewed: "2026-07-16"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+last_agent_verified: "2026-12-20"
 
 ## Rule
 
@@ -144,6 +144,11 @@ For taxpayers below AOW age throughout 2026 (`below_all_year`):
 | More than EUR 29,736 up to and including EUR 78,426 | EUR 3,115 - 6.398% x (verzamelinkomen - EUR 29,736) |
 | More than EUR 78,426 | EUR 0 |
 
+**Payout to a fiscal partner with little or no income (*uitbetaling algemene heffingskorting*, `bd_credit_payout`, `bd_fisin_2026_heffingskortingen`):**
+- Available **only** if the lower-earning partner was **born before 1 January 1963** (partners born on or after 1 January 1963 get EUR 0 payout).
+- Maximum potential payout in **2026**: **EUR 3,115** (below AOW age all year) or **EUR 1,556** (at AOW age all year).
+- Requires generally having the same fiscal partner for **more than 6 months** in 2026 (limited exceptions apply) and depends on the lower-earning partner's own income and whether the higher-earning partner pays enough combined income tax and national insurance contributions to cover the payout.
+
 ### Arbeidskorting (employed person's tax credit)
 
 For taxpayers below AOW age throughout 2026 (`below_all_year`):
@@ -224,4 +229,5 @@ to alleenstaandeouderenkorting.
 - `bd_fisin_2026_heffingskortingen` — Fiscale informatie 2026, hoofdstuk 21 -- Heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen
 - `bd_fisin_2026_box3` — Fiscale informatie 2026, hoofdstuk 13 -- Bezittingen en schulden (box 3): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/bezittingen_en_schulden_box_3_
 - `bd_iack_2026` — Tabel inkomensafhankelijke combinatiekorting 2026: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2026
+- `bd_credit_payout` — Heffingskortingen laten uitbetalen: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/heffingskortingen-laten-uitbetalen
 - `bd_heffingskortingen_aow_2025_2026` — Heffingskortingen voor AOW-gerechtigden (ouderenkorting en alleenstaande-ouderenkorting): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/heffingskortingen_voor_aow_gerechtigden

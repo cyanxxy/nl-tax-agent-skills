@@ -1,11 +1,11 @@
 # Rule note: 2025 migration and nonresident return scope
 
-source_ids: bd_intl_m_return, bd_intl_c_return, bd_intl_m_notes_2025, bd_intl_c_notes_2025, bd_intl_partial_foreign_liability, bd_intl_refund_interest, bd_intl_fisin_2025_revisierente, bd_odb_ihz_biljetten_2025
+source_ids: bd_intl_m_return, bd_intl_c_return, bd_intl_m_notes_2025, bd_intl_c_notes_2025, bd_intl_m_window_2025, bd_intl_uitstel_buitenland, bd_intl_partial_foreign_liability, bd_intl_refund_interest, bd_intl_fisin_2025_revisierente, bd_odb_ihz_biljetten_2025
 workflow: all
 tax_year: 2025
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_verified: "2026-12-20"
+last_agent_verified: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -34,6 +34,29 @@ and describes filing where the amount payable/refundable exceeds its boundary.
 The public five-year window is not a substitute for an invitation's deadline.
 Record the actual invitation/extension, or keep the filing obligation open.
 The assistant cannot open the official return to establish the outcome.
+
+## Filing deadlines and extensions (M and C returns — not resident P deadlines)
+
+Do **not** transfer standard resident P-return deadlines (1 May 2026 / 1
+September 2026) to an M or C return. For both M and C returns, the deadline
+stated in the taxpayer's own *aangiftebrief* (invitation letter) and any
+written extension confirmation governs (`bd_intl_uitstel_buitenland`). If the
+taxpayer lost the letter, refer them to Mijn Belastingdienst or the
+BelastingTelefoon / BelastingTelefoon Buitenland to check their exact date.
+
+- **2025 M-return (migration year):** Belastingdienst's official 2025 guidance
+  for migrants (`bd_intl_m_window_2025`) states that the 2025 M return opened on
+  **1 May 2026** (two months later than resident returns), with a standard
+  filing window from **1 May to 1 July 2026** and ordinary extension through
+  **1 November 2026**. Still verify the taxpayer's own invitation and extension
+  letters, which control the individual deadline. For a voluntary (uninvited)
+  2025 M return, the 2025 M form notes a five-year window (`vóór 1 januari 2030`).
+- **2025 C-return (nonresident):** The date in the taxpayer's *aangiftebrief*
+  governs (some letters specify 1 July, others 1 May or another date).
+- **Requesting an extension (`uitstel`):** For M and C returns, an extension
+  must be requested **before the filing date in the invitation letter**, via
+  Mijn Belastingdienst, the foreign-taxpayer extension form, or by phone
+  (`bd_intl_uitstel_buitenland`).
 
 For a C 2025 return the taxpayer requested personally (for example to claim
 a refund), the 2025 C explanation says it must be received before
@@ -201,6 +224,8 @@ certification, paper-return and payment actions belong to a human.
 - bd_intl_c_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/buitenlands-belastingplichtig-hoe-doe-ik-aangifte-inkomstenbelasting
 - bd_intl_m_notes_2025: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_m_biljet_ib3271t51fd.pdf
 - bd_intl_c_notes_2025: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_c_biljet_ib3161t51fd.pdf
+- bd_intl_m_window_2025: https://fiscaaldienstverleners.belastingdienst.nl/aangifte-ib-2025-voor-migranten-pas-vanaf-1-mei-2026-mogelijk/
+- bd_intl_uitstel_buitenland: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/uitstel-aanvragen-belastingaangifte-buitenland-hoe-doe-ik-dat
 - bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel
 - bd_intl_refund_interest: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_ontvangen_bij_inkomstenbelasting
 - bd_intl_fisin_2025_revisierente: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/revisierente

@@ -4,14 +4,11 @@
 
 Employment income · IACK · Older and disabled taxpayers · Unused credit · Output
 
-Entry gate: load this file only after deductions is `complete`, `chat_only`, or
-explicitly `deferred` with its open item recorded. Never preload this phase
-while a deductions question is awaiting the user's reply.
-
 Use household composition from the Taxpayer profile summary as the start of a
 conversation, not as a credit decision. For each credit below, record `candidate`, `not
 applicable`, or `unresolved`, with the answered conditions and provenance. The
-live return calculates the result.
+live return calculates the result. (In full-return preparation, do not preload
+this file while a deductions question is awaiting reply.)
 
 Load `../nl-tax-shared-resources/knowledge/years/2025/annual/credits.md`. Load
 `../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md` only if stored AOW-age facts must be
@@ -82,17 +79,12 @@ manual review.
 ### 5.5.4 Jonggehandicaptenkorting
 
 Triggered only when the taxpayer receives or is entitled to a Wajong-uitkering
-or Wajong work support **and does not receive the ouderenkorting**. A reported
-young-disabled status is not enough unless it establishes that Wajong
-entitlement or work support. Ask this dedicated question explicitly: "Do you
-receive or have entitlement to Wajong or Wajong work support (sometimes
-described as young-disabled status)?" Record the answer in the Credits
-screening section under `annual.credits.young_disabled_status`, with a yes/no
-value and `U:` provenance.
-A broad answer such as "no other benefits or credits" does not answer this
-question. Combine the answer with the ouderenkorting screen before setting the
-trigger. Do not mark credits screening `complete` or `chat_only` until the
-dedicated answer is recorded or this question is explicitly deferred.
+or Wajong work support **and does not receive the ouderenkorting**. Reuse the
+Wajong answer already collected with household/benefit facts in preflight 1.7
+(or given earlier in the conversation, e.g. "no Wajong"), and record it under
+`annual.credits.young_disabled_status` with `U:` provenance. Ask once only if
+below AOW age and still unanswered; combine with the ouderenkorting screen
+before marking credits screening complete.
 
 ### 5.5.5 Possible payout of unused algemene heffingskorting
 

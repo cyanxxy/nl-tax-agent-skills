@@ -1,6 +1,6 @@
 ---
 name: nl-tax-knowledge
-description: "Answers Dutch tax questions from official sources. Use for vragen over belastingregels, tarieven, vrijstellingen, deadlines, comparisons and form locations without preparing a return. Covers 2025 and 2026 income tax, VAT, ICP, OSS, M/C, ZZP, WKR, erfbelasting and schenkbelasting. For 2027 covers wat verandert er, voorlopige aanslag, Box 1–3, credits, deductions, commuting, gifts, inheritance, WKR and a belastingkalender with VAT, refund and payment dates."
+description: "Answers Dutch tax questions from official sources without preparing a return. Use for vragen over belastingregels, tarieven, vrijstellingen, deadlines, fiscaal partner, aftrekposten verdelen, bezwaar, ambtshalve vermindering, vergeten aftrekpost, comparisons and form locations. Covers 2025–2026 income tax, VAT, ICP, OSS, M/C, ZZP, WKR, erfbelasting, schenkbelasting, open prior-year reduction rules, and 2027 changes, voorlopige aanslag, Box 1–3, credits, deductions, and belastingkalender."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[tax-rule question]"
 allowed-tools: Read Glob Grep
@@ -53,11 +53,21 @@ subject, such as "You (the taxpayer)".
   changes in 2027; year-end 2026 rules; and the 2027 tax calendar. The plugin
   prepares no return for inheritance, gift or payroll tax, but it answers
   questions and can work out an example.
-- Not covered: other tax years, corporate tax, payroll tax beyond the
-  werkkostenregeling, and foreign tax rules. OSS destination-country rates come only from
-  evidence the user or an adviser supplies. Say that the bundled notes do not
-  cover the question. A current official page you can open and cite is a fine
-  source; model memory is not.
+- Covered (procedural rules for still-open prior years): 6-week *bezwaar* and
+  5-year *ambtshalve vermindering* / voluntary filing windows (see
+  `deadlines/year-end-2026.md`). For year-specific deduction thresholds from
+  earlier years not in the bundled notes, cite an official Belastingdienst page
+  if opened or state plainly that the earlier year's threshold is not in the
+  bundled notes.
+- Not covered: corporate tax, payroll tax beyond the werkkostenregeling, and
+  foreign tax returns or foreign tax law (including Belgian or German return
+  box codes). For another country's return, cover the Dutch side (including
+  sourced Dutch treaty rules) and refer the foreign return to the foreign tax
+  authority, Team GWO, Grensinfopunt, or a local adviser. OSS destination-country
+  rates come only from evidence the user or an adviser supplies. For Dutch tax
+  questions outside the bundled notes, say the bundled notes do not cover it; a
+  current official Dutch tax page you can open and cite is a fine source, model
+  memory is not.
 - If the user asks to prepare, organize, request, change, review, or stop a
   workpack, that is preparation intent. Continue with the plugin's preparation
   workflow in the same conversation instead of answering here.
@@ -125,8 +135,10 @@ or a partner allocation.
   information only. The official filing environment performs the binding
   comparison and uses the more favorable amount; do not recommend or select a
   method.
-- Fiscal partners: explain which items can be allocated and how the rules work.
-  Never call one split best, optimal, or recommended; the partners choose.
+- Fiscal partners: follow the shared partner-allocation rule in
+  `../nl-tax-shared-resources/runtime-contract.md` (compare relevant splits,
+  name which evaluated split gives the lowest combined tax with assumptions and
+  credit/cap effects, and leave the choice to the partners).
 - A short illustration with figures the user supplies is fine. Label it as an
   illustration from the cited rule, not a workpack or filing position.
 - Answer directly. Ask no screening questions and collect no personal data,

@@ -1,11 +1,11 @@
 # Rule note: Rates and credits for voorlopige aanslag 2027
 
-source_ids: bd_provisional_rates_2027, bd_fisin_2027_belastingberekening, bd_fisin_2027_heffingskortingen, bd_fisin_2027_premie_volksverzekeringen, bd_box1_rates_2027, bd_labour_tax_credit_2027, bd_iack_2027, bd_tariefsaanpassing_aftrekposten, bd_own_home_deduction_cap_2027, rijk_2027_changes_dec16, rijk_2027_income
+source_ids: bd_provisional_rates_2027, bd_fisin_2027_belastingberekening, bd_fisin_2027_heffingskortingen, bd_fisin_2027_premie_volksverzekeringen, bd_box1_rates_2027, bd_labour_tax_credit_2027, bd_iack_2027, bd_credit_payout, bd_tariefsaanpassing_aftrekposten, bd_own_home_deduction_cap_2027, rijk_2027_changes_dec16, rijk_2027_income
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-11"
-last_agent_verified: "2026-12-17"
+last_verified: "2026-12-20"
+last_agent_verified: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -143,6 +143,11 @@ For taxpayers at AOW age throughout 2027 (`aow_all_year`):
 | From EUR 30,910 up to EUR 80,819 | EUR 1,585 - 3.174% x (verzamelinkomen - EUR 30,910) |
 | From EUR 80,819 | EUR 0 |
 
+**Payout to a fiscal partner with little or no income (*uitbetaling algemene heffingskorting*, `bd_credit_payout`, `bd_fisin_2027_heffingskortingen` §21.8):**
+- Available **only** if the lower-earning partner was **born before 1 January 1963** (partners born on or after 1 January 1963 get EUR 0 payout).
+- Maximum potential payout in **2027**: **EUR 3,164** (below AOW age all year) or **EUR 1,585** (at AOW age all year).
+- Requires generally having the same fiscal partner for **more than 6 months** in 2027 (limited exceptions apply) and depends on the lower-earning partner's own income and whether the higher-earning partner pays enough combined income tax and national insurance contributions to cover the payout.
+
 ### Arbeidskorting (employed person's tax credit)
 
 For taxpayers below AOW age throughout 2027 (`below_all_year`):
@@ -155,13 +160,13 @@ For taxpayers below AOW age throughout 2027 (`below_all_year`):
 | From EUR 47,784 up to EUR 136,740 | EUR 5,791 - 6.510% x (arbeidsinkomen - EUR 47,784) |
 | From EUR 136,740 | EUR 0 |
 
-The third row follows the voorlopige-aanslag rates page
-(`bd_provisional_rates_2027`) and the general arbeidskorting 2027 table
-(`bd_labour_tax_credit_2027`), which both print EUR 5,400. The Fiscale
-informatie 2027 heffingskortingen chapter prints EUR 5,500 in that row.
-EUR 5,400 is also the value that connects the second row to the fourth. When
-the taxpayer's arbeidsinkomen falls in the third row, name both figures and
-make the credit a manual portal review item.
+Source remark: the voorlopige-aanslag rates page (`bd_provisional_rates_2027`)
+and the general arbeidskorting 2027 table (`bd_labour_tax_credit_2027`) both
+print **EUR 5,400** in the third row, which also connects the second row to the
+fourth. The Fiscale informatie 2027 heffingskortingen chapter prints EUR 5,500
+in that row; read EUR 5,500 as an apparent misprint and use **EUR 5,400**. This
+is not a manual review item; mention the handbook misprint only if the taxpayer
+quotes EUR 5,500.
 
 For taxpayers at AOW age throughout 2027 (`aow_all_year`):
 
@@ -284,6 +289,7 @@ to alleenstaandeouderenkorting.
 - `bd_box1_rates_2027` — Box 1: inkomen uit werk en woning (tarieven 2027): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
 - `bd_labour_tax_credit_2027` — Tabel arbeidskorting 2027: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2027
 - `bd_iack_2027` — Inkomensafhankelijke combinatiekorting 2027: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2027
+- `bd_credit_payout` — Heffingskortingen laten uitbetalen: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/heffingskortingen-laten-uitbetalen
 - `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
 - `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning
 - `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027

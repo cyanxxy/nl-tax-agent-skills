@@ -156,37 +156,28 @@ For a focused check, establish only facts that affect the answer.
 For full resident annual 2025 or provisional preparation, use the coverage
 in `reference/intake-flow.md`. Order and group gaps by relevance.
 
-Before the workflow-specific anchor, screen complex Box 2 facts: a valuation
-dispute, restructuring, death, inheritance or gift of the shares, informal
-capital, a non-arm's-length transfer, or a corporate-tax-heavy DGA question; a
-yes or unclear answer is terminal manual review. An ordinary share sale and
-borrowing from the own BV are standard Box 2 preparation and never terminal;
-the Box 2 helper may still flag an uncertain excessive-borrowing position for
-manual review. Emigration, immigration or a nonresident position is not a
-Box 2 screen: it follows the residency route (section 6 of
-`unsupported-cases.md`). A standard `eenmanszaak` is supported with
-`business.has_onderneming: true`. Complex business forms keep `annual_2025`
-active: only the blocked computation goes to manual review, with the roadmap
-marker `annual_2025_entrepreneurs` when the business computation itself is
-blocked (section 4 of `unsupported-cases.md`).
+Before the workflow-specific anchor, screen complex Box 2 facts (see
+`reference/intake-flow.md`). A standard `eenmanszaak` is supported with
+`business.has_onderneming: true`, and an individual vennoot in a VOF,
+maatschap, or man-vrouwfirma is also supported for their own IB return once
+their personal profit and investment shares are established. Other complex
+business computations keep `annual_2025` active with only the blocked
+computation in manual review (roadmap marker `annual_2025_entrepreneurs`,
+section 4 of `unsupported-cases.md`).
 
-For stopzetten, ask whether the taxpayer receives a monthly refund or pays a
-monthly amount. Stopzetten applies only to a refund. A taxpayer who pays
-monthly routes to `provisional_2026_change` (or `provisional_2027_change`): simply ceasing payment does not
-correct the estimate and can create arrears under the current beschikking. Do
-not predict a later annual lump sum as a certainty.
+For stopzetten, confirm whether the taxpayer receives a monthly refund or pays
+monthly: stopzetten applies only to a monthly refund; a monthly payer routes to
+`provisional_2026_change` or `provisional_2027_change` (ceasing payment does
+not correct the beschikking and can create arrears).
 
 ### Household composition
 
-For full resident annual 2025 or provisional preparation, collect relevant dates of birth for the taxpayer and fiscal
-partner, and the child and single-parent facts in `intake-flow.md`. For every
-requested tax year, derive the AOW status of the taxpayer and partner as
-`below_all_year`, `reaches_during_year` (with that year's `transition_month`),
-or `aow_all_year`, using
-`../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md`. Keep years
-as separate entries when both workflows are requested. The status is
-calculated (`C:` from date of birth and tax year); do not create an assumption
-or ask the user to confirm undisputed date arithmetic.
+For full resident annual 2025 or provisional preparation, establish the
+household facts in `reference/intake-flow.md` and derive each requested tax
+year's AOW status (`below_all_year`, `reaches_during_year` with
+`transition_month`, or `aow_all_year`) from
+`../nl-tax-shared-resources/knowledge/aow/aow-leeftijd.md` (`C:`, separate per
+tax year).
 
 ## Routes
 
@@ -224,12 +215,14 @@ blocker inside that owner's workpack. A provisional request for a
 migrant or nonresident follows the terminal provisional boundary in section 1
 of `reference/unsupported-cases.md`.
 
-When the user asks for both resident annual 2025 and a provisional assessment, settle its year and subflow (and the
-stopzetten direction) during screening, start annual 2025, and carry the
-provisional subflow as the queued workflow. That original request authorizes
-continuing into provisional collection once the annual workpack is generated
-and mapped, without a new activation phrase. It is never final-generation
-confirmation for either workpack.
+When the user asks for both resident annual 2025 and a provisional assessment,
+settle the provisional year and subflow (and stopzetten direction) during
+screening, start annual 2025 by default, and queue the provisional subflow
+(an explicit user request to switch to provisional first is honoured per
+`../nl-tax-shared-resources/runtime-contract.md`). That original request
+authorizes continuing into provisional collection once the annual workpack is
+generated and mapped, without a new activation phrase; it is never
+final-generation confirmation for either workpack.
 
 ## Hand off
 

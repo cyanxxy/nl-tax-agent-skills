@@ -1,6 +1,6 @@
 # Dutch OSS Workpack — {scheme} {year} {period}
 
-> **STATUS: DRAFT — N deferred section(s) — not for filing.**
+> **STATUS: {DRAFT — N deferred section(s) — not for filing | READY FOR YOUR CHECK AND MANUAL ENTRY}.**
 > Source/treatment review blockers: [named blockers / none].
 > The human supplies genuine registration identifiers and payment instructions
 > separately from their administration/current declaration.
@@ -169,7 +169,7 @@ Belastingdienst Zakelijk. The assistant must not access or operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.5"
+plugin_version: "0.8.6"
 workflow: oss_<scheme>_<year>_<period>
 tax_year: null
 scheme: ""

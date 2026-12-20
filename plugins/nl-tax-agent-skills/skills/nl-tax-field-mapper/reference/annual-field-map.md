@@ -358,13 +358,19 @@ MKB-winstvrijstelling, or the kleinschaligheidsinvesteringsaftrek.
   `business-section schema review`, recorded in top-level notes, when a needed
   rubriek, question or identifier falls outside the reviewed schema, or when a
   complex-business marker applies.
-- **Complex-business markers.** Samenwerkingsverband (vof, maatschap,
+- **Complex-business markers.** Computing a partnership's internal profit
+  split or KIA apportionment for a samenwerkingsverband (vof, maatschap,
   man-vrouwfirma, cv), medegerechtigde or profit-sharing geldverstrekker,
   DGA/BV winst, agrarische onderneming, zeevarenden, stakingswinst,
   herinvesteringsreserve, oudedagsreserve wind-down, and terbeschikkingstelling.
-  Recognising and routing the form is in scope; computing those figures stays
-  manual review only. Record the collected facts, name the figure that could not
-  be computed, and hand it to professional review.
+  For a vennoot in a VOF, maatschap, or man-vrouwfirma whose personal profit
+  share and investment share are already established (e.g., from partnership
+  accounts or confirmed by an accountant/adviser), preparing that individual
+  vennoot's own IB return (in their own separate workpack) is supported while
+  keeping the underlying partnership allocation and any unestablished KIA
+  apportionment as manual-review items. Recognising and routing complex forms is
+  in scope; computing unestablished partnership splits or the other complex
+  figures stays manual review only.
 - A business case is no longer a standing reason to withhold `review_ready`.
   Conversely, the presence of a saldo, two equity anchors and an hours answer is
   never sufficient by itself to grant `review_ready`.
@@ -400,7 +406,7 @@ MKB-winstvrijstelling, or the kleinschaligheidsinvesteringsaftrek.
 | `box2.vervreemdingskosten` | Vervreemdingskosten | Disposal costs | Box 2 — Vervreemding | optional | Transaction evidence |
 | `box2.vervreemdingsvoordeel` | Vervreemdingsvoordeel | Disposal benefit | Box 2 — Vervreemding | conditional | Calculated / manual review |
 | `box2.fictief_regulier_voordeel_bv_lening` | Fictief regulier voordeel bovenmatige lening BV | Fictitious regular benefit for BV lending | Box 2 — Reguliere voordelen | conditional | Loan statement / manual review |
-| `box2.ingehouden_dividendbelasting` | Ingehouden dividendbelasting | Dividend withholding tax | Box 2 — Te verrekenen belasting | conditional | Dividend statement |
+| `box2.ingehouden_dividendbelasting` | Ingehouden Nederlandse dividendbelasting (Box 2) | Dutch dividend withholding tax on substantial interest | Aanmerkelijk belang | conditional | Dividend statement (`ih2025/invulhulp/brkingdivomsch.htm`) |
 | `box2.te_verrekenen_verlies_ab` | Te verrekenen verlies uit aanmerkelijk belang | Substantial-interest loss to set off | Box 2 — Verliesverrekening | conditional | Prior assessment / loss statement |
 
 ### Notes on box 2 fields
@@ -420,6 +426,7 @@ MKB-winstvrijstelling, or the kleinschaligheidsinvesteringsaftrek.
 | `box3.groene_beleggingen_spaartegoeden` | Groene beleggingen en groene spaartegoeden | Green investments and green savings | Box 3 — Vrijstellingen | optional | `jaaroverzicht_groenfonds`, `jaaroverzicht_bank` |
 | `box3.contant_geld` | Contant geld en cadeaubonnen | Cash and gift cards | Box 3 — Bezittingen | optional | User-provided / cash log |
 | `box3.schulden` | Schulden op peildatum 1 januari 2025 | Debts on reference date | Box 3 — Schulden | conditional | `schuld_overzicht` |
+| `box3.ingehouden_dividendbelasting` | Ingehouden Nederlandse dividendbelasting (Box 3) | Dutch dividend tax withheld on Box 3 investments | Beleggingen | conditional | `jaaroverzicht_beleggingen` (`ih2025/invulhulp/bnblbelgrktbuitbel.htm`; Dutch dividend tax only — separate from Box 2 *Aanmerkelijk belang*, summed in overview `brkingdivomsch.htm`) |
 | `box3.werkelijk_rendement_rente` | Ontvangen rente (werkelijk rendement) | Interest received (actual return) | Box 3 — Werkelijk rendement | optional | `jaaroverzicht_bank` |
 | `box3.werkelijk_rendement_dividend` | Ontvangen dividend (werkelijk rendement) | Dividends received (actual return) | Box 3 — Werkelijk rendement | optional | `jaaroverzicht_beleggingen` |
 | `box3.werkelijk_rendement_huur` | Huurinkomsten (werkelijk rendement) | Rental income (actual return) | Box 3 — Werkelijk rendement | optional | `huurcontract`, user-provided |
@@ -444,6 +451,7 @@ MKB-winstvrijstelling, or the kleinschaligheidsinvesteringsaftrek.
 - The heffingsvrij vermogen (EUR 57,684 single / EUR 115,368 partners) applies to the fictitious method; do not deduct it from werkelijk rendement.
 - For fiscal partners, the actual return follows the same allocation percentage as the joint grondslag sparen en beleggen.
 - Green investments/savings and cash must be identifiable separately because exemptions can change the amount included in banktegoeden or overige bezittingen.
+- **Dutch dividend tax withheld on Box 3 shares (`box3.ingehouden_dividendbelasting`):** collect and map under **'Beleggingen'** even when the taxpayer declines actual-return data (`https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/invulhulp/bnblbelgrktbuitbel.htm`). The return overview sums dividend tax entered under `'Beleggingen'` and `'Aanmerkelijk belang'` (`brkingdivomsch.htm`) as *te verrekenen belasting*. Only Dutch dividend tax counts here (may round up to whole euros in the taxpayer's favour; includes minor children's investments; excludes lijfrente/eigen woning/Box 2; fiscal partners enter joint amount and may allocate it). Keep foreign dividend withholding tax separate.
 - Do not map custody fees, transaction costs, management fees, maintenance costs, or adviser fees as deductible actual-return costs.
 
 ---
@@ -481,9 +489,10 @@ MKB-winstvrijstelling, or the kleinschaligheidsinvesteringsaftrek.
 - Partner BSN is handled through the portal partner-link flow. The field mapper omits it entirely — it is not a data-entry field.
 - Allocation choices (verdeling) determine how shared Box 2 income, the joint
   box 3 base, and deductions are split between partners. Box 2 allocation must
-  total 100% for full-year fiscal partners. The mapper records only an explicit
-  taxpayer choice with `U:` provenance; otherwise it leaves the allocation
-  unresolved. It never ranks or selects a scenario.
+  total 100% for full-year fiscal partners. Follow the shared partner-allocation
+  rule in `../nl-tax-shared-resources/runtime-contract.md`: the mapper records
+  only an explicit taxpayer choice with `U:` provenance; otherwise it leaves the
+  allocation unresolved.
 - Fiscal partners may file together online or file separate returns. When they
   file separately, each return is signed by its own taxpayer. Where allocation
   is legally available, shared entries must remain consistent across both

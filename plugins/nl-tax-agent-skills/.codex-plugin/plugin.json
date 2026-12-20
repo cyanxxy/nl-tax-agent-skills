@@ -1,6 +1,6 @@
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.8.5",
+  "version": "0.8.6",
   "description": "Dutch tax preparation and sourced answers for 2025–2026 and the 2027 voorlopige aanslag. You file manually.",
   "author": {
     "name": "Mansour Damanpak",
@@ -60,7 +60,7 @@
         "countries": [
           "NL"
         ],
-        "release_notes": "Includes the 2027 voorlopige aanslag, 2025 annual and M/C returns, provisional 2026 and 2025–2026 VAT, ICP and OSS/IOSS. Adds 2027 figures, a tax calendar and what-changes answers. Annual 2026 and M/C 2026 prepare evidence until the forms are published. Agent verification is disclosed. Filing remains manual."
+        "release_notes": "Fixes portal field mapping for 2027 wage tax, mortgage debt, dividend tax and 2025 KIA/meewerkaftrek; updates adopted 2027 entrepreneur and EIA figures, 2026 home-working allowance, AOW 2032, KOR/OSS/M-C rules and partner-split guidance; puts entry checklists near the top of finished files and trims duplicated rules. Filing remains manual."
       }
     }
   }

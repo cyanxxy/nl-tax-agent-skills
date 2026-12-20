@@ -19,7 +19,7 @@ read `not yet mapped`.
 ### 7.2 Separation from provisional
 
 The annual field map must be entirely separate from any provisional field
-map. Do not reference or reuse provisional-2026 field mappings or the
+map. Do not reference or reuse provisional 2026 or 2027 field mappings or a
 provisional workpack.
 
 ---

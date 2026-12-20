@@ -24,14 +24,15 @@ File, profile and map share scheme/year/period. Appendix B is not yet mapped
 or exactly one mapper-owned current-schema oss_return map with matching
 scheme/year/period. Internal totals are calculations, never invented entry boxes.
 
-Use STATUS: DRAFT — N deferred section(s) — not for filing for any source,
+Use `STATUS: DRAFT — N deferred section(s) — not for filing` for any source,
 form, registration, rate, incomplete-period, treatment or reconciliation blocker;
-name blockers even when N is zero. Use COMPLETE DRAFT FOR REVIEW and
-`readiness: review_ready` only when every section is complete/chat_only, no
-blocker remains and the map checks pass. An open source-conflict item
-follows the source-conflict rule in `SKILL.md`: it is not a draft blocker by
-itself; it marks the affected field `manual_review_required` and the
-checklist lists it under **Blockers**. All status surfaces agree.
+name blockers even when N is zero. Use `STATUS: READY FOR YOUR CHECK AND MANUAL
+ENTRY` (without "not for filing") and `readiness: review_ready` only when every
+section is complete/chat_only, no blocker remains and the map checks pass. An
+open source-conflict item follows the source-conflict rule in
+`../nl-tax-shared-resources/runtime-contract.md`: it is not a draft blocker by
+itself; it marks the affected field `manual_review_required` and the checklist
+lists it under **Blockers**. All status surfaces agree.
 The human always supplies genuine registration identifiers
 and payment instructions separately.
 

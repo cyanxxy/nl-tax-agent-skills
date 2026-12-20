@@ -11,6 +11,11 @@ last_agent_verified: "2026-12-17"
 
 ## Rule
 
+**Resident returns (aangifte P) only.** The deadlines and filing flow below
+apply to full-year Dutch resident returns (`aangifte P`). For migration-year
+(`M-biljet`) and nonresident (`C-biljet`) returns, do **not** apply these
+resident deadlines; load `../../../international/scope-and-forms-2025.md`.
+
 The annual income tax return for 2025 (aangifte inkomstenbelasting 2025) is filed online at Mijn Belastingdienst. The Belastingdienst structures the filing process in four steps. This skill does NOT file the return -- it prepares a workpack that the taxpayer (or their representative) uses to complete the filing manually.
 
 These are reference notes for workpack preparation -- not final tax advice.
@@ -93,13 +98,20 @@ These are reference notes for workpack preparation -- not final tax advice.
   the separate asset/scheme test.
 - Extension eligibility requires an invitation letter. With **no invitation**,
   extension is unavailable.
-- **Current as of 16 July 2026:** the ordinary online window closed on
-  **1 May 2026**; historically the request had to be made **before 1 May 2026**.
-  Do not tell the taxpayer they can still use it. If extension
-  was already granted through that route, verify the confirmation; the standard
-  granted date is **1 September 2026** (4 months extra).
-- If the aangiftebrief shows another date—a different, still-future filing date—extension
-  may be requested up to that printed date through the **official form** route;
+- **Compare the operative deadline (letter date or granted `uitsteldatum`)
+  against today's date.** The ordinary online extension window for 2025
+  resident returns required a request **before 1 May 2026**, and a granted
+  ordinary extension adds 4 months to **1 September 2026**
+  (`bd_annual_extension_2025`, `bd_annual_extension_eligibility_2025`). Once
+  1 May 2026 has passed, do not tell the taxpayer they can still request an
+  ordinary online extension. If an extension was granted, verify the
+  confirmation and compare the granted `uitsteldatum` (e.g. **1 September 2026**
+  or a later date) against today: **if the granted extension date has already
+  passed and the return is still unfiled, treat the return as late** (do not
+  say "file by that date" as if it were still in the future), advise filing as
+  soon as possible, and ask whether any *herinnering* or *aanmaning* has arrived.
+- If the aangiftebrief shows another, still-future date, extension may be
+  requested up to that printed date through the **official form** route;
   online extension is unavailable for this exception. Use the date in the
   decision. If that printed date has passed, do not present extension as still
   available; recommend filing promptly and reviewing official correspondence.

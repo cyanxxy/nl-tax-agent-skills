@@ -60,17 +60,13 @@ This document defines the mandatory sections, labeling requirements, and validat
   checklist already shown is carried over only when each of its values matches
   the rebuilt map, otherwise with the stale line below. After that, this skill
   never edits those sections except to add the stale line.
-- Stale outputs: when a sourced fact changes after generation,
-  `generation_confirmed` returns to `false`, and this skill adds the line
-  `STALE — predates the change to <fact> (<YYYY-MM-DD>); regenerate before
-  use.` at the top of `Field map summary`, of Appendix B (above the `yaml`
-  block), and of a requested `Manual-entry checklist`, and shows it in the
-  conversation. A stale marker on `Field map summary` or Appendix B is valid
-  only while `generation_confirmed` is `false`; regeneration re-runs the
-  mapper, which replaces the stale summary and Appendix B. A marker left on an
-  earlier checklist stays until the submit companion rebuilds that checklist
-  from the regenerated map; it does not block that rebuild, it is not a failed
-  check, and this skill never removes it.
+- Stale outputs: when a changed fact affects a mapped value, field,
+  eligibility/allocation decision, or route after generation, follow `Stale
+  outputs after a change` in `../nl-tax-shared-resources/runtime-workpack-files.md`
+  (reset `generation_confirmed` to `false` and mark existing map and checklist
+  sections `STALE` without changing their values). Non-material administrative
+  updates that leave every mapped value and route unchanged do not invalidate
+  the map or checklist.
 - For request and change, once mapping has run `Field map summary` is the
   checked surface, in the saved file and in the conversation: every
   `manual_entry` field in Appendix B appears in it with the same value, and
@@ -93,6 +89,8 @@ contains these top-level sections in this order:
 |-----------------------------|-------------------------------------------|
 | Title + STATUS banner       | all                                       |
 | How to use this file        | all                                       |
+| Manual-entry checklist      | all ("not requested" until asked; placed near top for fast entry) |
+| Field map summary           | request, change (field mapper)            |
 | Contents                    | all                                       |
 | Subflow identifier          | all                                       |
 | Scope                       | all                                       |
@@ -115,9 +113,7 @@ contains these top-level sections in this order:
 | Open questions              | all                                       |
 | Missing information         | all                                       |
 | Assumptions                 | all                                       |
-| User-stated values index    | all                                       |
-| Field map summary           | request, change (field mapper)            |
-| Manual-entry checklist      | all ("not requested" until asked)         |
+| User-stated values index    | all (references row/field_id without duplicating amounts) |
 | Human review checklist      | all                                       |
 | Not submission advice       | all                                       |
 | Appendix A — Resume record  | all                                       |
@@ -150,7 +146,7 @@ The workpack opens with a STATUS banner derived from the section rollup in
 - `STATUS: DRAFT — N open section(s) — not for filing` while any applicable
   section is not `complete` or `chat_only`, a blocking open question remains,
   or a workflow-specific manual-review blocker forces a draft.
-- `STATUS: COMPLETE DRAFT FOR REVIEW — not for filing` only when every
+- `STATUS: READY FOR YOUR CHECK AND MANUAL ENTRY` only when every
   applicable section is `complete` or `chat_only` and nothing forces a draft.
 
 Appendix A `readiness` (`draft` / `review_ready`) and the field-map
@@ -203,11 +199,17 @@ amount is recorded:
 - an expected loss entered as a negative amount, with a minus sign;
 - one business figure, and only one.
 
-The provisional workpack MUST NOT prepare annual profit-and-loss or balance
+The provisional field map MUST NOT contain annual profit-and-loss or balance
 accounts, zelfstandigenaftrek, startersaftrek, ondernemersaftrek,
-MKB-winstvrijstelling, KIA, a bijdrage Zvw amount, cessation profit, or final
-tax. The {year} form has no amount field for any of them. Complex forms and events
-route to terminal manual review.
+MKB-winstvrijstelling, KIA, a bijdrage Zvw row, cessation profit, or final
+tax — the {year} form has no entry field for any of them (the portal computes
+applicable deductions from `onderneming.geschatte_winst` and eligibility
+answers). When the taxpayer explicitly asks for a rough planning / "set-aside"
+estimate, the workpack narrative (strictly outside the field map) may show a
+clearly labelled indicative estimate of income tax (including the sourced
+entrepreneur deductions behind it) and the separate Zvw contribution, clearly
+stating it is a rough planning estimate and not final tax or a form entry.
+Complex forms and events route to terminal manual review.
 
 When a forecast applies, it MUST also appear as its own row in the change
 delta and in the Box 1 income-before-own-home rollup. A workpack that records
@@ -253,12 +255,16 @@ Zorgverzekeringswet without waiting to be asked, and MUST record:
 - that the bijdrage Zvw is not deductible and is never subtracted from the
   profit estimate.
 
-The Zvw is reported **alongside** the income-tax dataset and is never merged into
-it. The workpack MUST NOT compute a bijdrage Zvw amount, MUST NOT emit a field,
-portal instruction, or checklist row that has the taxpayer entering a Zvw amount
-in the income-tax voorlopige-aanslag form, and MUST NOT state Zvw instalment,
-deadline, payment, or refund timing. Those, and any exception regime, are
-manual-review items; the Belastingdienst calculates the bijdrage.
+The Zvw is reported **alongside** the income-tax dataset and is never merged
+into it. The workpack MUST NOT emit a field, portal instruction, or checklist
+row that has the taxpayer entering a Zvw amount in the income-tax
+voorlopige-aanslag form, and MUST NOT state Zvw instalment, deadline, payment,
+or refund timing. When the taxpayer asks how much to set aside, the companion
+section (outside the field map) may include a clearly labelled rough planning
+estimate of the separate Zvw contribution (using the year's rate and shared
+ceiling over estimated taxable profit after deductions), noting that the
+Belastingdienst calculates the binding separate Zvw assessment. Otherwise keep
+the Zvw companion qualitative; exception regimes stay manual-review items.
 
 The income-tax field map (Appendix B and the Field map summary) MUST contain no
 Zvw field or value whatsoever: no Zvw `field_id`, label, note, amount, baseline,
@@ -473,7 +479,7 @@ Do not expand it into generic credential boilerplate.
 
 `Appendix A — Resume record` is one fenced `yaml` block with
 `workpack_format: nl-tax-workpack`, `workpack_version: "2.0"`,
-`plugin_version: "0.8.5"`, `workflow: provisional_{year}_<subflow>`,
+`plugin_version: "0.8.6"`, `workflow: provisional_{year}_<subflow>`,
 `tax_year: {year}`, `created_at`, `updated_at`, `save_consent`, `readiness`,
 `generation_confirmed`, `queued_workflow: null`, `sections`, and
 `sources_loaded`. `save_consent` defaults to `not_given` in the template and is

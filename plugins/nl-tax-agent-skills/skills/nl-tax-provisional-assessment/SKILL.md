@@ -125,13 +125,20 @@ paths and shared baseline method.
   `../nl-tax-shared-resources/helpers/winst.md`, with manual
   review -- the winst before ondernemersaftrek and mkb-winstvrijstelling,
   excluding btw, with a minus sign for a loss. Include it in the Box 1 rollup
-  and change delta; do not prepare annual accounts, entrepreneur deductions, a
-  Zvw amount, cessation profit, or final tax.
+  and change delta; do not enter entrepreneur deductions or Zvw into the form
+  or field map, and do not prepare annual accounts, cessation profit, or exact
+  final tax.
 - Surface the separate voorlopige aanslag Zorgverzekeringswet as a companion
   item: it is a second aanslag with its own change route. Coupling between an
   income-tax change and the Zvw assessment is not established in the reviewed
   sources, so name it, ask the taxpayer to check it separately, and record what
-  they find; sizing or merging a Zvw amount stays out of scope.
+  they find. When the taxpayer explicitly asks how much to set aside (a rough
+  planning estimate), you may give a clearly labelled indicative estimate of
+  income tax (showing the sourced entrepreneur deductions behind it) and the
+  separate Zvw contribution (accounting for any loon consuming the shared Zvw
+  ceiling) in chat or the workpack narrative, strictly **outside** the
+  income-tax field map and clearly labelled as a separate Zvw assessment rather
+  than a portal entry or final tax.
 - Own-home review uses the WOZ value with peildatum 1 January 2025 (for 2027:
   1 January 2026) and keeps
   every `box1_own_home_balance` component. Candidate Box 3 debts enter accepted
@@ -183,7 +190,8 @@ save consent is active, with `generation_confirmed: true` and the derived
 - **Stopzetten:** the `Stopzetten outcome` section is the output; no field map.
 
 Offer saving and the applicable checklist in context under the shared
-workpack rules. Review and stopzetten need no field map. After a changed
-fact reset `confirm` to `not_started` and apply the shared stale-output
-procedure immediately. Obtain fresh confirmation and rebuild only the outputs
-appropriate to this subflow. Report outstanding gaps honestly.
+workpack rules. Review and stopzetten need no field map. If a fact feeding a
+mapped value, field, eligibility/allocation decision, or route changes after
+generation, reset `confirm` to `not_started` and apply `Stale outputs after a
+change` in `../nl-tax-shared-resources/runtime-workpack-files.md`. Report
+outstanding gaps honestly.

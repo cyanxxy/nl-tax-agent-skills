@@ -29,11 +29,11 @@ Every 2026 workpack also states `2026 precollection only — the 2026 M/C form
 is not published`. Load
 `../nl-tax-shared-resources/reference/workflow-scopes.yaml`: its ceiling is
 per tax year, `review_ready_tax_years: [2025]` and `checklist_tax_years:
-[2025]`, with `draft_tax_years: [2026]` capped at `draft`. For 2025,
-`review_ready` and `STATUS: COMPLETE DRAFT FOR REVIEW — not for filing` are
-possible after every completeness gate passes and every used note has
-`review_status: reviewed`; 2026 workpacks and maps stay draft. An open
-source-conflict item follows the source-conflict rule in `SKILL.md`: it is
+[2025]`, with `draft_tax_years: [2026]` capped at `draft`. For 2025, `review_ready` and `STATUS: READY FOR YOUR CHECK AND MANUAL ENTRY`
+(without "not for filing") are possible after every completeness gate passes
+and every used note has `review_status: reviewed`; 2026 workpacks and maps stay
+draft (`not for filing`). An open source-conflict item follows the
+source-conflict rule in `../nl-tax-shared-resources/runtime-contract.md`: it is
 not a draft blocker by itself; it marks the affected field
 `manual_review_required` and the checklist lists it under **Blockers**.
 Banner, Appendix A and map share owner readiness. Keep the template's

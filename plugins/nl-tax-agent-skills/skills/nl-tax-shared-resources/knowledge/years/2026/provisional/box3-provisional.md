@@ -88,17 +88,26 @@ The percentages for banktegoeden and schulden are provisional for the 2026 provi
    - Grondslag sparen en beleggen = rendementsgrondslag - heffingsvrij vermogen
    - If the result is negative or zero, use EUR 0 and no box 3 tax is due
 4. **Bereken het aandeel in de rendementsgrondslag**
-   - Aandeel = taxpayer's share of the grondslag sparen en beleggen divided by the rendementsgrondslag
-   - The published 2026 page is internally inconsistent: the general step says
-     to round to 3 decimals, while its worked examples say and display 2
-     decimals. Do not present either convention as the portal's guaranteed
-     binding rule. A workpack may show a clearly labeled review estimate and
-     record which display convention it used, but the live Mijn Belastingdienst
-     calculation and the resulting beschikking are authoritative.
+   - Aandeel = taxpayer's share of the grondslag sparen en beleggen divided by
+     the rendementsgrondslag, times 100.
+   - **Prose vs worked-example convention:** The published 2026 page is
+     internally inconsistent: the general step says to round to 3 decimals,
+     while its worked examples say *"Rond af op 2 decimalen"* and **truncate
+     (cut)** to 2 decimals (e.g. `90,643 ÷ 150,000 × 100 = 60.428%` is shown as
+     **60.42%**, alongside **10.42%** and **81.94%**). Follow the worked-example
+     truncation to 2 decimals for review estimates (recording the convention
+     used), and note that the live Mijn Belastingdienst calculation and
+     resulting beschikking remain authoritative.
 5. **Bereken het voordeel uit sparen en beleggen**
-   - Box 3 income = belastbaar rendement * aandeel in de rendementsgrondslag
+   - Box 3 income = belastbaar rendement * (truncated percentage / 100)
 6. **Bereken hoeveel belasting moet worden betaald**
-   - Box 3 tax = box 3 income * 36%
+   - Direct Box 3 tax = box 3 income * 36%
+   - **Downstream effect on `algemene heffingskorting`:** Box 3 income raises
+     `verzamelinkomen`. When `verzamelinkomen` falls in the 2026 AHK phase-out
+     range (**EUR 29,736 to EUR 78,426**), each euro of Box 3 income also
+     reduces the general tax credit by **6.398%** (below AOW age; see
+     `rates-and-credits.md`). When answering how much Box 3 costs in total, show
+     both the 36% direct Box 3 tax and the lower general tax credit.
 
 ## Partner allocation
 

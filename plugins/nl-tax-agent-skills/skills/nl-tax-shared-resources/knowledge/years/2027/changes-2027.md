@@ -1,11 +1,11 @@
 # Rule note: What changes in 2027
 
-source_ids: rijk_2027_changes_dec16, bd_fisin_2027_belastingberekening, bd_fisin_2027_heffingskortingen, bd_provisional_rates_2027, bd_fisin2027_h8, bd_successie_tariefblad_2027, bd_loonheffingen_tarieven_2027, bd_fisin_2026_heffingskortingen
+source_ids: rijk_2027_changes_dec16, rijk_2027_changes_list, law_bp2027_37022, law_startups_37024, bd_va2027_meewerkaftrek, bd_va2027_stakingsaftrek, bd_fisin_2027_belastingberekening, bd_fisin_2027_heffingskortingen, bd_provisional_rates_2027, bd_fisin2027_h8, bd_successie_tariefblad_2027, bd_loonheffingen_tarieven_2027, bd_nieuwsbrief_lh_2027_2, bd_fisin_2026_heffingskortingen
 workflow: knowledge_only
 tax_year: 2026, 2027
 status: active
-last_verified: "2026-12-19"
-last_agent_verified: "2026-12-19"
+last_verified: "2026-12-20"
+last_agent_verified: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -41,6 +41,11 @@ notes hold the conditions and the 2026 sources.
 - Employers pay an extra 12% levy on a non-electric company car that is also
   used privately. Cars already provided before 1 January 2027 are exempt until
   2031. The employer pays, not the employee.
+- The targeted WKR exemption for staff discounts on products of the employer's
+  own business (*branche-eigen producten*, up to 20% / EUR 500 per year through
+  2026) ends on 1 January 2027; from 2027 such discounts are tax-free only if
+  designated within the employer's *vrije ruimte* (`bd_nieuwsbrief_lh_2027_2`,
+  `other-taxes/werkkostenregeling.md`).
 
 Notes: `years/2027/provisional/rates-and-credits.md`,
 `deductions/reisaftrek-openbaar-vervoer.md`.
@@ -92,11 +97,30 @@ and EUR 494 in 2027. Note: `years/2027/provisional/own-home.md`.
 | MKB-winstvrijstelling | 12.7% | 12.7% |
 | Business km with own vehicle | EUR 0.25 | EUR 0.25 |
 | Zvw contribution | 4.85% up to EUR 79,409 | 5.02% up to EUR 82,543 |
-| Energie-investeringsaftrek | 40% | 45% |
+| Energie-investeringsaftrek (EIA) | 40% | 45.5% |
+| Stakingsaftrek (maximum lifetime) | EUR 3,630 | EUR 908 |
+| Meewerkaftrek: 525–874 hours | 1.25% | 0.32% |
+| Meewerkaftrek: 875–1,224 hours | 2% | 0.5% |
+| Meewerkaftrek: 1,225–1,749 hours | 3% | 0.75% |
+| Meewerkaftrek: 1,750 hours or more | 4% | 1% |
 
-The meewerkaftrek and stakingsaftrek are lowered as well. For a starter the
-smaller startersaftrek is usually the biggest change, so a provisional
-assessment based on earlier profit deserves a check.
+- **EIA (45.5%):** adopted *Belastingplan 2027* (`law_bp2027_37022`, Art. I F),
+  `bd_fisin2027_h8`, and `rijk_2027_changes_list` all specify **45.5%**. The 16
+  December 2026 Rijksoverheid news summary (`rijk_2027_changes_dec16`) prints
+  45%; use 45.5%.
+- **Stakingsaftrek (EUR 908) and meewerkaftrek (0.32%–1%):** adopted on 15
+  December 2026 in the *Wet fiscale stimulering start-ups en scale-ups*
+  (`law_startups_37024`, Art. I B–C), reflected in `rijk_2027_changes_list` and
+  live 2027 provisional form help (`bd_va2027_stakingsaftrek`,
+  `bd_va2027_meewerkaftrek`), with full abolition planned for 2030. The
+  `bd_fisin2027_h8` handbook page still prints the older amounts (EUR 3,630 and
+  1.25%–4%); note that discrepancy when relevant rather than quoting the old
+  amounts. Note also that `law_startups_37024` enters into force by Royal Decree
+  (planned 1 January 2027; check Staatsblad publication if an exact effective-date
+  citation is needed), and prior stakingsaftrek used in earlier years reduces the
+  remaining EUR 908 lifetime limit.
+- For a starter the smaller startersaftrek (EUR 10) is usually the biggest
+  change, so a provisional assessment based on earlier profit deserves a check.
 
 Notes: `years/2027/provisional/winst-provisional-2027.md`,
 `years/2027/provisional/zvw-provisional-2027.md`.
@@ -142,6 +166,12 @@ possible from 2027. Note: `other-taxes/erf-en-schenkbelasting.md`.
 ## Official sources
 
 - `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027
+- `rijk_2027_changes_list` — Ministerie van Financiën, Overzicht belastingwijzigingen per 1 januari 2027: https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171
+- `law_bp2027_37022` — Belastingplan 2027 (37.022), gewijzigd voorstel van wet, Art. I F (EIA 45.5%): https://www.eerstekamer.nl/behandeling/20261112/gewijzigd_voorstel_van_wet_2
+- `law_startups_37024` — Wet fiscale stimulering start-ups en scale-ups (37.024), gewijzigd voorstel van wet, Art. I B–C (aangenomen Eerste Kamer 15 December 2026): https://www.eerstekamer.nl/behandeling/20261112/gewijzigd_voorstel_van_wet_4
+- `bd_va2027_meewerkaftrek` — Belastingdienst, Voorlopige aanslag 2027 online hulp — Meewerkaftrek: https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/wa/meewerkaftrek.htm
+- `bd_va2027_stakingsaftrek` — Belastingdienst, Voorlopige aanslag 2027 online hulp — Stakingsaftrek: https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/wa/stakingsaftrek.htm
+- `bd_nieuwsbrief_lh_2027_2` — Belastingdienst, Nieuwsbrief Loonheffingen 2027, tweede uitgave (section 4): https://download.belastingdienst.nl/belastingdienst/docs/nieuwsbrief-loonheffingen-2027-lh2091t72fd.pdf
 - `bd_fisin_2027_belastingberekening` — Fiscale informatie 2027 -- Belastingberekening: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening
 - `bd_fisin_2027_heffingskortingen` — Fiscale informatie 2027 -- Heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen
 - `bd_provisional_rates_2027` — Voorlopige aanslag 2027: gebruikte tarieven en heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen

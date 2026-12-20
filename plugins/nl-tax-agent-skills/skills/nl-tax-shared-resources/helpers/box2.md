@@ -74,8 +74,10 @@ Before any Box 2 calculation:
    assessment loss statement); otherwise return a review question.
 7. **Fiscal partner allocation:** calculate a split ONLY when the inputs record
    the actual boolean `full_year_fiscal_partner: true` and partner percentages
-   total 100%. Show each partner's allocated income and indicative tax
-   separately; never rank or select a split.
+   total 100%. Follow `../nl-tax-shared-resources/runtime-contract.md`: show
+   each partner's allocated income and indicative tax, name which evaluated
+   split gives the lowest combined estimated tax if comparing splits, and leave
+   the choice to the partners.
 8. **Bracket arithmetic (show every line explicitly):**
    - `disposal_benefit = net_transfer_price - acquisition_price` (if starting
      from gross proceeds, subtract disposal costs ONCE to obtain
