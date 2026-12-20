@@ -19,11 +19,11 @@ the owning workflow. Writes nothing.
 - **Only inside an owning workflow.** Apply only when `nl-tax-annual-return` or
   `nl-tax-provisional-assessment` is active. Never persist files, workpacks,
   field maps, or checklists.
-- **The partners choose (HARD RULE).** Never rank, recommend, optimize, call
-  "best" or "default", or automatically select an allocation. Label scenarios
-  neutrally (`Scenario A`, `Scenario B`, or percentages), show traceable effects
-  and uncertainty, and record a split only after explicit taxpayer choice (`U:`
-  provenance).
+- **The partners choose (shared rule).** Follow the partner-allocation rule in
+  `../nl-tax-shared-resources/runtime-contract.md`: compare relevant splits,
+  name which evaluated split gives the lowest combined estimated tax (with
+  assumptions and credit/cap effects), and record a split into the field map
+  only after the partners' explicit choice (`U:` provenance).
 - **Annual and provisional stay separate.** Use 2025 notes for annual 2025 and
   the active year’s provisional notes for provisional estimates. Provisional allocations are
   estimates that affect monthly cash flow and can be changed later or overridden
@@ -102,11 +102,22 @@ active year's knowledge notes — never guess or recall them:
 
 ## Step 3: Neutral scenario modeling & arithmetic invariants
 
-- **Never assume highest marginal rate wins:** model multiple eligible splits
-  (e.g., `Scenario A: 50/50`, `Scenario B: 100/0`, `Scenario C: 0/100`) because
-  both the canonical high-income deduction-rate cap (`tariefsaanpassing`) and
-  `algemene heffingskorting` phase-out (which depends on verzamelinkomen, unlike
-  `arbeidskorting`) materially alter the combined result.
+- **Never assume highest marginal rate wins — and apply `tariefsaanpassing` to
+  gross costs, not the net own-home balance:** model multiple eligible splits
+  (e.g., `100/0`, `50/50`, `0/100`) because both the high-income deduction-rate
+  cap (`tariefsaanpassing`) and `algemene heffingskorting` phase-out (which
+  depends on `verzamelinkomen`, unlike `arbeidskorting`) materially alter the
+  combined result.
+  - **Worked example (2025):** Partner A earns EUR 85,000, Partner B earns
+    EUR 25,000, WOZ EUR 400,000 (forfait EUR 1,400), gross mortgage interest
+    EUR 10,400, net own-home balance `-EUR 9,000`. Allocating 100% to Partner A
+    places EUR 8,183 of the EUR 85,000 income above EUR 76,817: the 12.02%
+    *tariefsaanpassing* applies to the **gross** deductible costs falling in
+    schijf 3 (EUR 8,183 × 12.02% = EUR 984; or if applied wrongly to the net
+    balance, it understates the cap by EUR 168 and overstates the saving at
+    ~EUR 3,425). Correct joint saving (100% to Partner A, including restored
+    AHK): ~**EUR 3,257** (vs ~EUR 2,656 at 50/50 and ~EUR 1,054 at 0/100). Name
+    the lowest-tax evaluated split and leave the choice to the partners.
 - **Own-home saldo & consistency:** full-year fiscal partners may allocate the
   net eigen woning saldo in any split totaling 100%, regardless of legal
   ownership share (ownership-share rules govern only when co-owners are not

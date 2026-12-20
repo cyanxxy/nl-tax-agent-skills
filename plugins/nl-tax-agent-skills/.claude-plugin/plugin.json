@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "nl-tax-agent-skills",
-  "version": "0.8.5",
+  "version": "0.8.6",
   "displayName": "NL Tax Agent Skills",
   "icon": "./assets/icon.png",
   "description": "Dutch tax preparation and sourced answers for 2025–2026 and the 2027 voorlopige aanslag. You file manually.",

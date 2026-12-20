@@ -1,11 +1,13 @@
 # Rule note: Eigenwoningforfait 2025 and 2026
 
-source_ids: bd_eigenwoningforfait_2025_2026, bd_eigenwoningforfait_multiple_homes, bd_woz_value_provisional_2026
+source_ids: bd_fisin_2025_eigen_woning, bd_eigenwoningforfait_2025_2026, bd_eigenwoningforfait_multiple_homes, bd_woz_value_provisional_2026
 workflow: all
 tax_year: all
 status: active
 last_reviewed: "2026-07-16"
+last_agent_verified: "2026-12-20"
 review_status: reviewed
+review_basis: agent_verified
 
 ## Rule
 
@@ -22,6 +24,9 @@ The eigenwoningforfait is the deemed owner-occupied-home income added to box 1 f
 - One ordinary main residence may receive a review estimate. Two homes, sale/purchase overlap, temporary double-home deductions, divorce use, and other complex cases must collect facts and route to manual review.
 
 ## 2025 table
+
+Source for 2025: `bd_fisin_2025_eigen_woning` (the general eigenwoningforfait
+page no longer displays 2025 rates).
 
 | WOZ-waarde | Eigenwoningforfait |
 |---|---:|
@@ -62,6 +67,7 @@ For 2026, the aftrek wegens geen of geringe eigenwoningschuld applies to 71.867%
 
 ## Official sources
 
-- `bd_eigenwoningforfait_2025_2026` — Eigenwoningforfait - wat is het en hoe bereken ik het?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait
+- `bd_fisin_2025_eigen_woning` — Fiscale informatie 2025 — Eigen woning en restschuld vroegere eigen woning (2025 eigenwoningforfait table): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/eigen_woning_en_restschuld_vroegere
+- `bd_eigenwoningforfait_2025_2026` — Eigenwoningforfait - wat is het en hoe bereken ik het? (2026+ table): https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait
 - `bd_eigenwoningforfait_multiple_homes` — Verschillende woningen in het jaar: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/eigenwoningforfait/verschillende_woningen_in_het_jaar/
 - `bd_woz_value_provisional_2026` — Hulp bij de voorlopige aanslag — wat neemt u mee?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hulp-bij-de-voorlopige-aanslag-wat-neemt-u-mee

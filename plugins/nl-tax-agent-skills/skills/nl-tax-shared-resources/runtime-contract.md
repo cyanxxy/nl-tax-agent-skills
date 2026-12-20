@@ -10,8 +10,8 @@ variables are optional implementation details, not workflow requirements.
 - Progressive resource access
 - User files and outputs
 - Human-only authenticated portal boundary
-- Extended annual and international preparation
-- VAT preparation and review boundary
+- Agent-verified workflows
+- Extended annual, international, and VAT boundaries
 - Box 3 actual-return comparison boundary
 - Human-owned allocation boundary
 - No code execution
@@ -153,35 +153,7 @@ every other government filing service.
 Host permissions and host safeguards are defense in depth, not authorization to
 cross this product boundary.
 
-## Extended annual and international preparation
-
-Resident annual 2026 uses actual evidence under `nl-tax-annual-return-2026`,
-separate from provisional forecasts and annual 2025. Before year-end, retain
-year-to-date actuals and forecasts as distinct rows; do not mark final annual
-statements or year-end balances complete. A final annual schema, portal opening
-date or deadline is never inferred from provisional sources. The 2026 annual
-return form is not published, so the annual 2026 owner and map stay draft.
-
-Migration/nonresident 2025/2026 uses `nl-tax-international-return`, with exact
-residence/insurance intervals, source income, world-income/qualification
-evidence and treaty questions. The 2025 route is agent-verified and maps to
-the question numbers of the published 2025 paper M- and C-biljet. The 2026
-route is precollection until the 2026 M and C forms are published; it has no
-manual-entry output. Old
-resident 2025 box-helper computations and provisional field maps do not
-govern either extended owner; use their named notes and separate inventories.
-Bounded calculations require accepted classification and complete sourced
-inputs; unresolved treaty, qualification, valuation or insurance facts remain
-named blockers while unaffected preparation continues.
-
-For any extended manual-entry request with a draft map, a `needs_review`
-note, a draft ceiling for the tax year (annual 2026, international 2026) or
-stale/unconfirmed output still open, the companion shows only
-**Blockers**, without amounts, steps, checklist generation or file writes.
-Draft owners can continue collecting sourced facts with session save consent;
-the checklist gate does not suppress ordinary draft preparation.
-
-### Agent-verified workflows
+## Agent-verified workflows
 
 `workflow-scopes.yaml` marks a workflow `maturity: agent_verified` when the
 agent read every official source its notes cite and compared the notes with
@@ -190,9 +162,11 @@ voorlopige aanslag 2027, the VAT return and VAT correction, ICP, OSS/IOSS and
 the 2025 M- and C-biljet. For such a workflow:
 
 - the owner tells the taxpayer once, before the first figures, that the rules
-  were read from the official sources and checked by the agent, and were not
-  reviewed by a tax professional; the workpack and the manual-entry checklist
-  each carry the same one-line notice;
+  in the plugin's notes were checked earlier by the agent against the official
+  sources and were not reviewed by a tax professional (never claim or imply
+  that you opened or checked official web pages live in this conversation
+  unless you actually did); the workpack and the manual-entry checklist each
+  carry the same one-line notice;
 - nothing may say or imply that a human or tax professional reviewed the
   rules;
 - readiness and mapping follow the same rules as a reviewed workflow: a
@@ -217,48 +191,12 @@ and `last_agent_verified`. `needs_review` is a named source blocker for the
 topic that uses the note. Fetching a page, rechecking arithmetic or taxpayer
 approval in a conversation never changes a note's status.
 
-## VAT preparation and review boundary
+## Extended annual, international, and VAT boundaries
 
-VAT preparation uses Mijn Belastingdienst Zakelijk as the human's filing
-destination. It has the same human-only portal and credential boundary as
-income tax; no browser or connector operates it.
-
-- Match year, confirmed assigned period, and VAT accounting system before
-  using a transaction. VAT returns use transaction evidence, never an
-  income-tax profit figure. VAT registration, KOR participation, and
-  IB-ondernemerschap are separate questions.
-- The VAT owners load applicable named notes in `knowledge/vat/`,
-  `knowledge/vat-adjustments/`, or `knowledge/vat-cross-border/`. Those notes state
-  the exact years covered. The bundled VAT notes are agent-verified
-  (`review_status: reviewed`, `review_basis: agent_verified`), so a complete
-  VAT workpack can reach `review_ready` and a manual-entry checklist. A VAT
-  note that carries `review_status: needs_review` raises the
-  `VAT source-content review` blocker, which prevents both. If a source or
-  treatment blocker remains when an entry checklist is requested, show only
-  **Blockers**, with no amounts, steps or checklist write, even with save
-  consent. Arithmetic checks or source browsing in a conversation never change
-  a note's status, and agent verification is never described as a human
-  review.
-- The domestic VAT owner may read and apply the read-only
-  `../nl-tax-shared-resources/helpers/vat-adjustments.md` helper for complete
-  bounded car/private-use, pro-rata, capital-goods/services revision, property,
-  BUA and margin lines. Unsettled classification/elections are named
-  affected-line blockers; they do not make every adjustment unsupported. Private
-  use, exempt use and prior deductions are reconciled without double counting.
-- ICP and registered OSS/IOSS use their separate owners and files, never the
-  domestic VAT correction route by substitution. Preserve human customer-ID
-  verification and separate manual identity entry without storing actual IDs.
-- VAT scope, KOR, exemption, accounting system, special-case disposition,
-  and correction route belong in workpack facts. They are not invented portal
-  fields. Derived net balances and correction differences are displayed as
-  calculations; the mapper never invents a numbered total box.
-- Keep income tax, VAT returns, and VAT corrections separate, including their
-  source ledgers and save consent. A correction workpack preserves original
-  declared figures, corrected full totals, and a separate difference. Never
-  substitute the difference for the corrected totals on a suppletie form.
-- Changed transaction, period, accounting-system, KOR, or deduction facts
-  invalidate generation, mapping, and any checklist under the stale-output
-  rules in `runtime-workpack-files.md`. A later period does not clear an earlier period's stale state.
+For annual 2026, migration/nonresident (M/C) returns, domestic VAT returns and
+corrections, ICP, and OSS/IOSS, also apply
+`../nl-tax-shared-resources/runtime-contract-extended.md` (linked directly from
+each of those skills).
 
 ## Box 3 actual-return comparison boundary
 
@@ -274,19 +212,22 @@ response and workpack.
 
 ## Human-owned allocation boundary
 
-Partner-allocation tax notes may use comparative or superlative shorthand when
-describing why scenarios are modelled. That shorthand is source context, not
-authorization for the assistant to make or recommend the taxpayers' choice.
+Belastingdienst advises partners to divide allocatable items so they pay as
+little combined tax as possible (`hoe_inkomsten_en_aftrekbare_uitgaven_verdelen.htm`),
+while the partners always make the actual choice.
 
-- Determine legal eligibility and model traceable scenarios only.
-- Label rows `Scenario A`, `Scenario B`, or by percentages. Never call one
-  default, recommended, optimized, best, or optimal, and never rank or
-  automatically select a scenario.
-- Show each scenario's percentages, estimated individual and combined effects,
-  difference versus Scenario A, assumptions, uncertainty, and provenance.
-- Record an allocation only after the taxpayer explicitly chooses it. Use
-  `Taxpayer-selected allocation: [not selected / user-confirmed split]` with
-  `U:` provenance; otherwise keep the allocation unresolved.
+- Determine legal eligibility and model relevant splits (for example 100/0,
+  50/50, 0/100), accounting for bracket rates, the high-income deduction cap
+  (*tariefsaanpassing* on gross deductible costs), and income-dependent
+  `algemene heffingskorting` phase-outs.
+- Show each evaluated split's percentages, estimated individual and combined
+  effects, assumptions, uncertainty, and official sources. You **may name which
+  evaluated split gives the lowest combined estimated tax**, while noting that
+  the partners choose and that other intermediate splits or the official portal
+  calculation may differ.
+- Record an allocation for the field map only after the taxpayer explicitly
+  chooses it (`Taxpayer-selected allocation: [not selected / user-confirmed
+  split]` with `U:` provenance); never auto-select a split into the field map.
 - Both partners must agree, every eligible split must meet the applicable
   100%-total rule, and the official filing environment remains binding.
 
@@ -347,12 +288,19 @@ owning workflow active at a time:
   resume record. A queued workflow is intent, not a second active owner: do not
   load provisional resources or collect provisional figures while annual is
   active.
-- Hand over only after the annual rollup is complete, the user has confirmed
-  final generation, and the annual workpack has been generated and mapped with
-  every field-map check passing. A field map that is intentionally `draft`
-  solely because a declared workflow-specific manual-review blocker applies
-  still counts as mapped. If annual questions remain deferred or mapping fails,
-  keep annual active and provisional queued; never partially switch ownership.
+- Hand over automatically only after the annual rollup is complete, the user has
+  confirmed final generation, and the annual workpack has been generated and
+  mapped with every field-map check passing. A field map that is intentionally
+  `draft` solely because a declared workflow-specific manual-review blocker
+  applies still counts as mapped. If annual questions remain deferred or mapping
+  fails and the user has **not** asked to switch, keep annual active and
+  provisional queued.
+- **Explicit user switch:** if the taxpayer explicitly asks to switch to the
+  provisional workflow (e.g., 2027) before annual 2025 is finished, honour the
+  request: pause annual 2025 as draft (naming what remains open, and updating
+  the saved annual file if save consent is active), clear `queued_workflow` to
+  `null`, and start the requested provisional workflow with its own separate
+  facts, sources, consent, and file. Never mix figures between workflows.
 - Continue naturally into the requested provisional task. Saving either file
   requires permission covering that file. A joint offer can name both.
   Keep checklist authorization separate. Do not repeat an answered offer.

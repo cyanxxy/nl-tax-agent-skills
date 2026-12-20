@@ -1,6 +1,6 @@
 # Dutch VAT Correction Workpack — {year} {period}
 
-> **STATUS: DRAFT — N deferred section(s) — not for filing.**
+> **STATUS: {DRAFT — N deferred section(s) — not for filing | READY FOR YOUR CHECK AND MANUAL ENTRY}.**
 > Source/treatment/reporting review blockers: [none / named blockers].
 > Rules basis: read from the official Belastingdienst pages and checked by the
 > agent; not reviewed by a tax professional.
@@ -18,6 +18,14 @@ This compares original and corrected VAT figures for one filed period.
 Keep it to resume. You (the taxpayer) or an authorized human review the
 figures and perform every authenticated action personally in Mijn
 Belastingdienst Zakelijk.
+
+## Manual-entry checklist
+
+not requested
+
+## Field map summary
+
+not yet mapped
 
 ## Scope
 
@@ -139,17 +147,9 @@ separately. Record bookkeeping reconciliation and every unresolved difference.
 
 ## User-stated values index
 
-| Fact | Value | Verbatim short quote | Stated at |
-|------|-------|----------------------|-----------|
-| [fact] | [value] | [quote] | [YYYY-MM-DD] |
-
-## Field map summary
-
-not yet mapped
-
-## Manual-entry checklist
-
-not requested
+| Fact / field_id | Verbatim short quote | Stated at |
+|-----------------|----------------------|-----------|
+| [fact] | [quote] | [YYYY-MM-DD] |
 
 ## Human review checklist
 
@@ -180,7 +180,7 @@ operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.5"
+plugin_version: "0.8.6"
 workflow: vat_correction_<year>_<period>
 tax_year: null
 period: ""

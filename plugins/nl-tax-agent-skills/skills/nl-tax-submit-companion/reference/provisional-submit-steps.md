@@ -17,9 +17,9 @@ map. Describe navigation generically where tile wording is unverified.
 2. **You (the taxpayer):** Log in to Mijn Belastingdienst.
 3. **You (the taxpayer):** Open the request/change form from the year table and choose to request (aanvragen) for {year}.
 4. **You (the taxpayer):** If you opt into prefill, check the return year and verify each value against the Field map summary.
-5. **You (the taxpayer):** Enter or confirm estimated income using the Field map summary.
-6. **You (the taxpayer):** Enter or confirm deductions and box 3 estimates.
-7. **You (the taxpayer):** Review the summary.
+5. **You (the taxpayer):** Enter or confirm estimated gross income using the Field map summary.
+6. **You (the taxpayer):** Enter or confirm own-home details (WOZ value, mortgage debt on 1 Jan and 31 Dec, original principal, interest, financing costs), deductions, and Box 3 estimates (including Dutch dividend tax withheld under *Beleggingen* if applicable).
+7. **You (the taxpayer):** Review the summary overview — especially compare the `loonheffing` (withheld wage tax) calculated by the portal against your payslip or HR withholding estimate. If the portal's figure differs from what will actually be withheld, adjust it via **"Zelf loonheffing berekenen"** before sending.
 8. **You (the taxpayer):** Sign and send (ondertekenen en verzenden).
 9. **You (the taxpayer):** Note the response timing shown in Mijn Belastingdienst (typically within about 4 weeks, up to 8 weeks).
 
@@ -30,7 +30,7 @@ map. Describe navigation generically where tile wording is unverified.
 3. **You (the taxpayer):** Open the request/change form from the year table and choose to change (wijzigen) the existing {year} voorlopige aanslag.
 4. **You (the taxpayer):** If you opt into prefill, check the source year. The figures may differ from the current assessment.
 5. **You (the taxpayer):** Enter and verify the complete dataset using the Field map summary; the change form requires all applicable categories, not only the changed item.
-6. **You (the taxpayer):** Review the summary.
+6. **You (the taxpayer):** Review the summary overview — especially compare the recalculated `loonheffing` (withheld wage tax) shown by the portal against your payslip or HR withholding estimate, and adjust via **"Zelf loonheffing berekenen"** only if it differs.
 7. **You (the taxpayer):** Sign and send (ondertekenen en verzenden).
 8. **You (the taxpayer):** Save the new beschikking when it arrives and review the adjusted monthly amounts.
 

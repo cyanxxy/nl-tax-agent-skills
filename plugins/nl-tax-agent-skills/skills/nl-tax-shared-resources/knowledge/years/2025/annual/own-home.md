@@ -1,11 +1,13 @@
 # Rule note: Own home (eigen woning) rules for 2025
 
-source_ids: bd_own_home_deduction_cap_2025, bd_woz_value_annual_2025, bd_eigenwoningforfait_2025_2026, bd_eigenwoningforfait_multiple_homes, bd_hypotheekrenteaftrek_conditions, bd_hypotheek_oversluiten, bd_own_home_deductible_costs, bd_temporary_two_homes_interest
+source_ids: bd_ola_ih2025_tariefsaanpassing, bd_woz_value_annual_2025, bd_fisin_2025_fiscaal_partnerschap, bd_eigenwoningforfait_multiple_homes, bd_hypotheekrenteaftrek_conditions, bd_hypotheek_oversluiten, bd_own_home_deductible_costs, bd_temporary_two_homes_interest
 workflow: annual_return
 tax_year: 2025
 status: active
 last_reviewed: "2026-07-16"
+last_agent_verified: "2026-12-20"
 review_status: reviewed
+review_basis: agent_verified
 
 ## Rule
 
@@ -131,9 +133,9 @@ The Hillenregeling reduces a positive own-home balance when a homeowner has no o
 
 ## Official sources
 
-- `bd_own_home_deduction_cap_2025` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning
-- `bd_woz_value_annual_2025` — Fiscale informatie 2025 — Eigen woning en restschuld vroegere eigen woning: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/eigen_woning_en_restschuld_vroegere
-- `bd_eigenwoningforfait_2025_2026` — Eigenwoningforfait - wat is het en hoe bereken ik het?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait
+- `bd_ola_ih2025_tariefsaanpassing` — Online aangifte IH 2025 — Tariefsaanpassing aftrekposten (2025 cap 37.48% / 12.02% above EUR 76,817): https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/da/tariefsaanpassing_aftrekposten.htm
+- `bd_woz_value_annual_2025` — Fiscale informatie 2025 — Eigen woning en restschuld vroegere eigen woning (2025 eigenwoningforfait table and WOZ peildatum): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/eigen_woning_en_restschuld_vroegere
+- `bd_fisin_2025_fiscaal_partnerschap` — Fiscale informatie 2025 — Fiscaal partnerschap (worked examples of 2025 37.48% deduction cap): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/fiscaal_partnerschap
 - `bd_eigenwoningforfait_multiple_homes` — Verschillende woningen in het jaar: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/eigenwoningforfait/verschillende_woningen_in_het_jaar/
 - `bd_hypotheekrenteaftrek_conditions` — Mag ik mijn hypotheekrente altijd aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrente-aftrekken
 - `bd_hypotheek_oversluiten` — Ik ga mijn hypotheek oversluiten — hoe zit het met mijn hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrenteaftrek-bij-oversluiten-hypotheek

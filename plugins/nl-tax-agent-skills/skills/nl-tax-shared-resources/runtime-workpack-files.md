@@ -92,15 +92,21 @@ from progress, a prior session, a file or a generated map.
 
 ## Stale outputs after a change
 
-- When a sourced fact changes after generation, `generation_confirmed` returns
-  to `false` and the `Field map summary`, Appendix B, and any
-  `Manual-entry checklist` become stale. In the same reply, the owning
-  workflow shows the visible line `STALE — predates the change to <fact>
-  (<YYYY-MM-DD>); regenerate before use.` for each of them that exists and,
-  when the workpack is saved, writes that line at the top of each of those
+- When a **changed sourced fact feeds a value, field, eligibility/allocation
+  decision, tax year, or route in the field map** after generation,
+  `generation_confirmed` returns to `false` and the `Field map summary`,
+  Appendix B, and any `Manual-entry checklist` become stale. In the same reply,
+  the owning workflow shows the visible line `STALE — predates the change to
+  <fact> (<YYYY-MM-DD>); regenerate before use.` for each of them that exists
+  and, when the workpack is saved, writes that line at the top of each of those
   sections (in Appendix B, above the `yaml` block). Adding that line is the
   only edit the owning workflow makes in the mapper's and the companion's
   sections; it never changes their values.
+- **Facts that do NOT invalidate the map or checklist:** administrative updates
+  that leave every mapped value, field, eligibility/allocation decision, and
+  route unchanged (for example, a *herinnering* or *aanmaning* reminder letter
+  changing filing urgency) update the filing-status/deadline guidance without
+  marking the field map or entry checklist stale.
 - A stale map is a blocker. The submit companion treats
   `generation_confirmed: false`, or a stale marker on `Field map summary` or
   Appendix B, as a blocker that only regeneration clears, and never copies a

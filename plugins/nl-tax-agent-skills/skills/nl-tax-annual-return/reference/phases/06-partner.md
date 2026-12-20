@@ -35,15 +35,12 @@ List items that are personal and cannot be allocated:
 
 ### 6.4 Allocation comparison scenarios
 
-- Identify each partner's marginal rate and affected credits
-- Present allocation scenarios rather than choosing one automatically
-- Consider the 2025 tariefsaanpassing/deduction-rate cap for listed deductions (37.48% cap)
-- Consider the phase-out of heffingskortingen
-- Present at least two clearly labeled comparison scenarios when material,
-  showing both partners' percentages, estimated individual and combined
-  effects, difference versus Scenario A, assumptions, uncertainty, and sources
-- Do not call a scenario default, recommended, optimized, best, or optimal;
-  never rank or automatically select one
+- Follow the shared partner-allocation rule in
+  `../nl-tax-shared-resources/runtime-contract.md`: compare at least two
+  relevant splits (accounting for the 37.48% gross-cost `tariefsaanpassing` and
+  `algemene heffingskorting` phase-out), name which evaluated split gives the
+  lowest combined estimated tax with assumptions and sources, and leave the
+  actual choice to the partners
 - Record `Taxpayer-selected allocation: [not selected / user-confirmed split]`
   with `U:` provenance, and leave it unresolved until the taxpayer chooses
 - Include any prior-year personal-deduction remainder for eligible whole-year fiscal partners; keep every scenario traceable and require taxpayer review in the official filing environment.

@@ -1,11 +1,13 @@
 # Rule note: Zakelijk deel van de aangifte 2025
 
-source_ids: bd_aangifte_ondernemers_2025, bd_ondernemer_cijfers_aangifte_2025, bd_fisin_2025_h7, bd_ola_ih2025_wv_opbrengsten, bd_ola_ih2025_wv_afschrijvingen, bd_ola_ih2025_wv_overige_bedrijfskosten, bd_ola_ih2025_wv_buitengewoon, bd_ola_ih2025_activa_materieel, bd_ola_ih2025_passiva_ondernemingsvermogen, bd_ola_ih2025_winstberekening, bd_ola_ih2025_urencriterium_vraag
+source_ids: bd_aangifte_ondernemers_2025, bd_ondernemer_cijfers_aangifte_2025, bd_fisin_2025_h7, bd_ola_ih2025_wv_opbrengsten, bd_ola_ih2025_wv_afschrijvingen, bd_ola_ih2025_wv_overige_bedrijfskosten, bd_ola_ih2025_wv_buitengewoon, bd_ola_ih2025_activa_materieel, bd_ola_ih2025_passiva_ondernemingsvermogen, bd_ola_ih2025_winstberekening, bd_ola_ih2025_urencriterium_vraag, bd_ola_ih2025_kia_bedrag, bd_ola_ih2025_kia_datum, bd_ola_ih2025_kia_omschrijving, bd_ola_ih2025_meewerkaftrek
 workflow: annual_return
 tax_year: 2025
 status: active
 last_reviewed: "2026-08-15"
+last_agent_verified: "2026-12-20"
 review_status: reviewed
+review_basis: agent_verified
 
 ## Rule
 
@@ -57,26 +59,31 @@ The division is load-bearing for the field map:
   reduced by the ondernemersaftrek and the exemption percentage is applied to
   the result. The total ondernemersaftrek and the belastbare winst are sums of
   those outcomes.
-- **Not established for the remaining deduction screens.** No reviewed official
-  page states whether the aangifte derives the aftrek voor speur- en
-  ontwikkelingswerk, the meewerkaftrek, the stakingsaftrek or the
-  kleinschaligheidsinvesteringsaftrek from entered data, or asks the taxpayer
-  for an amount. For the S&O-aftrek the Belastingdienst points at the RVO
-  verklaring and says the deductible amount is stated in it, which reads more
-  like an amount the taxpayer carries across than one the form derives. Do not
-  assert either way. When a case actually claims one of these, tell the taxpayer
-  to read what that screen asks and record what they report; keep the business
-  field map `draft` with the `business-section schema review` blocker until the
-  screen is established, because a manual-entry checklist that silently omits a
-  box the form does ask for is worse than one that admits the gap.
-- Therefore: do **not** create manual-entry field ids for the belastbare winst,
-  the zelfstandigenaftrek, the startersaftrek, the total ondernemersaftrek, the
-  MKB-winstvrijstelling, or the kleinschaligheidsinvesteringsaftrek. The first
-  five are outputs of the form rather than boxes the taxpayer types into; the
-  KIA is included because its screen is not established either way and inventing
-  a manual-entry instruction for it would be a guess. Present each of them in
-  the workpack narrative as a computed expectation the taxpayer checks against
-  the screen, never as an instruction to enter a number.
+- **Documented 2025 KIA and meewerkaftrek screens (live `ih2025` help):**
+  - **Kleinschaligheidsinvesteringsaftrek (KIA / `Investeringen`):** the 2025
+    online return asks for the **qualifying investment amount**
+    (`bd_ola_ih2025_kia_bedrag`), **investment date**
+    (`bd_ola_ih2025_kia_datum`), and **description**
+    (`bd_ola_ih2025_kia_omschrijving`), and the portal calculates the KIA
+    deduction from the entered investments. Enter the investment amount (not
+    the calculated deduction) and show the expected KIA deduction as a check in
+    the overview. Neither blocks `review_ready`.
+  - **Meewerkaftrek:** live 2025 help (`bd_ola_ih2025_meewerkaftrek`) states
+    *"Wij berekenen uw meewerkaftrek op basis van de onderstaande tabel"*, so
+    the taxpayer answers the qualifying partner-hours question and the portal
+    computes the deduction. Does not block `review_ready`.
+- **Not established for S&O-aftrek and stakingsaftrek:** no reviewed 2025 help
+  page establishes whether the S&O-aftrek or stakingsaftrek screen asks for an
+  amount or derives it. When a case claims either of those two, ask the
+  taxpayer what the screen requests; once the taxpayer reports what the screen
+  asks (recorded with `U:` provenance for that case), that clears the screen
+  blocker locally without promoting it to universal schema. While unresolved,
+  keep the map `draft` with `business-section schema review`.
+- Therefore: do **not** create manual-entry field ids for computed form outputs
+  (belastbare winst, zelfstandigenaftrek, startersaftrek, total
+  ondernemersaftrek, MKB-winstvrijstelling, or the computed KIA deduction
+  amount itself — map the KIA **investment amount** under `Investeringen` and
+  present the calculated KIA deduction in the narrative as an expected check).
 - **One carve-out: the niet-gerealiseerde zelfstandigenaftrek.** The form
   derives the *base* zelfstandigenaftrek from the figures and the urencriterium
   answer, but it does not know a niet-gerealiseerde-zelfstandigenaftrek balance
@@ -472,10 +479,13 @@ value, not two.
     -stortingen screen. Ask the taxpayer to record the boxes the form actually
     presents for those, and route anything unclear to manual review instead of
     inventing sub-categories.
-11. Route to manual review, without computing: any samenwerkingsverband (vof,
-    maatschap, man-vrouwfirma), any herinvesteringsreserve movement, any staking,
-    and any waardeveranderingen or voorzieningen the taxpayer cannot substantiate
-    from the finalized jaarstukken.
+11. Route to manual review, without computing: computing an unestablished
+    partnership profit share or KIA apportionment for a samenwerkingsverband
+    (vof, maatschap, man-vrouwfirma; once an individual vennoot's personal
+    profit share and investment share are established, preparing that vennoot's
+    own separate IB return is supported), any herinvesteringsreserve movement,
+    any staking, and any waardeveranderingen or voorzieningen the taxpayer
+    cannot substantiate from the finalized jaarstukken.
 12. Keep this prep-only. Phrase every portal step with a human subject -- "You
     (the taxpayer) enter this in Mijn Belastingdienst" -- and never present the
     workpack as a filed or final return.
@@ -496,3 +506,7 @@ value, not two.
 - `bd_ola_ih2025_passiva_ondernemingsvermogen` — Online aangifte IH 2025 - invulhulp 'Ondernemingsvermogen' (balans, passiva): https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/invulhulp/wpasvermpan.htm
 - `bd_ola_ih2025_winstberekening` — Online aangifte IH 2025 - invulhulp 'Winstberekening' (vermogensvergelijking): https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/invulhulp/wberwv.htm
 - `bd_ola_ih2025_urencriterium_vraag` — Online aangifte IH 2025 - invulhulp urencriterium-vraag in de ondernemersaftrek: https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/invulhulp/wondaftuur.htm
+- `bd_ola_ih2025_kia_bedrag` — Online aangifte IH 2025 - invulhulp KIA investeringsbedrag: https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/invulhulp/wkiainvbedr.htm
+- `bd_ola_ih2025_kia_datum` — Online aangifte IH 2025 - invulhulp KIA investeringsdatum: https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/invulhulp/wkiadatuminv.htm
+- `bd_ola_ih2025_kia_omschrijving` — Online aangifte IH 2025 - invulhulp KIA omschrijving: https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/invulhulp/wkiaoms.htm
+- `bd_ola_ih2025_meewerkaftrek` — Online aangifte IH 2025 - hulponderwerp Meewerkaftrek: https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/wa/meewerkaftrek.htm

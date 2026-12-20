@@ -18,15 +18,18 @@ Background helper with two modes that are never blended:
   the MKB-winstvrijstelling. Return that amount with every line of its
   derivation, its provenance, and its open questions to the annual workflow,
   which owns the box 1 total and every artifact.
-- **Provisional 2026 expected-profit forecast:** record the taxpayer's sourced,
-  user-reviewed forecast for `Winst uit onderneming` as
-  `onderneming.geschatte_winst`. Do not prepare annual accounts, annual
-  deductions, a Zvw amount, cessation profit, or final tax; raise the separate
-  voorlopige aanslag Zvw with the taxpayer without sizing it.
+- **Provisional 2026 or 2027 expected-profit forecast:** record the taxpayer's
+  sourced, user-reviewed forecast for `Winst uit onderneming` as
+  `onderneming.geschatte_winst`. Do not map annual accounts, annual deductions,
+  a Zvw row, cessation profit, or final tax into the provisional field map;
+  raise the separate voorlopige aanslag Zvw with the taxpayer (a clearly
+  labelled rough set-aside estimate outside the field map is permitted only
+  when the taxpayer explicitly asks how much to set aside).
 
 ## Boundaries that always apply
 
-- **Only inside an owning workflow.** Run only when an annual 2025 or provisional 2026 workflow is already
+- **Only inside an owning workflow.** Run only when an annual 2025 or
+  provisional 2026 or 2027 workflow is already
   active in this conversation and has handed you its facts. If none is, collect
   nothing and answer nothing here: send a preparation request to
   `nl-tax-intake` and a question about how a rule works to `nl-tax-knowledge`.
@@ -42,9 +45,9 @@ Background helper with two modes that are never blended:
   for, accept, store, or process credentials or sessions. Those actions remain
   human-only even with taxpayer permission or available credentials.
 - **Annual and provisional never blend.** Annual 2025 determines the profit
-  from finalized 2025 accounts; provisional 2026 records one expected-profit
-  forecast. Never carry an annual amount into the forecast without the
-  taxpayer reviewing it as a 2026 estimate.
+  from finalized 2025 accounts; provisional 2026 or 2027 records one
+  expected-profit forecast. Never carry an annual amount into the forecast
+  without the taxpayer reviewing it as an estimate for that provisional year.
 - **No identifiers.** Do not record a BSN, an IBAN or bank account number, a
   policy, contract, or aanslag number, or a credential from any document or the
   chat; a provider name plus tax year identifies a document.
@@ -167,11 +170,14 @@ adviser's judgment.
 - On a negative outcome, say that the MKB-winstvrijstelling made the loss smaller
   and hand the loss to `verlies-en-verrekening-2025.md`. A loss year still
   requires a filed return.
-- For provisional mode, collect one expected-profit forecast for the full 2026
-  year, its basis, source provenance, and explicit user review. Return only
-  `onderneming.geschatte_winst` plus review notes, the separate voorlopige
-  aanslag Zvw point, and open questions. Never return a Zvw field or value for
-  the income-tax field map; the companion is prose and a separate human check.
+- For provisional mode, collect one expected-profit forecast for the full
+  provisional year ({year}: 2026 or 2027), its basis, source provenance, and
+  explicit user review. Return only `onderneming.geschatte_winst` plus review
+  notes, the separate voorlopige aanslag Zvw point (and, only if explicitly
+  asked how much to set aside, a clearly labelled rough planning estimate
+  strictly outside the field map), and open questions. Never return a Zvw field
+  or value for the income-tax field map; the companion is prose and a separate
+  human check.
 - Keep outputs suitable for preparation workpacks and manual review.
 - When facts are missing, return a structured question packet instead of
   inventing zeros.
@@ -187,11 +193,11 @@ adviser's judgment.
   ask for the "loon Zorgverzekeringswet" on the jaaropgaaf, because the ceiling
   is shared; never assume there was none. Present the method, never a predicted
   assessment amount, and never deduct the bijdrage from the winst. In provisional
-  mode, raise the separate voorlopige aanslag Zvw from
-  `zvw-provisional-2026.md` without waiting to be asked. Say that the two
-  assessments have separate change routes, that coupling is not established in
-  the reviewed sources, and that the taxpayer checks the Zvw assessment
-  separately and records what they find.
+  mode, raise the separate voorlopige aanslag Zvw from the active year's
+  `zvw-provisional-{year}.md` (2026 or 2027) without waiting to be asked. Say
+  that the two assessments have separate change routes, that coupling is not
+  established in the reviewed sources, and that the taxpayer checks the Zvw
+  assessment separately and records what they find.
 - **Lijfrente.** Hand the winst before the ondernemersaftrek to
   `inkomensvoorzieningen-2025.md` as the winst component of the premiegrondslag.
   The chain note fixes which line that is; `inkomensvoorzieningen-2025.md` fixes
@@ -278,17 +284,17 @@ Return missing inputs to the owning workflow in this shape:
   acceptable_sources: ["file", "user_chat"]
   evidence_hint: "invoices or payment statements, cost receipts, purchase invoices for assets used"
 - question_id: "provisional.winst.expected_profit"
-  workflow: "provisional_2026"
+  workflow: "provisional_{year}"
   section: "winst_forecast"
-  prompt_for_user: "What is your reviewed best estimate of full-year 2026 profit from the enterprise, and what forecast or current bookkeeping supports it?"
+  prompt_for_user: "What is your reviewed best estimate of full-year {year} profit from the enterprise, and what forecast or current bookkeeping supports it?"
   acceptable_sources: ["file", "user_chat"]
   evidence_hint: "current profit forecast, year-to-date bookkeeping, or user-reviewed estimate"
 - question_id: "provisional.winst.zvw.voorlopige_aanslag"
-  workflow: "provisional_2026"
+  workflow: "provisional_{year}"
   section: "winst_forecast"
-  prompt_for_user: "Did you also receive a separate voorlopige aanslag Zorgverzekeringswet for 2026, and which income is it based on? It has its own change route; whether an income-tax change is coupled to it is not established, so check it separately."
+  prompt_for_user: "Did you also receive a separate voorlopige aanslag Zorgverzekeringswet for {year}, and which income is it based on? It has its own change route; whether an income-tax change is coupled to it is not established, so check it separately."
   acceptable_sources: ["file", "user_chat"]
-  evidence_hint: "the voorlopige aanslag Zvw 2026 letter or the copy in the taxpayer's own portal"
+  evidence_hint: "the voorlopige aanslag Zvw {year} letter or the copy in the taxpayer's own portal"
 ```
 
 The owning workflow asks these questions in the conversation, records each
@@ -326,7 +332,9 @@ helper contract.
 - Do not treat a btw-ondernemer, a KvK registration, the KOR, the absence of
   loondienst, or a modelovereenkomst as proof of IB-ondernemerschap.
 - Do not turn the provisional expected-profit forecast into business accounts,
-  annual deductions, a Zvw amount, cessation profit, or final tax.
+  cessation profit, or final tax, and never add annual deductions or a Zvw row
+  to the provisional field map (a clearly labelled rough set-aside estimate
+  outside the field map is permitted only when explicitly asked).
 - Do not return a chain output the aangifte computes as a manual-entry
   field-map row, and never widen the single supported provisional business field.
 - Do not write workpacks, field maps, checklists, source registers, supported

@@ -1,11 +1,11 @@
 # Rule note: VAT return preparation and rubric mapping
 
-source_ids: bd_vat_return_walkthrough, bd_vat_rubric_structure, bd_vat_return_obligation, bd_vat_return_deadlines, bd_vat_rounding, bd_vat_domestic_reverse_charge, bd_vat_eu_acquisitions, bd_vat_non_eu_services, bd_vat_icp, bd_zakelijk_login_machtigen, bd_vat_return_explanation, bd_vat_private_only_use, law_awr
+source_ids: bd_vat_return_walkthrough, bd_vat_rubric_structure, bd_vat_return_obligation, bd_vat_return_deadlines, bd_vat_rounding, bd_vat_domestic_reverse_charge, bd_vat_eu_acquisitions, bd_vat_non_eu_services, bd_vat_icp, bd_vat_eu_b2c_goods, bd_zakelijk_login_machtigen, bd_vat_return_explanation, bd_vat_private_only_use, law_awr
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_verified: "2026-12-20"
+last_agent_verified: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -51,11 +51,13 @@ The Belastingdienst explanation of the btw-aangifte for entrepreneurs in the Net
 | 5a | Output/self-assessed VAT from rubrics 1–4; the online form calculates this. |
 | 5b | Evidenced deductible input VAT, including deductible VAT self-assessed in 2a/4a/4b. Deduction is conditional, never automatic. |
 
-Rubrics 1c, 3a and 3c are outside this table. The explanation describes 1c as only for a sports canteen that chooses the 13% flat rate, 3a as goods exported to countries outside the EU, and 3c as installation or assembly of goods in another EU country and distance sales made without the one-stop shop (OSS). The plugin does not prepare values for them: an applicable one stays a named blocker unless the taxpayer or their adviser supplies the figure with provenance.
+Rubrics 1c, 3a and 3c are outside this table. The explanation describes 1c as only for a sports canteen that chooses the 13% flat rate, 3a as goods exported to countries outside the EU, and 3c as installation or assembly of goods in another EU country and EU distance sales taxed in the destination country and reported via direct foreign VAT registration (not via OSS).
+
+**EUR 10,000 threshold for EU consumer (B2C) distance sales and digital/TBE services (`bd_vat_eu_b2c_goods`, `bd_vat_return_explanation`):** For an entrepreneur established in **only one EU member state** (the Netherlands, with no fixed establishment in another EU member state), if total combined EU B2C distance sales of goods plus qualifying digital/TBE services (excluding VAT) did **not exceed EUR 10,000 in the previous calendar year and do not exceed EUR 10,000 in the current calendar year** — and the entrepreneur has not opted into destination-country VAT — Dutch VAT applies and the sales go in **rubriek 1 (1a/1b)** of the Dutch VAT return (they do **not** go in rubriek 3c and do **not** block return readiness). Once the EUR 10,000 threshold is exceeded (or the entrepreneur opts in, or has a fixed establishment in another EU country), destination-country VAT applies from the crossing supply onward and is reported either via OSS (not in rubriek 3c) or via direct foreign VAT registration (reported in rubriek 3c). Installation/assembly supplies in another EU country are never covered by the EUR 10,000 threshold and always stay separate. For an applicable 1c, 3a or 3c item, the plugin does not prepare the figure: it stays a named blocker unless the taxpayer or adviser supplies it with provenance.
 
 Keep the calculated payable/refundable result separate from entered fields: 5a minus 5b. The explanation says the return program calculates the amount to pay or reclaim automatically ("Totaal te betalen of terug te vragen"); neither it nor the current public resident walkthrough establishes a universal 5c or 5g identifier for that result. Match the actual form's displayed total label; do not fabricate a numbered total field or reuse a historical form layout.
 
-Detect outgoing cross-border supplies, export, EU customer transactions/ICP, foreign registration, OSS/IOSS, unusual rates, and import goods. Explain the missing review and retain evidence; do not mark the complete return ready until those classifications and separate obligations are resolved. Do not treat all overseas services as automatically subject to Dutch reverse charge.
+Detect outgoing cross-border supplies, export, EU customer transactions/ICP, foreign registration, OSS/IOSS, unusual rates, and import goods. Explain the missing review and retain evidence; do not mark the complete return ready until unresolved cross-border classifications or separate obligations are settled (EU B2C sales confirmed at or below the EUR 10,000 threshold with Dutch VAT in rubriek 1 do not block readiness). Do not treat all overseas services as automatically subject to Dutch reverse charge.
 
 ## Rounding and handoff
 
@@ -85,6 +87,7 @@ A ZZP'er or eenmanszaak logs in to Mijn Belastingdienst Zakelijk with DigiD or e
 - bd_vat_eu_acquisitions: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_afnemen_uit_andere_eu_landen/aangifte_doen/aangifte-doen-van-goederen-en-diensten-uit-andere-eu-landen
 - bd_vat_non_eu_services: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/zakendoen_buiten_de_eu/aangifte_doen_als_u_zakendoet_buiten_de_eu/aangifte_doen_als_u_diensten_afneemt_van_leveranciers_uit_niet_eu_landen
 - bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp
+- bd_vat_eu_b2c_goods: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-goederen-eu-particulieren
 - bd_zakelijk_login_machtigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/hulp-inloggen-belastingdienst-zakelijk
 - bd_vat_return_explanation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting
 - bd_vat_private_only_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/uitsluitend_privegebruik
@@ -96,5 +99,6 @@ For private-use/pro-rata/revision/BUA/margin arithmetic the owning VAT skill
 loads `../nl-tax-shared-resources/helpers/vat-adjustments.md` and the relevant separately sourced
 adjustment note. The helper can calculate a bounded line after classification
 and inputs are confirmed; this general rubric note does not supply those
-formulas. ICP/OSS uses separate owners, source notes and workpacks. These
-extensions remain draft until source and applicable schema review/activation.
+formulas. ICP and OSS use separate owners, source notes and workpacks; see
+`../nl-tax-shared-resources/reference/workflow-scopes.yaml` for their current
+maturity and readiness ceilings.

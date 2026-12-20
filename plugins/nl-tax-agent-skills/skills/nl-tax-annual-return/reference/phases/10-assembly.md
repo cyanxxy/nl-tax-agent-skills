@@ -23,40 +23,35 @@ by the output contract.
 
 At final review, summarize readiness and obtain clear confirmation of workpack generation and mapping.
 
-Accept natural-language confirmation when either:
+Accept natural-language confirmation under the shared Clear authorization rule
+in `../nl-tax-shared-resources/runtime-workpack-files.md` when any of the
+following holds:
 
 - the user directly asks to create, generate, or write the final workpack after
   reviewing the summary; or
 - the user gives an unambiguous affirmative reply to that immediately preceding
-  scoped question, including wording such as "yes", "go ahead", "looks good",
-  or a natural Dutch equivalent.
+  scoped question ("yes", "go ahead", "looks good", or Dutch equivalent); or
+- the user supplies complete applicable facts, confirms they checked them, and
+  explicitly asks for the final version now (if material assumptions, open
+  questions, or unresolved choices still arise, summarize and confirm before
+  writing).
 
 The optional command `/nl-tax-agent-skills:nl-tax-annual-return confirm` is also
-valid. Never require an exact phrase. Do not treat the opening request to prepare
-a return, or an unrelated affirmative answer earlier in the conversation, as
-final generation consent. If the answer is ambiguous, ask one short confirmation
-question. On confirmation, mark the `confirm` section `complete` and set
+valid. Never require an exact phrase. Do not treat a bare opening request such
+as "help me prepare my return" (without complete confirmed facts and an
+explicit final-generation instruction), or an unrelated affirmative answer
+earlier in the conversation, as final generation consent. If ambiguous, ask one
+short confirmation question. On confirmation, mark `confirm` `complete` and set
 `generation_confirmed: true`.
 
-If a sourced fact changes after generation, reset `confirm` to `not_started`
-and `generation_confirmed` to `false`, recompute affected review values,
-present the updated summary, and require fresh contextual confirmation before
-regenerating the workpack or its field map. The `Field map summary`, Appendix
-B, and any `Manual-entry checklist` are now stale. In the same reply, show the
-visible line `STALE — predates the change to <fact> (<YYYY-MM-DD>); regenerate
-before use.` for each of them that exists. When the workpack is saved, record
-the changed fact in its section right away with a DRAFT banner, and put the
-same line at the top of `Field map summary`, of Appendix B (above its `yaml`
-block), and of a requested `Manual-entry checklist`. Adding that line is the
-only edit this skill makes in the mapper's and the companion's sections; never
-change their values. A stale map is a blocker, and the submit companion never
-copies a value from a stale map or checklist. Only regeneration clears the
-map's marker: after the fresh confirmation, regenerate the workpack and re-run
-`nl-tax-field-mapper` (10.4), which rebuilds the map from the recorded facts
-and replaces the stale summary and Appendix B. A stale checklist keeps its
-marker until the taxpayer asks for the checklist again and the submit
-companion rebuilds it from the regenerated map; that leftover marker does not
-block the rebuild and is not a failed check.
+If a changed sourced fact after generation feeds a value, field,
+eligibility/allocation decision, or route in the field map (see **Stale outputs
+after a change** in `../nl-tax-shared-resources/runtime-workpack-files.md`),
+reset `confirm` to `not_started` and `generation_confirmed` to `false`, mark
+the map and any checklist stale, and require fresh confirmation before
+regenerating. Administrative updates that do not change any mapped value or
+route (such as a reminder letter) update filing guidance without invalidating
+the map or checklist.
 
 ### 10.2 Use the template and output contract
 
@@ -137,33 +132,20 @@ or omitted classification forces `draft`; no later check can waive this gate.
 
 ### 10.5 Dual-workflow handoff
 
-When the user asked for both workflows, `queued_workflow` records the queued
-provisional subflow: `provisional_2026_<subflow>` or
-`provisional_2027_<subflow>`, matching the year the taxpayer named. Below, "the
-provisional year" is that year; never substitute the other one. Hand off only
-after the annual rollup is complete, the workpack
-is generated, and the field map was composed and checked successfully. A map
-that is `draft` solely because a declared workflow-specific manual-review
-blocker applies still counts as successful after a complete rollup.
+Follow **Sequential annual-to-provisional requests** in
+`../nl-tax-shared-resources/runtime-contract.md`:
 
-- If the rollup is not complete, or the field map fails its checks, do not
-  partially hand off: annual stays the active workflow and the provisional
-  workflow stays queued.
-  Tell the user which annual items remain open. A deferred annual question
-  remains open and is never also answered.
-- On a successful handoff, leave the annual workpack unchanged apart from
-  clearing `queued_workflow`, and continue into collection for the provisional
-  year under `nl-tax-provisional-assessment` without asking for a new
-  activation phrase. Do not load provisional resources before this point. The
-  original request for both workflows authorizes starting collection; it does
-  not satisfy the provisional final-generation confirmation.
-- When provisional collection starts, `queued_workflow` is cleared: if the annual
-  workpack is saved, set it to `null` in Appendix A as the last annual write.
-  An unsaved annual workpack records the handoff in the conversation only.
-- Never copy an annual amount into provisional facts. An annual actual may
-  inform a provisional estimate only after the taxpayer reviews or states that
-  estimate.
-- Keep any save offer explicit about which files it covers. Continue the requested provisional work without assuming consent to a checklist.
+- For an unchanged combined request (annual 2025 + provisional 2026 or 2027),
+  keep annual active until the annual rollup is complete, generated, and
+  mapped, then clear `queued_workflow` to `null` and continue into provisional
+  collection (keeping provisional final confirmation separate).
+- If the taxpayer **explicitly asks to switch** to the provisional workflow
+  before annual 2025 is finished, pause annual as draft (naming what remains
+  open and updating the saved file if save consent is active), clear
+  `queued_workflow` to `null`, and start the requested provisional workflow
+  with separate facts, sources, consent, and file.
+- Never copy an annual amount into provisional facts automatically; keep save
+  offers explicit per file and keep checklist authorization separate.
 
 ### 10.6 Summary to user
 

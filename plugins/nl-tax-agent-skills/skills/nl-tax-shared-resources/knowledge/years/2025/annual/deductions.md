@@ -255,4 +255,4 @@ For 2025, the deduction-rate adjustment applies when income from work and home (
 - `bd_vervoerskosten_ziekte_2025` — Welke vervoerskosten mag ik bij ziekte of invaliditeit aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/vervoerskosten-ziekte-invaliditeit-aftrekken
 - `bd_fisin_lijfrente_2025` — Fiscale informatie 2025 -- uitgaven voor inkomensvoorzieningen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/uitgaven_voor_inkomensvoorzieningen
 - `bd_fisin_studiekosten_2025` — Fiscale informatie 2025 -- aftrek studiekosten: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/aftrek_studiekosten
-- `bd_deduction_rate_cap_2025` — Afbouw tarief aftrekposten bij hoog inkomen: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
+- `bd_deduction_rate_cap_2025` — Online aangifte IH 2025 — Tariefsaanpassing aftrekposten (2025 cap 37.48% / 12.02% above EUR 76,817; the rolling general page no longer shows 2025): https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/da/tariefsaanpassing_aftrekposten.htm

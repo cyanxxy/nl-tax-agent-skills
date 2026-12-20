@@ -117,7 +117,7 @@ when filing the annual 2026 return in 2027.
 
 | Topic | Key terms | Note |
 |---|---|---|
-| Rates and credits 2026 | box 1 rates 2026, box 3 rates 2026, heffingskortingen, arbeidskorting | `../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md` |
+| Rates and credits 2026 | box 1 rates 2026, box 3 rates 2026, heffingskortingen, arbeidskorting, uitbetaling algemene heffingskorting, partner zonder inkomen, born before 1963 | `../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md` |
 | Own home 2026 | eigenwoningforfait, WOZ, mortgage interest, tariefsaanpassing | `../nl-tax-shared-resources/knowledge/years/2026/provisional/own-home.md` |
 | Box 2 in 2026 | box 2, aanmerkelijk, excessive borrowing | `../nl-tax-shared-resources/knowledge/years/2026/provisional/box2.md` |
 | Box 2 threshold and excessive borrowing 2026 | substantial interest threshold, excessive borrowing | `../nl-tax-shared-resources/knowledge/years/2026/provisional/fisin-aanmerkelijk-belang.md` |
@@ -143,7 +143,7 @@ the differences between the 2026 and 2027 workflows, see
 
 | Topic | Key terms | Note |
 |---|---|---|
-| Rates and credits 2027 | box 1 rates 2027, schijven, heffingskortingen, arbeidskorting, ouderenkorting, IACK, gelijke inkomens, AOW month table | `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` |
+| Rates and credits 2027 | box 1 rates 2027, schijven, heffingskortingen, arbeidskorting, ouderenkorting, IACK, gelijke inkomens, AOW month table, uitbetaling algemene heffingskorting, partner zonder inkomen, born before 1963 | `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` |
 | Own home 2027 | eigenwoningforfait 2027, WOZ peildatum 1 januari 2026, Hillen, tariefsaanpassing | `../nl-tax-shared-resources/knowledge/years/2027/provisional/own-home.md` |
 | Box 2 in 2027 | box 2 rates 2027, aanmerkelijk belang, excessive borrowing | `../nl-tax-shared-resources/knowledge/years/2027/provisional/box2.md` |
 | Box 3 in 2027 | heffingsvrij vermogen 2027, forfaitair rendement, peildatum 1 januari 2027 | `../nl-tax-shared-resources/knowledge/years/2027/provisional/box3-provisional.md` |
@@ -155,12 +155,12 @@ the differences between the 2026 and 2027 workflows, see
 | When to review one for 2027 | check, controleren, too high, too low, form screens | `../nl-tax-shared-resources/knowledge/years/2027/provisional/review-flow.md` |
 | Refund and payment timing 2027 | teruggaaf, betaaldatums, termijnen, 11 instalments, 11 January, 1 March 2027 | `../nl-tax-shared-resources/knowledge/years/2027/provisional/refund-payment-timing.md` |
 
-### 2027 beyond the voorlopige aanslag (agent-verified)
+### 2026 and 2027 beyond the voorlopige aanslag (agent-verified)
 
 | Topic | Key terms | Note |
 |---|---|---|
-| What changes in 2027 | wat verandert er in 2027, veranderingen, 2026 versus 2027, employee, homeowner, family, zzp, investor, BV, papieren schenking | `../nl-tax-shared-resources/knowledge/years/2027/changes-2027.md` |
-| Personal deductions 2027 | giften, zorgkosten, drempel, partneralimentatie, lijfrente, jaarruimte, reserveringsruimte, AOV, studiekosten | `../nl-tax-shared-resources/knowledge/years/2027/personal-deductions.md` |
+| What changes in 2027 | wat verandert er in 2027, veranderingen, 2026 versus 2027, employee, homeowner, family, zzp, investor, BV, papieren schenking, stakingsaftrek, meewerkaftrek, EIA, personeelskorting | `../nl-tax-shared-resources/knowledge/years/2027/changes-2027.md` |
+| Personal deductions 2026 and 2027 | giften, zorgkosten 2026, zorgkosten 2027, tandartskosten, drempel, partneralimentatie, lijfrente, jaarruimte, reserveringsruimte, AOV, studiekosten | `../nl-tax-shared-resources/knowledge/years/2027/personal-deductions.md` |
 
 ## VAT returns and corrections 2025/2026 (agent-verified)
 
@@ -200,7 +200,7 @@ recommends an action. Check each date against the current date.
 | Topic | Key terms | Note |
 |---|---|---|
 | Tax calendar 2027 | belastingkalender, deadlines 2027, btw-aangifte datum, betaaldatum, 15e van de maand, wanneer betalen, 11 januari, Q4 2026 | `../nl-tax-shared-resources/knowledge/deadlines/tax-calendar-2027.md` |
-| Year-end 2026 and the start of 2027 | year-end, eindejaar, before 31 December, deadline, 1 January, peildatum, lijfrente betalen, giften, ambtshalve vermindering, 5 jaar terug, 1 maart, belastingrente | `../nl-tax-shared-resources/knowledge/deadlines/year-end-2026.md` |
+| Year-end 2026, deadlines, late objection and 5-year reduction | year-end, eindejaar, before 31 December, deadline, 1 January, peildatum, lijfrente betalen, giften, bezwaar, te laat voor bezwaar, ambtshalve vermindering, vergeten aftrekpost, 5 jaar terug, 1 maart, belastingrente | `../nl-tax-shared-resources/knowledge/deadlines/year-end-2026.md` |
 
 ## Other taxes, rule answers only (agent-verified)
 

@@ -47,10 +47,12 @@ other year is an ordinary source document.
 - Keep `Sources used` and `sources_loaded` and add newly consulted IDs.
 - Use each figure as written, with its provenance code. If a figure is
   unreadable or missing, re-confirm it with the user; never reconstruct it.
-- `generation_confirmed: true` holds only while no sourced fact changes; any
-  change resets it to `false` and needs fresh confirmation. Follow the
-  shared stale-output rules. A regenerated map can coexist with a stale
-  checklist. Replace the old checklist only on a fresh request.
+- `generation_confirmed: true` holds while no fact affecting a mapped value,
+  field, eligibility/allocation decision, or route changes; any such change
+  resets it to `false` under `Stale outputs after a change` in
+  `../nl-tax-shared-resources/runtime-workpack-files.md`. A regenerated map can
+  coexist with a stale checklist; replace the old checklist only on a fresh
+  request.
 - When resuming a change, explain full re-entry if it remains unclear.
 - Consent is session-scoped. The user's confirmation of a file found at the
   fixed path activates save consent for this conversation; keep that file

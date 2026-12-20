@@ -34,9 +34,10 @@ control labels or every row of the 2026 inventory.
 | Topic | Published Dutch destination |
 |---|---|
 | Home purchase | Woningen en andere onroerende zaken |
-| Financing costs on purchase | Hypotheken en andere schulden → Geschatte financieringskosten |
+| Mortgage debt (1 Jan, 31 Dec, original principal) and financing costs | Hypotheken en andere schulden (`hypdlwrde0101.htm`, `hypdlwrde3112.htm`, `hypovkhfd.htm`, `hypdoelfinkos.htm`) |
 | Mortgage interest changes | Hypotheken en andere schulden |
-| Salary | Inkomsten uit loondienst |
+| Salary (gross pay; portal computes loonheffing; override via *Zelf loonheffing berekenen* if needed) | Inkomsten uit loondienst (`inkwerknlloon.htm`, `zelf_loonheffing_berekenen.htm`, `brklhsoort.htm`) |
+| Box 3 Dutch dividend tax withheld | Beleggingen (`bnblbelgrktbuitbel.htm`) |
 | Business profit | Winst uit onderneming |
 | Pension or benefits | Pensioen en andere uitkeringen |
 
@@ -128,21 +129,31 @@ control labels or every row of the 2026 inventory.
 
 | field_id | Label (NL) | Label (EN) | Section | Required | Evidence Type |
 |---|---|---|---|---|---|
-| `eigenwoning.geschatte_woz_waarde` | WOZ-waarde met peildatum 1 januari {woz_year} | Own-home WOZ value with reference date 1 Jan {woz_year} | Eigen woning | conditional | {year} `woz_beschikking` or reviewed estimate for a {year} purchase |
-| `eigenwoning.geschatte_hypotheekrente` | Geschatte hypotheekrente | Estimated mortgage interest | Eigen woning | conditional | Current mortgage terms / `hypotheek_jaaroverzicht` |
+| `eigenwoning.geschatte_woz_waarde` | WOZ-waarde met peildatum 1 januari {woz_year} | Own-home WOZ value with reference date 1 Jan {woz_year} | Woningen en andere onroerende zaken | conditional | {year} `woz_beschikking` or reviewed estimate for a {year} purchase |
+| `eigenwoning.eigenwoningschuld_0101` | (Hypotheek)schuld op 1 januari {year} | Mortgage debt on 1 January {year} | Hypotheken en andere schulden | conditional | Mortgage statement / loan contract (`hypdlwrde0101.htm`; EUR 0 if bought during {year}) |
+| `eigenwoning.eigenwoningschuld_3112` | (Hypotheek)schuld op 31 december {year} | Mortgage debt on 31 December {year} | Hypotheken en andere schulden | conditional | Mortgage contract / repayment schedule (`hypdlwrde3112.htm`) |
+| `eigenwoning.oorspronkelijke_hoofdsom` | Oorspronkelijke hoofdsom (en ingangsdatum) | Original loan principal (and start date) | Hypotheken en andere schulden | conditional | Mortgage offer / deed (`hypovkhfd.htm`) |
+| `eigenwoning.geschatte_hypotheekrente` | Geschatte hypotheekrente | Estimated mortgage interest | Hypotheken en andere schulden | conditional | Current mortgage terms / `hypotheek_jaaroverzicht` |
+| `eigenwoning.geschatte_financieringskosten` | Geschatte financieringskosten | Estimated deductible financing costs (advice, valuation, NHG, mortgage deed notary) | Hypotheken en andere schulden | conditional | Mortgage quote / notary estimate (`hypdoelfinkos.htm`) |
 
 ### Notes on own-home estimates
+- Live 2027 provisional form help confirms the mortgage-debt and financing-cost
+  fields under **Hypotheken en andere schulden**: debt on 1 January
+  (`https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/invulhulp/hypdlwrde0101.htm`),
+  debt on 31 December
+  (`https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/invulhulp/hypdlwrde3112.htm`),
+  original loan principal
+  (`https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/invulhulp/hypovkhfd.htm`),
+  and qualifying financing costs
+  (`https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/invulhulp/hypdoelfinkos.htm`).
 - Use the WOZ value with peildatum 1 January {woz_year}, normally shown on the
   municipal WOZ-beschikking issued in early {year}. For a {year} purchase without
   that value, retain a reviewed estimate and manual-review note; do not carry
   the Box 3 peildatum into the own-home section.
-- Mortgage interest estimate is typically the annual interest based on current mortgage terms.
-- The workpack must preserve eigenwoningforfait, qualifying financing costs,
+- Mortgage interest estimate is typically the annual interest based on current mortgage terms (for a mid-year purchase, interest for the months owned in {year}).
+- The workpack must preserve eigenwoningforfait (pro-rated for a mid-year purchase), qualifying financing costs,
   periodic erfpacht/opstal/beklemming, total deductible own-home costs, any
-  Hillen deduction, and `box1_own_home_balance` separately. If the live portal
-  exposes more granular labels than this minimal field reference, review and
-  map them there rather than dropping components or inventing a combined
-  mortgage-only total.
+  Hillen deduction, and `box1_own_home_balance` separately. Exclude non-deductible purchase costs (such as transfer tax or the deed of transfer / *leveringsakte*).
 
 ---
 
@@ -175,6 +186,7 @@ All Box 2 values in a provisional {year} field map are estimates or from-baselin
 | `box3.geschatte_groene_beleggingen_spaartegoeden` | Geschatte groene beleggingen en groene spaartegoeden | Estimated green investments and green savings | Box 3 — Vrijstellingen | optional | Recent green fund / bank statements |
 | `box3.geschat_contant_geld` | Geschat contant geld en cadeaubonnen | Estimated cash and gift cards | Box 3 — Bezittingen | optional | User estimate |
 | `box3.geschatte_schulden` | Geschatte kwalificerende schulden op 1 januari {year} | Estimated qualifying Box 3 debts on 1 Jan {year} | Box 3 — Schulden | conditional | Accepted rows after official debt inclusion/exclusion screen; unresolved rows require manual review |
+| `box3.geschatte_ingehouden_dividendbelasting` | Geschatte ingehouden Nederlandse dividendbelasting (Box 3) | Estimated Dutch dividend tax withheld on Box 3 investments | Beleggingen | conditional | Dividend statement / broker estimate (`va2027/invulhulp/bnblbelgrktbuitbel.htm`; Dutch dividend tax only, separate from Box 2 *Aanmerkelijk belang*) |
 
 ### Box 3 note
 
@@ -245,4 +257,4 @@ The following annual return fields have no equivalent in the provisional assessm
 | `aftrek.giften_anbi` | Rolled into general estimated deductions |
 | `aftrek.giften_cultureel` | Rolled into general estimated deductions |
 | `aftrek.lijfrentepremie` | Rolled into general estimated deductions |
-| `box1.loonheffing` | Not separately entered; the portal handles withholding |
+| `box1.loonheffing` | Not a standard input field next to salary: *"Inkomsten uit loondienst"* asks for gross pay only (`https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/invulhulp/inkwerknlloon.htm`). The portal computes `loonheffing` from entered income and shows it in the overview (`https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/invulhulp/brklhsoort.htm`). Instruct the taxpayer to compare the overview's `loonheffing` against their payslip/HR estimate and use **"Zelf loonheffing berekenen"** (`https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/va/zelf_loonheffing_berekenen.htm`) only if it differs. |

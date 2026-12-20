@@ -1,6 +1,6 @@
 # Preparation routes added for 2025/2026
 
-Apply this file before the resident annual 2025 and provisional 2026 household
+Apply this file before the resident annual 2025 and provisional 2026/2027 household
 interview when the request names the opgaaf ICP, OSS or IOSS, the annual 2026
 return, an annual M or C return (migration or nonresidence), or an attached
 extended workpack. Credit facts the user already stated. Read
@@ -26,14 +26,14 @@ treatment. All paths in this file resolve relative to this skill directory.
 | Registered OSS or IOSS return | `../nl-tax-oss/SKILL.md`, `oss_<scheme>_<year>_<period>` |
 
 The resident annual 2025 return remains with
-`../nl-tax-annual-return/SKILL.md` and the voorlopige aanslag 2026 with
-`../nl-tax-provisional-assessment/SKILL.md`. For those two workflows use the
+`../nl-tax-annual-return/SKILL.md` and the voorlopige aanslag 2026 or 2027 with
+`../nl-tax-provisional-assessment/SKILL.md`. For those workflows use the
 household and AOW interview and the stopzetten rules in
 `reference/intake-flow.md`. Their resident-year helper contracts do not apply
 to the annual 2026 return or to M and C returns.
 
-A voorlopige aanslag 2026 request, change, review or stopzetten for a taxpayer
-who migrates in 2026 or lives abroad is not an international route. It follows
+A voorlopige aanslag 2026 or 2027 request, change, review or stopzetten for a
+taxpayer who migrates in that year or lives abroad is not an international route. It follows
 the terminal provisional boundary in section 1 of
 `reference/unsupported-cases.md`. The international owner prepares only the
 annual M or C evidence, and only when the user asks for it separately.
@@ -107,8 +107,9 @@ as open questions. Intake writes nothing, never offers its own save, and never
 asks for identifiers or credentials. When the user requests several workflows,
 follow the user's order one owner at a time and keep separate consent and
 source records for each. The existing queued handoff from annual 2025 to
-provisional 2026 keeps its own contract in `reference/intake-flow.md`. Other
-requested workflows stay conversational intent until their own owner starts.
+provisional 2026 or 2027 keeps its own contract in `reference/intake-flow.md`
+and `../nl-tax-shared-resources/runtime-contract.md`. Other requested workflows
+stay conversational intent until their own owner starts.
 
 ICP, OSS/IOSS and the 2025 M- and C-biljet are agent-verified: the agent
 checked their rules against the official sources, no tax professional

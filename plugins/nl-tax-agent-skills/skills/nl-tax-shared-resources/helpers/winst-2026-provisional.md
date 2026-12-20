@@ -69,13 +69,15 @@ flow with the most practical value for an ondernemer.
   income-tax change is coupled to the Zvw assessment, so the taxpayer checks the
   Zvw assessment separately and records what they find.
 - The Zvw base is a different figure from the one on this form: the
-  bijdrage-inkomen is the belastbare winst, while `onderneming.geschatte_winst`
-  is the winst before the ondernemersaftrek and the mkb-winstvrijstelling. Never
-  present the income-tax estimate as the Zvw base, and do not compute the
-  belastbare winst in this flow.
+  bijdrage-inkomen is the belastbare winst (after ondernemersaftrek and
+  mkb-winstvrijstelling), while `onderneming.geschatte_winst` is the winst
+  before them. Never present the income-tax estimate as the Zvw base.
 - Read the percentage and the maximumbijdrage-inkomen from
-  `zvw-provisional-{year}.md`. Do not print a maximum bijdrage amount and do not
-  predict what the aanslag will say.
+  `zvw-provisional-{year}.md`. Do not print a maximum bijdrage amount as an
+  official figure and do not predict what the aanslag will say. Only when the
+  taxpayer explicitly asks how much to set aside may you include a clearly
+  labelled rough planning estimate of the separate Zvw contribution (strictly
+  outside the field map, accounting for any loon consuming the shared ceiling).
 - Return the Zvw only as a companion note and separate human check. Never return
   a Zvw field or value for the income-tax field map: no Zvw `field_id`, label,
   note, amount, baseline, estimate, or manual-entry row.
@@ -87,13 +89,14 @@ flow with the most practical value for an ondernemer.
 
 ## Exclusions
 
-This forecast does not prepare or calculate:
+This forecast dataset (the provisional field map) does not enter or prepare:
 
 - annual profit-and-loss or balance accounts
 - zelfstandigenaftrek, startersaftrek, ondernemersaftrek, MKB-winstvrijstelling,
-  KIA, or other annual deductions
-- Zvw contributions: the separate voorlopige aanslag Zvw is raised with the
-  taxpayer and never sized here
+  KIA, or other annual deductions as portal entries
+- Zvw contributions as a field-map row (the separate voorlopige aanslag Zvw is
+  raised with the taxpayer; a rough set-aside planning estimate outside the
+  field map is allowed only when explicitly requested)
 - cessation profit or another complex business event
 - final tax, a final assessment, or a completed annual business return
 

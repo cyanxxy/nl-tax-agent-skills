@@ -24,10 +24,10 @@ Writes nothing.
   Belastingdienst or collect/record BSN, IBAN, policy, contract, or aanslag
   numbers, or credentials; identify documents by provider + year.
 - **Annual and provisional stay separate.** Annual 2025 uses actual 2025
-  evidence and 2025 knowledge notes; provisional 2026 uses clearly labeled
-  estimates (or `B:` baseline values) and 2026 provisional notes. Never carry an
-  annual amount into provisional facts without taxpayer review as a 2026
-  estimate.
+  evidence and 2025 knowledge notes; provisional 2026 or 2027 uses clearly
+  labeled estimates (or `B:` baseline values) and the active year's provisional
+  notes. Never carry an annual amount into provisional facts without taxpayer
+  review as an estimate for that provisional year.
 
 ## Canonical knowledge sources (never paraphrase rates)
 

@@ -48,14 +48,13 @@ Check both elements in the official environment; do not infer eligibility from
 the asset figure alone.
 
 Extension eligibility requires an invitation letter. With no invitation,
-extension is unavailable. As of **16 July 2026**, the ordinary online window
-that ended on **1 May 2026** is closed; the historical rule required a request
-**before 1 May 2026**. Do not offer it as a current option. If
-it was already granted, verify the confirmation (standard granted date:
-**1 September 2026**, 4 months extra). If the invitation shows another date—a
-still-future deadline—extension may be requested up to that printed date using
-the official form; if it has passed, recommend prompt filing rather than an
-unavailable extension.
+extension is unavailable. Apply the deadline and extension comparison rule in
+`filing-flow.md`: compare the ordinary 2025 resident dates (**before 1 May
+2026** to request online; standard granted date **1 September 2026**) and any
+printed letter date or granted `uitsteldatum` against **today's date**. Do not
+offer an expired request window as available, and if a granted `uitsteldatum`
+has already passed while the return is still unfiled, treat the return as late
+rather than advising the taxpayer to file by that past date.
 
 Record the answers in the Filing status section with `U:` provenance.
 Do not accept the taxpayer's bare label "on time" as the classification basis.
@@ -68,10 +67,15 @@ extension date, and filing date/planned date needed to support that result.
   no-letter guardrail, or granted uitsteldatum): no late-filing **penalty**
   exposure. Do not promise zero belastingrente: it may still apply when the
   return was received on or after 1 May or the Belastingdienst deviates from it.
-- **Uitstel granted, return outstanding**: quote the uitsteldatum and note that belastingrente still accrues from 1 July 2026 if tax is owed. Use the rate from `late-filing.md` (5% from 1 January 2026).
-- **Invited and late (deadline passed, no uitstel)**: show EUR 469 first / EUR
-  6,709 repeated maximum only as potential exposure. Record herinnering,
-  aanmaning, and whether the term stated on the aanmaning expired.
+- **Uitstel granted, still in the future, return outstanding**: quote the
+  future `uitsteldatum` and note that belastingrente still accrues from 1 July
+  2026 if tax is owed. Use the rate from `late-filing.md` (5% from 1 January
+  2026).
+- **Invited and late (letter deadline or granted `uitsteldatum` has passed,
+  return still unfiled)**: explicitly flag that the deadline or extension has
+  expired, show EUR 469 first / EUR 6,709 repeated maximum only as potential
+  exposure, and record whether a *herinnering* or *aanmaning* arrived and
+  whether the term stated on the *aanmaning* expired.
 - **No letter but mandatory and late**: do not use the invited-return escalation
   as the explanation. Ask whether and when an aangifte was requested and show
   the separate potential EUR 3,354 failure-to-request exposure, the 6-month

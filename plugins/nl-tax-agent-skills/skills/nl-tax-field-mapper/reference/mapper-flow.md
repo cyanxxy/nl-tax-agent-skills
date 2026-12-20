@@ -240,12 +240,12 @@ Readiness: draft | Mapped from sources: 14 | Missing: 2 | Review flags: 3
   field appears with the same value as the YAML, every `missing_fields` entry
   for a `manual_entry` field appears as a `MISSING - enter manually` row with
   its Q-ID, no `internal_routing` record (gap or not) appears as a row, and no
-  row names a `field_id` the YAML lacks. The repository grader enforces this.
-- When a sourced fact changes after generation, the owning workflow adds the
-  line `STALE — predates the change to <fact> (<YYYY-MM-DD>); regenerate
-  before use.` above this table (and above the Appendix B `yaml` block).
-  Only regeneration, which re-runs this flow and replaces both sections,
-  removes it.
+  row names a `field_id` the YAML lacks.
+- When a changed fact affects a mapped value, field, eligibility/allocation
+  decision, or route after generation, the owning workflow adds the stale line
+  from `../nl-tax-shared-resources/runtime-workpack-files.md` above this table
+  (and above the Appendix B `yaml` block). Only regeneration, which re-runs
+  this flow and replaces both sections, removes it.
 
 ## 8. Save only with consent
 

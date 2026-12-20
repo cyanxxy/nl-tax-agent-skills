@@ -13,12 +13,13 @@ required value in Missing information and Open questions.
 
 Use `STATUS: DRAFT — N deferred section(s) — not for filing` for incomplete
 inputs or a source/treatment blocker. State a source blocker beside
-the banner even when `N` is zero. Use `STATUS: COMPLETE DRAFT FOR REVIEW —
-not for filing` only after the section and source gates pass. An open
-source-conflict item follows the source-conflict rule in `SKILL.md`: it is
-not a draft blocker by itself; it marks the affected field
-`manual_review_required` and the checklist lists it under **Blockers**. Keep
-the template's rules-basis line in every saved or generated workpack.
+the banner even when `N` is zero. Use `STATUS: READY FOR YOUR CHECK AND MANUAL
+ENTRY` (without "not for filing") only after the section and source gates pass.
+An open source-conflict item follows the source-conflict rule in
+`../nl-tax-shared-resources/runtime-contract.md`: it is not a draft blocker by
+itself; it marks the affected field `manual_review_required` and the checklist
+lists it under **Blockers**. Keep the template's rules-basis line in every
+saved or generated workpack.
 Appendix A, the banner and any map have identical readiness. All gate checks
 record `check_performed_by: checked_by_agent` in the map; checks may reject
 readiness and never promote it.

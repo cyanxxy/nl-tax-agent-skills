@@ -1,11 +1,10 @@
 ## Phase 5 — Deductions compilation
 
-Compile all deductible items from evidence and user-provided data.
-
-Entry gate: load this file only after both Box 3 sections are terminal. While
-any deductions question is open or deductions remains `in_progress`, do not
-load Phase 5.5 or the credits knowledge note. After asking a deductions
-question, stop workflow-resource loading for this turn.
+Compile all deductible items from evidence and user-provided data. For a
+focused deductions-only request, ask only for the inputs needed for the
+deduction calculation (including `drempelinkomen` / partner status where
+relevant) without forcing full Box 3 or unrelated phases. While a deductions
+question is open, do not preload Phase 5.5 or the credits note.
 
 ### 5.1 Alimentatie
 

@@ -51,11 +51,10 @@ facts are open, record `filing_obligation_unresolved`; do not invent a deadline.
 
 ## Extension
 
-Extension requires an invitation letter. With no invitation, extension is unavailable.
-As of **16 July 2026**, the ordinary online window that ended on **1 May 2026**
-is closed; historically the request had to be made **before 1 May 2026**. Do
-not offer it as a current action. If already granted, verify the
-confirmation (standard granted date: **1 September 2026**, 4 months extra). If
-the invitation shows another date—a still-future deadline—the taxpayer may request
-extension by that printed date using the official form. If it has passed,
-the taxpayer should submit promptly instead of presenting extension as available.
+Follow `../nl-tax-shared-resources/knowledge/years/2025/annual/filing-flow.md`:
+extension requires an invitation letter (unavailable without one). Compare the
+ordinary 2025 resident dates (online request **before 1 May 2026**, standard
+granted date **1 September 2026**) and any letter deadline or granted
+`uitsteldatum` against today's date. If a deadline or granted extension has
+already passed while the return is unfiled, flag it as expired/late and advise
+submitting promptly instead of treating the past date as open.

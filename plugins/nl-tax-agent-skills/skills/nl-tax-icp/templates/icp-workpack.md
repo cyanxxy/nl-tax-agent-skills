@@ -1,6 +1,6 @@
 # Dutch ICP Workpack — {year} {period}
 
-> **STATUS: DRAFT — N deferred section(s) — not for filing.**
+> **STATUS: {DRAFT — N deferred section(s) — not for filing | READY FOR YOUR CHECK AND MANUAL ENTRY}.**
 > Source/treatment review blockers: [named blockers / none].
 > Customer aliases do not replace actual VAT IDs. The human verifies and
 > supplies the genuine IDs separately from their administration.
@@ -167,7 +167,7 @@ not access or operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.5"
+plugin_version: "0.8.6"
 workflow: icp_<year>_<period>
 tax_year: null
 period: ""

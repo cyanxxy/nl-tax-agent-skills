@@ -53,18 +53,13 @@ workpack's content. The template is `templates/annual-workpack.md`.
   B; a checklist already shown is carried over only when each of its values
   matches the rebuilt map, otherwise with the stale line below. After the
   first save each writer keeps only its own sections current.
-- Stale outputs: when a sourced fact changes after generation,
-  `generation_confirmed` returns to `false`, and this skill adds the line
-  `STALE — predates the change to <fact> (<YYYY-MM-DD>); regenerate before
-  use.` at the top of `Field map summary`, of Appendix B (above the `yaml`
-  block), and of a requested `Manual-entry checklist`, and shows it in the
-  conversation. That line is the only edit this skill makes in those sections.
-  A stale marker on `Field map summary` or Appendix B is valid only while
-  `generation_confirmed` is `false`; regeneration re-runs the mapper, which
-  replaces the stale summary and Appendix B. A marker left on an earlier
-  checklist stays until the submit companion rebuilds that checklist from the
-  regenerated map; it does not block that rebuild, it is not a failed check,
-  and this skill never removes it.
+- Stale outputs: when a changed fact affects a mapped value, field,
+  eligibility/allocation decision, or route after generation, follow `Stale
+  outputs after a change` in `../nl-tax-shared-resources/runtime-workpack-files.md`
+  (reset `generation_confirmed` to `false` and mark existing map and checklist
+  sections `STALE` without changing their values). Administrative updates that
+  leave every mapped value and route unchanged (such as a *herinnering* or
+  *aanmaning* reminder letter) do not invalidate the map or checklist.
 - Once mapping has run, `Field map summary` is the checked surface, in the
   saved file and in the conversation: every `manual_entry` field in Appendix B
   appears in it with the same value, and every `missing_fields` entry appears
@@ -89,29 +84,30 @@ Every workpack MUST contain ALL of the following sections, in order. If a sectio
 
 1. **Title and STATUS banner** — see Status banner below, followed by the provenance convention
 2. **How to use this file** — three lines: it is the taxpayer's own working file; keep it in the working folder or attach it to continue later; filing is always manual in Mijn Belastingdienst
-3. **Contents**
-4. **Scope** — tax year, workflow, taxpayer label (no name, BSN, or IBAN required), partner status, timestamp
-5. **Unsupported-case checks** — checklist confirming the case is within scope
-6. **Taxpayer profile summary** — the screened facts, one keyed row each with provenance: residency, taxpayer type, AOW status for 2025 (three-state value, transition month, single-person AOW entitlement), fiscal partner and partner AOW status, household composition (children at home, children's dates of birth, single-parent status), Box 2 screening, and business screening. No BSN, IBAN, or names
-7. **Documents and sources** — one row per document or chat value used: `ev_NNN | document as named by the user (by provider and tax year instead when the name contains an identifier) | type | tax year | owner | location (page/section) | values taken | status (extracted / needs review)`. A chat value's row is named `chat YYYY-MM-DD` with type `user_chat`. No file hashes, no full BSN, IBAN, policy, contract, or aanslag number, and no copied content beyond the short quote needed for provenance
-8. **Sources used** — the `source_id`s from the consulted knowledge notes actually loaded for the annual workflow, one per line, identical to Appendix A `sources_loaded`
-9. **Filing status and late-filing exposure** — one of the five filing-route
-   labels, timing facts, route-specific potential penalty, and belastingrente
-   review when applicable
-10. **Income notes** — all box 1 income categories (employment, pension, benefits, other)
-11. **Winst uit onderneming notes** — the ordered profit chain from saldo fiscale winstberekening to belastbare winst uit onderneming with its derivation lines and provenance, the vermogensvergelijking self-check, the bijdrage Zvw consequence, the lijfrente and arbeidsinkomen bases, open questions, and manual-review routing
-12. **Own-home notes** — WOZ, mortgage interest, eigenwoningforfait, tariefsaanpassing, Hillenregeling, plus verkoopregeling / aankoopregeling when applicable
-13. **Box 2 notes** — substantial-interest status, regular benefits, disposal benefits, dividend withholding tax credit, loss setoff, partner allocation, manual-review triggers
-14. **Box 3 notes** — assets, debts, fictitious return, actual return data, comparison, partner allocation
-15. **Deductions notes** — alimentatie, zorgkosten, giften, lijfrentepremie, other
-16. **Credits screening** — IACK, ouderenkorting, alleenstaande-ouderenkorting, jonggehandicaptenkorting triggers based on household composition
-17. **Fiscal partner notes** — partner status, allocation options, review points
-18. **Open questions** — every unanswered or deferred question: stable Q-ID, section key, question, blocking yes/no, ordered by impact. The field mapper adds its own rows for mapping gaps, continuing the Q001 numbering
-19. **Missing information** — every `?` row as an M-ID with priority (critical / important / nice-to-have), the workpack row, the linked Q-ID, and how to resolve it. The field mapper adds its own rows for missing mapped values, continuing the M001 numbering
-20. **Assumptions** — A-IDs, only assumptions the taxpayer explicitly accepted
-21. **User-stated values index** — cross-index of every `U:` chat value so the user can spot-check what was recorded from chat
-22. **Field map summary** — human-readable table of the Appendix B field map, written by the field mapper; `not yet mapped` until then
-23. **Manual-entry checklist** — written by the submit companion only when the taxpayer asks for it; `not requested` until then
+3. **Manual-entry checklist** — placed near the top so the taxpayer finds what to enter immediately; written by the submit companion only when the taxpayer asks for it; `not requested` until then
+4. **Field map summary** — human-readable table of the Appendix B field map, written by the field mapper; `not yet mapped` until then
+5. **Contents**
+6. **Scope** — tax year, workflow, taxpayer label (no name, BSN, or IBAN required), partner status, timestamp
+7. **Unsupported-case checks** — checklist confirming the case is within scope
+8. **Taxpayer profile summary** — the screened facts, one keyed row each with provenance: residency, taxpayer type, AOW status for 2025 (three-state value, transition month, single-person AOW entitlement), fiscal partner and partner AOW status, household composition (children at home, children's dates of birth, single-parent status), Box 2 screening, and business screening. No BSN, IBAN, or names
+9. **Documents and sources** — one row per document or chat value used: `ev_NNN | document as named by the user (by provider and tax year instead when the name contains an identifier) | type | tax year | owner | location (page/section) | values taken | status (extracted / needs review)`. A chat value's row is named `chat YYYY-MM-DD` with type `user_chat`. No file hashes, no full BSN, IBAN, policy, contract, or aanslag number, and no copied content beyond the short quote needed for provenance
+10. **Sources used** — the `source_id`s from the consulted knowledge notes actually loaded for the annual workflow, one per line, identical to Appendix A `sources_loaded`
+11. **Filing status and late-filing exposure** — one of the five filing-route
+   labels, timing facts, same-year 2025 voorlopige aanslag paid/received
+   reconciliation, route-specific potential penalty, and belastingrente review
+   when applicable
+12. **Income notes** — all box 1 income categories (employment, pension, benefits, other)
+13. **Winst uit onderneming notes** — the ordered profit chain from saldo fiscale winstberekening to belastbare winst uit onderneming with its derivation lines and provenance, the vermogensvergelijking self-check, the bijdrage Zvw consequence, the lijfrente and arbeidsinkomen bases, open questions, and manual-review routing
+14. **Own-home notes** — WOZ, mortgage interest, eigenwoningforfait, tariefsaanpassing, Hillenregeling, plus verkoopregeling / aankoopregeling when applicable
+15. **Box 2 notes** — substantial-interest status, regular benefits, disposal benefits, dividend withholding tax credit, loss setoff, partner allocation, manual-review triggers
+16. **Box 3 notes** — assets, debts, Box 3 Dutch dividend tax withheld, fictitious return, actual return data, comparison, partner allocation
+17. **Deductions notes** — alimentatie, zorgkosten, giften, lijfrentepremie, other
+18. **Credits screening** — IACK, ouderenkorting, alleenstaande-ouderenkorting, jonggehandicaptenkorting triggers based on household composition
+19. **Fiscal partner notes** — partner status, allocation options, review points
+20. **Open questions** — every unanswered or deferred question: stable Q-ID, section key, question, blocking yes/no, ordered by impact. The field mapper adds its own rows for mapping gaps, continuing the Q001 numbering
+21. **Missing information** — every `?` row as an M-ID with priority (critical / important / nice-to-have), the workpack row, the linked Q-ID, and how to resolve it. The field mapper adds its own rows for missing mapped values, continuing the M001 numbering
+22. **Assumptions** — A-IDs, only assumptions the taxpayer explicitly accepted
+23. **User-stated values index** — cross-index of every `U:` chat value referencing the workpack/field-map row (without duplicating numeric values into another copy) so the user can spot-check what was recorded from chat
 24. **Human review checklist** — items requiring human verification before filing, including every `U:` chat-only value
 25. **Not submission advice** — mandatory disclaimer section
 26. **Appendix A — Resume record** — one fenced `yaml` block (see Resume record)
@@ -324,12 +320,17 @@ not restate them here.
 ### Field-map readiness for a business case
 
 The annual field map reaches `readiness: review_ready` when the reviewed
-zakelijke schema covers every business rubriek and question the case needs and
-no manual-review routing marker below applies. It stays `readiness: draft` with
-the manual-review blocker `business-section schema review` when a needed
-rubriek, question, or identifier is outside the reviewed zakelijke schema, or
-when any routing marker applies. Readiness is otherwise derived from the same
-annual section-status rollup as the STATUS banner.
+zakelijke schema covers every business rubriek and question the case needs
+(including documented 2025 KIA investment entries and
+`meewerkende_partner_uren`) and no unestablished manual-review routing marker
+below applies (an individual vennoot in a VOF, maatschap, or man-vrouwfirma
+with an established personal profit share and investment share is supported in
+their own separate workpack). It stays `readiness: draft` with the
+manual-review blocker `business-section schema review` only when an
+unestablished screen (S&O or staking) has not been reported by the taxpayer,
+another needed rubriek falls outside the reviewed zakelijke schema, or an
+unresolved complex-business marker applies. Readiness is otherwise derived from
+the same annual section-status rollup as the STATUS banner.
 
 "Covers every" requires an explicit per-identifier audit across the complete
 W&V, balance, private-movement, prior-year-set-off and entrepreneur-question
@@ -444,19 +445,16 @@ calculation and selection.
 
 ### Partner allocation
 
-If fiscal partners are present, the box 3 section must include:
-- At least two labeled, traceable comparison scenarios (for example, 50/50 and
-  one materially different eligible split), without calling either scenario a
-  default, recommendation, optimum, or best result
-- Each scenario's percentages, estimated individual and combined effects,
-  difference versus Scenario A, assumptions, uncertainty, and provenance
-- `Taxpayer-selected allocation: [not selected / user-confirmed split]` with
-  `U:` provenance; leave it unresolved until the taxpayer explicitly chooses
-- A note that any taxpayer-selected percentage applies to the entire box 3 base
-
-The workpack must not rank, recommend, or automatically select an allocation.
-It supplies comparison scenarios; the taxpayers review them and make the
-choice themselves in the official filing environment.
+If fiscal partners are present, follow the shared partner-allocation rule in
+`../nl-tax-shared-resources/runtime-contract.md`:
+- Show at least two labeled, traceable comparison scenarios (for example, 50/50
+  and 100/0) with percentages, estimated individual and combined effects,
+  assumptions, uncertainty, and official sources; you may name which evaluated
+  split gives the lowest combined estimated tax
+- Record `Taxpayer-selected allocation: [not selected / user-confirmed split]`
+  with `U:` provenance; leave it unresolved until the taxpayer explicitly
+  chooses before mapping
+- Note that any taxpayer-selected percentage applies to the entire box 3 base
 
 ---
 
@@ -479,10 +477,9 @@ not determine the outcome by itself:
   infer it from household or fiscal-partner fields.
 - **Jonggehandicaptenkorting** — triggered only when the taxpayer receives or is
   entitled to a Wajong-uitkering / Wajong work support and does not receive the
-  ouderenkorting. A reported young-disabled status counts only when it establishes
-  that Wajong entitlement or work support. Ask the dedicated yes/no question
-  `annual.credits.young_disabled_status`; do not infer the answer from age or a
-  broad denial of other benefits, deductions, or credits.
+  ouderenkorting. Record `annual.credits.young_disabled_status` from the
+  household/benefit answer collected early in preflight 1.7 (or stated in chat,
+  e.g. "no Wajong"); ask once only if below AOW age and still unanswered.
 - **Possible payout of unused algemene heffingskorting** — when low/no income
   leaves an apparently unused credit, screen own unused credit, being born before
   1963, more than 6 months with the same fiscal partner (with the partner-death
@@ -559,16 +556,16 @@ the workpack is saved, in Appendix A. This is a consistency and resumability
 check, not an independent workflow or tax-decision engine. Use the rollup of
 the annual sections:
 
-- If any applicable section is `deferred` or has `unknown`/open blocking items, the banner reads: `STATUS: DRAFT — N deferred section(s)` where `N` is the count of deferred/incomplete sections.
-- If every applicable section is `complete` or `chat_only`, the banner reads: `STATUS: COMPLETE DRAFT FOR REVIEW`.
+- If any applicable section is `deferred` or has `unknown`/open blocking items, the banner reads: `STATUS: DRAFT — N deferred section(s) — not for filing` where `N` is the count of deferred/incomplete sections.
+- If every applicable section is `complete` or `chat_only` and no blocker forces a draft, the banner reads: `STATUS: READY FOR YOUR CHECK AND MANUAL ENTRY` (do **not** label a complete workpack "not for filing"; keep the human-only manual entry reminder in `Not submission advice`).
 
-In both cases the banner MUST also state that the workpack is **not for filing** (e.g. append "not for filing — review and submit manually via Mijn Belastingdienst"). Reconcile the banner with the section statuses on every assembly so the two do not drift.
+Reconcile the banner with the section statuses on every assembly so the two do not drift.
 
 The Appendix B field map MUST carry a matching **top-level** `readiness` field,
 and Appendix A `readiness` MUST carry the same value: `draft` when this banner
-is `DRAFT`, and `review_ready` when this banner is `COMPLETE DRAFT FOR REVIEW`,
-unless a workflow-specific blocker (such as business schema review) requires
-`draft`. The agent derives all three from the same rollup. The mapper's
+is `DRAFT`, and `review_ready` when this banner is `READY FOR YOUR CHECK AND MANUAL ENTRY`,
+unless a workflow-specific blocker (such as an unestablished business screen)
+requires `draft`. The agent derives all three from the same rollup. The mapper's
 checklist may reject an impossible `review_ready` declaration but never promotes
 `draft`.
 
@@ -578,7 +575,7 @@ checklist may reject an impossible `review_ready` declaration but never promotes
 
 Appendix A is one fenced `yaml` block with exactly these keys:
 `workpack_format: nl-tax-workpack`, `workpack_version: "2.0"`,
-`plugin_version: "0.8.5"`, `workflow: annual_2025`, `tax_year: 2025`,
+`plugin_version: "0.8.6"`, `workflow: annual_2025`, `tax_year: 2025`,
 `created_at`, `updated_at` (ISO 8601), `save_consent`, `readiness`,
 `generation_confirmed`, `queued_workflow`, `sections`, and `sources_loaded`.
 
@@ -591,9 +588,10 @@ Appendix A is one fenced `yaml` block with exactly these keys:
   It is a record, never an authorization: a writer checks that save consent is
   active in this conversation, not this value.
 - `generation_confirmed` is `true` only after the final-review confirmation and
-  returns to `false` when a sourced fact changes afterwards; a mapped workpack
-  with `generation_confirmed: false` carries the STALE line in its map and
-  checklist sections.
+  returns to `false` when a fact affecting a mapped value, field,
+  eligibility/allocation decision, or route changes afterwards; a mapped
+  workpack with `generation_confirmed: false` carries the STALE line in its map
+  and checklist sections.
 - `queued_workflow` is `null`, or the queued provisional subflow value
   (`provisional_2026_<subflow>` or `provisional_2027_<subflow>`) when the
   taxpayer asked for both workflows.
@@ -656,8 +654,11 @@ case-insensitively:
 - `workspace/provisional/`
 - `provisional_2026` *(except the `queued_workflow` value in Appendix A)*
 - `provisional_2027` *(except the `queued_workflow` value in Appendix A)*
-- `voorlopige aanslag` *(except a document name the taxpayer gave in Documents and sources, or the "Not submission advice" reference to a follow-up VA, which is permitted only if explicitly flagged)*
 - `provisional rate`
+
+Same-year 2025 `voorlopige aanslag` payments or refunds already received are
+legitimate annual reconciliation facts and are explicitly allowed in the annual
+workpack (keep 2026/2027 provisional workflows separate).
 
 If any forbidden token appears outside those exceptions, fail the self-check.
 

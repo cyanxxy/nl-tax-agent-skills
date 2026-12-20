@@ -1,6 +1,6 @@
 # Annual Income-Tax Return Workpack -- 2025
 
-> **STATUS: {DRAFT — N deferred section(s) | COMPLETE DRAFT FOR REVIEW} — not for filing.** Replace `N` with the number of applicable sections still deferred, incomplete, or carrying `?` rows; use "COMPLETE DRAFT FOR REVIEW" only when every applicable section is `complete` or `chat_only` and no blocking open question remains. This workpack is never submission advice; filing always happens manually via Mijn Belastingdienst.
+> **STATUS: {DRAFT — N deferred section(s) — not for filing | READY FOR YOUR CHECK AND MANUAL ENTRY}.** Replace `N` with the number of applicable sections still deferred, incomplete, or carrying `?` rows; use "READY FOR YOUR CHECK AND MANUAL ENTRY" (without "not for filing") when every applicable section is `complete` or `chat_only` and no blocking open question remains. This workpack is a preparation aid; filing always happens manually via Mijn Belastingdienst.
 
 > **Provenance convention.** Every numeric line in this workpack records its source in a `Src` column or inline `Src:` note.
 > Source codes:
@@ -25,8 +25,28 @@ YAML.]
 - To continue later, keep it in your working folder or attach it to a new conversation.
 - Filing is always manual: you (the taxpayer) or an authorized human enter, sign, and submit the return in Mijn Belastingdienst.
 
+## Manual-entry checklist
+
+[Written only by the submit companion, and only when the taxpayer asks for it.
+Until then this section holds the single line `not requested`. Placed near the
+top so the taxpayer finds what to enter immediately. If a changed fact feeds
+the map after generation, the annual workflow adds the stale line at the top.]
+
+not requested
+
+## Field map summary
+
+[Written only by the field mapper, from the canonical map in Appendix B. Until
+mapping runs, this section holds the single line `not yet mapped`; the mapper
+replaces it with its summary table. Specific to annual 2025 and separate from
+any provisional field map.]
+
+not yet mapped
+
 ## Contents
 
+- Manual-entry checklist
+- Field map summary
 - Scope
 - Unsupported-case checks
 - Taxpayer profile summary
@@ -45,8 +65,6 @@ YAML.]
 - Missing information
 - Assumptions
 - User-stated values index
-- Field map summary
-- Manual-entry checklist
 - Human review checklist
 - Not submission advice
 - Appendix A — Resume record
@@ -73,13 +91,16 @@ If residency, individual-taxpayer status, living status, or M-biljet check is
 business form is different: keep this workpack active, prepare unaffected
 sections, and leave the blocked business figure unresolved as described below.
 
-A terminal business-computation trigger (samenwerkingsverband profit share and
-KIA apportionment, medegerechtigde loss caps, DGA/BV winst, agrarisch,
-zeevarende, stakingswinst, herinvesteringsreserve, oudedagsreserve wind-down,
-terbeschikkingstelling) is **not** a whole-case exclusion and does not stop this
-workpack. It blocks one figure. Prepare the rest of the return, name the blocked
-figure, route only that figure to manual review, and keep the business field map
-`draft` with the `business-section schema review` blocker:
+A terminal business-computation trigger (unestablished samenwerkingsverband
+profit share or KIA apportionment, medegerechtigde loss caps, DGA/BV winst,
+agrarisch, zeevarende, stakingswinst, herinvesteringsreserve, oudedagsreserve
+wind-down, terbeschikkingstelling) is **not** a whole-case exclusion and does
+not stop this workpack. It blocks one figure. Prepare the rest of the return,
+name the blocked figure, route only that figure to manual review, and keep the
+business field map `draft` with the `business-section schema review` blocker
+(an individual VOF/maatschap/man-vrouwfirma vennoot with an established
+personal profit share is supported in their own separate workpack; documented
+KIA investment entries and meewerkaftrek do not block readiness):
 
 - [ ] Terminal business-computation trigger present: [no / yes -- blocked figure named below]
 
@@ -150,6 +171,7 @@ automatically decide a filing obligation. Then render only the applicable
 timing/exposure lines below.]
 
 - Filing-route label: [one of the five labels] -- Src: [F/U/C]
+- Voorlopige aanslag 2025 already paid or received: [EUR amount paid / EUR amount received / none] -- Src: [F/U/?] (settled against the 2025 annual tax result)
 - Official result before submission: [EUR amount to pay; mandatory no-letter
   threshold EUR 58 / EUR amount back; refund-claim threshold EUR 19 /
   below both thresholds / unresolved] -- Src: [official portal result / U/?]
@@ -428,8 +450,8 @@ informational; it does not make a tax-method election or override the portal.
 
 Taxpayer-selected allocation: [not selected / user-confirmed split] -- Src: [U:?]
 
-Do not rank, recommend, or automatically select a scenario. The taxpayers
-choose after reviewing the traceable estimates and the official filing result.
+Lowest-tax evaluated split may be named for review; the taxpayers choose before
+mapping (see `runtime-contract.md`).
 
 Note: The allocation percentage applies to the entire box 3 base (assets minus debts). Partners cannot allocate asset-by-asset. Both partners must use the same ratio in their respective returns.
 
@@ -626,38 +648,12 @@ Total assumptions: [count]
 
 ## User-stated values index
 
-[Cross-index every `U:` row so the user can spot-check what was recorded from chat.]
+[Cross-index every `U:` row by reference to the workpack/field-map row — do not
+repeat the numeric amount here so edits stay minimal.]
 
-| Workpack row | Value | Quote | Stated at | Document row |
-|--------------|-------|-------|-----------|--------------|
-| [section/row] | [value] | "[verbatim quote]" | [YYYY-MM-DD] | [ev_NNN] |
-
-## Field map summary
-
-[Written only by the field mapper, from the canonical map in Appendix B. Until
-mapping runs, this section holds the single line `not yet mapped`; the mapper
-replaces it with its summary table. The field map maps each line item in this
-workpack to the corresponding field in the Belastingdienst online return.
-The taxpayer uses it as a guide while personally entering data in Mijn
-Belastingdienst. It is specific to the annual return 2025 and separate from any
-provisional field map. Once mapping has run, every manual-entry field in
-Appendix B appears here with the same value, and every missing field appears
-as a `MISSING - enter manually` row with its Q-ID. If a sourced fact changes
-after generation, the annual workflow adds the line `STALE — predates the
-change to <fact> (<YYYY-MM-DD>); regenerate before use.` at the top of this
-section; only regeneration, which re-runs the field mapper, removes it.]
-
-not yet mapped
-
-## Manual-entry checklist
-
-[Written only by the submit companion, and only when the taxpayer asks for it.
-Until then this section holds the single line `not requested`. If a sourced
-fact changes after generation, the annual workflow adds the same stale line at
-the top of a requested checklist; its values are then never used until the
-map is regenerated and the checklist rebuilt.]
-
-not requested
+| Workpack row / field_id | Quote | Stated at | Document row |
+|-------------------------|-------|-----------|--------------|
+| [section/row] | "[verbatim quote]" | [YYYY-MM-DD] | [ev_NNN] |
 
 ## Human review checklist
 
@@ -727,7 +723,7 @@ equals the Sources used list.]
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.5"
+plugin_version: "0.8.6"
 workflow: annual_2025
 tax_year: 2025
 created_at: ""
@@ -756,8 +752,8 @@ sources_loaded: []
 [Written only by the field mapper: one fenced `yaml` block holding the canonical
 annual field map (`workflow: annual_return`, schema v1.1 from the field-mapper
 template). Until mapping runs, this section holds the single literal line
-below. After a changed fact, the annual workflow adds the stale line above the
-`yaml` block; the mapper removes it only by regenerating the map from the
-recorded facts.]
+below. After a change affecting a mapped value, field, eligibility/allocation,
+or route, the annual workflow adds the stale line above the `yaml` block; the
+mapper removes it only by regenerating the map from the recorded facts.]
 
 not yet mapped

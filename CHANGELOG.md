@@ -5,6 +5,68 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.6] — 2026-12-20 — Better field maps, adopted 2027 figures and cleaner workpacks
+
+### Fixed — portal fields and workpacks
+
+- **2027 provisional assessment screens.** Aligned wage tax (*loonheffing*)
+  with Mijn Belastingdienst's automatic calculation (and *Zelf loonheffing
+  berekenen* when you need to override it), added the four mortgage debt and
+  financing-cost fields under *Hypotheken en andere schulden*, and mapped
+  withheld Dutch dividend tax to the right Box 3 (*Beleggingen*) and Box 2
+  (*Aanmerkelijk belang*) fields.
+- **Finished workpacks are easier to use.** Complete files now show
+  `READY FOR YOUR CHECK AND MANUAL ENTRY` instead of "not for filing", put the
+  manual-entry checklist and field map summary right near the top, include
+  same-year 2025 provisional payments/refunds in the annual reconciliation, and
+  stop marking an entry list stale after an administrative reminder that
+  changes no amounts.
+- **Smoother ZZP, VOF and partner workflows.** 2025 KIA and *meewerkaftrek*
+  fields are now mapped directly to the documented 2025 screens without keeping
+  the entry list at draft; individual partners in a VOF, maatschap or
+  man-vrouwfirma with established profit shares can prepare their own income
+  tax return; confirmed expected profit and chosen partner splits appear as
+  warnings to double-check rather than blockers; ZZP'ers asking what to set
+  aside for 2027 can get a labelled estimate including income tax and Zvw
+  outside the field map; and fiscal-partner comparisons now name which
+  evaluated split gives the lowest combined tax (including the gross-cost cap)
+  while leaving the choice to you.
+- **Faster conversations and focused help.** You can check deductions on their
+  own without running Box 3 first, switch to a 2027 provisional assessment
+  when you ask to, answer Wajong screening up front instead of at the end, and
+  get shorter opening questions.
+
+### Fixed — tax rules and official sources
+
+- **Adopted 2027 laws and figures.** Updated 2027 *stakingsaftrek* (EUR 908),
+  *meewerkaftrek* (0.32% / 0.5% / 0.75% / 1%, Bill 37.024) and EIA (45.5%,
+  Bill 37.022); noted that the WKR staff-product discount ends on 1 January
+  2027; added 2026 and 2027 tax credit payouts for a partner without income;
+  added the 2026 home-working allowance (EUR 2.45/day) and 2032 AOW age (67
+  years and 3 months); and reflected the general tax credit phase-out effect
+  in Box 3 and healthcare-cost estimates.
+- **VAT, KOR, OSS and cross-border returns.** Clarified the EUR 10,000 EU B2C
+  threshold (rubric 1 vs 3c), OSS quarterly start and 10th-of-next-month
+  exception, post-quarter written KOR one-off return requests, M- and C-biljet
+  deadlines (including the 2025 M-return window and foreign extension route),
+  the Dutch-only boundary for cross-border workers living in Belgium or
+  Germany, and late-objection / 5-year *ambtshalve vermindering* guidance.
+- **Pinned 2025 sources and dates.** Replaced rolling Belastingdienst pages
+  with pinned 2025 references, fixed the 1 March instalment note to
+  unrequested assessments only, compared filing extensions dynamically against
+  today, and stopped flagging an official 2027 credit-table misprint as a
+  manual-review blocker.
+
+### Improved — plugin hygiene and evals
+
+- Deduplicated shared source-conflict, stale-output and consent rules into
+  `runtime-contract.md` and `runtime-workpack-files.md`, split extended/VAT
+  contract boundaries into `runtime-contract-extended.md` to cut startup token
+  load, and updated the plugin eval suite and rubrics.
+
+The 2027, VAT, ICP, OSS and 2025 M/C rules were checked by the assistant
+against the official pages, not by a tax professional.
+
 ## [0.8.5] — 2026-12-19 — What changes in 2027, your tax dates and your 2026 return
 
 - **What changes for you in 2027.** Ask it and get the few changes that matter

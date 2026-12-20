@@ -302,11 +302,17 @@ paid during the investment year.
   calendar year, willekeurige afschrijving is allowed on aanschaffings- or
   voortbrengingskosten up to the maximum investment amount in the KIA table of
   art. 3.41 lid 2 Wet IB 2001 (art. 8 Uitvoeringsregeling willekeurige
-  afschrijving 2001) -- for 2025 **EUR 392,230** of investments. Where the total
-  investments exceed it, the taxpayer chooses the assets. Assets that do not
-  qualify for investeringsaftrek cannot be written off at will, but the KIA
-  minimum total investment does not apply. Route the depreciation schedule
-  itself to manual review.
+  afschrijving 2001) -- for 2025 **EUR 392,230** of investments (no minimum
+  investment threshold applies). Where total investments exceed EUR 392,230, the
+  taxpayer chooses which assets qualify. Assets that do not qualify for
+  investeringsaftrek cannot be written off at will. For straightforward
+  wholly-business equipment (e.g., laptop/tablet bought and put into use in
+  2025, not rented out or mixed-use), you may show a labelled comparison of full
+  discretionary write-off (up to cost minus expected restwaarde, ex/incl. VAT
+  according to VAT status) versus ordinary depreciation (at most 20% per year,
+  pro-rated from the month/date put into use) and leave the choice to the
+  taxpayer. Keep complex, rented-out, mixed-use, or multi-asset schedules under
+  manual review.
 
 ## Developer instruction
 

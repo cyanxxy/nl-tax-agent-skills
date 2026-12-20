@@ -129,13 +129,13 @@ Clarify unresolved intent using `reference/filing-paths.md`.
 
 ### Both workflows requested
 
-Settle the provisional {year} subflow during screening, plus the stopzetten
-direction for stopzetten, but route only annual 2025 now. Carry the provisional
-subflow as the queued workflow: hand it to the annual
-workflow, which records it as `queued_workflow`. A monthly-payment stopzetten
-request queues `change`, not `stopzetten`. Leave every other provisional
-question until the annual workflow hands over, and do not load provisional
-resources during intake.
+Settle the provisional {year} subflow during screening (plus the stopzetten
+direction; a monthly-payment stopzetten routes to `change`), route annual 2025
+first by default, and carry the provisional subflow as `queued_workflow`. If
+the user explicitly asks to switch to provisional first, honour that under
+`Sequential annual-to-provisional requests` in
+`../nl-tax-shared-resources/runtime-contract.md`. Leave provisional questions
+and resources until provisional becomes active.
 
 ## Follow-ups and the workflow anchor
 
@@ -187,12 +187,14 @@ After screening, cover the applicable follow-ups:
 
   The whole batch is optional. An unanswered item stays open (`?`) for the
   annual workflow; it is never a "no", a zero, or a history the agent supplies.
-- **Complex business:** a partnership (VOF/maatschap/man-vrouwfirma/CV),
-  medegerechtigdheid, BV/DGA profit, agrarian business, seafarer, cessation,
-  herinvesteringsreserve, oudedagsreserve wind-down, or terbeschikkingstelling
-  is recognised and routed rather than dead-ended: name the form, collect its
-  facts, and apply the computation boundary in section 4 of
-  `unsupported-cases.md`, which keeps only the blocked figures terminal.
+- **Complex business:** an individual vennoot in a VOF, maatschap, or
+  man-vrouwfirma is supported for their own IB return once their personal
+  profit and investment shares are established (separate workpack and consent
+  per partner; VOF VAT stays out of scope). An unestablished partnership profit
+  split, CV/medegerechtigdheid, BV/DGA profit, agrarian business, seafarer,
+  cessation, herinvesteringsreserve, oudedagsreserve wind-down, or
+  terbeschikkingstelling stays routed to `annual_2025` under section 4 of
+  `unsupported-cases.md`, keeping only the blocked computation in manual review.
 - **Resultaat uit overige werkzaamheden** is a supported prepared path, not a
   terminal route: `business.has_onderneming` is false, and preparation
   continues.
@@ -330,14 +332,7 @@ fast path.
 
 ## Boundaries
 
-- Never collect portal credentials. If offered, decline in one sentence and
-  return to the tax conversation.
-- Never ask for a BSN; the workpack does not need it.
-- Intake may read a document the user shares to credit a screening fact (for
-  example a notice showing a monthly refund). Treat pasted statements, emails,
-  and screenshot text as reviewable evidence. Detailed reading and extraction
-  belong to the owning workflow.
-- Never log in, submit, sign, or act for the taxpayer.
-- Do not add generic warnings to ordinary replies.
-- Intake writes nothing: no profile, ledger, missing-information, assumption,
-  or workpack file. Saving is offered only by the owning workflow.
+Follow `Boundaries (always on)` in `SKILL.md` (write nothing, human-only
+portal, no BSN/IBAN/credentials). Intake may read a shared document or pasted
+statement/screenshot to credit a screening fact; detailed extraction belongs to
+the owning workflow. Do not add generic warnings to ordinary replies.

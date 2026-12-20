@@ -2,7 +2,7 @@
 
 Use the shared single-file and provenance rules and the filled workpack
 template. Appendix A uses format `nl-tax-workpack`, version `2.0`, plugin
-`0.8.5`, workflow `annual_2026`, tax_year `2026` and exactly the flow section
+`0.8.6`, workflow `annual_2026`, tax_year `2026` and exactly the flow section
 keys. Actual evidence coverage is recorded in profile rows, not inferred from
 the workflow name.
 
@@ -18,8 +18,8 @@ actual-return comparison, never to the fictitious return.
 
 The field mapper alone writes the map (`annual_return`, tax year 2026);
 conceptual `annual2026.*` rows are `internal_routing`. No manual-entry amount
-table or checklist is available. Changed facts invalidate confirmation and
-mark any previous output stale. No shell, script, runtime grader or browsing
+table or checklist is available. Changed facts that feed the map invalidate
+confirmation and mark any previous output stale. No shell, script, or browsing
 of authenticated portals is required.
 
 The current shared workflow-scopes.yaml maximum_readiness is draft; retain this

@@ -15,9 +15,12 @@ The official pages below were read and compared with this note by the agent on
 ## Rule
 
 This note is canonical for the 2027 percentage and ceiling of the
-inkomensafhankelijke bijdrage Zorgverzekeringswet (Zvw). It does not calculate
-a bijdrage amount and does not add a field to the income-tax
-voorlopige-aanslag dataset.
+inkomensafhankelijke bijdrage Zorgverzekeringswet (Zvw). It never adds a field
+to the income-tax voorlopige-aanslag dataset. When the taxpayer explicitly asks
+how much to set aside, you may show a clearly labelled rough planning estimate
+of the separate Zvw contribution (5.02% over estimated taxable profit after
+sourced deductions, capped at EUR 82,543 shared with any loon) strictly outside
+the field map.
 
 **How this note relates to the 2026 note.** The mechanism is unchanged from
 `../../2026/provisional/zvw-provisional-2026.md`: who pays the bijdrage
@@ -73,9 +76,9 @@ The voorlopige aanslag Zvw is an estimate based on an earlier year's winst uit
 onderneming or inkomsten uit overig werk, and the percentage is set anew each
 year. The official change page states that the same four steps apply to
 changing a voorlopige aanslag Zvw. Name it as a companion item, ask the
-taxpayer to check it separately, and record what they find. Sizing or merging
-a Zvw amount stays out of scope, and the income-tax field map never carries a
-Zvw row.
+taxpayer to check it separately, and record what they find. Never merge Zvw
+into the income-tax field map (a clearly labelled rough set-aside planning
+estimate outside the field map is permitted only when explicitly asked).
 
 ## Developer instruction
 

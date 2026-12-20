@@ -1,6 +1,6 @@
 ---
 name: nl-tax-international-return
-description: "Prepares a Dutch 2025 migration or nonresident return and organizes 2026 evidence. Use for M-biljet, C-biljet, emigratie, immigratie, buitenlandse belastingplicht or moving into or out of the Netherlands."
+description: "Prepares a Dutch 2025 migration or nonresident return and organizes 2026 evidence. Use for M-biljet, C-biljet, emigratie, immigratie, buitenlandse belastingplicht, wonen in België of Duitsland en werken in Nederland, grensarbeider, cross-border worker, or moving into or out of the Netherlands."
 compatibility: "Plugin-only: requires the complete nl-tax-agent-skills plugin. Reads shared files from sibling skill folders such as nl-tax-shared-resources, so it does not work when installed or uploaded as a single skill."
 argument-hint: "[M|C] [2025|2026]"
 allowed-tools: Read Glob Grep
@@ -31,6 +31,13 @@ annual M/C return.
   `workspace/nl-tax-international-<year>-<form>-workpack.md`. Do not copy,
   move, rename, convert, or rewrite evidence. Keep years, migration/nonresident
   cases, annual resident returns and provisional assessments separate.
+- **Dutch return only (cross-border workers).** For someone living abroad
+  (e.g. Belgium or Germany) and working in the Netherlands, prepare only the
+  Dutch nonresident return (`C-biljet`) and sourced Dutch treaty rules. Never
+  prepare a foreign tax return or give foreign box codes (such as Belgian Vak
+  II/IV codes); refer the foreign return to the foreign tax authority (e.g. FOD
+  Financiën), Belastingdienst Team Grensoverschrijdend Werken en Ondernemen
+  (Team GWO), Grensinfopunt, or a cross-border adviser.
 - **Facts before status.** Confirm exact residence dates and countries,
   the requested year and form, and the source of the filing requirement.
   A visit, BRP change, nationality, foreign employer or Dutch bank account
@@ -56,7 +63,8 @@ annual M/C return.
 
 ## Start, resources and resume
 
-Apply `../nl-tax-shared-resources/runtime-contract.md` by topic. Consult
+Apply `../nl-tax-shared-resources/runtime-contract.md` and
+`../nl-tax-shared-resources/runtime-contract-extended.md` by topic. Consult
 `../nl-tax-shared-resources/runtime-workpack-files.md` for consent, resume and
 outputs when relevant. For preparation use
 `../nl-tax-shared-resources/reference/workflow-scopes.yaml` and
@@ -69,25 +77,14 @@ Read only the flow's notes for the active topic and use their `source_ids`
 header and inline `## Official sources` links. Missing named resources
 block that topic. The international notes and the 2025 M and C paper-form
 field references are agent-verified (`review_status: reviewed`,
-`review_basis: agent_verified`). Tell the taxpayer once, before the first
-figures: "The rules I use for the M- and C-biljet were read from the official
-Belastingdienst pages and forms and checked by the agent. They have not been
-reviewed by a tax professional. Where two official pages disagree I will say
-so." Never describe that check as a human review. A source conflict that a
-note records (two official pages that disagree) becomes a manual review item
-only when it affects a fact, figure, date or route in this taxpayer's case;
-otherwise leave it out. Record both pages and their figures. The item is
-cleared when the taxpayer records, with provenance, the figure the official
-form or the portal calculation shows, or when a sourced answer shows it does
-not apply. While it is open, the affected field is
-`manual_review_required`, and the checklist lists it under **Blockers** with
-the instruction to compare the portal's figure with both pages; the rest of
-the checklist is still produced. An open source-conflict item does not by
-itself keep a workpack or field map at `draft`. Never compute silently with
-one of two conflicting figures: name the page used and mark the result as an
-estimate. A note whose header says `needs_review` keeps workpack and map `draft` and blocks a
-manual-entry checklist; browsing, arithmetic and taxpayer approval in the
-conversation never change a note's status.
+`review_basis: agent_verified`). Follow `Agent-verified workflows` in
+`../nl-tax-shared-resources/runtime-contract.md`: tell the taxpayer once,
+before the first figures, that the M- and C-biljet rules in these notes were
+checked earlier by the agent against the official Belastingdienst pages and
+forms and were not reviewed by a tax professional, and apply the shared
+source-conflict rule only when a conflict affects this taxpayer's case. A note
+whose header says `needs_review` keeps workpack and map `draft` and blocks a
+manual-entry checklist.
 
 The scope ceiling in `workflow-scopes.yaml` is per tax year:
 `review_ready_tax_years: [2025]` and `checklist_tax_years: [2025]`, while
@@ -140,8 +137,7 @@ annual entry rows. Only `../nl-tax-submit-companion/SKILL.md` authors a
 checklist after a permitted explicit request, for a `review_ready` 2025 map;
 a draft map and all 2026 precollection prevent that step.
 
-After any changed sourced fact reset `confirm` and `generation_confirmed`.
-Add the shared STALE line to existing map/checklist sections without changing
-their values. Fresh contextual confirmation and mapper regeneration are
-required. Keep
+If a fact affecting a mapped value, residence interval, form, or eligibility
+changes after generation, reset `confirm` and follow `Stale outputs after a
+change` in `../nl-tax-shared-resources/runtime-workpack-files.md`. Keep
 resource loading and internal handoffs invisible.

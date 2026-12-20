@@ -1,6 +1,6 @@
 # Dutch VAT Return Workpack — {year} {period}
 
-> **STATUS: DRAFT — N deferred section(s) — not for filing.**
+> **STATUS: {DRAFT — N deferred section(s) — not for filing | READY FOR YOUR CHECK AND MANUAL ENTRY}.**
 > Source/treatment review blockers: [none / named blockers].
 > Rules basis: read from the official Belastingdienst pages and checked by the
 > agent; not reviewed by a tax professional.
@@ -19,6 +19,14 @@ This is the VAT preparation workpack for one confirmed period. Keep it to
 resume later. You (the taxpayer) or an authorized human review the figures and
 perform all authenticated entry, signing and submission personally in Mijn
 Belastingdienst Zakelijk.
+
+## Manual-entry checklist
+
+not requested
+
+## Field map summary
+
+not yet mapped
 
 ## Scope
 
@@ -124,17 +132,9 @@ Every applicable rubric is populated, sourced zero/not applicable, or open.
 
 ## User-stated values index
 
-| Fact | Value | Verbatim short quote | Stated at |
-|------|-------|----------------------|-----------|
-| [fact] | [value] | [quote] | [YYYY-MM-DD] |
-
-## Field map summary
-
-not yet mapped
-
-## Manual-entry checklist
-
-not requested
+| Fact / field_id | Verbatim short quote | Stated at |
+|-----------------|----------------------|-----------|
+| [fact] | [quote] | [YYYY-MM-DD] |
 
 ## Human review checklist
 
@@ -162,7 +162,7 @@ operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.5"
+plugin_version: "0.8.6"
 workflow: vat_<year>_<period>
 tax_year: null
 period: ""

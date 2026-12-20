@@ -220,51 +220,15 @@ arbeidsongeschiktheidsuitkering and cannot reach the ordinary urencriterium.
   14c Wet Vpb 1969 started in the calendar year or in one of the five preceding
   calendar years.
 
-## Willekeurige afschrijving voor startende ondernemers -- explain only
+## Willekeurige afschrijving voor startende ondernemers
 
-**Do not compute this. Explain it, ask the taxpayer whether it is in play, and
-route the amount to manual review.**
-
-Status, stated honestly: the scheme is in force under the Uitvoeringsregeling
-willekeurige afschrijving 2001 (hoofdstuk 4, paragraaf 1, art. 7-9) and has a
-dedicated Belastingdienst page, but it is absent from the Fiscale informatie
-chapters for both 2025 and 2026, and the annual maximum is described only by
-reference to another table, so no reviewed amount is established here. Recheck
-this with the Belastingdienst before the 2026 season.
-
-What is established:
-
-- **Access conditions, both required.** The enterprise is an eenmanszaak, a
-  maatschap, a commanditaire vennootschap or a vennootschap onder firma, **and**
-  the taxpayer meets the conditions for the startersaftrek above.
-- **Eligible assets.** Bedrijfsmiddelen bought in the years in which the
-  startersaftrek could be obtained, plus the immediately preceding aanloopjaar in
-  which no zelfstandigenaftrek applied (art. 7 UWA 2001).
-- **Excluded.** Assets that do not qualify for the investeringsaftrek, assets
-  already written off freely on another basis, and assets made available to third
-  parties. Short-term successive rental of items such as special tools, trailers
-  and cherry-pickers does qualify.
-- **Annual maximum.** Art. 8 UWA 2001 caps the investments per calendar year at
-  the maximum amount of the kleinschaligheidsinvesteringsaftrek table
-  (art. 3.41 lid 2 Wet IB 2001); the Belastingdienst repeats that the maximum "is
-  gelijk aan het maximumbedrag voor de kleinschaligheidsinvesteringsaftrek". The
-  mapping of that description to one euro amount is **not established** in the
-  reviewed sources, so no amount is stated in this note. If the taxpayer invests
-  more than the maximum, they choose which assets get the willekeurige
-  afschrijving.
-- **The KIA lower threshold does not apply here.** An asset too small to generate
-  any kleinschaligheidsinvesteringsaftrek can still be written off freely. The
-  KIA thresholds themselves are in `investeringsaftrek.md`.
-- **Timing.** If the asset is put into use right after the investment,
-  depreciation may start immediately; if not, depreciation in the investment year
-  is limited to the amount actually paid in that year.
-- **Floor.** The boekwaarde may not fall below the restwaarde.
-- **Terugname.** Within **5 years** from the start of the investment calendar
-  year (**10 years** for zeeschepen) the boekwaarde must be corrected if the
-  asset is rented out, if a double-taxation arrangement applies to the profit
-  made with it, or if it is used for a bosbedrijf. The difference between the old
-  and the new boekwaarde is profit. Art. 9 UWA 2001 sets the art. 3.38 period at
-  five years, art. 12 at ten years for zeeschepen.
+The authoritative rules and 2025 investment ceiling (**EUR 392,230**, equal to
+the 2025 KIA maximum investment amount; no minimum investment threshold) are in
+`afschrijving-en-bedrijfsmiddelen-2025.md` under **Willekeurige afschrijving**.
+Load that note when a starter asks about writing off business equipment at will
+(including comparing full discretionary write-off versus normal depreciation
+for simple business equipment, leaving the choice to the taxpayer). Keep
+complex, rented-out, or mixed-use schedules under manual review.
 
 ## Manual-review boundaries
 
@@ -272,7 +236,9 @@ Record the facts, do not compute, and route to manual review:
 
 1. The opening value and depreciation schedule of any asset brought into the
    enterprise at the start.
-2. Any willekeurige afschrijving voor startende ondernemers amount.
+2. Complex, rented-out, mixed-use, or multi-asset willekeurige afschrijving
+   schedules (see `afschrijving-en-bedrijfsmiddelen-2025.md` for straightforward
+   starter equipment comparisons).
 3. Any samenwerkingsverband (vof, maatschap, cv), including the ongebruikelijk
    samenwerkingsverband hours exclusion and the allocation between participants.
 4. Any geruisloze terugkeer uit een bv (art. 14c Wet Vpb 1969) in the year or the

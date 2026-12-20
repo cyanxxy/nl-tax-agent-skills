@@ -140,7 +140,9 @@ Just write what's on your mind, in English or Dutch. *Je kunt alles gewoon in he
 | **Moving or living abroad** (M and C returns) | 2025 | Your figures per question of the official form |
 | **Questions and dates** | 2025 to 2027 | A direct answer with the official source |
 
-**Not for:** partnerships (VOF, maatschap), company (BV) profits, closing down a business, returns for someone who has died, and foreign tax returns. It will tell you when you need a tax adviser.
+**Partnerships (VOF, maatschap, man-vrouwfirma):** it can help prepare each partner's own separate income-tax return once your personal profit share is established (confirm the partnership profit split and any investment-deduction split via your partnership accounts or a tax adviser; partnership VAT returns are not covered).
+
+**Not for:** company (BV) corporate tax, partnership profit-split accounting or VOF VAT returns, closing down a business, returns for someone who has died, and foreign tax returns. It will tell you when you need a tax adviser.
 
 ## How it works
 
@@ -172,6 +174,9 @@ The plugin is free and open source. You only need an account with Claude, ChatGP
 
 **Can it fill in Mijn Belastingdienst for me?**
 No, on purpose. You log in, enter the figures and press send, so you always see what you are signing.
+
+**Using Claude Code?**
+Skills pre-approve `Read`, `Glob`, and `Grep` only for the turn in which a skill is invoked; later turns may ask permission before reading additional plugin reference files unless you approve reads for the session or add a read allow rule.
 
 **It got something wrong. What now?**
 Please [tell us](https://github.com/cyanxxy/nl-tax-agent-skills/issues/new/choose). A link to the official page helps. Leave out personal details.

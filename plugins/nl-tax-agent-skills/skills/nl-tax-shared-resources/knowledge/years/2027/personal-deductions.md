@@ -1,16 +1,18 @@
-# Rule note: Personal deductions 2027 (giften, zorgkosten, alimentatie, lijfrente, AOV)
+# Rule note: Personal deductions 2026 and 2027 (giften, zorgkosten, alimentatie, lijfrente, AOV)
 
 source_ids: bd_fisin_2027_giften, bd_fisin_2027_zorgkosten, bd_fisin_2027_partneralimentatie, bd_fisin_2027_inkomensvoorzieningen, bd_fisin_2027_studiekosten, bd_fisin_2026_giften, bd_fisin_2026_zorgkosten, bd_fisin_2026_inkomensvoorzieningen, bd_tariefsaanpassing_aftrekposten, bd_giften_hoeveel_aftrek
 workflow: provisional_assessment
-tax_year: 2027 (2026 amounts for comparison)
+tax_year: 2026, 2027
 status: active
-last_verified: "2026-12-19"
-last_agent_verified: "2026-12-19"
+last_verified: "2026-12-20"
+last_agent_verified: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
-Use this note for 2027 rule questions and to estimate deductions for the
-voorlopige aanslag 2027.
+Use this note for 2026 and 2027 rule questions (healthcare thresholds,
+donations, and lijfrente reserveringsruimte cover both 2026 and 2027; other
+items state the year explicitly) and to estimate deductions for the voorlopige
+aanslag 2027.
 
 ## Contents
 
@@ -107,9 +109,17 @@ employee's own pension contributions are already handled in payroll.
   years 2011/2012 to 2014/2015 that definitively became a loan in 2027.
 
 In the top bracket, relief on gifts, healthcare costs and partner maintenance is
-at most 38.02% in 2027. Lijfrente and AOV premiums are not on the official list
-of capped deductions, so they give relief at the full rate, up to 49.50%. See
-`bd_tariefsaanpassing_aftrekposten`.
+at most 38.02% in 2027 (37.56% in 2026). Lijfrente and AOV premiums are not on
+the official list of capped deductions, so they give relief at the full rate, up
+to 49.50%. See `bd_tariefsaanpassing_aftrekposten`.
+
+**Downstream effect on `algemene heffingskorting`:** Personal deductions lower
+`verzamelinkomen`. When `verzamelinkomen` sits inside the general tax credit
+phase-out band (**2026:** EUR 29,736–EUR 78,426 at 6.398% below AOW age;
+**2027:** EUR 30,910–EUR 80,819 at 6.340% below AOW age), a deduction also
+**increases** the `algemene heffingskorting` on top of the Box 1 bracket tax
+saving. Include that credit effect when estimating a total refund (see the
+year's `rates-and-credits.md`).
 
 ## Official sources
 

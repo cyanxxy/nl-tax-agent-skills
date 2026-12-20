@@ -89,6 +89,11 @@ Notes on these rows:
 - The chapter gives no 2027 table for the kleinschaligheidsinvesteringsaftrek
   (only the EUR 450 minimum per asset). Investeringsaftrek stays an item the
   taxpayer estimates inside the one profit figure.
+- **Lowered 2027 stakingsaftrek and meewerkaftrek:** adopted Bill 37.024 and
+  live 2027 provisional form help reduce maximum stakingsaftrek to **EUR 908**
+  and meewerkaftrek to **0.32% / 0.5% / 0.75% / 1%** (while `bd_fisin2027_h8`
+  still prints the older EUR 3,630 and 1.25%–4%); see `../changes-2027.md` for
+  the full table, sources, and Royal Decree commencement note.
 - Box 1 brackets and heffingskortingen for 2027 live in `rates-and-credits.md`.
 
 ## Business kilometres with a private vehicle

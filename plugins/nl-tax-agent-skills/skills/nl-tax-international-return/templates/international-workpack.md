@@ -1,6 +1,6 @@
 # Dutch International Income-Tax Workpack — {year} {form}
 
-> **STATUS: DRAFT — N deferred section(s) — not for filing.**
+> **STATUS: {DRAFT — N deferred section(s) — not for filing | READY FOR YOUR CHECK AND MANUAL ENTRY}.** (2026 always stays `DRAFT — not for filing`.)
 > Source/form/treatment blockers: [named blockers].
 > Rules basis: read from the official Belastingdienst pages and forms and
 > checked by the agent; not reviewed by a tax professional.
@@ -201,7 +201,7 @@ yourself in Mijn Belastingdienst. The assistant must not access or operate it.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.5"
+plugin_version: "0.8.6"
 workflow: international_<year>_<form>
 tax_year: null
 return_form: ""
