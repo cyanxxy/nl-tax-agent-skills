@@ -4,35 +4,42 @@
     "name": "Mansour Damanpak",
     "url": "https://github.com/cyanxxy/nl-tax-agent-skills"
   },
-  "description": "Dutch tax help from official rules: income tax returns, voorlopige aanslag, VAT and tax questions. You check and file yourself.",
+  "description": "Prepare Dutch income tax, voorlopige aanslag and VAT filings with sourced figures, or ask a tax rule question (2025–2026 returns and 2027 voorlopige aanslag). You check and file yourself.",
   "plugins": [
     {
       "name": "nl-tax-agent-skills",
       "source": "./plugins/nl-tax-agent-skills",
-      "description": "Dutch tax help from official rules: income tax returns, voorlopige aanslag, VAT and tax questions. You check and file yourself.",
+      "description": "Prepare Dutch income tax, voorlopige aanslag and VAT filings with sourced figures, or ask a tax rule question (2025–2026 returns and 2027 voorlopige aanslag). You check and file yourself.",
       "author": {
         "name": "Mansour Damanpak",
         "url": "https://github.com/cyanxxy/nl-tax-agent-skills"
       },
       "license": "Apache-2.0",
       "keywords": [
-        "tax",
         "dutch-tax",
-        "agent-skills",
-        "workpacks",
+        "netherlands",
+        "belastingdienst",
+        "belastingaangifte",
+        "inkomstenbelasting",
+        "income-tax",
         "voorlopige-aanslag",
+        "voorlopige-aanslag-2027",
+        "box-3",
         "zzp",
+        "vof",
         "winst-uit-onderneming",
         "btw",
+        "btw-aangifte",
         "vat-return",
         "suppletie",
         "icp",
         "oss",
         "ioss",
-        "vat-adjustments",
+        "m-biljet",
+        "c-biljet",
         "migration",
         "nonresident",
-        "annual-2026"
+        "agent-skills"
       ]
     }
   ]

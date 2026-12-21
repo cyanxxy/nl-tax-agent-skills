@@ -1,10 +1,10 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "nl-tax-agent-skills",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "displayName": "NL Tax Agent Skills",
   "icon": "./assets/icon.png",
-  "description": "Dutch tax preparation and sourced answers for 2025–2026 and the 2027 voorlopige aanslag. You file manually.",
+  "description": "Prepare Dutch income tax, voorlopige aanslag and VAT filings with sourced figures, or ask a tax rule question (2025–2026 returns and 2027 voorlopige aanslag). You check and file yourself.",
   "homepage": "https://github.com/cyanxxy/nl-tax-agent-skills",
   "repository": "https://github.com/cyanxxy/nl-tax-agent-skills",
   "author": {
@@ -17,23 +17,29 @@
   "supportUrl": "https://github.com/cyanxxy/nl-tax-agent-skills/issues",
   "documentationUrl": "https://github.com/cyanxxy/nl-tax-agent-skills#readme",
   "keywords": [
-    "tax",
     "dutch-tax",
-    "agent-skills",
-    "workpacks",
+    "netherlands",
+    "belastingdienst",
+    "belastingaangifte",
+    "inkomstenbelasting",
+    "income-tax",
     "voorlopige-aanslag",
+    "voorlopige-aanslag-2027",
+    "box-3",
     "zzp",
+    "vof",
     "winst-uit-onderneming",
     "btw",
+    "btw-aangifte",
     "vat-return",
     "suppletie",
     "icp",
     "oss",
     "ioss",
-    "vat-adjustments",
+    "m-biljet",
+    "c-biljet",
     "migration",
     "nonresident",
-    "annual-2026",
-    "voorlopige-aanslag-2027"
+    "agent-skills"
   ]
 }

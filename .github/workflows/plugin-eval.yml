@@ -24,28 +24,38 @@ on:
         description: "Model that scores the criteria graders"
         default: "claude-sonnet-5-5"
 
+permissions:
+  contents: read
+
 jobs:
   eval:
     name: claude plugin eval
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - run: npm install -g @anthropic-ai/claude-code@2.1.317
-
-      - name: Require API key
+      - name: Validate inputs
+        env:
+          RUNS: ${{ inputs.runs }}
+          MAX_COST: ${{ inputs.max_cost_usd }}
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::error::Add an ANTHROPIC_API_KEY repository secret to run plugin evals."
+          if [[ ! "$RUNS" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::runs must be a positive integer (got: $RUNS)"
             exit 1
           fi
+          if [[ ! "$MAX_COST" =~ ^[0-9]+(\.[0-9]+)?$ ]] || [[ "$MAX_COST" =~ ^0+(\.0+)?$ ]]; then
+            echo "::error::max_cost_usd must be a positive number (got: $MAX_COST)"
+            exit 1
+          fi
+
+      - run: npm install -g @anthropic-ai/claude-code@2.1.317
 
       - name: Stage plugin with eval cases
         run: |
@@ -61,11 +71,16 @@ jobs:
       # with partial results if exceeded).
       - name: Run eval suite
         env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CASE: ${{ inputs.case }}
           RUNS: ${{ inputs.runs }}
           MAX_COST: ${{ inputs.max_cost_usd }}
           JUDGE_MODEL: ${{ inputs.judge_model }}
         run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add an ANTHROPIC_API_KEY repository secret to run plugin evals."
+            exit 1
+          fi
           claude plugin eval "$RUNNER_TEMP/stage/nl-tax-agent-skills" \
             --trust-plugin \
             --case "$CASE" \
@@ -80,7 +95,7 @@ jobs:
 
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: plugin-eval-results
           path: eval-results/

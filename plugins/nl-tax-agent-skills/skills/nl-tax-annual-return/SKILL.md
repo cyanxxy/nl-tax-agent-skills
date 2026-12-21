@@ -1,8 +1,8 @@
 ---
 name: nl-tax-annual-return
-description: "Prepares or checks a resident Dutch annual income tax return (aangifte inkomstenbelasting) for supported years, including prefilled VIA checks, ZZP/VOF own returns, Box 1–3, partner splits, missing-document checks, early estimates, and manual-entry lists for Mijn Belastingdienst. General rule questions go to nl-tax-knowledge."
-compatibility: "Requires sibling nl-tax-shared-resources (full plugin)."
-argument-hint: "[year]"
+description: "Prepares or checks a full-year resident's Dutch annual income tax return (aangifte inkomstenbelasting, belastingaangifte), including residents with foreign income: full 2025 preparation, or missing documents and an early estimate for 2026. Covers the vooringevulde aangifte (VIA), jaaropgaaf, own home, Box 1–3, partner splits, and ZZP or individual VOF, maatschap and man-vrouwfirma partners' own returns with an established profit share. Use to prepare, fill in or check a return; part-year or nonresident returns go to nl-tax-international-return, and standalone rule questions go to nl-tax-knowledge."
+compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
+argument-hint: "[2025|2026] [prepare|check]"
 allowed-tools: Read Glob Grep
 ---
 

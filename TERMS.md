@@ -11,17 +11,16 @@ accountant, or the Belastingdienst. Tax rules change and may be applied
 differently to your specific situation. For binding guidance, consult a
 qualified professional or the official Belastingdienst channels.
 
-The rules behind the VAT return and correction, the ICP declaration, the OSS
-and IOSS returns, the VAT adjustment calculations, the 2025 M (migration) and
-C (nonresident) income-tax returns, and the voorlopige aanslag 2027 were read
-from the official sources and checked by the agent, not reviewed by a human
-tax professional. The plugin tells you this when you use them, and names any
-point where two official pages disagree so you can check it yourself.
+The rules in this plugin come from official pages checked mostly by AI, not
+reviewed by a human tax professional. The plugin tells you this when you use
+it, and flags material points where two official pages disagree so you can
+check them yourself.
 
 The annual income-tax return 2026 and the 2026 M and C returns are **draft
 previews**: the Belastingdienst has not published those forms yet, so the
-plugin only collects evidence for them, never presents them as complete or
-ready to file, and gives no manual-entry checklist with amounts.
+plugin prepares evidence and an early estimate for annual 2026 and collects
+evidence only for 2026 M and C, never presents them as complete or ready to
+file, and gives no manual-entry steps with amounts.
 
 Tax treaties, elections, valuations, and specialist calculations that the
 plugin does not support need a qualified tax professional.

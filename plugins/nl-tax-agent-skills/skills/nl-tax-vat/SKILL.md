@@ -1,8 +1,8 @@
 ---
 name: nl-tax-vat
-description: "Prepares Dutch VAT filings for supported years and periods: btw-aangifte, VAT corrections (suppletie) and EU sales lists (opgaaf ICP) for NL sole traders, plus OSS/IOSS returns (including eligible non-EU suppliers using the Netherlands as identification state), VAT adjustments and manual-entry lists for Mijn Belastingdienst Zakelijk. General VAT rule questions go to nl-tax-knowledge."
-compatibility: "Requires sibling nl-tax-shared-resources (full plugin)."
-argument-hint: "[year] [period|correction|icp|oss]"
+description: "Prepares or checks Dutch VAT filings for 2025 and 2026: btw-aangifte (omzetbelasting), VAT corrections (suppletie), EU sales lists (opgaaf ICP) and VAT adjustments for sole traders (eenmanszaak, ZZP) established in the Netherlands, plus OSS/IOSS returns including eligible non-EU suppliers using the Netherlands as identification state. Use to prepare, check or correct a filing for Mijn Belastingdienst Zakelijk; standalone VAT, KOR, rate or deadline questions go to nl-tax-knowledge."
+compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
+argument-hint: "[2025|2026] [period] [btw|suppletie|icp|oss|ioss]"
 allowed-tools: Read Glob Grep
 ---
 

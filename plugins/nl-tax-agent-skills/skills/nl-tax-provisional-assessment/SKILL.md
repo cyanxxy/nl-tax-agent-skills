@@ -1,8 +1,8 @@
 ---
 name: nl-tax-provisional-assessment
-description: "Checks, requests, changes, or stops a Dutch voorlopige aanslag for supported years, including salary, mortgage, ZZP profit, Box 3, non-renewal letters, and manual-entry lists for Mijn Belastingdienst. General rule questions go to nl-tax-knowledge."
-compatibility: "Requires sibling nl-tax-shared-resources (full plugin)."
-argument-hint: "[year] [request|change|review|stopzetten]"
+description: "Reviews a Dutch voorlopige aanslag (monthly income tax refund or payment) or helps a full-year resident prepare a request, change or stop for 2026 or 2027 (aanvragen, wijzigen, controleren, stopzetten). Use when salary, mortgage, ZZP profit or Box 3 changed, for \"klopt mijn voorlopige aanslag\", or when deciding whether to request one after a non-renewal letter. The taxpayer enters and submits any change in Mijn Belastingdienst. General rules and letter explanations go to nl-tax-knowledge."
+compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
+argument-hint: "[2026|2027] [review|request|change|stopzetten]"
 allowed-tools: Read Glob Grep
 ---
 

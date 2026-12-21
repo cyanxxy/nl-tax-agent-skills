@@ -1,8 +1,8 @@
 ---
 name: nl-tax-international-return
-description: "Prepares a Dutch migration (M-biljet) or nonresident (C-biljet) income tax return for supported years, including moving to or from the Netherlands, cross-border workers (grensarbeider, wonen in België of Duitsland en werken in Nederland), and paper-form entry lists. General rule questions go to nl-tax-knowledge."
-compatibility: "Requires sibling nl-tax-shared-resources (full plugin)."
-argument-hint: "[M|C] [year]"
+description: "Helps identify and prepare a Dutch migration return (moved to or from the Netherlands during the year; immigratie, emigratie, M-biljet, M-aangifte) or nonresident return (lived abroad all year with Dutch income or assets; buitenlandse belastingplicht, grensarbeider, C-biljet). Maps 2025 figures to official paper-form questions; collects evidence only for 2026. Full-year Dutch residents with foreign income use nl-tax-annual-return; standalone cross-border rule questions go to nl-tax-knowledge."
+compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
+argument-hint: "[M|C] [2025|2026]"
 allowed-tools: Read Glob Grep
 ---
 

@@ -15,15 +15,12 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: release
-  cancel-in-progress: false
-
 jobs:
   check:
     name: Check for an unreleased version
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       version: ${{ steps.version.outputs.version }}
       release: ${{ steps.version.outputs.release }}
@@ -32,18 +29,35 @@ jobs:
 
       - name: Read version and skip if already released
         id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          claude_version=$(jq -r .version plugins/nl-tax-agent-skills/.claude-plugin/plugin.json)
-          codex_version=$(jq -r .version plugins/nl-tax-agent-skills/.codex-plugin/plugin.json)
+          claude_version=$(jq -er .version plugins/nl-tax-agent-skills/.claude-plugin/plugin.json)
+          codex_version=$(jq -er .version plugins/nl-tax-agent-skills/.codex-plugin/plugin.json)
           if [ "$claude_version" != "$codex_version" ]; then
             echo "::error::Manifest versions differ: Claude $claude_version, Codex $codex_version"
             exit 1
           fi
+          if [[ ! "$claude_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid semver manifest version: $claude_version"
+            exit 1
+          fi
           echo "version=$claude_version" >> "$GITHUB_OUTPUT"
-          if git ls-remote --exit-code --tags origin "refs/tags/v$claude_version" > /dev/null; then
-            echo "v$claude_version is already released; nothing to do."
-            echo "release=false" >> "$GITHUB_OUTPUT"
+
+          if git ls-remote --exit-code --refs --tags origin "refs/tags/v$claude_version" > /dev/null; then
+            if gh release view "v$claude_version" > /dev/null 2>&1; then
+              echo "v$claude_version is already released; nothing to do."
+              echo "release=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "::error::Tag v$claude_version exists without a GitHub release; inspect and recover manually."
+              exit 1
+            fi
           else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "::error::Remote tag lookup failed with exit code $status"
+              exit "$status"
+            fi
             echo "release=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -62,6 +76,10 @@ jobs:
     needs: [check, validate]
     if: needs.check.outputs.release == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: release-publish-${{ needs.check.outputs.version }}
+      cancel-in-progress: false
     permissions:
       contents: write
     env:
@@ -69,7 +87,30 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Recheck tag under publish lock
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git ls-remote --exit-code --refs --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            if gh release view "v$VERSION" > /dev/null 2>&1; then
+              echo "v$VERSION was already published by an earlier run; skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::error::Tag v$VERSION exists without a GitHub release; inspect and recover manually."
+              exit 1
+            fi
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "::error::Remote tag lookup failed with exit code $status"
+              exit "$status"
+            fi
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Release notes from CHANGELOG.md
+        if: steps.guard.outputs.skip != 'true'
         run: |
           mkdir -p release
           awk -v v="$VERSION" '
@@ -93,11 +134,13 @@ jobs:
 
       # The ZIPs that the validate job just built, checked and installed.
       - uses: actions/download-artifact@v8
+        if: steps.guard.outputs.skip != 'true'
         with:
           name: packages
           path: release
 
       - name: Publish release
+        if: steps.guard.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

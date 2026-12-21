@@ -1,10 +1,10 @@
 interface:
-  display_name: "Dutch VAT, Corrections, ICP & OSS"
-  short_description: "Prepare a btw-aangifte, suppletie, opgaaf ICP, or OSS return."
+  display_name: "Dutch VAT, ICP & OSS/IOSS"
+  short_description: "Prepare btw-aangifte, suppletie, opgaaf ICP or OSS/IOSS."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#21468B"
-  default_prompt: "Help me prepare my btw-aangifte for this period."
+  default_prompt: "Help me prepare my btw-aangifte for Q4 2026."
 
 policy:
   allow_implicit_invocation: true

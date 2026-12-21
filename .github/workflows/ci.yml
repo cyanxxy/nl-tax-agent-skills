@@ -1,7 +1,7 @@
 name: CI
 
 # Two jobs, no API key and no model calls:
-# - validate: Anthropic's plugin validator and this repository's package rules;
+# - validate: Anthropic's plugin validator and this repository's structural checks;
 # - packages: builds the Claude and ChatGPT ZIPs, checks them, tries the install
 #   commands from the README, and keeps the ZIPs as a downloadable artifact.
 #   release.yml publishes those same files.
@@ -13,78 +13,305 @@ on:
   pull_request:
   workflow_call:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PLUGIN: plugins/nl-tax-agent-skills
+  CLAUDE_CODE_VERSION: "2.1.317"
+  CODEX_VERSION: "0.179.0"
+  SKILLS_CLI_VERSION: "1.12.1"
+  DO_NOT_TRACK: "1"
+
 jobs:
   validate:
     name: Validate plugin
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - run: npm install -g @anthropic-ai/claude-code@2.1.317
+      - run: npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
 
       - name: claude plugin validate
         run: |
-          claude plugin validate --strict plugins/nl-tax-agent-skills
+          claude plugin validate --strict "$PLUGIN"
           claude plugin validate --strict .
 
-      - name: Codex manifests are valid JSON
-        run: jq empty plugins/nl-tax-agent-skills/.codex-plugin/plugin.json .agents/plugins/marketplace.json
-
-      # A root plugin.json makes the Claude directory ignore the folder, and the
-      # plugin must stay Markdown/YAML only and within Claude directory size limits
-      # (<= 256 KiB per non-image/non-font file, <= 512 total files).
-      - name: Package rules
+      # Structural, manifest, skill-registration, knowledge-index, source-ID, and
+      # link checks. Complements `claude plugin validate`, which does not enforce
+      # directory limits, non-skill frontmatter rules, or cross-file integrity.
+      - name: Package structure and manifests
         run: |
-          test ! -e plugins/nl-tax-agent-skills/plugin.json
-          # Eval cases live in evals/claude-plugin/, never in the shipped folder.
-          test ! -e plugins/nl-tax-agent-skills/evals
-          test -z "$(find plugins/nl-tax-agent-skills -type f \( -name '*.py' -o -name '*.sh' -o -name '*.js' -o -name '*.ts' \))"
-          oversized=$(find plugins/nl-tax-agent-skills -type f ! -name '*.png' ! -name '*.jpg' ! -name '*.jpeg' ! -name '*.svg' ! -name '*.woff' ! -name '*.woff2' ! -name '*.ttf' -size +262144c)
-          if [ -n "$oversized" ]; then echo "::error::Plugin file exceeds 256 KiB limit: $oversized"; exit 1; fi
-          file_count=$(find plugins/nl-tax-agent-skills -type f | wc -l | tr -d ' ')
-          if [ "$file_count" -gt 512 ]; then echo "::error::Plugin file count ($file_count) exceeds 512 limit"; exit 1; fi
+          python3 -c 'import yaml' 2>/dev/null || pip install --break-system-packages pyyaml==6.0.2
+          python3 - <<'EOF'
+          import json, os, pathlib, re, sys
+          import yaml
 
-      # The directory accepts allowed-tools beyond Read/Grep/Glob/LS only from
-      # Verified organizations; it refused 0.5.2 for Edit and AskUserQuestion.
-      - name: allowed-tools stay read-only
-        run: |
-          bad=$(grep -h '^allowed-tools:' plugins/nl-tax-agent-skills/skills/*/SKILL.md \
-            | sed 's/^allowed-tools://' | tr ' ,' '\n\n' | grep -v -E '^(Read|Grep|Glob|LS)?$' || true)
-          if [ -n "$bad" ]; then echo "::error::Disallowed allowed-tools entries: $bad"; exit 1; fi
-          # A YAML-list form would slip past the one-line check above.
-          if grep -q -E '^allowed-tools:[[:space:]]*$' plugins/nl-tax-agent-skills/skills/*/SKILL.md; then
-            echo "::error::allowed-tools must be one space-separated line, not a YAML list"; exit 1
-          fi
+          repo = pathlib.Path(".")
+          plugin = pathlib.Path(os.environ["PLUGIN"])
+          shared = plugin / "skills" / "nl-tax-shared-resources"
+          errors = []
 
-      # The release workflow publishes whatever version the manifests carry.
-      - name: Versions agree
-        run: |
-          v=$(jq -r .version plugins/nl-tax-agent-skills/.claude-plugin/plugin.json)
-          c=$(jq -r .version plugins/nl-tax-agent-skills/.codex-plugin/plugin.json)
-          if [ "$v" != "$c" ]; then echo "::error::Manifest versions differ: Claude $v, Codex $c"; exit 1; fi
-          v_re=${v//./\\.}
-          stale=$(grep -rnE 'plugin_version: *"?[0-9]+\.[0-9]+\.[0-9]+' plugins/nl-tax-agent-skills/skills | grep -v "plugin_version: *\"\?$v_re\b" || true)
-          if [ -n "$stale" ]; then echo "::error::plugin_version differs from manifest $v:"; echo "$stale"; exit 1; fi
-          grep -q "^## \[$v_re\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no ## [$v] section"; exit 1; }
+          # 1. Prohibited paths, symlinks, executable files, file-type allowlist, size & count limits
+          if (plugin / "plugin.json").exists():
+              errors.append("root plugin.json must not exist inside the plugin folder")
+          if (plugin / "evals").exists():
+              errors.append("evals/ must not ship inside the plugin folder")
+
+          allowed_json = {
+              (plugin / ".claude-plugin" / "plugin.json").resolve(),
+              (plugin / ".codex-plugin" / "plugin.json").resolve(),
+          }
+          file_count = 0
+          for path in sorted(plugin.rglob("*")):
+              if path.is_symlink():
+                  errors.append(f"symlink not allowed in plugin: {path}")
+                  continue
+              if not path.is_file():
+                  continue
+              file_count += 1
+              if path.stat().st_mode & 0o111:
+                  errors.append(f"executable bit set on shipped file: {path}")
+              if path.name == "LICENSE":
+                  pass
+              elif path.suffix == ".json":
+                  if path.resolve() not in allowed_json:
+                      errors.append(f"unexpected JSON file in plugin: {path}")
+              elif path.suffix not in {".md", ".yaml", ".png"}:
+                  errors.append(f"unexpected file type in plugin: {path}")
+              if path.suffix not in {".png", ".jpg", ".jpeg", ".svg", ".woff", ".woff2", ".ttf"}:
+                  size = path.stat().st_size
+                  if size > 262144:
+                      errors.append(f"plugin file exceeds 256 KiB limit ({size} B): {path}")
+
+          if file_count > 512:
+              errors.append(f"plugin file count ({file_count}) exceeds 512 limit")
+
+          # 2. No YAML frontmatter on shipped non-SKILL.md Markdown; valid YAML everywhere
+          for path in sorted(plugin.rglob("*.md")):
+              if path.name != "SKILL.md" and path.read_text(encoding="utf-8").startswith("---\n"):
+                  errors.append(f"YAML frontmatter on non-skill Markdown file: {path}")
+
+          for path in sorted(plugin.rglob("*.yaml")):
+              try:
+                  parsed = yaml.safe_load(path.read_text(encoding="utf-8"))
+              except yaml.YAMLError as exc:
+                  errors.append(f"invalid YAML in {path}: {' '.join(str(exc).split())}")
+                  continue
+              if path.name == "workflow-scopes.yaml" and not (
+                  isinstance(parsed, dict) and isinstance(parsed.get("workflows"), dict) and parsed["workflows"]
+              ):
+                  errors.append(f"workflow-scopes.yaml missing non-empty workflows mapping: {path}")
+
+          # 3. Skill frontmatter, allowed-tools, and agents/openai.yaml alignment
+          skills_dir = plugin / "skills"
+          skill_dirs = sorted(p for p in skills_dir.iterdir() if p.is_dir())
+          skills = {}
+          for sdir in skill_dirs:
+              skill_md = sdir / "SKILL.md"
+              if not skill_md.is_file():
+                  errors.append(f"skill directory missing SKILL.md: {sdir}")
+                  continue
+              skills[sdir.name] = skill_md
+              text = skill_md.read_text(encoding="utf-8")
+              if not text.startswith("---\n") or "\n---\n" not in text[4:]:
+                  errors.append(f"{sdir.name}: missing YAML frontmatter in SKILL.md")
+                  continue
+              raw_fm = text[4 : text.index("\n---\n", 4)]
+              try:
+                  meta = yaml.safe_load(raw_fm)
+              except yaml.YAMLError as exc:
+                  errors.append(f"{sdir.name}: invalid SKILL.md frontmatter: {' '.join(str(exc).split())}")
+                  continue
+              if not isinstance(meta, dict):
+                  errors.append(f"{sdir.name}: frontmatter must be a mapping")
+                  continue
+              if meta.get("name") != sdir.name:
+                  errors.append(f"{sdir.name}: frontmatter name ({meta.get('name')!r}) != directory name")
+              desc = meta.get("description")
+              if not isinstance(desc, str) or not (0 < len(desc.strip()) <= 1024):
+                  errors.append(f"{sdir.name}: description must be a non-empty string of at most 1,024 chars")
+
+              if sdir.name == "nl-tax-shared-resources":
+                  if "allowed-tools" in meta:
+                      errors.append("nl-tax-shared-resources must not declare allowed-tools")
+                  if meta.get("disable-model-invocation") is not True or meta.get("user-invocable") is not False:
+                      errors.append("nl-tax-shared-resources must set disable-model-invocation: true and user-invocable: false")
+              else:
+                  tools = meta.get("allowed-tools")
+                  if tools != "Read Glob Grep":
+                      errors.append(f"{sdir.name}: allowed-tools must be exactly 'Read Glob Grep' (got {tools!r})")
+
+              openai_yaml = sdir / "agents" / "openai.yaml"
+              if not openai_yaml.is_file():
+                  errors.append(f"{sdir.name}: missing agents/openai.yaml")
+                  continue
+              codex = yaml.safe_load(openai_yaml.read_text(encoding="utf-8"))
+              if not isinstance(codex, dict):
+                  errors.append(f"{sdir.name}: agents/openai.yaml must be a mapping")
+                  continue
+              implicit = codex.get("policy", {}).get("allow_implicit_invocation")
+              expected_implicit = not bool(meta.get("disable-model-invocation", False))
+              if not isinstance(implicit, bool) or implicit is not expected_implicit:
+                  errors.append(
+                      f"{sdir.name}: openai.yaml allow_implicit_invocation ({implicit!r}) != expected ({expected_implicit!r})"
+                  )
+              iface = codex.get("interface", {})
+              for key in ("icon_small", "icon_large"):
+                  icon = iface.get(key)
+                  if icon and not (sdir / icon).is_file():
+                      errors.append(f"{sdir.name}: openai.yaml {key} points to missing file: {icon}")
+
+          # 4. Manifests, marketplaces, version parity, plugin_version, CHANGELOG, and skills.sh.json
+          claude_manifest = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+          codex_manifest = json.loads((plugin / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
+          claude_mkt = json.loads((repo / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+          codex_mkt = json.loads((repo / ".agents" / "plugins" / "marketplace.json").read_text(encoding="utf-8"))
+          skills_sh = json.loads((repo / "skills.sh.json").read_text(encoding="utf-8"))
+
+          if claude_manifest.get("name") != codex_manifest.get("name"):
+              errors.append(f"manifest names differ: Claude {claude_manifest.get('name')!r}, Codex {codex_manifest.get('name')!r}")
+          c_ver = claude_manifest.get("version")
+          x_ver = codex_manifest.get("version")
+          if c_ver != x_ver:
+              errors.append(f"manifest versions differ: Claude {c_ver!r}, Codex {x_ver!r}")
+          elif not isinstance(c_ver, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", c_ver):
+              errors.append(f"manifest version must be semver X.Y.Z (got {c_ver!r})")
+          else:
+              changelog = (repo / "CHANGELOG.md").read_text(encoding="utf-8")
+              if not re.search(rf"^## \[{re.escape(c_ver)}\]", changelog, re.M):
+                  errors.append(f"CHANGELOG.md has no ## [{c_ver}] section")
+              for path in sorted((plugin / "skills").rglob("*")):
+                  if not path.is_file() or path.suffix not in {".md", ".yaml"}:
+                      continue
+                  for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                      m = re.search(r'plugin_version:\s*"?([0-9]+\.[0-9]+\.[0-9]+)"?', line)
+                      if m and m.group(1) != c_ver:
+                          errors.append(f"{path}:{lineno}: plugin_version {m.group(1)} != manifest {c_ver}")
+
+          for mkt_name, mkt in ((".claude-plugin/marketplace.json", claude_mkt), (".agents/plugins/marketplace.json", codex_mkt)):
+              if "version" in mkt:
+                  errors.append(f"{mkt_name} must remain unversioned")
+              for entry in mkt.get("plugins", []):
+                  if "version" in entry:
+                      errors.append(f"{mkt_name} plugin entry {entry.get('name')!r} must remain unversioned")
+                  src = entry.get("source")
+                  src_path = src.get("path") if isinstance(src, dict) else src
+                  if not src_path or (repo / src_path).resolve() != plugin.resolve():
+                      errors.append(f"{mkt_name} plugin source does not resolve to {plugin}: {src!r}")
+
+          sh_paths = [ (repo / p).resolve() for p in skills_sh.get("paths", []) ]
+          if sh_paths != [skills_dir.resolve()]:
+              errors.append(f"skills.sh.json paths ({skills_sh.get('paths')!r}) must resolve to {skills_dir}")
+          listed_skills = [s for g in skills_sh.get("groupings", []) for s in g.get("skills", [])]
+          if len(listed_skills) != len(set(listed_skills)) or set(listed_skills) != set(skills):
+              errors.append(f"skills.sh.json groupings must list each skill exactly once: {sorted(listed_skills)} vs {sorted(skills)}")
+
+          # 5. Knowledge index bidirectional sync & source_id -> URL integrity
+          indexed = set(re.findall(r"`(knowledge/[^`\s]+\.md)`", (shared / "knowledge-index.md").read_text(encoding="utf-8")))
+          notes = {p.relative_to(shared).as_posix() for p in (shared / "knowledge").rglob("*.md")}
+          for note in sorted(indexed - notes):
+              errors.append(f"knowledge-index.md references missing note: {note}")
+          for note in sorted(notes - indexed):
+              errors.append(f"knowledge note missing from knowledge-index.md: {note}")
+
+          id_to_url = {}
+          for note_rel in sorted(notes):
+              note_path = shared / note_rel
+              text = note_path.read_text(encoding="utf-8")
+              m_hdr = re.search(r"^source_ids:\s*(.+)$", text, re.M)
+              hdr_ids = {x.strip() for x in re.split(r"[,\s]+", m_hdr.group(1).strip()) if x.strip()} if m_hdr else set()
+              m_off = re.search(r"^## Official sources\s*\n(.*)", text, re.S | re.M)
+              sec_ids = set()
+              if m_off:
+                  block = m_off.group(1)
+                  nxt = re.search(r"^## ", block, re.M)
+                  if nxt:
+                      block = block[: nxt.start()]
+                  for line in block.splitlines():
+                      if "http" not in line:
+                          continue
+                      m = re.match(r"^\s*-\s+`?([a-z0-9_]+)`?\b.*?(https?://[^\s\)\]>\"`]+)", line)
+                      if m:
+                          sid, url = m.group(1), m.group(2).rstrip(".,;:")
+                          sec_ids.add(sid)
+                          prev = id_to_url.get(sid)
+                          if prev and prev != url:
+                              errors.append(f"source_id URL collision for {sid}: {prev} vs {url} (in {note_rel})")
+                          id_to_url[sid] = url
+              if hdr_ids != sec_ids:
+                  errors.append(
+                      f"{note_rel}: source_ids header and ## Official sources differ "
+                      f"(header-only={sorted(hdr_ids - sec_ids)}, section-only={sorted(sec_ids - hdr_ids)})"
+                  )
+
+          # 6. Relative links across shipped plugin Markdown and root Markdown, plus README anchors
+          def heading_anchors(md_text):
+              seen = {}
+              anchors = set()
+              for raw in re.findall(r"^#{1,6}\s+(.+)$", md_text, re.M):
+                  slug = re.sub(r"[^a-z0-9\s-]", "", raw.strip().lower())
+                  slug = re.sub(r"\s+", "-", slug)
+                  count = seen.get(slug, 0)
+                  seen[slug] = count + 1
+                  anchors.add(slug if count == 0 else f"{slug}-{count}")
+              return anchors
+
+          anchor_checked = {(repo / "README.md").resolve(), (plugin / "README.md").resolve()}
+          for path in sorted([*plugin.rglob("*.md"), *repo.glob("*.md")]):
+              text = path.read_text(encoding="utf-8")
+              anchors = heading_anchors(text) if path.resolve() in anchor_checked else None
+              for md_t, html_t in re.findall(r"\]\(([^)\s]+)\)|(?:src|href)=\"([^\"]+)\"", text):
+                  raw_target = md_t or html_t
+                  if re.match(r"[a-z]+:", raw_target):
+                      continue
+                  if raw_target.startswith("#"):
+                      if anchors is not None and raw_target[1:] not in anchors:
+                          errors.append(f"broken anchor in {path}: {raw_target}")
+                      continue
+                  rel_file = raw_target.split("#", 1)[0]
+                  if rel_file and not (path.parent / rel_file).exists():
+                      errors.append(f"broken link in {path}: {raw_target}")
+
+          for error in errors:
+              print(f"::error::{error}")
+          if not errors:
+              print(
+                  f"Validated {file_count} plugin files, {len(skills)} skills, "
+                  f"{len(notes)} knowledge notes, {len(id_to_url)} unique source IDs."
+              )
+          sys.exit(bool(errors))
+          EOF
 
   packages:
     name: Build and install packages
     runs-on: ubuntu-latest
-    env:
-      PLUGIN: plugins/nl-tax-agent-skills
-      DO_NOT_TRACK: "1"
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - run: npm install -g @anthropic-ai/claude-code@2.1.317 @openai/codex@0.179.0 skills@1.12.1
+      - run: >
+          npm install -g
+          "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          "@openai/codex@${CODEX_VERSION}"
+          "skills@${SKILLS_CLI_VERSION}"
 
       - name: Build the Claude and ChatGPT ZIPs
         run: |
@@ -102,9 +329,11 @@ jobs:
       # Limits from https://developers.openai.com/plugins/deploy/submission-errors
       - name: Check the ChatGPT ZIP
         run: |
+          python3 -c 'import yaml' 2>/dev/null || pip install --break-system-packages pyyaml==6.0.2
           unzip -q packages/nl-tax-agent-skills-chatgpt.zip -d "$RUNNER_TEMP/chatgpt"
           python3 - "$RUNNER_TEMP/chatgpt" "$PLUGIN" <<'EOF'
           import json, pathlib, re, sys
+          import yaml
 
           out, source = map(pathlib.Path, sys.argv[1:])
           errors = []
@@ -118,7 +347,7 @@ jobs:
           if skills(root) != skills(source):
               errors.append(f"skills differ from the plugin: {skills(root) ^ skills(source)}")
 
-          manifest = json.loads((root / ".codex-plugin/plugin.json").read_text())
+          manifest = json.loads((root / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
           listing = manifest["interface"]
           for field, limit in {"displayName": 30, "shortDescription": 30,
                                "longDescription": 4000, "developerName": 80}.items():
@@ -131,11 +360,30 @@ jobs:
               if not (root / listing[field]).is_file():
                   errors.append(f"interface.{field} points to a missing file")
 
+          claude_only = {
+              "allowed-tools",
+              "argument-hint",
+              "disable-model-invocation",
+              "disable_model_invocation",
+              "user-invocable",
+          }
+          for skill_md in sorted(root.glob("skills/*/SKILL.md")):
+              text = skill_md.read_text(encoding="utf-8")
+              if not text.startswith("---\n") or "\n---\n" not in text[4:]:
+                  errors.append(f"exported skill missing frontmatter: {skill_md.relative_to(root)}")
+                  continue
+              meta = yaml.safe_load(text[4 : text.index("\n---\n", 4)])
+              leaked = sorted(claude_only & set(meta))
+              if leaked:
+                  errors.append(f"Claude-only keys leaked into {skill_md.relative_to(root)}: {leaked}")
+              if meta.get("name") != skill_md.parent.name or not meta.get("description"):
+                  errors.append(f"exported skill missing name/description: {skill_md.relative_to(root)}")
+
           for path in root.rglob("*"):
               if path.is_file() and path.suffix not in {".md", ".yaml", ".json", ".png", ""}:
                   errors.append(f"unexpected file: {path.relative_to(root)}")
           for path in root.rglob("*.md"):
-              for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text()):
+              for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text(encoding="utf-8")):
                   if re.match(r"[a-z]+:|#", target):
                       continue
                   if not (path.parent / target.split("#")[0]).exists():
@@ -149,7 +397,7 @@ jobs:
       # The README install commands, run against this checkout.
       - name: Install in Claude Code, Codex and the skills CLI
         run: |
-          version=$(jq -r .version "$PLUGIN/.claude-plugin/plugin.json")
+          version=$(jq -er .version "$PLUGIN/.claude-plugin/plugin.json")
           claude plugin install nl-tax-agent-skills --marketplace "$PWD"
           claude plugin list --json | jq -e --arg v "$version" \
             'any(.[]; .id == "nl-tax-agent-skills@nl-tax-agent-skills-marketplace" and .version == $v and .enabled)'
@@ -158,10 +406,20 @@ jobs:
           codex plugin list --json | jq -e --arg v "$version" \
             'any(.installed[]; .name == "nl-tax-agent-skills" and .version == $v and .enabled)'
           skills add "$PWD" --skill '*' -g -a cursor -y
-          diff <(ls "$PLUGIN/skills") <(ls ~/.agents/skills)
+          python3 - "$PLUGIN/skills" "$HOME/.agents/skills" <<'EOF'
+          import pathlib, sys
+          src, dst = map(pathlib.Path, sys.argv[1:])
+          src_skills = sorted(p.name for p in src.iterdir() if p.is_dir())
+          dst_skills = sorted(p.name for p in dst.iterdir() if p.is_dir())
+          if src_skills != dst_skills:
+              sys.exit(f"::error::Installed skills {dst_skills} != source skills {src_skills}")
+          if not (dst / "nl-tax-shared-resources" / "boundaries.md").is_file():
+              sys.exit("::error::Installed nl-tax-shared-resources is missing boundaries.md")
+          EOF
 
       - uses: actions/upload-artifact@v7
         with:
           name: packages
           path: packages/*.zip
+          compression-level: 0
           if-no-files-found: error
