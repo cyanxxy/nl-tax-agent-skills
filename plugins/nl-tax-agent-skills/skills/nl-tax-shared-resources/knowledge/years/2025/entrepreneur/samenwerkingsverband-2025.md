@@ -35,8 +35,16 @@ terbeschikkingstellingsregeling, the agrarische onderneming, zeescheepvaart, and
 the situation in which the enterprise employs staff. Its job is to let the agent
 say correctly **which form is in play, what that form does to the ondernemer
 tests, and where the question goes next.** It is deliberately **not** a
-computation note: the profit computation for these forms stays outside automated
-scope. The single-ondernemer profit chain is in `winstberekening-2025.md`; the
+computation note: deriving a participant's share stays outside automated scope.
+
+**Established shares can be used.** For a vof, maatschap or man-vrouwfirma, once
+the participant's own winstaandeel and investment/KIA share are established --
+in the finalized partnership accounts, or confirmed by an adviser -- prepare that
+person's own return from them along `winstberekening-2025.md`. What goes to
+manual review is working out or resolving a share that is not established, and
+everything for a cv. The boundaries below follow this rule.
+
+The single-ondernemer profit chain is in `winstberekening-2025.md`; the
 ondernemer test itself is in `ondernemer-criteria.md`; the ondernemersaftrek
 amounts are in `ondernemersaftrek.md`; the KIA brackets are in
 `investeringsaftrek.md`; the fiscal partner who merely works in the enterprise is
@@ -53,7 +61,8 @@ These are reference notes for workpack preparation -- not final tax advice.
 | Explain what the form means for the ondernemer tests | yes |
 | Say which reliefs survive and which fall away | yes |
 | Collect the facts and evidence a human reviewer will need | yes |
-| Compute a winstaandeel, a KIA share, a TBS resultaat or a stakingswinst | **no -- manual review** |
+| Use an established personal winstaandeel and investment/KIA share (vof, maatschap, man-vrouwfirma) | yes -- in `winstberekening-2025.md` |
+| Derive an unestablished winstaandeel or KIA share, a TBS resultaat or a stakingswinst | **no -- manual review** |
 | Decide whether a samenwerkingsverband is ongebruikelijk | **no -- manual review** |
 | Decide whether an arrangement is a dienstbetrekking | **no -- payroll, outside this pack** |
 
@@ -66,9 +75,9 @@ same time -- for example ondernemer in a vof and medegerechtigde in a cv.
 | Form | Position | Income label | Ondernemersaftrek | MKB-winstvrijstelling | Route |
 |------|----------|--------------|-------------------|-----------------------|-------|
 | Eenmanszaak | ondernemer | winst uit onderneming | yes, if the tests are met | yes | `winstberekening-2025.md` |
-| Vof -- vennoot | ondernemer, if the art. 3.4 tests are met | winst uit onderneming (own winstaandeel) | yes, tested per vennoot | yes | this note, then manual review for the split |
-| Maatschap -- maat | ondernemer, if the art. 3.4 tests are met | winst uit onderneming (own winstaandeel) | yes, tested per maat | yes | this note, then manual review for the split |
-| Cv -- beherend vennoot | ondernemer, if the art. 3.4 tests are met | winst uit onderneming | yes, tested per vennoot | yes | this note, then manual review for the split |
+| Vof -- vennoot | ondernemer, if the art. 3.4 tests are met | winst uit onderneming (own winstaandeel) | yes, tested per vennoot | yes | this note, then `winstberekening-2025.md` with an established share; otherwise manual review |
+| Maatschap -- maat | ondernemer, if the art. 3.4 tests are met | winst uit onderneming (own winstaandeel) | yes, tested per maat | yes | this note, then `winstberekening-2025.md` with an established share; otherwise manual review |
+| Cv -- beherend vennoot | ondernemer, if the art. 3.4 tests are met | winst uit onderneming | yes, tested per vennoot | yes | this note, then manual review |
 | Cv -- stille (commanditair) vennoot | **medegerechtigde**, not ondernemer | winst uit onderneming | **no** | **no** | manual review |
 | Profit-sharing geldverstrekker (art. 3.3 lid 1 b) | medegerechtigde-like | winst uit onderneming | **no** | **no** | manual review |
 | Verbonden persoon who makes a pand or a lening available | resultaatgenieter under art. 3.91 / 3.92 | resultaat uit overige werkzaamheden | **no** | **no**, but a 12% terbeschikkingstellingsvrijstelling applies | manual review |
@@ -141,9 +150,9 @@ source establishes a benchmark for a defensible split. So:
 - Ask whether the split changed during 2025 and from what date.
 - Record any fixed arbeidsbeloning or rentevergoeding taken ahead of the
   overwinst.
-- **Route the winstaandeel figure itself to manual review.** Do not construct a
-  split, do not default to equal shares, and do not accept a split the taxpayer
-  cannot point to in a document.
+- **Route an unestablished winstaandeel to manual review.** Do not construct a
+  split, do not default to equal shares, and do not accept a split that is
+  not established as defined under Rule.
 
 ### Every ondernemer test runs per vennoot
 
@@ -232,7 +241,8 @@ An alternative verdeelsleutel is allowed, but only if **all** of these hold:
 **Manual review.** Collect the total investments of the samenwerkingsverband, the
 taxpayer's own buitenvennootschappelijke investeringen, the profit or overwinst
 ratio, and whether a joint request for a different verdeelsleutel exists. Then
-stop. Do not produce a KIA figure for a participant.
+stop. Do not derive a participant's KIA figure; use one only when it is already
+established.
 
 ## Medegerechtigde and geldverstrekker -- manual review
 
@@ -565,10 +575,11 @@ stakingsaftrek. This note only tells the agent to get the question there.
 
 Record the facts, do not compute, and route to manual review:
 
-1. Any **winstaandeel** in a vof, maatschap or cv, and any change in the
-   winstverdeling during the year.
-2. The **KIA and any other investeringsaftrek** share in a samenwerkingsverband,
-   including whether a joint request for a different verdeelsleutel exists.
+1. Any **unestablished winstaandeel** in a vof or maatschap, any winstaandeel in
+   a cv, and any change in the winstverdeling during the year that leaves the share
+   unestablished.
+2. An **unestablished KIA or other investeringsaftrek** share in a
+   samenwerkingsverband, including whether a joint request for a different verdeelsleutel exists.
 3. Any **medegerechtigdheid** or profit-sharing geldverstrekking, and above all
    the **art. 3.9 loss cap** and the running capital record it needs.
 4. Splitting a **mixed winst** between an ondernemer part and a medegerechtigde
@@ -588,9 +599,8 @@ Record the facts, do not compute, and route to manual review:
 ## Developer instruction
 
 **Be honest with the taxpayer about what this note is for. Its job is
-recognition, explanation and routing -- not computation.** Say so when a
-samenwerkingsverband is detected, rather than producing figures that look
-finished.
+recognition, explanation and routing -- not deriving shares.** Say so when a
+share is not established, rather than producing figures that look finished.
 
 1. Screen for the form before anything else, by asking: does anyone else share in
    the profit of this enterprise; what does the KVK registration say; is there a
@@ -610,7 +620,8 @@ finished.
    is taken at the level of the samenwerkingsverband plus the taxpayer's
    buitenvennootschappelijke investeringen, the bracket is read off that total,
    and only then is the outcome allocated. Read the brackets from
-   `investeringsaftrek.md`. Then stop and route the share to manual review.
+   `investeringsaftrek.md`. Use an established share as it stands;
+   route an unestablished one to manual review.
 5. For a medegerechtigde or a profit-sharing geldverstrekker, say plainly that
    the ondernemersaftrek and the MKB-winstvrijstelling are not available, that
    the investeringsregelingen can still be, and that the art. 3.9 loss cap needs

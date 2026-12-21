@@ -1,6 +1,6 @@
 # Rule note: Tax credits (heffingskortingen) for 2025
 
-source_ids: bd_general_tax_credit_2025, bd_labour_tax_credit_2025, bd_tax_credit_payout_2025, bd_iack_2025, bd_iack_conditions, bd_fisin_2025_heffingskortingen, bd_heffingskortingen_aow_2025_2026, bd_jonggehandicaptenkorting_2025, bd_heffingskortingen_how_2025, bd_arbeidsinkomen_definition_2025, bd_box1_rates_2025
+source_ids: bd_general_tax_credit_2025, bd_labour_tax_credit_2025, bd_tax_credit_payout_2025, bd_iack_2025, bd_iack_conditions, bd_fisin_2025_heffingskortingen, bd_heffingskortingen_aow_2025_2026, bd_jonggehandicaptenkorting_2025, bd_heffingskortingen_how_2025, bd_arbeidsinkomen_definition_2025, bd_kg_wazo_arbeidsinkomen, bd_box1_rates_2025
 workflow: annual_return
 tax_year: 2025
 status: active
@@ -119,14 +119,21 @@ it as arbeidsinkomen. The official list (`bd_arbeidsinkomen_definition_2025`):
 - Income from other activities (resultaat uit overige werkzaamheden)
 - A **vrijwillige Ziektewetuitkering** always counts
 
+A statutory **WAZO benefit** (such as zwangerschaps- en bevallingsverlof) counts
+as well, also for the period after the dienstbetrekking ended
+(`bd_kg_wazo_arbeidsinkomen`; the general list above does not name it). An
+employer's supplement on top of it counts only while the dienstbetrekking still
+exists. This affects both the arbeidskorting and the IACK. Where the employer
+paid the benefit out, it is usually already in the fiscaal loon on the
+jaaropgaaf: count it once.
+
 Exclusions the page names:
 - A Ziektewet-uitkering from 2020 onward WITHOUT a dienstbetrekking
 - Levensloop payments used for levensloopverlof when the taxpayer is 61 or
   older on 1 January
 
-Pension, AOW, WW, WIA/WAO, a WAZO benefit and alimentatie received are not on
-the official list. Do not count them as arbeidsinkomen; where the taxpayer
-believes one counts, keep it as a manual-review item.
+Pension, AOW, WW, WIA/WAO and alimentatie received are not on the official
+list. Do not count them as arbeidsinkomen; where the taxpayer believes one counts, keep it as a manual-review item.
 
 ### AOW-age adjustment
 
@@ -264,6 +271,7 @@ as employment income.
 
 ## Official sources
 
+- `bd_kg_wazo_arbeidsinkomen` — KG:204:2026:9 Verloning (aanvulling) WAZO-uitkering (published 2026-07-07; explains art. 8.1 lid 2 onderdeel d Wet IB 2001, unchanged since 2013): https://kennisgroepen.belastingdienst.nl/publicaties/kg20420269-verloning-aanvulling-wazo-uitkering/
 - `bd_general_tax_credit_2025` — Tabel algemene heffingskorting 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2025
 - `bd_labour_tax_credit_2025` — Tabel arbeidskorting 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2025
 - `bd_tax_credit_payout_2025` — Heffingskortingen laten uitbetalen: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/heffingskortingen-laten-uitbetalen (rolling page — checked 2026-12-17)

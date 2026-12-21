@@ -1,266 +1,119 @@
-# Canonical declarative registry for every supported Dutch tax workflow.
-# Records scope, maturity, readiness ceilings, save paths, identity keys,
-# and section keys. Field-map prohibitions remain canonical in
-# mapping/field-map-rules.yaml. This file never chooses the next question or
-# decides tax treatment. template and year_overlay paths are relative to this
-# file; path is relative to the taxpayer's working folder.
-# maturity (internal label): reviewed or agent_verified (both can reach
-# review_ready), or draft. What to tell the taxpayer about the review basis is
-# the same for every workflow: ../boundaries.md, section 4.
-version: 2
+# Canonical registry of supported Dutch tax workflow identities, tax years,
+# readiness ceilings, checklist eligibility, and canonical save paths.
+# Records scope and identity rules only; never chooses questions or tax
+# treatment. Save paths are relative to the user's working folder.
+# Review-basis disclosure is identical for all workflows: ../boundaries.md §4.
+version: 3
 
 workflows:
   annual_2025:
     owner: nl-tax-annual-return
-    maturity: reviewed
-    maximum_readiness: review_ready
-    checklist_allowed: true
-    map_workflow: annual_return
     tax_years: [2025]
-    resume_pattern: '^annual_(?P<tax_year>2025)$'
-    identity_keys: []
+    identity_pattern: '^annual_(?P<tax_year>2025)$'
     path: workspace/nl-tax-annual-2025-workpack.md
-    title: Dutch Annual Income Tax Workpack
-    template: ../../nl-tax-annual-return/templates/annual-workpack.md
-    sections:
-      - filing_status
-      - box1
-      - winst
-      - eigen_woning
-      - box2
-      - box3_peildatum
-      - box3_actual
-      - deductions
-      - credits_screening
-      - partner_allocation
-      - confirm
-
-  provisional_2026:
-    owner: nl-tax-provisional-assessment
-    maturity: reviewed
+    title: Annual return 2025
     maximum_readiness: review_ready
-    checklist_allowed: true
-    map_workflow: provisional_assessment
-    subflows: [request, change, review, stopzetten]
-    mapped_subflows: [request, change]
-    tax_years: [2026]
-    resume_pattern: '^provisional_(?P<tax_year>2026)_(?P<subflow>request|change|review|stopzetten)$'
-    identity_keys: []
-    path: workspace/nl-tax-provisional-2026-workpack.md
-    title: Dutch Provisional Assessment Workpack
-    template: ../../nl-tax-provisional-assessment/templates/provisional-workpack.md
-    sections:
-      - baseline
-      - income_employment
-      - income_pension_benefit
-      - income_other
-      - winst_forecast
-      - deductions
-      - box2
-      - box3_peildatum
-      - partner_allocation
-      - stopzetten_direction
-      - confirm
-
-  provisional_2027:
-    owner: nl-tax-provisional-assessment
-    maturity: agent_verified
-    review_basis: agent_verified
-    last_agent_verified: "2026-12-17"
-    # Targeted checks on 19 December are recorded in the individual notes.
-    maximum_readiness: review_ready
-    checklist_allowed: true
-    human_source_review_required: false
-    manual_entry_schema_review_required: false
-    map_workflow: provisional_assessment
-    subflows: [request, change, review, stopzetten]
-    mapped_subflows: [request, change]
-    tax_years: [2027]
-    resume_pattern: '^provisional_(?P<tax_year>2027)_(?P<subflow>request|change|review|stopzetten)$'
-    identity_keys: []
-    path: workspace/nl-tax-provisional-2027-workpack.md
-    title: Dutch Provisional Assessment Workpack
-    template: ../../nl-tax-provisional-assessment/templates/provisional-workpack.md
-    year_overlay: provisional-tax-years.md
-    sections:
-      - baseline
-      - income_employment
-      - income_pension_benefit
-      - income_other
-      - winst_forecast
-      - deductions
-      - box2
-      - box3_peildatum
-      - partner_allocation
-      - stopzetten_direction
-      - confirm
+    manual_steps: allowed_with_blockers
 
   annual_2026:
     owner: nl-tax-annual-return
-    maturity: draft
-    maximum_readiness: draft
-    checklist_allowed: false
-    human_source_review_required: false
-    manual_entry_schema_review_required: true
-    map_workflow: annual_return
     tax_years: [2026]
-    resume_pattern: '^annual_(?P<tax_year>2026)$'
-    identity_keys: []
+    identity_pattern: '^annual_(?P<tax_year>2026)$'
     path: workspace/nl-tax-annual-2026-workpack.md
-    title: Dutch Annual Income Tax Workpack
-    template: ../../nl-tax-annual-return/templates/annual-2026-workpack.md
-    sections:
-      - annual_scope
-      - household
-      - income
-      - business
-      - home
-      - box2
-      - box3
-      - deductions_credits
-      - reconciliation
-      - confirm
-    field_prefix: annual2026.
-    internal_only: true
-    review_blocker: Annual 2026 form and definitive figures pending
+    title: Annual return 2026 (draft)
+    maximum_readiness: draft
+    manual_steps: not_allowed
+    draft_blocker: Annual 2026 form and definitive figures pending
+
+  provisional_2026:
+    owner: nl-tax-provisional-assessment
+    tax_years: [2026]
+    subflows: [request, change, review, stopzetten]
+    entry_subflows: [request, change]
+    identity_pattern: '^provisional_(?P<tax_year>2026)_(?P<subflow>request|change|review|stopzetten)$'
+    path: workspace/nl-tax-provisional-2026-workpack.md
+    title: Voorlopige aanslag 2026
+    maximum_readiness: review_ready
+    manual_steps:
+      request: allowed_with_blockers
+      change: allowed_with_blockers
+      stopzetten: eligible_before_cutoff_only
+      review: not_applicable
+    year_table: provisional-tax-years.md
+
+  provisional_2027:
+    owner: nl-tax-provisional-assessment
+    tax_years: [2027]
+    subflows: [request, change, review, stopzetten]
+    entry_subflows: [request, change]
+    identity_pattern: '^provisional_(?P<tax_year>2027)_(?P<subflow>request|change|review|stopzetten)$'
+    path: workspace/nl-tax-provisional-2027-workpack.md
+    title: Voorlopige aanslag 2027
+    maximum_readiness: review_ready
+    manual_steps:
+      request: allowed_with_blockers
+      change: allowed_with_blockers
+      stopzetten: eligible_before_cutoff_only
+      review: not_applicable
+    year_table: provisional-tax-years.md
 
   vat_return:
     owner: nl-tax-vat
-    maturity: agent_verified
-    review_basis: agent_verified
-    last_agent_verified: "2026-12-17"
-    maximum_readiness: review_ready
-    checklist_allowed: true
-    human_source_review_required: false
-    manual_entry_schema_review_required: false
-    map_workflow: vat_return
     tax_years: [2025, 2026]
-    resume_pattern: '^vat_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     identity_keys: [period]
+    identity_pattern: '^vat_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     path: workspace/nl-tax-vat-{year}-{period}-workpack.md
-    title: Dutch VAT Return Workpack
-    template: ../../nl-tax-vat/templates/vat-workpack.md
-    sections:
-      - vat_scope
-      - vat_transactions
-      - vat_input_tax
-      - vat_reconciliation
-      - confirm
+    title: VAT return (btw-aangifte)
+    maximum_readiness: review_ready
+    manual_steps: review_ready_only
 
   vat_correction:
     owner: nl-tax-vat
-    maturity: agent_verified
-    review_basis: agent_verified
-    last_agent_verified: "2026-12-17"
-    maximum_readiness: review_ready
-    checklist_allowed: true
-    human_source_review_required: false
-    manual_entry_schema_review_required: false
-    map_workflow: vat_correction
     tax_years: [2025, 2026]
-    resume_pattern: '^vat_correction_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     identity_keys: [period]
+    routes: [suppletie, next_return, letter, human_review]
+    identity_pattern: '^vat_correction_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     path: workspace/nl-tax-vat-correction-{year}-{period}-workpack.md
-    title: Dutch VAT Correction Workpack
-    template: ../../nl-tax-vat/templates/vat-correction-workpack.md
-    sections:
-      - vat_scope
-      - vat_original
-      - vat_reconciliation
-      - vat_correction_route
-      - confirm
+    title: VAT correction (suppletie / next return)
+    maximum_readiness: review_ready
+    manual_steps: review_ready_only
 
   icp:
     owner: nl-tax-vat
-    maturity: agent_verified
-    review_basis: agent_verified
-    last_agent_verified: "2026-12-17"
-    maximum_readiness: review_ready
-    checklist_allowed: true
-    human_source_review_required: false
-    manual_entry_schema_review_required: false
-    map_workflow: icp_declaration
     tax_years: [2025, 2026]
-    resume_pattern: '^icp_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     identity_keys: [period]
+    identity_pattern: '^icp_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     path: workspace/nl-tax-icp-{year}-{period}-workpack.md
-    title: Dutch ICP
-    template: ../../nl-tax-vat/templates/icp-workpack.md
-    sections:
-      - icp_scope
-      - icp_transactions
-      - icp_corrections
-      - icp_reconciliation
-      - confirm
+    title: EU sales list (opgaaf ICP)
+    maximum_readiness: review_ready
+    manual_steps: review_ready_only
 
   oss:
     owner: nl-tax-vat
-    maturity: agent_verified
-    review_basis: agent_verified
-    last_agent_verified: "2026-12-17"
-    maximum_readiness: review_ready
-    checklist_allowed: true
-    human_source_review_required: false
-    manual_entry_schema_review_required: false
-    map_workflow: oss_return
     tax_years: [2025, 2026]
-    resume_pattern: '^(?=oss_(?:(?:union|non_union)_\d{4}_Q[1-4]|ioss_\d{4}_M(?:0[1-9]|1[0-2]))$)oss_(?P<scheme>union|non_union|ioss)_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2]))$'
-    identity_keys: [period, scheme]
+    identity_keys: [scheme, period]
+    schemes: [union, non_union, ioss]
+    identity_pattern: '^(?=oss_(?:(?:union|non_union)_\d{4}_Q[1-4]|ioss_\d{4}_M(?:0[1-9]|1[0-2]))$)oss_(?P<scheme>union|non_union|ioss)_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2]))$'
     path: workspace/nl-tax-oss-{scheme}-{year}-{period}-workpack.md
-    title: Dutch OSS
-    template: ../../nl-tax-vat/templates/oss-workpack.md
-    sections:
-      - oss_scope
-      - oss_transactions
-      - oss_corrections
-      - oss_reconciliation
-      - confirm
+    title: OSS / IOSS return
+    maximum_readiness: review_ready
+    manual_steps: review_ready_only
 
   international:
     owner: nl-tax-international-return
-    # 2025: the M and C paper forms are published and their field references
-    # are agent-verified. 2026: the M and C forms are not published yet, so a
-    # 2026 workpack and map stay draft and internal-only (a source gap, not a
-    # review gate).
-    # Read readiness and checklist per tax year: never treat 2026 as
-    # review_ready or checklist-eligible.
-    maturity: agent_verified
-    review_basis: agent_verified
-    last_agent_verified: "2026-12-17"
+    tax_years: [2025, 2026]
+    identity_keys: [return_form]
+    return_forms: [migration, nonresident]
+    identity_pattern: '^international_(?P<tax_year>2025|2026)_(?P<return_form>migration|nonresident)$'
+    path: workspace/nl-tax-international-{year}-{return_form}-workpack.md
+    title: International income tax return (M / C)
     maximum_readiness:
       2025: review_ready
       2026: draft
-    review_ready_tax_years: [2025]
-    draft_tax_years: [2026]
-    draft_tax_year_blocker: International 2026 form not published
-    checklist_allowed:
-      2025: true
-      2026: false
-    checklist_tax_years: [2025]
-    human_source_review_required: false
-    manual_entry_schema_review_required: false
-    map_workflow: international_return
-    tax_years: [2025, 2026]
-    resume_pattern: '^international_(?P<tax_year>2025|2026)_(?P<return_form>migration|nonresident)$'
-    identity_keys: [return_form]
-    path: workspace/nl-tax-international-{year}-{return_form}-workpack.md
-    title: Dutch International
-    template: ../../nl-tax-international-return/templates/international-workpack.md
-    sections:
-      - international_scope
-      - residence_periods
-      - income_assets
-      - qualifying_status
-      - social_insurance
-      - treaty_review
-      - deductions_credits
-      - reconciliation
-      - confirm
-    field_prefix: international.
-    internal_only_tax_years: [2026]
+    manual_steps:
+      2025: review_ready_only
+      2026: not_allowed
+    draft_blocker_2026: International 2026 form not published
 
-# Supported preparation years: each workflow's own tax_years list above is the
-# only source. A year that is not listed there is not prepared yet. VAT, ICP,
-# OSS, the annual return and the M and C returns get 2027 once the official
-# 2027 rules and forms are checked. Questions about 2027 rules and dates are
-# already answered by nl-tax-knowledge.
+# Any year not listed under a workflow's tax_years is not prepared yet.
+# Rule questions for 2027 (and earlier years) are answered by nl-tax-knowledge.

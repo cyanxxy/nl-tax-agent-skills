@@ -1,127 +1,128 @@
-# VAT mapping for 2025/2026
-
-Read `../../nl-tax-shared-resources/knowledge/vat/return-and-rubrics.md` and
-`../../nl-tax-shared-resources/knowledge/vat/invoices-and-deduction.md` for a VAT
-return. Also read `../../nl-tax-shared-resources/knowledge/vat/corrections.md` for
-a correction. Tax rules, rates, rounding and correction thresholds are
-canonical in those notes. This reference defines identifiers and checks.
-
-Use field-map workflow `vat_return` or `vat_correction`, `tax_year` 2025/2026,
-and explicit `period`, matching the owner's resume record and filename. A
-month token always has two digits. Confirm scope from assigned filing facts,
-not the file's name alone. Never map names, addresses, VAT numbers, BSN,
-IBAN, account identifiers, credentials, payment references, or tax numbers.
+# Btw-aangifte and VAT corrections for 2025 and 2026
 
 ## Contents
 
-- Rubric inventory
-- Completeness, rounding and provenance
-- Corrections
-- VAT checks in addition to FM checks
+- Rubric columns
+- Reconciliation
+- Correction routes
+- Human steps in Mijn Belastingdienst Zakelijk
 
-## Rubric inventory
+## Rubric columns
 
-| Rubric | Meaning | Turnover ID | VAT ID |
-|---|---|---|---|
-| 1a | Domestic high rate | `vat.1a.turnover` | `vat.1a.vat` |
-| 1b | Domestic low rate | `vat.1b.turnover` | `vat.1b.vat` |
-| 1c | Other rates, when established | `vat.1c.turnover` | `vat.1c.vat` |
-| 1d | Established private-use adjustment | `vat.1d.turnover` | `vat.1d.vat` |
-| 1e | Domestic 0% or not taxed with the supplier (including domestic reverse charge); never export, EU supplies or exempt supplies | `vat.1e.turnover` | none |
-| 2a | Domestic reverse charge received | `vat.2a.turnover` | `vat.2a.vat` |
-| 3a | Outside-EU supplies, review boundary | `vat.3a.turnover` | none |
-| 3b | EU supplies/services specified in the opgaaf ICP, review boundary | `vat.3b.turnover` | none |
-| 3c | EU installation/distance sales, review boundary | `vat.3c.turnover` | none |
-| 4a | Non-EU purchases/services, treatment established | `vat.4a.turnover` | `vat.4a.vat` |
-| 4b | EU acquisitions/services, treatment established | `vat.4b.turnover` | `vat.4b.vat` |
-| 5a | VAT due in rubrics 1–4 | none | `vat.5a.vat` |
-| 5b | Eligible Dutch input VAT | none | `vat.5b.vat` |
+Use these references in the workpack's single table. For each applicable
+rubric, show the base excluding VAT and the VAT amount separately where
+both exist. A dash means there is no such column. Apply the
+[return explanation](../../nl-tax-shared-resources/knowledge/vat/return-and-rubrics.md)
+for this year. Actions below apply to ready returns and corrected full
+figures on a suppletie.
 
-Listed foreign/other/private-use rubrics are an inventory, not permission to
-compute unsupported treatments. Follow the owner's boundary and keep an
-unsettled applicable rubric as a gap. Zero-rate domestic supplies and exempt
-supplies are different: never put exempt turnover in 1e merely because no VAT
-was charged. Ordinary foreign supplier services need established location,
-reverse-charge treatment, tax rate and deduction entitlement before mapping.
+| Rubric | Meaning | Turnover / base | VAT | Action |
+|---|---|---|---|---|
+| 1a | Domestic high rate | `vat.1a.turnover` | `vat.1a.vat` | Enter |
+| 1b | Domestic low rate | `vat.1b.turnover` | `vat.1b.vat` | Enter |
+| 1c | Other rate, confirmed sports canteen treatment | `vat.1c.turnover` | `vat.1c.vat` | Enter supplied figure |
+| 1d | Established private use | `vat.1d.turnover` | `vat.1d.vat` | Enter |
+| 1e | Leveringen/diensten belast met 0% of niet bij u belast | `vat.1e.turnover` | — | Enter |
+| 2a | Domestic reverse charge received | `vat.2a.turnover` | `vat.2a.vat` | Enter |
+| 3a | Goods exported outside the EU | `vat.3a.turnover` | — | Enter supplied figure |
+| 3b | Leveringen naar/diensten in landen binnen de EU | `vat.3b.turnover` | — | Enter |
+| 3c | EU installation/assembly or qualifying distance sales via direct foreign registration | `vat.3c.turnover` | — | Enter supplied figure |
+| 4a | Non-EU purchases/services with established Dutch VAT due | `vat.4a.turnover` | `vat.4a.vat` | Enter |
+| 4b | EU acquisitions/services with established Dutch VAT due | `vat.4b.turnover` | `vat.4b.vat` | Enter |
+| 5a | VAT due on rubrics 1–4 | — | `vat.5a.vat` | Check |
+| 5b | Voorbelasting, eligible Dutch input VAT | — | `vat.5b.vat` | Enter |
 
-The resident online form computes 5a and the net outcome. Record `vat.5a.vat`
-as `entry_mode: internal_routing` and label it as a verification amount in
-the workpack, rather than a value to type. The public resident walkthrough does not
-establish a universal numbered net-total box. Use `vat.total.balance` for
-5a minus 5b as `entry_mode: internal_routing`, never a fabricated 5c/5g
-manual-entry field. Display its value in the VAT workpack's reconciliation,
-separately from the map's manual-entry summary.
+- For 1c, 3a and 3c require a sourced taxpayer or adviser figure. Leave
+  an applicable unsupported figure open. Keep OSS out of 3c.
+- Use 1e for qualifying domestic supplies including domestic reverse charge
+  to the customer. Exclude exempt turnover, exports and EU supplies. For 3b
+  apply the service exclusions and check the matching opgaaf ICP.
+- Check EU goods acquisitions separately. EU supplier services relating
+  to real estate with Dutch reverse charge belong in 2a. For 2a, 4a and
+  4b, count assessed VAT once on the due side and only the independently
+  deductible share once in 5b. Foreign VAT never enters 5b.
 
-## Completeness, rounding and provenance
+## Reconciliation
 
-Audit every rubric as `applicable_mapped`, `not_applicable_sourced`, or
-`unresolved` in map notes, for example
-`vat_rubric_coverage:1b=not_applicable_sourced; U:"no low-rate sales" (date)`
-or `vat_rubric_coverage:1a=applicable_mapped; F:ev_001`. An unresolved rubric
-has `vat_rubric_coverage:<rubric>=unresolved`. A sourced inapplicable liability
-rubric contributes zero to arithmetic but is not a fabricated zero entry.
-Missing or unsupported coverage remains unknown and blocks readiness.
-An explicit scope statement can support inapplicable
-rubrics; silence never establishes zero. Retain original cents in workpack
-totals, then record the separately rounded whole-euro rubric values and the
-rounding direction from the note. Do not round each invoice before summing.
-Reconcile 5a to VAT in 1a+1b+1c+1d+2a+4a+4b, and the net to 5a minus 5b.
-Credit-note signs and corrections must preserve the net/turnover distinction.
+Account for every rubric with a sourced amount, explicit zero, evidenced
+inapplicability or an open question. One scope statement can cover several
+inapplicable rubrics. They contribute zero to arithmetic without creating
+zero entries. Retain the source components behind each whole-euro figure.
 
-Each input VAT amount needs a valid source plus established eligible business
-use. Reverse-charge VAT due and its deductible part are independent; never
-claim the latter automatically or deduct foreign VAT. Calculated dependencies
-must resolve to source-backed inputs or explicit workpack calculation lines.
-No taxpayer-confirmed zero gets fabricated just to make the map reconcile.
+| Check | Calculation | Field / ref |
+|---|---|---|
+| 5a | Sum VAT in 1a + 1b + 1c + 1d + 2a + 4a + 4b | `vat.5a.vat` |
+| Totaal te betalen of terug te vragen | 5a − 5b | `vat.total.balance` |
+| Correction delta | Corrected net balance − confirmed prior net balance | `vat.correction.delta` |
 
-## Corrections
+Show cents and whole-euro arithmetic separately, explaining rounding and
+any control-account differences. Positive means payable, negative means
+refund or reduction. The online form calculates 5a and the net result.
+Check the displayed label. Never create a numbered 5c or 5g entry.
 
-Every `vat_correction` map declares the route that the correction owner chose
-in exactly one Appendix B `notes` line: `vat_correction_route: suppletie`,
-`vat_correction_route: next_return`, `vat_correction_route: letter`, or
-`vat_correction_route: human_review`. Copy the route from the workpack's
-correction route section; never infer it from the amounts. A map without this
-line, with two route lines, or with another value fails the FM-VAT-PERIOD
-check. Only the `suppletie` route may map `vat.correction.previous_balance`.
+## Correction routes
 
-The correction owner keeps original filed totals, revised full rubric totals,
-and the difference distinct. A suppletie map uses revised full totals,
-including unchanged rubrics, rather than incremental differences.
-For a suppletie, map `vat.correction.previous_balance` as a manual-entry row
-labelled "Totaalbedrag eerdere btw-aangifte over dit tijdvak"
-(bd_vat_suppletie_explanation), valued at the net VAT already declared for
-that period. `vat.total.balance` (the form's Eindtotaal) and
-`vat.correction.delta` (Totaal te betalen or terug te vragen) stay
-`internal_routing` verification amounts. A small next-return route maps no
-`vat.correction.previous_balance` row. The taxpayer or an authorized human confirms the actual form's
-labels before entry; never invent a current screen identifier or
-payment reference.
+Use [the corrections note](../../nl-tax-shared-resources/knowledge/vat/corrections.md).
+Keep `Original`, `Corrected` and `Delta` for each affected column. Show any
+earlier corrections and the controlling baseline alongside the original.
+Use `B:F1` or a dated `B` statement from the filed record. Retain full
+unchanged applicable rubrics. Record one route for the original period.
 
-A small correction carried into a later return is an adjustment in the
-original rubric, not a second filing of a corrected return. Keep the original
-period and destination period explicit. The later return owner accepts it only
-with fresh provenance and checks it has not already been carried. The
-destination is the next (eerstvolgende) return after discovery. A whole-year
-suppletie for a monthly or quarterly filer is not mapped; keep a route
-blocker for human review. `Y` maps only an annual assigned filing period.
-A letter-route item (margin globalisation, double-declared intra-Community
-acquisition, or a rubric 3b letter) is never a map row.
+| Route | What the table supports |
+|---|---|
+| `suppletie` | Enter corrected full columns above. Enter `vat.correction.previous_balance` only here under *Totaalbedrag eerdere btw-aangifte over dit tijdvak*, the confirmed net VAT already declared. |
+| `next_return` | Show signed carry components by original rubric and column with original and destination year/period. Only the destination return gives the combined entries. |
+| `letter` | Human follow-up under `## Outcome`. No portal entry amounts. |
+| `human_review` | Draft with the unsettled route or treatment named. |
 
-## VAT checks in addition to FM checks
+On a suppletie, check `vat.total.balance` against *Eindtotaal* and
+`vat.correction.delta` against *Totaal te betalen* or the actual refund
+label. A delta never replaces a full total. For a carry, keep the source
+and evidence of single use behind the destination total. For example, an
+increase in eligible input VAT adds to 5b and reduces the net payable.
 
-- `FM-VAT-PERIOD`: map year/period, owner identity, source period and filename
-  agree; original and destination correction periods remain distinct; a
-  `vat_correction` map carries exactly one valid `vat_correction_route:` note,
-  and only the `suppletie` route maps `vat.correction.previous_balance`.
-- `FM-VAT-RUBRICS`: only actual rubric columns are mapped; no VAT column in
-  1e or 3a–3c, no IB fields, no invented total box; every rubric has coverage.
-- `FM-VAT-RECONCILIATION`: complete source totals, whole-euro entry values,
-  5a and net arithmetic, credit notes, and correction totals reconcile.
-- `FM-VAT-DEDUCTION`: source and deduction entitlement are established
-  independently, including reverse charge and any KOR/exemption status.
-- `FM-VAT-REVIEW`: any `needs_review` note or owner scope blocker keeps
-  `readiness: draft` with `VAT source-content review` or the exact case gap.
-  A note with `review_status: reviewed` passes, including one whose header
-  says `review_basis: agent_verified`; checks made in the conversation never
-  change a note's status. Do not offer a checklist with entry values while a
-  blocker exists.
+For a material official-page discrepancy, flag the row under Warnings
+for the human to compare with both pages and the portal.
+
+## Human steps in Mijn Belastingdienst Zakelijk
+
+Select only the confirmed route. For `letter`, give only the applicable
+letter step. For `next_return`, stop after the carry check until the
+destination return itself is confirmed and ready.
+
+You check that any helper's machtiging covers this business tax.
+Income-tax authority alone is insufficient.
+
+### Btw-aangifte, including next-return carries
+
+1. You check the invitation, assignment and dates and open that btw-aangifte.
+   For a carry you verify the source period, first unfiled destination after
+   discovery and that each component appears once in its normal rubric.
+2. You enter the applicable whole-euro columns from the destination return,
+   preserving minus signs. You check credit notes, adjustments, reverse
+   charge, deduction, rounding, 5a and the net result against the table.
+3. You check any separate ICP or OSS obligations, review, sign and send,
+   and retain the confirmation. You use the return's genuine instructions
+   so payment arrives by its deadline. A carry follows this combined
+   payment or refund, with no separate assessment to await.
+
+### Suppletie btw
+
+1. You open *btw* → *correctie btw-aangifte* and verify the discovery
+   deadline and original period, from the first day of a month through
+   the last day of a month.
+2. You enter every corrected full rubric including unchanged figures and
+   the earlier declared net amount. You check both form results above,
+   review, sign and send the correction, and keep the receipt.
+3. If the original deadline was still open at correction, you pay extra VAT
+   by that deadline using that period's genuine payment reference. After
+   the deadline you await the *naheffingsaanslag* and use its own payment
+   details, or await the *teruggaafbeschikking* for a refund.
+
+### Letters
+
+- If the suppletie changes 3b, you also send a letter detailing that change
+  to Belastingdienst/Central Liaison Office. For 3b alone you send only
+  that letter. You keep proof of dispatch.
+- For a margin-globalisation or double-declared acquisition refund you
+  write to your own tax office, keep a copy and follow its response.

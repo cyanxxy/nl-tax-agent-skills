@@ -4,12 +4,12 @@
     "name": "Mansour Damanpak",
     "url": "https://github.com/cyanxxy/nl-tax-agent-skills"
   },
-  "description": "Conversational, source-traceable Dutch tax preparation skills for reviewable manual-entry workpacks.",
+  "description": "Dutch tax help from official rules: income tax returns, voorlopige aanslag, VAT and tax questions. You check and file yourself.",
   "plugins": [
     {
       "name": "nl-tax-agent-skills",
       "source": "./plugins/nl-tax-agent-skills",
-      "description": "Conversational, source-traceable Dutch tax workpacks for manual Mijn Belastingdienst entry.",
+      "description": "Dutch tax help from official rules: income tax returns, voorlopige aanslag, VAT and tax questions. You check and file yourself.",
       "author": {
         "name": "Mansour Damanpak",
         "url": "https://github.com/cyanxxy/nl-tax-agent-skills"

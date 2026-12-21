@@ -1,50 +1,58 @@
-# What to gather for the 2026 return
+# What to gather for the 2026 resident return
 
-## Contents
+For “what am I missing?” give the covered periods, gaps and where to find
+each missing figure. Separate actual coverage dates, interim figures and
+forecasts, even after year-end. Record whether the year has ended, which
+annual statements are final and any filing notice. Use the
+[annual 2026 note](../../nl-tax-shared-resources/knowledge/years/2026/annual/preparation.md)
+and exact topic sources for treatment. A general index cannot establish a rule.
 
-- Documents by situation
-- Checks that catch mistakes
-- Example answer
+## Evidence by situation
 
-## Documents by situation
+| Situation | Evidence and checks |
+|---|---|
+| Household | Partner dates and election, AOW status and transition month, social insurance, child age bands (under 12 on 1 January 2026) and co-parent days for IACK |
+| Employment | 2026 jaaropgaaf from every employer, withholding and payroll credits. A cumulative December payslip is interim evidence for an estimate |
+| Pension, AOW or benefits | Payment-year figures and withholding from each fund, SVB, UWV or municipality |
+| Other work and foreign income | Receipts, costs, refunds, original periods, exempt elements and foreign tax evidence |
+| Own home | WOZ at 1 January 2025, occupancy, mortgage terms, interest, debt and financing costs. For purchase, sale or refinancing include notary settlement and all lenders |
+| Business | IB status and form, hours, finalized P&L and balance sheet, inventory, depreciation, investments, disposals, private movements, tax corrections and prior deduction decisions |
+| Expat ruling | Pre-2024 wage use, ruling end date and 2026 transitional choice. Keep foreign Box 2 and 3 items separate until scope is settled |
+| Own BV or other substantial interest | Ownership, dividends, withholding, sale and acquisition costs, losses, partner shares and 31 December borrowing. Review excess loans and disputed valuations |
+| Savings and debts | 1 January balances by category, including closed and foreign accounts. Separate own-home and business debts |
+| Investments and crypto | Opening values, purchases, sales, deposits, withdrawals, distributions and closing statements |
+| Deductions and credits | Paid maintenance, gifts, unreimbursed care totals by category, lijfrente, AOV, carried deductions and individual eligibility facts |
+| Voorlopige aanslag (VA) | Latest 2026 assessment, payments and refunds, plus separate Zvw assessment where applicable |
 
-| Situation | What to have | Look out for |
-|---|---|---|
-| Job | Jaaropgaaf 2026 from **every** employer | Changed jobs: one from each. A December payslip is a good stand-in until it arrives |
-| Pension, AOW or benefit | Jaaropgaaf from each fund, the SVB, UWV or municipality | The month AOW started |
-| Own home | WOZ value with date 1 January 2025; mortgage year statement | Bought, sold or refinanced: the notary's settlement and financing costs |
-| Savings | Balances on 1 January 2026 and 31 December 2026, and interest received | Closed and foreign accounts count too |
-| Investments and crypto | Value on both dates, deposits, withdrawals, dividends | Sold something: purchase value, or value on 1 January, and the sale proceeds |
-| Second home or rental | WOZ value, rent received, days rented and days available for own use | Needed to compare with the real return |
-| Debts | Balance on 1 January 2026 and interest paid | Separate from the mortgage on the own home |
-| Self-employed (Zvw comes on top of income tax) | Profit and loss account, opening and closing balance, hours record, investments, private withdrawals and deposits | Last VAT return of 2026 |
-| Own BV (5% or more) | Dividend and withheld tax, sale details, loan balance on 31 December 2026 | Borrowing above EUR 500,000 |
-| Voorlopige aanslag 2026 | The latest one, and what was paid or received | Also a separate one for Zvw |
-| Deductions | Gifts, unreimbursed healthcare totals per category, partner maintenance, lijfrente and AOV payments | Paid in 2026 |
-| Children born after 31 December 2013 | Dates of birth and days at home with co-parenting | For the combination credit |
-| Expat ruling | Decision and dates | 2026 is the last year for partial foreign tax liability under the transitional rules |
+## Reconciliation
 
-## Checks that catch mistakes
+- Check employer dates for gaps and overlaps without counting payroll twice.
+  Check both lender statements after refinancing. Review rental periods and
+  multiple homes separately.
+- Compare 2026 opening balances with the 2025 close where available. Investigate
+  differences without copying prior figures. Reconcile investments from opening
+  value plus net contributions and return to closing value, allowing for
+  distributions paid out. Keep capital movements outside return.
+- Reconcile opening equity plus profit and deposits less withdrawals to closing
+  equity. Explain VAT-to-turnover differences across all applicable returns,
+  including the last period, exempt sales, private use and corrections.
+  For a reconciled sole trader show profit before and after each deduction.
+  Refer partnerships, special valuations, reserves and cessation for review.
+- For optional actual return collect full-year interest received, gross
+  dividends, rent, qualifying debt interest, value changes and property
+  investment evidence. Only request closing values where needed. For Box 3
+  property record ownership fractions and dates, WOZ, rented, unusable and
+  available days including absences. For **actual return only**, record the
+  taxpayer's choice of economic rental value or the prorated 5.06% WOZ method for
+  own use. Review foreign property and special valuations separately.
+- Compare the VA assumptions with actuals. Keep VA forecasts separate from annual evidence. Reconcile the estimate across boxes,
+  credits, withholding, prepayments and refunds to show the likely settlement.
+  Show Zvw separately and identify which gaps could change the result.
 
-- **Two jobs:** periods on the statements join up, and nothing is counted twice.
-- **Mortgage:** the year statement covers both lenders after refinancing.
-- **Bank:** the opening balance of 2026 equals the closing balance of 2025.
-- **Investments:** opening value + deposits - withdrawals + return = closing
-  value. A gap usually means a missing transaction or dividend.
-- **Business:** opening equity + profit - private withdrawals + private deposits
-  = closing equity.
-- **VAT and profit:** turnover in the four VAT returns should explain turnover
-  in the profit and loss account. Differences are normal, for example exempt
-  sales, private use or corrections. Name them.
-- **Voorlopige aanslag:** compare what it assumed with the real figures. That
-  shows early whether to expect a refund or a payment.
+## Draft only
 
-## Example answer
-
-> You have your mortgage statement and bank overview. Still missing:
-> 1. the jaaropgaaf from your previous employer (January to April);
-> 2. the purchase value of the shares you sold in June;
-> 3. your latest voorlopige aanslag, to see what you already paid.
->
-> Your old employer or your broker's year overview will have the first two. If
-> you give me your December payslip, I can already estimate where you end up.
+Label estimates and list remaining evidence and rule gaps. The final savings
+and debt forfaits are unconfirmed. Keep `Annual 2026 form and definitive figures pending`
+as a blocker after year-end too. Use `## Evidence and checks` with conceptual
+`annual2026.<fact>` reference keys (never published portal field IDs), no final
+liability and no manual steps.

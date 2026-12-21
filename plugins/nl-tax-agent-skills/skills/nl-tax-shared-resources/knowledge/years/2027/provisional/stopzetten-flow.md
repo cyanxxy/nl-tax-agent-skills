@@ -115,10 +115,11 @@ received in 2027 disappear.
    applicable effect above and keep any
    repayment of amounts already received separate from future cash flow.
 3. If making payments: route to CHANGING the voorlopige aanslag; do not offer
-   stopzetten. Record the redirect before the next question: switch the
-   subflow to change (`provisional_2027_change`), carry the payment baseline
-   into the `baseline` section, mark `stopzetten_direction` complete as routed
-   to change (payment case), and reset `confirm` to `not_started`.
+   stopzetten. Record the redirect before the next question under the owning
+   skill (`../../../../../nl-tax-provisional-assessment/SKILL.md`): switch to
+   `provisional_2027_change`, carry the payment baseline with `B` provenance,
+   record the redirect under `## Decisions and open questions`, and require fresh
+   confirmation before generating.
 4. Warn that stopping a refund does not eliminate the tax obligation and does
    not by itself decide the annual filing obligation.
 

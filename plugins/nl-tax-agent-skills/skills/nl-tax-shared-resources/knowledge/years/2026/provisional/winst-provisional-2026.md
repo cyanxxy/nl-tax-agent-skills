@@ -265,8 +265,9 @@ flow:
 - Investeringsaftrek amounts and willekeurige afschrijving amounts. The invulhulp
   says to take them into account in the estimate; the taxpayer supplies the
   amount, the plugin does not calculate it.
-- The bijdrage Zorgverzekeringswet, which is a separate aanslag with its own
-  voorlopige aanslag -- see `zvw-provisional-2026.md`.
+
+The bijdrage Zorgverzekeringswet is a separate aanslag with its own voorlopige
+aanslag, not part of this estimate: follow the Zvw note for the active year.
 
 ## Developer instruction
 
@@ -275,9 +276,10 @@ flow:
    memory: the estimate is the winst BEFORE ondernemersaftrek and BEFORE
    mkb-winstvrijstelling, excluding btw, with a minus sign for a loss.
 2. Collect exactly one business figure and record it as
-   `onderneming.geschatte_winst` with provenance, the forecast basis, and
-   `manual_review_required: true`. Never fold business profit into a generic
-   other-income field, and never emit any other `onderneming.*` field.
+   `onderneming.geschatte_winst` with provenance, the forecast basis, and a
+   Warning/check note to double-check the forecast in the portal (per
+   `../../../../reference/workpack.md`). Never fold business profit into a
+   generic other-income field, and never emit any other `onderneming.*` field.
 3. Walk the taxpayer through the invulhulp item list above and ask which items
    apply. If the taxpayer does not know whether an item applies, record it as an
    open question. Never assume an item is nil, and never enter a zero the

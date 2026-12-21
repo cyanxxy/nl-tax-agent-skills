@@ -97,9 +97,9 @@ ondernemersaftrek and the mkb-winstvrijstelling.
 The income-tax voorlopige aanslag asks for the opposite figure: one estimate of
 the winst **before** ondernemersaftrek and before mkb-winstvrijstelling (see
 `winst-provisional-2026.md`). Keep the two apart when explaining anything to the
-taxpayer, and never present the income-tax estimate as the Zvw base. This plugin
-does not compute the belastbare winst in the provisional flow -- the point of
-this section is only to stop the agent from equating the two figures.
+taxpayer, and never present the income-tax estimate as the Zvw base. Outside the
+rough set-aside estimate described above, do not compute the belastbare winst in
+the provisional flow.
 
 The bijdrage-inkomen is set at a minimum of nil and capped at the annually fixed
 maximum (Zvw art. 43 lid 3). A release of an oudedagsreserve that is voluntary
@@ -172,8 +172,8 @@ bijdrage arises over the other income: "Over het inkomen dat boven het
 maximumbijdrage-inkomen ligt, betaalt u geen bijdrage Zvw meer."
 
 Use the example only as an illustration of the mechanism. Do not reuse its
-numbers as the taxpayer's own base, and do not compute the taxpayer's base for
-them.
+numbers as the taxpayer's own base, and compute the taxpayer's base only for a
+rough set-aside estimate they asked for.
 
 A separate automatic refund exists where too much bijdrage was **withheld**
 because several employers or benefits agencies withheld at the same time; it is

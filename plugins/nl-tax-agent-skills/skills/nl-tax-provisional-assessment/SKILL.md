@@ -8,101 +8,194 @@ allowed-tools: Read Glob Grep
 
 # NL Tax Provisional Assessment
 
-Help the taxpayer check, request, change or stop a voorlopige aanslag. Prepare
-source-traceable estimates and, when wanted, a workpack with a list of what to
-enter.
+Prepare a 2026 or 2027 voorlopige aanslag for a living individual. A focused check can end with the
+discrepancy, its significance and any uncertainty. For a full workpack, cover the applicable topics
+below in the order that fits the case. Reuse answers and evidence already supplied.
 
-**Portal reminder:** You (the taxpayer) or an authorized human perform every step in Mijn Belastingdienst; the assistant never opens or operates it.
+Apply [boundaries](../nl-tax-shared-resources/boundaries.md) first, including the review notice and
+human-only portal rule. If the boundaries are unavailable, explain how to install the complete plugin
+and give no tax figures from memory. For a representative, check
+[authorization](../nl-tax-shared-resources/knowledge/security/machtigen.md) before they act.
 
-Apply [the core boundaries](../nl-tax-shared-resources/boundaries.md). If that
-file cannot be read, say that the shared tax notes are missing, give the full
-install (`npx skills add cyanxxy/nl-tax-agent-skills --skill '*'`, or the
-complete plugin), and do not answer tax figures from memory.
+## Establish scope and intent
 
-## Choose the year and route
+Confirm Dutch residence for the entire assessment year before preparation. Make it visible before or at
+the top of any entry list. **Part-year migration or nonresidence ends provisional preparation, including
+stopzetten.** Give no calculation, workpack, file or stop instructions. Refer adjustment to the taxpayer
+or adviser for residence review. A move alone never justifies a stop. Keep any supported
+[annual M/C return](../nl-tax-international-return/SKILL.md) separate. A deceased taxpayer, corporate
+return or complex treaty residence or foreign pension override also needs specialist help outside this
+workflow.
 
-Use [the provisional year table](../nl-tax-shared-resources/reference/provisional-tax-years.md)
-for supported years, forms, peildata, note paths, review basis and the one file
-per year. Clarify the year only when it is unresolved, and handle several years
-separately. If the taxpayer asks for both a resident annual return and a
-provisional assessment in one request, establish the provisional year and
-subflow, start with [the annual return](../nl-tax-annual-return/SKILL.md) first
-(unless they ask to start with provisional), and keep facts, sources, consent
-and files separate. Check a move abroad or another unusual case against
-[the unsupported cases](../nl-tax-shared-resources/reference/unsupported-cases.md).
+Use the [year table](../nl-tax-shared-resources/reference/provisional-tax-years.md) for the form,
+peildata, source paths and differences between years. Open the active year's procedure note and
+applicable topic notes. Clarify ambiguous years and handle each separately. For a combined request,
+start with the [annual return](../nl-tax-annual-return/SKILL.md) unless asked otherwise. Follow the
+annual handoff in [workpack files](../nl-tax-shared-resources/runtime-workpack-files.md) for
+`queued_workflow`, separate sources, facts, consent and files.
 
-| Goal | Read |
-|---|---|
-| No assessment yet for the year | [request](reference/subflows/request.md) |
-| Check an existing assessment | [review](reference/subflows/review.md) |
-| Correct an existing assessment, including one the taxpayer pays | [change](reference/subflows/change.md) and [delta rules](reference/delta-rules.md) |
-| Stop a monthly refund | [stopzetten](reference/subflows/stopzetten.md) and [its guidance](reference/stopzetten-guidance.md) |
+Establish what actually exists for that year. A monthly amount can reveal an issued assessment even if
+the taxpayer calls this a first request. Check the year, direction (payment or refund), amount and
+decision.
 
-A non-renewal letter is not by itself a change: use the year's request note to
-tell normal renewal, non-renewal and a pending assessment apart.
+- **Request** only when there is no assessment. No baseline or delta applies. Distinguish usual renewal,
+  a letter still expected, a confirmed *geen voorlopige aanslag* letter and an already submitted request
+  awaiting a decision. Check pending status before proposing another request. Verify renewal for this year
+  independently. Non-renewal can warrant a new request.
+- **Review** an issued assessment for accuracy or **change** it to correct estimates. Check whether it
+  followed a taxpayer request (VVA) or was unsolicited (EVA). A later EVA is possible, never guaranteed.
+- **Stopzetten** concerns an issued monthly refund only. Use change to adjust the amount.
 
-A focused comparison can end with the discrepancy and what remains uncertain.
-Answer a rule question that comes up from the same shared notes. For a full
-workpack, use [the provisional flow](reference/provisional-flow.md) for sections,
-statuses, evidence and calculation guides. Credit facts and documents already supplied.
+## Baseline and current estimates
 
-## Rules specific to this workflow
+Apply [evidence rules](../nl-tax-shared-resources/reference/evidence.md). For existing assessments,
+capture the dated beschikking, origin, monthly amount, income, deductions, allocations and Box 3 figures
+used. Ask for the key figures if unavailable. Trace each baseline to the decision (`B:F1` or
+`B ("<safe readout>", YYYY-MM-DD)`). Distinguish earlier applications, the return offered for prefill
+and the assessment actually in force.
 
-- **Estimates.** Label forward-looking amounts as estimates and carried values
-  as baseline (`B:`). A missing amount is unknown, never zero. An annual or
-  other-year amount informs an estimate only after the taxpayer reviews it.
-- **A change is a full re-entry.** Say so when starting one, and check every
-  applicable category, including unchanged ones, even with prefill.
-- **Stopzetten is only for a monthly refund.** A payer with a wrong amount needs
-  a change. Ceasing payments does not correct the estimate and can create
-  arrears.
-- **Box 3 is fictitious-only.** Do not request, calculate or offer werkelijk
-  rendement. If asked, give the redirect line from the year table.
-- **AOW.** Apply the year's status to each partner separately. For a transition,
-  keep the month, use the published month-specific first-bracket rate, and take
-  affected credits from the live portal result.
-- **Business profit.** Record one sourced, taxpayer-reviewed full-year forecast,
-  `onderneming.geschatte_winst`: before ondernemersaftrek and
-  mkb-winstvrijstelling, excluding btw, negative for a loss. Include it in the
-  Box 1 rollup and change delta. Entrepreneur deductions are not entered.
-- **Zvw.** Raise the separate voorlopige aanslag Zorgverzekeringswet as a
-  companion item with its own change route. Keep every Zvw field and value out
-  of the income-tax field map. If the taxpayer asks how much to set aside, give
-  a labelled rough estimate of both amounts outside the map.
-- **Own home and debts.** Use the year's WOZ peildatum and keep every
-  `box1_own_home_balance` component. Only debts that pass the official Box 3
-  screen enter accepted totals.
-- The live portal calculation and resulting beschikking decide actual payments;
-  workpack deltas show a direction only.
+Label each current full-year amount **estimate**, including projections from documents. Use prior annual
+data or carried amounts only after taxpayer review. Check renewal, the underlying year, optional prefill
+year and whether late corrections reached this assessment. For 2027 compare the two carryover sources in
+the change note against the actual 2027 decision.
 
-## Save, generate and list what to enter
+## Request or change
 
-Read [the workpack file rules](../nl-tax-shared-resources/runtime-workpack-files.md)
-before offering to save, resuming, writing or handling a correction. For an
-attached or found workpack, use [the resume contract](reference/resume-contract.md)
-before collecting anything again. The template is
-[the provisional workpack](templates/provisional-workpack.md).
+Both use the combined *Voorlopige aanslag aanvragen of wijzigen* form. Explain **full re-entry** at the
+start of a change and before the entry list. Prepare and verify every applicable category, even
+unchanged or prefilled items. Use [the field reference](reference/provisional-field-map.md) for
+destinations, exclusions and human steps. Keep derived checks distinct from amounts the taxpayer enters.
 
-At final review, load [the output contract](reference/provisional-output-contract.md).
-Every applicable section must be `complete`, `chat_only` or `deferred`, with no
-blocking item left and deferred items listed as open. Present readiness and get
-clear confirmation of that reviewed scope before generating; the original
-request is not that confirmation. In chat, show filled sections only, without
-fill notes or Appendix YAML. Then:
+### Income, home and credits
 
-- **Request and change:** map directly with
-  [the mapping flow](../nl-tax-shared-resources/reference/mapping/mapper-flow.md)
-  and [the provisional field reference](reference/provisional-field-map.md). The
-  workpack confirmation covers mapping. Show the summary table.
-- **Review:** the `Review questions` section is the output; there is no field map.
-- **Stopzetten:** the `Stopzetten outcome` section is the output; there is no
-  field map.
+- Include gross annual wages, holiday pay and bonuses. Reconcile any payslip or HR withholding estimate
+  against the portal overview. Cover AOW, pensions, WW, WIA, bijstand, other work, received partner
+  alimony, rental and foreign income where applicable. Resolve classification before totals.
+- For each person distinguish below AOW age all year, reaching it during the year (record month), or
+  AOW age all year. Use the published transition-month first-bracket rate and the live portal result for
+  affected credits.
+- Check algemene heffingskorting, arbeidskorting, IACK (including relevant child age bands),
+  ouderenkorting and jonggehandicaptenkorting. Check alleenstaandeouderenkorting from single-person AOW
+  entitlement, never single-parent status. Estimate credits only with sourced rules and inputs.
+- Use [Box 1 and own home](../nl-tax-shared-resources/knowledge/calculations/box1-own-home.md) with the
+  year's own-home note. Verify ownership and occupancy dates, the WOZ reference year and each loan.
+  Preserve eigenwoningforfait (prorated for a mid-year purchase), interest, qualifying financing costs,
+  periodic erfpacht/opstal/beklemming, total deductible costs, any Hillen deduction and
+  `box1_own_home_balance` (forfait minus costs minus Hillen) separately.
+- Screen paid partner alimony, lijfrente, AOV premiums, specific care costs, gifts and other deductions.
+  Leave care thresholds and lijfrente limits for manual review unless the exact reviewed rules and all
+  inputs are available.
 
-When the taxpayer wants a manual-entry checklist, use
-[the shared checklist](../nl-tax-shared-resources/reference/manual-entry-checklist.md)
-with [the request and change steps](reference/provisional-submit-steps.md) or
-[the stopzetten steps](reference/stopzetten-submit-steps.md).
+### Business profit and separate Zvw assessment
 
-If a changed fact affects a mapped value, field, allocation or route after
-generation, reset `confirm` to `not_started` and apply `Stale outputs after a
-change` in the workpack file rules.
+Use the provisional sections of [winst](../nl-tax-shared-resources/knowledge/calculations/winst.md) and
+the year's profit and Zvw notes. Establish IB status and legal form. Explain the single
+`onderneming.geschatte_winst` figure **before recording it**. It is expected full-year profit as
+ondernemer before both ondernemersaftrek and MKB-winstvrijstelling, excluding btw payable and
+reclaimable, with a minus sign for a loss. Check bookkeeping coverage, remaining months, invulhulp items
+and eligibility answers. Record only the taxpayer's confirmed forecast. Compare any carried profit and
+check their reasoning for an outdated zelfstandigenaftrek. Never infer which deductions the authority
+applied.
+
+Include the forecast once in Box 1 income before own home and separately in the change comparison. Flag
+a confirmed forecast as a Warning to check. Leave unsupported profit shares, loss caps, DGA/BV, farming,
+seafaring, cessation and other complex computations in the guide for manual review. Name the blocked
+figure and continue unaffected work. Keep ROW separate from business profit.
+
+For business profit or work outside employment, proactively raise the separate voorlopige aanslag
+Zorgverzekeringswet. Record whether issued, its income basis and whether that still fits, with
+provenance or an open question. The taxpayer checks it in Mijn Belastingdienst and changes it through
+its own route if needed. Never assume an IB change also updates Zvw. Use the Zvw notice for timing. The
+business basis is taxable profit after deductions. The contribution is never deducted from profit.
+
+Keep Zvw and entrepreneur deductions entirely outside the entry table and delta. Only on an explicit
+set-aside request give rough planning estimates in prose for income tax (show sourced deductions) and
+separate Zvw, allowing for wages already using the shared ceiling. Leave exceptions for review.
+
+### Box 2, Box 3 and partners
+
+Use [Box 2](../nl-tax-shared-resources/knowledge/calculations/box2.md) for dividends, disposal gains,
+costs, withholding and excess BV lending. Refer borrowing near or above the threshold for review.
+Use only a sourced fictitious benefit supplied by the taxpayer or adviser. Flag valuation disputes,
+informal capital, non-arm's-length transfers, restructuring, death, treaty issues and corporate-tax-heavy
+DGA cases for specialist review of the affected figure. The residence boundary still applies.
+
+Use [Box 3](../nl-tax-shared-resources/knowledge/calculations/box3.md) and the year's provisional note
+for the fictitious method only. Include the year table's explanatory note. Never request, calculate or
+offer werkelijk rendement here. Redirect questions to the relevant annual return.
+
+- Establish 1 January balances including relevant partner and minor-child assets. Separate bank deposits
+  (I), investments, crypto, other real estate, receivables and other assets (II). Identify green
+  savings/investments and cash/gift cards separately. Include estimated Dutch dividend tax withheld on
+  Box 3 investments under *Beleggingen*, separate from Box 2.
+- Screen each debt's type and purpose against the official inclusions and exclusions, including Box 1/2
+  debts. Only sourced, accepted nonnegative balances enter category totals. Explain exclusions and keep
+  unresolved candidates outside qualifying debts (III) and the delta totals.
+- Show threshold-adjusted debts, belastbaar rendement, rendementsgrondslag, grondslag sparen en
+  beleggen, share, income and tax as checks. Use the year's rounding, exemptions and zero/negative-base
+  rules.
+
+Use [partners and deductions](../nl-tax-shared-resources/knowledge/calculations/partner-deductions.md)
+to check partner status, changes and divisible items. Compare sourced splits. Only an explicit taxpayer
+choice (`U`) totaling exactly 100% per item settles allocation. Neither a baseline (`B`) nor a scenario
+selects it. Preserve an unchanged choice on resume, revisit affected choices after changes and list
+confirmed splits as Warnings to check. The annual choice remains separate.
+
+### Change comparison
+
+In the single table add Baseline, Current (estimate) and Delta. Compute **Current − Baseline** per
+comparable row. Separate each income category, business profit, each own-home component, deductions,
+Box 2, Box 3 categories and partner changes. Explain known causes. Show partner arrivals/departures as
+`N/A → amount` or `amount → N/A` and split changes as `50/50 → 70/30`. Mark unavailable historical
+fields unknown and omit those deltas. This alone is nonblocking with complete current estimates and
+needs no assumption or Q#.
+
+The delta is for review only. Only current data go to the form. Never infer cash flow from one row.
+Weigh withholding, credits, allocations and earlier provisional amounts with all estimates before
+suggesting a nonbinding direction, or say uncertain. The portal previews the result. The replacement
+beschikking controls amounts and timing.
+
+## Review
+
+Compare the existing figures across all applicable topics above with expectations and life events.
+Check job changes, retirement, benefits, business, buying, selling, refinancing or paying off a home,
+marriage, separation, partner income and changes to deductions, credits or investments.
+Later events do not move the Box 3 peildatum.
+Use `## Review summary` when ready, with `Category | Baseline | Current | Status | Action` and sources.
+Mark each `changed`, `unchanged` or `unknown` with a Q# for each unknown. Recommend a full change when
+warranted and explain why.
+
+## Stopzetten
+
+For a payer, stopping payments risks arrears. The debt remains due. A correct payment may need no
+change. For an incorrect amount switch immediately to `provisional_{year}_change` with the concrete
+year. Preserve the sourced monthly amount and decision, record the payment redirect under decisions and
+set `generation_confirmed: false` before continuing. Resume as change without repeating the direction
+question.
+
+For a refund record the reason, monthly amount, component, prior receipts, chosen route, current date
+and cutoff result in the outcome. Before receipt or on/after **1 October {year}** record the blocker and
+omit stop steps. Recheck today's date on resume. Consider review/change for incorrect amounts. For an
+issued refund before cutoff, apply the selected component’s effect.
+
+- Deductions and IACK stop retroactively from 1 January of the assessment year. A separate notice
+  requires repayment of prior receipts for that component. Never net repayment into a future instalment.
+  Compare changing to retain part-year deductions and record the taxpayer's choice. For 2027 flag the
+  conflicting year in the stop note and have the taxpayer verify the effective date on the form.
+- Algemene heffingskorting stops prospectively from the chosen month's first day. Verify the form's
+  effective date. Use the year's stop note for response timing and the notice for actual dates.
+
+Stopping leaves tax liability and annual filing status separate. Record any filing obligation,
+uncertainty or plan to file. Reconcile annually if filed.
+
+## Deliver
+
+Use [workflow identities](../nl-tax-shared-resources/reference/workflow-scopes.yaml) and the
+[workpack contract](../nl-tax-shared-resources/reference/workpack.md) for confirmation, readiness and
+the single table. Confirmed draft requests and changes may show known steps on request beside prominent
+blockers. Review and stopzetten have no entry map. When ready, both use `Ready for your review`
+(stopzetten uses `## Outcome`). Use `## Evidence and checks` for their drafts. Give stop steps only for
+an eligible confirmed refund outcome on request, using the field reference.
+Apply workpack file rules for consent, corrections, stale outputs and resume. Background, scheduled
+or delegated work is read-only on a user-named saved workpack and requires main-conversation
+confirmation for generation.

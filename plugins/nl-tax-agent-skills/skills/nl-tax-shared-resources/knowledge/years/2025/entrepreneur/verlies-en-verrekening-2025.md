@@ -286,7 +286,8 @@ Record the facts, do not compute, and route these to manual review:
    unretrievable NGZ balance, and the NGZ-at-death case to manual review with the
    facts recorded.
 10. Every portal action stays with the human: you (the taxpayer) open Mijn
-    Belastingdienst, enter the loss and NGZ figures, and submit. The plugin
+    Belastingdienst, enter an eligible NGZ set-off, check the ordinary loss
+    set-off that the Belastingdienst applies automatically, and submit. The plugin
     prepares the figures and never logs in, enters, or sends anything.
 
 ## Official sources

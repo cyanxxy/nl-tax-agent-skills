@@ -14,8 +14,8 @@ SOURCE_PLUGIN = REPO / "plugins" / "nl-tax-agent-skills"
 DEFAULT_OUTPUT = REPO / "dist" / "openai" / "nl-tax-agent-skills"
 PLUGIN_DIRS = (".codex-plugin", "assets", "skills")
 PLUGIN_FILES = ("LICENSE", "README.md")
-# Skills retired from the plugin: merged into the five public skills, or demoted
-# to internal helpers under nl-tax-shared-resources/helpers/. A stale local copy must never ship.
+# Skills retired from the plugin: their content was merged into the five public
+# skills and nl-tax-shared-resources. A stale local copy must never ship.
 RETIRED_SKILLS = {
     "nl-tax-evidence-indexer",
     "nl-tax-box1-home",

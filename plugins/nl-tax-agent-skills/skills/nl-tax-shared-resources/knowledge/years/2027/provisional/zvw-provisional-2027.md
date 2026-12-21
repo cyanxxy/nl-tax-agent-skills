@@ -66,8 +66,8 @@ bijdrage is due on EUR 15,000 of freelance income "because the loon is higher
 than the maximumbijdrage-inkomen". EUR 80,000 is below EUR 82,543, so that
 example does not follow from the 2027 ceiling. Do not use it.
 
-Use the first example only to illustrate the mechanism. Do not compute the
-taxpayer's own base for them.
+Use the first example only to illustrate the mechanism. Compute the taxpayer's
+own base only for a rough set-aside estimate they asked for.
 
 ## The separate voorlopige aanslag Zvw
 

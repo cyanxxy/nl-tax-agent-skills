@@ -321,9 +321,10 @@ does not reconcile.
 
 Rules that go with the table:
 
-- The **same amount** goes in both places for each onttrekking. Put the figure in
-  the workpack once, and print it twice in the manual-entry checklist with both
-  screen paths, so the taxpayer cannot enter one and skip the other.
+- The **same amount** goes in both places for each onttrekking. Record the
+  single value once in the workpack table with both screen destinations named
+  (and note both destinations in any requested `## Manual steps`), so the
+  taxpayer enters the same figure in both screens without duplicating the value.
 - The **fiets** onttrekking is the bijtelling: 7% of the consumentenadviesprijs
   minus the taxpayer's own contribution. The auto and woning amounts follow the
   bijtelling rules in `winst-en-kosten.md`; do not restate percentages here.
@@ -349,13 +350,17 @@ winst-en-verliesrekening.
   states that this amount must be equal to the amount computed at Winstberekening.
 - For a **samenwerkingsverband** the comparison figure is instead the Totaal
   winstaandeel from Kapitaal- en winstaandeel in het samenwerkingsverband, and a
-  participant enters only their proportional share of each reserve. Partnerships
-  (vof, maatschap, man-vrouwfirma) are outside the supported scope -- stop and
-  route the whole business section to manual review.
+  participant enters only their proportional share of each reserve.
+  For a vof, maatschap or man-vrouwfirma, prepare each vennoot's own separate
+  IB return once their profit and investment shares are established. Leave
+  computation of an unestablished profit split or KIA apportionment to manual review.
 - Carry this as an explicit self-check line in the workpack: the winstberekening
-  must reconcile to the saldo of the winst-en-verliesrekening. If it does not,
-  the jaarstukken and the entered figures disagree; report the difference to the
-  taxpayer and do not adjust a figure to force the reconciliation.
+  must reconcile to the applicable comparison figure (`Saldo
+  winst-en-verliesrekening` for an eenmanszaak, or `Totaal winstaandeel` for a
+  vennoot in a samenwerkingsverband with an established profit share). If it
+  does not, the jaarstukken and the entered figures disagree; report the
+  difference to the taxpayer and do not adjust a figure to force the
+  reconciliation.
 - The sign convention for each adjustment on that screen is not established in
   this note. Take it from the form's own invulhulp on screen rather than deriving
   it.
@@ -444,9 +449,9 @@ This row is conditional, like every other `onderneming.*` row. Do not name it
 | Onttrekking privegebruik woning | `onderneming.prive.onttrekking_woning` | Private use of a home held as business property |
 | Onttrekking privegebruik fiets | `onderneming.prive.onttrekking_fiets` | Private use of a business bicycle |
 
-The three onttrekking identifiers each appear twice in the manual-entry
-checklist, once per screen path in the double-entry table above. They are one
-value, not two.
+Each of the three onttrekking identifiers holds one single value entered at
+both screen paths in the double-entry table above; list both destinations in
+the row so neither screen is missed.
 
 ## Developer instruction
 
@@ -465,27 +470,32 @@ value, not two.
    jaarstukken do not tie, report the difference to the taxpayer as a bookkeeping
    question and continue.
 5. Create manual-entry field ids only for figures the taxpayer types. Do not
-   create ids for the belastbare winst, the zelfstandigenaftrek, the
-   startersaftrek, the S&O-aftrek, the meewerkaftrek, the stakingsaftrek, the
-   total ondernemersaftrek, the MKB-winstvrijstelling, or the
-   kleinschaligheidsinvesteringsaftrek. Show those in the workpack narrative as
-   computed expectations the taxpayer verifies on screen. **Exception:** a
+   create ids for the portal-computed outputs: belastbare winst,
+   zelfstandigenaftrek, startersaftrek, meewerkaftrek, total ondernemersaftrek,
+   MKB-winstvrijstelling, or the computed kleinschaligheidsinvesteringsaftrek
+   amount (enter KIA investments instead). Show those in the workpack as
+   computed expectations to check on screen. For **S&O-aftrek** and
+   **stakingsaftrek**, follow the case-specific live-screen rule above (ask what
+   the screen requests and record `U` confirmation for that case, while keeping
+   stakingswinst computation in specialist review). **Exception:** a
    carried-forward niet-gerealiseerde zelfstandigenaftrek IS a figure the
    taxpayer types. When the taxpayer carries a balance evidenced by the
-   beschikking, create
-   `onderneming.verrekening.niet_gerealiseerde_zelfstandigenaftrek` and print it
-   on the manual-entry checklist; never suppress it under the
-   zelfstandigenaftrek ban. If the beschikking cannot be produced, record the
-   balance as not established and route it to manual review
-   (`verlies-en-verrekening-2025.md`).
+   beschikking, include
+   `onderneming.verrekening.niet_gerealiseerde_zelfstandigenaftrek` in the
+   workpack entry table; never suppress it under the zelfstandigenaftrek ban.
+   If the beschikking cannot be produced, record the balance as not established
+   and route it to manual review (`verlies-en-verrekening-2025.md`).
 6. Keep every `onderneming.*` row conditional or optional in the field map, never
    required.
-7. Print each double-entry fact twice in the manual-entry checklist, once per
-   screen path, from a single value in the workpack. Explicitly warn that the
-   auto bijtelling does not go under auto- en transportkosten.
+7. List both screen destinations on the single row for each double-entry fact
+   (and in any requested `## Manual steps`), from one value in the workpack.
+   Explicitly warn that the auto bijtelling does not go under auto- en
+   transportkosten.
 8. Carry the vermogensvergelijking self-check as a workpack line: the
-   winstberekening must reconcile to the saldo of the winst-en-verliesrekening.
-   Report a difference; never adjust a figure to make it reconcile.
+   winstberekening must reconcile to the applicable comparison figure (`Saldo
+   winst-en-verliesrekening` for an eenmanszaak, or `Totaal winstaandeel` for a
+   samenwerkingsverband vennoot with an established profit share). Report a
+   difference; never adjust a figure to make it reconcile.
 9. Ask the taxpayer for each entrepreneur question rather than inferring an
    answer, and never assume a zero, a "no", or an absent history. Record
    unanswered questions as gaps.

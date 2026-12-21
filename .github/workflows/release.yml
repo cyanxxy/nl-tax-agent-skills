@@ -2,7 +2,8 @@ name: Release
 
 # Every push to main publishes a GitHub release when the plugin manifests carry
 # a version that has no vX.Y.Z tag yet. A merge without a version bump does
-# nothing. The release creates the tag, attaches the Cowork and OpenAI ZIPs,
+# nothing. The release creates the tag, attaches the Claude and ChatGPT ZIPs
+# (names carry no version, so README links to releases/latest/download work),
 # and uses the matching CHANGELOG.md section as its notes and the title after
 # the heading's date as its name.
 
@@ -46,7 +47,8 @@ jobs:
             echo "release=true" >> "$GITHUB_OUTPUT"
           fi
 
-  # Same checks as CI, run read-only, so a red commit is never published.
+  # Same checks as CI, run read-only, so a red commit is never published. It
+  # also builds the ZIPs that publish attaches.
   # Only when a release is due: the regular CI run already covers main.
   validate:
     needs: check
@@ -89,13 +91,11 @@ jobs:
             echo "v$VERSION" > release/title.txt
           fi
 
-      - name: Build release ZIPs
-        run: |
-          git archive --format=zip \
-            -o "release/nl-tax-agent-skills-${VERSION}-cowork.zip" \
-            "HEAD:plugins/nl-tax-agent-skills"
-          python3 submission/openai/build_bundle.py \
-            --zip-path "release/nl-tax-agent-skills-${VERSION}-openai.zip"
+      # The ZIPs that the validate job just built, checked and installed.
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: release
 
       - name: Publish release
         env:

@@ -71,7 +71,8 @@ When building a workpack for changing a voorlopige aanslag 2026:
 1. Tell the user upfront: prepare and verify the complete dataset; the change form requires all applicable categories, not only the changed item
 2. If previous workpack data is available, pre-populate the workpack as a starting point but have the user confirm every field (note that the portal itself may also offer to pre-fill prior-year figures)
 3. Clearly show what changed between the old and new estimates
-4. Present the delta: old monthly amount vs. new monthly amount
+4. Present the delta per item. Compare monthly amounts only when the taxpayer
+   supplies the portal preview or the replacement beschikking; never predict one
 5. Remind the user that a new beschikking will be sent and that it, rather
    than the workpack delta, controls any payment/refund adjustment
 6. For box 3 data, follow box3-provisional.md rules

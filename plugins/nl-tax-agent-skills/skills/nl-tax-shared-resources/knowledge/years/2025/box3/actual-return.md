@@ -118,13 +118,13 @@ When building the workpack for box 3 with actual return data:
    tax-method election
 6. Never present the actual return option in a voorlopige aanslag workpack
 7. If the taxpayer provides every required actual-return input, calculate the
-   comparison using indexed-file, user-chat, or mixed provenance. Record the
-   subsection as `chat_only` when the complete set is chat-supplied, otherwise
-   `complete`. If the taxpayer declines, record `complete` with `not supplied by
-   choice`; do not create a gap or block the workpack. Only a genuinely missing
-   fact after the taxpayer chose the comparison is `deferred/manual review`;
-   retain both method explanations and do not claim both calculations were
-   completed.
+   comparison using document (`F#`), chat (`U`), or mixed provenance (typed
+   chat figures support `review_ready`). If the taxpayer declines, record the
+   decision under `## Decisions and open questions` as `not supplied by choice`
+   — this is not a gap and does not block readiness. Only a genuinely missing
+   fact after the taxpayer chose the comparison stays an open question (`Q#`)
+   and blocker; retain both method explanations and do not claim both
+   calculations were completed.
 8. For fiscal partners, apply the same allocation percentage to actual return as to the joint grondslag sparen en beleggen
 
 ## Common failure

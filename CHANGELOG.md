@@ -5,6 +5,71 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] — 2026-12-21 — Agent-led workflows and a single-table workpack
+
+### Changed — how the preparation skills work
+
+- **Shorter, agent-led skills.** The annual, provisional, international and VAT
+  skills now state goals, Dutch tax traps and boundaries, and leave the order
+  and wording of the conversation to the agent. The phase files, output
+  contracts, templates and mapping rules they used to load are gone: 70 files
+  removed, and those supporting files are about 88% shorter (not counting the
+  `SKILL.md` files, the knowledge notes and the unchanged 2025 M/C field tables).
+- **New workpack format (v3.0).** One table near the top shows what to enter and
+  check, with the source of every value, replacing the separate field map
+  summary, Appendix A, Appendix B and checklist. Saved files end with a compact
+  `## Resume` block. The format works in a local folder, as a download, or fully
+  in chat.
+- **Saved v2.x workpacks still resume.** They are converted to v3.0 only when
+  you agree to save updates.
+
+### Fixed
+
+- **Maternity (WAZO) benefit counts for work credits.** The 2025 credits note
+  left it out of arbeidsinkomen, which could understate the arbeidskorting and
+  the IACK. A statutory WAZO benefit counts, also after the job ended; an
+  employer's supplement counts only during employment.
+- **Corrections after generation.** A second or third correction to a finished
+  workpack is now kept until it is regenerated, and unchanged figures are reused
+  instead of being asked for again.
+- **Voorlopige aanslag for entrepreneurs.** Investeringsaftrek and stakingswinst
+  belong inside the one profit estimate, as the form's own help says. A new
+  monthly amount is never predicted without the portal preview or decision.
+- **Ordinary losses** are set off automatically; only the unused
+  zelfstandigenaftrek is entered by the taxpayer.
+- **Vof, maatschap and man-vrouwfirma partners.** The notes now agree with the
+  annual skill: once your own profit and investment shares are established, your
+  own return can be prepared. Working out a share that is not established, and
+  every cv share, stays in manual review.
+- **S&O-aftrek and stakingsaftrek screens** follow what the taxpayer sees on the
+  live form instead of a blanket "never enter" rule.
+- **Provisional manual steps** are scoped per subflow: a review has none, and a
+  stop has them only before the cutoff.
+- **VAT routing** now covers eligible non-EU OSS/IOSS suppliers that use the
+  Netherlands as identification state.
+- **OpenAI submission test cases** use the five current skills and the new
+  workpack format.
+
+### Changed — installation
+
+- **Shorter install steps.** The README links straight to the Plugins pages of
+  Claude and ChatGPT and to the ZIP files, uses one command for Claude Code, and
+  explains how to update on each app. The `npx skills` command now installs for
+  all projects (`-g`) and names the Node.js version it needs.
+- **Release files have fixed names**: `nl-tax-agent-skills-claude.zip` and
+  `nl-tax-agent-skills-chatgpt.zip`, so a download link always gives the newest
+  version. They replace the `-cowork.zip` and `-openai.zip` files.
+- **Plainer listing text** in the Claude and Codex marketplaces. The Codex
+  listing no longer says "Local"; its install name is unchanged.
+- **Every pull request builds both packages.** CI checks the Claude and ChatGPT
+  ZIPs, runs the README install commands and keeps the ZIPs to try out. A
+  release publishes the files built in its own run.
+
+### Known gap
+
+- Several eval cases in `evals/` still expect skill names retired in 0.8.7 or
+  the v2.x workpack layout and need updating before the next billed run.
+
 ## [0.8.8] — 2026-12-21 — Dual-use calculation guides, tax-accuracy fixes and multi-year knowledge hygiene
 
 ### Added — dual-use calculation guides and procedures

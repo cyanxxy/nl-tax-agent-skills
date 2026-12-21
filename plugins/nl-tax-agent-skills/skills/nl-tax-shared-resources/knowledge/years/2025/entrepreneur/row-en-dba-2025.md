@@ -195,11 +195,13 @@ overige werkzaamheden; it does not disappear.
   MKB-winstvrijstelling**. Loss recognition for a medegerechtigde is capped at
   the invested capital, measured from 1 January 2001 at the earliest (art. 3.9
   Wet IB 2001).
-- Partnerships (vof, maatschap, cv, man-vrouwfirma), DGA/BV profit, agrarische
-  ondernemingen and zeevarenden stay outside standard preparation, as
-  `ondernemer-criteria.md` already records.
+- Partnerships follow `samenwerkingsverband-2025.md`: an established personal
+  share in a vof, maatschap or man-vrouwfirma can be prepared as winst; an
+  unestablished share and any cv cannot.
+- DGA/BV profit, agrarische ondernemingen and zeevarenden stay outside standard
+  preparation, as `ondernemer-criteria.md` already records.
 
-Record the facts for these cases and route them to manual review. Do not
+Record the facts for the excluded cases and route them to manual review. Do not
 calculate.
 
 ---
@@ -676,7 +678,8 @@ Current status of the scheme:
    assessments follow the one return.
 9. **Route these to manual review without calculating:** terbeschikkingstelling
    van bezittingen; gastouder, artiest, beroepssporter, pgb-zorg and
-   vermogensbeheer cases; medegerechtigdheid; partnerships; and an asset at
+   vermogensbeheer cases; medegerechtigdheid; an unestablished
+   partnership share or any cv; and an asset at
    exactly 10% or 90% business use. Do not apply willekeurige afschrijving to
    resultaat uit overige werkzaamheden (art. 3.95 lid 1). For
    lijfrente, do not shelve the ruimte: follow `inkomensvoorzieningen-2025.md`,

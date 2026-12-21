@@ -8,88 +8,176 @@ allowed-tools: Read Glob Grep
 
 # NL Tax International Return
 
-Prepare one source-traceable workpack for someone who moved to or from the
-Netherlands during the tax year (M-biljet, `migration`) or lived abroad all year
-(C-biljet, `nonresident`).
+Prepare the Dutch side of one migration (M) or nonresident (C) income tax return. Apply
+[boundaries](../nl-tax-shared-resources/boundaries.md) first. If unavailable, explain how to install
+the complete plugin and give no tax figures from memory. Use the
+[knowledge index](../nl-tax-shared-resources/knowledge-index.md) for rule questions during
+preparation.
 
-**Portal:** you (the taxpayer) or an authorized human perform every step in Mijn Belastingdienst; the assistant never does.
+## Choose the year and form
 
-Read [boundaries](../nl-tax-shared-resources/boundaries.md) first. If it cannot
-be opened, say that the shared tax notes are missing, give the full install
-(`npx skills add cyanxxy/nl-tax-agent-skills --skill '*'`, or the complete
-plugin), and do not answer tax figures from memory. Use
-[workpack files](../nl-tax-shared-resources/runtime-workpack-files.md) when
-saving, resuming, or handling a change after generation.
+- **Deceased taxpayer (F-biljet)** ends preparation. Give no calculation, workpack or file. Refer the
+  heirs or executor to the Belastingdienst, an adviser or a notaris.
+- A [full-year resident](../nl-tax-annual-return/SKILL.md) stays on the resident route even with
+  foreign income. A provisional assessment for migration or nonresidence is outside scope. An M/C
+  return cannot change or stop it. Handle [VAT](../nl-tax-vat/SKILL.md) separately.
+- **M** (`migration`) covers immigration or emigration during the year. **C** (`nonresident`) covers
+  residence abroad all year with relevant Dutch income or assets. Confirm the basis before choosing. A
+  visit, nationality, BRP entry, foreign employer or Dutch account alone cannot establish it.
+- **2025** supports preparation through `review_ready` against published paper questions. Use
+  [scope and forms](../nl-tax-shared-resources/knowledge/international/scope-and-forms-2025.md) for
+  filing, dates, currency, expat choice and conserved income.
+- **2026** supports
+  [evidence precollection](../nl-tax-shared-resources/knowledge/international/precollection-2026.md)
+  only. Keep the blocker `International 2026 form not published` even after year-end. Other years have
+  no M/C preparation here.
 
-## Choose the form and year
+Use [workflow scopes](../nl-tax-shared-resources/reference/workflow-scopes.yaml) for
+`international_<year>_<form>` with matching `return_form` and file. Follow
+[workpack files](../nl-tax-shared-resources/runtime-workpack-files.md) for consent, delivery, stale
+outputs and resume, and [evidence](../nl-tax-shared-resources/reference/evidence.md) for all sources.
+For a representative, include the
+[authorization check](../nl-tax-shared-resources/knowledge/security/machtigen.md) before they act and
+in any manual steps.
 
-Confirm the exact residence dates and countries, the year, and why a return is
-being filed. A visit, BRP change, nationality, foreign employer or Dutch bank
-account alone does not decide tax residence.
+## Residence and filing basis
 
-| Situation | Use |
-|---|---|
-| 2025, M or C | Full preparation, mapped to the paper-form questions |
-| 2026, M or C | Collect evidence only. The 2026 forms are not published, so the workpack stays a draft with `International 2026 form not published`, and there is no entry list |
-| Another M or C year | No return preparation is bundled; say so |
-| Resident all year, also with foreign income | [Annual return](../nl-tax-annual-return/SKILL.md) |
-| Voorlopige aanslag for someone who moved or lives abroad | The provisional boundary in section 1 of [unsupported cases](../nl-tax-shared-resources/reference/unsupported-cases.md) |
-| Btw, ICP or OSS | [VAT](../nl-tax-vat/SKILL.md) |
-| Only a rule question | [Knowledge](../nl-tax-knowledge/SKILL.md) |
+Record the reason for filing, any return already filed for this year, invitation or other official
+basis, actual filing status, deadline and written extension. The invitation and extension govern
+invited returns. Never substitute a resident deadline or voluntary claim window. Flag lost letters,
+missing dates or elapsed deadlines for human follow-up. For a self-requested C 2025 return, give both
+conflicting dates in the scope note, recommend filing well before the earlier one and flag the
+deadline for confirmation. Keep the C interest warning specific to C. Never invent penalties or
+calculate or promise interest.
 
-A rule question during preparation needs no switch: answer it from the matching
-note in the [knowledge index](../nl-tax-shared-resources/knowledge-index.md) and
-continue. A deceased person's return is not covered. Dual or disputed residence
-stays an open question for an adviser or the authority while other preparation
-continues.
+Cover the year with exact country intervals and migration dates. State inclusive/exclusive boundaries,
+reconcile gaps and overlaps and record actual residence, domestic-law tax residence and treaty
+residence separately, each with its basis. Keep physical presence, home and family ties and
+registration evidence distinct from a legal determination.
 
-## Prepare
+Name disputed dates, overlapping homes, dual residence or treaty tie-breakers, government postings,
+special pensions and exit-tax issues as specific blockers for authority/adviser review. Check whether
+a posting changes the form. Continue unaffected work. An assumption cannot establish legal treatment.
 
-Follow the [preparation flow](reference/international-return-flow.md). It names
-the note for each topic and the section keys. Give the review-basis notice once
-per `boundaries.md` before the first figures.
+## Country and period evidence
 
-- **No default treatment.** Never assume a treaty exemption, withholding credit,
-  qualifying status or a split by days. Calculate only when the rule and every
-  input are sourced. Missing is unknown, never zero.
-- **Always screen for 2025:** conserved income (te conserveren inkomen) for every
-  emigration; revisierente and foreign insurers for every M and C return; and the
-  transitional 30%-ruling choice (partial foreign tax liability) for a resident
-  period.
-- **Someone else files:** add the authorization check from
-  [machtigen](../nl-tax-shared-resources/knowledge/security/machtigen.md).
+Keep worldwide evidence distinct from Dutch-reportable items and from income actually taxed in the
+Netherlands. Preserve each group in the single table with any supporting detail in keyed notes.
 
-## Finish
+- Record category, source and residence countries, physical work location, exact period, currency, gross
+  amount, separate Dutch and foreign withholding, taxable amount, deductions, relief, treatment and
+  provenance.
+- Cover wages by where duties were performed (payer country alone is insufficient), pensions, benefits,
+  business profit, other work and substantial interests. Obtain actual period figures. Never prorate
+  annual pay by days of residence.
+- Track assets and linked debts by category, location, ownership share, valuation dates and values,
+  acquisition and disposal dates.
 
-1. Review the residence timeline, income and asset split, qualification,
-   insurance periods and treaty questions with the taxpayer, then ask once
-   whether to generate. Gaps can stay in a clearly marked draft.
-2. Generate with the [template](templates/international-workpack.md) and check it
-   against the [output contract](reference/international-output-contract.md).
-3. Build the field map from the
-   [international field reference](reference/international-field-map.md) with the
-   [mapping flow](../nl-tax-shared-resources/reference/mapping/mapper-flow.md).
-   For 2025, load only the parts of the active form that the case needs:
-   - M-biljet: [vragen 1–30](reference/international-m-2025-box1-box2.md)
-     (personal situation, Box 1, Box 2),
-     [31–66](reference/international-m-2025-box3.md) (Box 3) and
-     [67–108](reference/international-m-2025-deductions-other.md) (foreign tax,
-     world income, deductions, own home, credits, Zvw);
-   - C-biljet: [vragen 1–36](reference/international-c-2025-income-box2-box3.md)
-     (personal situation, Boxes 1–3) and
-     [37–72](reference/international-c-2025-world-deductions-other.md) (world
-     income, deductions, own home, credits, Zvw).
-4. When the taxpayer asks what to enter and the 2025 map is `review_ready`, use
-   the [entry steps](reference/international-submit-steps.md) in the
-   [checklist layout](../nl-tax-shared-resources/reference/manual-entry-checklist.md).
-   Otherwise show only what still blocks it.
+For a resident period check the 30%-beschikking, use before 2024, applicable wage periods and end
+date, partner treatment and the taxpayer's transitional choice of *partiële buitenlandse
+belastingplicht*. Apply the scope note only for the covered period. While unresolved, keep foreign
+Box 2 and Box 3 items in worldwide evidence only. For 2026 record the intended choice for review.
 
-## Saving and resuming
+Screen **both fictitious and actual Box 3 return evidence** for applicable 2025 M and C periods. Use
+only the exact form and explanation for asset scope, valuation, partner conditions and calculations.
+Never import resident formulas or generic day or month fractions. Apply full per-person heffingsvrij
+vermogen in each applicable computation and scale only where the specific rekenhulp prescribes it.
+Keep full-month counts separate from residence dates. Use partner exemptions only when eligible.
 
-Nothing is written without consent in this conversation. The only file is
-`workspace/nl-tax-international-<year>-<form>-workpack.md`, with Appendix A
-`workflow: international_<year>_<form>` and `<form>` as `migration` or
-`nonresident`. A draft with gaps can be saved. When the taxpayer attached a
-workpack, or one exists at that path, follow the resume steps in
-[workpack files](../nl-tax-shared-resources/runtime-workpack-files.md) and do not
-re-ask what it already answers.
+### Conversion and reconciliation
+
+For each conversion show original amount and currency, rate and direction, rate date, source,
+applicable rule and EUR derivation. Use these rules for 2025 only.
+
+- Use the bank rate on the income or expense date (C uses middenkoers).
+- For M Box 3 use the ECB rate on each valuation date (including applicable migration boundaries),
+  purchase, sale, payment or dividend receipt date. Use monthly rates only where permitted. For C use
+  ECB daily or monthly rates only for foreign-currency loan interest at questions 31–32.
+- For the own-home loan specification (M80, C46–47) use the loan start date rate or the permitted DNB
+  average per the scope note.
+
+Sum complete sourced components and non-overlapping periods. Reconcile recorded total minus component
+sum. Flag unresolved conversions, timing gaps and unexplained differences. Preserve adviser results with
+derivation provenance. Never estimate final liability or fill gaps with unsupported relief.
+
+## Conserved income and revisierente in 2025
+
+Screen explicitly and record a sourced answer for **each** applicable event, including exclusions. No
+blanket N/A. An unanswered item blocks readiness.
+
+- **Every M, including immigration, and every C** — check pension or lijfrente capital moved to a
+  foreign insurer (M95c/e/f in either period), a lijfrente continued with a non-admitted foreign
+  insurer after immigration, and any buy-out or breach of conditions. Record claimed revisierente
+  exceptions for review using the scope note.
+- **Emigration M** — always address M95. At departure check Dutch-accrued pension and lijfrente
+  rights, kapitaalverzekering, spaarrekening or beleggingsrecht eigen woning and substantial
+  interests. Record type and provider category. Check mergers, splits, company management moves and
+  nonresident acquisitions under the scope note.
+- **Every C** — also check onward emigration, a substantial interest acquired while nonresident and
+  conserved cessation profit. Refer C60 cases to the BelastingTelefoon Buitenland.
+
+Only accept sourced taxpayer/adviser amounts for M94a, M95a–h, C59a and C60a. Never calculate
+conserved income, revisierente or the conserverende aanslag. Keep unresolved valuation, treaty basis
+and deferral outcomes for review.
+
+## Qualification, deductions and partners
+
+Use [2025 qualification](../nl-tax-shared-resources/knowledge/international/qualification-2025.md) for
+qualifying-country intervals and both Dutch-taxed and worldwide measures. Establish every Box 1–3
+component, zero, exclusion and treaty treatment under Dutch rules. Use the note's two columns,
+adjustments, nonpositive branches, rounding and cap. Show components, unrounded ratio where defined
+and displayed percentage. Salary alone is insufficient. The inclusive 90% test establishes only one
+condition. The Belastingdienst decides eligibility.
+
+Check pension/low-income exceptions, partner aggregation, UK transition and Belgium, Suriname or Aruba
+exceptions separately. Record the inkomensverklaring stage (requested, awaiting foreign certification,
+received, sent or unknown), any prior provision, uninterrupted eligibility and renewed authority
+request. The human obtains certification and sends required proof under verified instructions. Missing
+required proof stays open.
+
+Check own home, pension contributions, personal deductions and credits by residence, qualification and
+insurance periods, including equivalent benefits available or claimed in the residence country. Never
+grant or deny everything from the percentage. Separate partner eligibility, joint facts and the
+taxpayer's explicit allocation (`U`) where allowed.
+
+## Insurance and treaty treatment
+
+Follow [insurance and treaty review](../nl-tax-shared-resources/knowledge/international/insurance-and-treaty-review.md).
+Record exact mandatory AOW/Anw/Wlz and voluntary coverage intervals separately, work and foreign
+coverage countries and dates, posting, A1 and SVB evidence. Track Dutch Zvw status and the CAK
+overseas healthcare contribution separately by period. Residence, withholding, qualification and tax
+treaties cannot establish coverage. Flag disputed schemes and mixed-country work for review.
+
+Per group record the asserted taxing right, treaty article and version or other official basis, relief
+method and authority or adviser evidence. Leave disputed classification, permanent establishment and
+unresolved exemption or credit calculations as named blockers. Never assume a day-count exemption or
+credit foreign withholding automatically.
+
+## Deliver the workpack
+
+Use [the workpack contract](../nl-tax-shared-resources/reference/workpack.md). Review period coverage,
+groups, reconciliations, treatments and proof with the taxpayer before asking them to confirm generation. Name a missing
+or unreviewed required note as an `International source-content review` blocker. Research or
+acceptance cannot change its status.
+
+For **2026** separate dated actuals, estimates and pending statements. Limit arithmetic to evidence
+totals and reconciliation. Record pension, lijfrente, home capital insurance and substantial interests
+at emigration. Check statement availability and name both sources of the 2026 proof conflict.
+Keep proof and deductions open. Never import 2025 formulas,
+proof requirements, question numbers or labels, or infer filing availability from a provisional form.
+
+**Drafts** use `## Evidence and checks` with sourced groups and calculations. Withhold entry amounts
+and steps. For a steps request on a draft, stale or unconfirmed workpack, list only blockers. No 2026
+entry list.
+
+For **2025** use the [field reference and human steps](reference/international-field-map.md) and only
+applicable parts of the chosen form.
+
+- M [1–30](reference/international-m-2025-box1-box2.md),
+  [31–66](reference/international-m-2025-box3.md),
+  [67–108](reference/international-m-2025-deductions-other.md)
+- C [1–36](reference/international-c-2025-income-box2-box3.md),
+  [37–72](reference/international-c-2025-world-deductions-other.md)
+
+Only a confirmed, current `review_ready` 2025 workpack supports entry steps. Deliver both in one turn
+when explicitly requested together after review.

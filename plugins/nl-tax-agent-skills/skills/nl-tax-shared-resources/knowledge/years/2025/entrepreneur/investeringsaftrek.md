@@ -132,7 +132,8 @@ Because the KIA percentage falls as the total investment rises, aggregating firs
 usually yields **less** than each participant would get on their own investment.
 Do not present the individual figure as the answer.
 
-Preparing a participant's share is a partnership case: record the facts (the
+Use a participant's share only where `samenwerkingsverband-2025.md` treats it as
+established (never for a cv). Otherwise record the facts (the
 partnership's total investment, the participant's profit share, any agreed key,
 any buitenvennootschappelijke investment) and route the share itself to manual
 review. `samenwerkingsverband-2025.md` is canonical for the surrounding
@@ -265,9 +266,10 @@ required and the asset must not have been used before.
    from a third party, produced in the enterprise, or brought in from the
    privevermogen). Never assume any of these, and never assume zero.
 6. Aggregate per onderneming before reading the bracket. If the taxpayer runs more
-   than one onderneming, or participates in a samenwerkingsverband, stop before
-   producing a KIA figure and route the share to manual review, citing the
-   aggregation rule.
+   than one onderneming, stop before producing a KIA figure and route it to
+   manual review, citing the aggregation rule. In a samenwerkingsverband, do the
+   same unless `samenwerkingsverband-2025.md` treats the participant's own share
+   as established.
 7. Read the desinvesteringsbijtelling threshold for 2025 as EUR 2,900 from this
    note. Do not source it from hoofdstuk 8 of Fiscale informatie 2025.
 8. Screen for a fictieve desinvestering on any asset invested in during the last

@@ -64,7 +64,10 @@ These are reference notes for workpack preparation -- not final tax advice.
 - The return is digitally signed and submitted.
 - After submission, a bevestiging (confirmation) is provided with a timestamp and reference number.
 - The taxpayer should save or print this confirmation.
-- This skill cannot perform this step. The workpack includes a final checklist item: "Log in, enter the prepared data, review the calculated result, and submit."
+- This skill cannot perform this step. When the taxpayer requests manual steps
+  (`## Manual steps` per `../../../../reference/workpack.md`), remind them that
+  you (the taxpayer) or an authorized human log in, enter and check the
+  prepared figures, review the portal result, and submit.
 
 ## Filing deadline
 
@@ -135,8 +138,8 @@ This skill prepares a workpack containing:
 1. A summary of all income, deductions, and assets to be entered
 2. Verification checkpoints for VIA pre-filled data
 3. Calculations for reference (e.g., box 1 tax, box 3 tax, heffingskortingen)
-4. A section-by-section entry guide organized for preparation (the official online aangifte groups the same data into onderwerpen and lets you complete them in any order, so the workpack order is a preparation order, not a fixed website sequence)
-5. A final submission checklist
+4. A single-table entry and check summary organized for preparation (the official online aangifte groups the same data into onderwerpen and lets you complete them in any order, so the workpack order is a preparation order, not a fixed website sequence)
+5. Requested human-only manual steps (`## Manual steps` per `../../../../reference/workpack.md`) when the taxpayer asks what to enter
 
 The workpack is a preparation tool. The taxpayer retains full responsibility for the accuracy and completeness of the filed return.
 
