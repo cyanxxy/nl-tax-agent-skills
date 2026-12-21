@@ -265,8 +265,9 @@ flow:
 - Investeringsaftrek amounts and willekeurige afschrijving amounts. The invulhulp
   says to take them into account in the estimate; the taxpayer supplies the
   amount, the plugin does not calculate it.
-- The bijdrage Zorgverzekeringswet, which is a separate aanslag with its own
-  voorlopige aanslag -- see `zvw-provisional-2026.md`.
+
+The bijdrage Zorgverzekeringswet is a separate aanslag with its own voorlopige
+aanslag, not part of this estimate: follow the Zvw note for the active year.
 
 ## Developer instruction
 

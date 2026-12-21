@@ -50,7 +50,8 @@ together at release. A GitHub release does not establish directory availability.
 
 - VAT, corrections, ICP, OSS/IOSS, 2025 M/C and provisional 2027 use
   agent-verified rules. Check disclosure, workflow-specific readiness,
-  consent and redaction. Annual 2026 and M/C 2026 cover evidence only.
+  consent and redaction. Annual 2026 covers evidence and a labelled early estimate; M/C 2026 covers
+  evidence only.
 - Real-host smoke scenarios for these workflows live in
   `evals/claude-plugin/`: `cowork-vat-return-draft`,
   `cowork-vat-correction-periods`, `cowork-vat-adjustments-first-use-2026`,
