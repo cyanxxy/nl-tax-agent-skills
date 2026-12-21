@@ -36,7 +36,9 @@ provenance quote, and saved workpack:
   identifier from quotes.
 - **Personal dates and addresses:** prefer AOW status + transition month,
   child age bands relevant to IACK, residence period dates, and safe labels
-  (`home 1`) over raw dates of birth or street addresses.
+  (`home 1`) over raw dates of birth or street addresses. In M/C work, for 2025
+  and 2026, never record a birth date, genuine name or street address; exact
+  residence, work and insurance dates stay.
 
 Format each `## Sources` row concisely:
 `F# — safe provider & document label (type, tax year, owner, location/values taken; extracted | needs review)`.

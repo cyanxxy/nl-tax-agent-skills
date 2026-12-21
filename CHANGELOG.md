@@ -13,8 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   skills now state goals, Dutch tax traps and boundaries, and leave the order
   and wording of the conversation to the agent. The phase files, output
   contracts, templates and mapping rules they used to load are gone: 70 files
-  removed, and the workflow material outside the knowledge notes is about 88%
-  shorter. Sourced tax facts and the 2025 M/C field tables are kept.
+  removed, and those supporting files are about 88% shorter (not counting the
+  `SKILL.md` files, the knowledge notes and the unchanged 2025 M/C field tables).
 - **New workpack format (v3.0).** One table near the top shows what to enter and
   check, with the source of every value, replacing the separate field map
   summary, Appendix A, Appendix B and checklist. Saved files end with a compact
@@ -25,8 +25,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Maternity (WAZO) benefit counts for work credits.** The 2025 credits note
+  left it out of arbeidsinkomen, which could understate the arbeidskorting and
+  the IACK. A statutory WAZO benefit counts, also after the job ended; an
+  employer's supplement counts only during employment.
 - **Corrections after generation.** A second or third correction to a finished
-  workpack is now kept until it is regenerated, instead of only the first.
+  workpack is now kept until it is regenerated, and unchanged figures are reused
+  instead of being asked for again.
+- **Voorlopige aanslag for entrepreneurs.** Investeringsaftrek and stakingswinst
+  belong inside the one profit estimate, as the form's own help says. A new
+  monthly amount is never predicted without the portal preview or decision.
+- **Ordinary losses** are set off automatically; only the unused
+  zelfstandigenaftrek is entered by the taxpayer.
 - **Vof, maatschap and man-vrouwfirma partners.** The notes now agree with the
   annual skill: once your own profit and investment shares are established, your
   own return can be prepared. Working out a share that is not established, and

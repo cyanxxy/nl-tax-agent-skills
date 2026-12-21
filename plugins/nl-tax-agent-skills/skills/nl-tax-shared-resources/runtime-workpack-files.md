@@ -97,14 +97,16 @@ any mapped amount, eligibility, allocation, tax year, or route:
    `readiness: draft`, and `stale: "<fact(s)> (<YYYY-MM-DD>)"`.
 4. **Invalidate existing manual steps:** if `## Manual steps` exists, place (or
    keep) the same `STALE` line at its top and suspend entry guidance until
-   regeneration. Never copy a value from a stale table or stale manual steps.
+   regeneration. Never present a stale amount or step as current output.
 
 - **Exempt administrative updates:** updates that leave every calculation,
   eligibility, allocation, and route unchanged (such as a *herinnering* or
   *aanmaning* reminder letter changing filing urgency only) update filing
   guidance **without** marking the table or manual steps stale.
-- **Regeneration clears stale state:** after fresh confirmation, fold the
-  pending updates into recalculated values, remove the `STALE` banner from the
+- **Regeneration clears stale state:** after fresh confirmation, reuse the
+  unchanged sourced inputs from the frozen table without asking for them again,
+  apply the latest correction of each changed fact, and recalculate every value
+  that depends on it. Then remove the `STALE` banner from the
   table and `stale:` from `## Resume`, and restore `generation_confirmed: true`.
   A leftover `STALE` line on an earlier `## Manual steps` never blocks
   rebuilding `## Manual steps` when the user asks again (replacing the old

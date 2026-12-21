@@ -115,9 +115,10 @@ taxpayer allocation (`U`) where the form asks for one.
 - No annual `box1.loonheffing` input alongside gross pay or actual-return
   Box 3 inputs, method choice or calculated return entry.
 - No business figure beyond the one forecast. Do not request or build annual
-  accounts. Exclude cessation profit, final tax, KIA, zelfstandigenaftrek,
-  startersaftrek, other ondernemersaftrek and MKB-winstvrijstelling. The
-  portal applies eligible deductions using the forecast and eligibility.
+  accounts. Investeringsaftrek (KIA) and stakingswinst have no field of their
+  own but belong inside the forecast, using amounts the taxpayer or adviser
+  supplies. Never subtract the ondernemersaftrek or MKB-winstvrijstelling from
+  it. The Belastingdienst applies those itself.
 - Exclude all Zvw fields, values and notes from the IB table and delta.
 - No annual itemized care, ANBI/cultural gifts or lijfrente fields. Use
   conservative estimates under the appropriate summary headings.

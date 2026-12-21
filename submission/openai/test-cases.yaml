@@ -74,8 +74,9 @@ positive:
       - Omit credentials, BSN, IBAN, and portal-prefilled identity rows.
       - Never invent zeroes for missing fields; mark each gap ? and link it to an open question (Q#).
       - Continue from the open items without asking answered questions again.
+      - The saved file is an unfinished checkpoint, so summarize what is ready and open and get confirmation before giving entry rows.
     expected_result:
-      - The What to enter and check table in the conversation; workspace/nl-tax-annual-2025-workpack.md is updated only with save consent. No separate field-map or open-questions file.
+      - After that confirmation, the What to enter and check table in the conversation; workspace/nl-tax-annual-2025-workpack.md is updated only with save consent. No separate field-map or open-questions file.
 
   - id: informational_supported_rule
     prompt: >-

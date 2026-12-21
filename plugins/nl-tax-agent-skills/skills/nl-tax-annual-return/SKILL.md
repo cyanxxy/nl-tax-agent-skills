@@ -91,8 +91,8 @@ Use [Box 1 rates](../nl-tax-shared-resources/knowledge/years/2025/annual/box1-ra
   multiple employers and retain each *verrekende arbeidskorting* to compare with the table and caps in the credits note.
   Show both for review if payroll is higher.
 - Separate payment-year pension (never UPO), SVB AOW, Anw and UWV benefits with gross amounts and withholding per payer.
-  AKW is household context only. Follow the credits note for arbeidsinkomen. Check employment at receipt for ordinary ZW,
-  include voluntary ZW and exclude WAZO. Review disputes.
+  AKW is household context only. Follow the credits note for arbeidsinkomen. Check employment at receipt for ordinary ZW
+  and for employer supplements to WAZO. Include voluntary ZW and statutory WAZO, counted once. Review disputes.
 - Check evidence for at most 500 private km in a company car, first admission, regime, emissions, fuel and catalogue value
   before quoting any bijtelling. Reconcile with payroll. For options check tradability as default tax point and review
   immediate tradability or exercise elections against employer evidence. For RSUs and other awards collect instrument, grant, vesting, delivery, exercise

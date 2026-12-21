@@ -28,7 +28,8 @@ nothing is written by default, reading a saved workpack is kept separate from
 consent to keep updating it, and each owning skill keeps its own workpack,
 with manual steps added on request.
 
-Annual 2026 and 2026 M/C workpacks collect evidence only. Provisional
+Annual 2026 workpacks collect evidence and can show a labelled early estimate;
+2026 M/C workpacks collect evidence only. Provisional
 review and refund stopping produce their own outputs without an entry table.
 Submitted documents should be redacted. Typed amounts are also accepted.
 A changed fact invalidates earlier outputs until they are regenerated.
