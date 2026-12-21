@@ -164,7 +164,7 @@ Read the full [privacy policy](PRIVACY.md).
 ## Questions
 
 **Can I trust the figures?**
-Treat them as a well-prepared draft. The rules come from official pages and were checked against them, mostly by AI and not by a tax professional. That is why you always see the source and the calculation. AI can make mistakes, so check the figures before you file.
+The rules come from official pages and were checked against them, mostly by AI and not by a tax professional. You always see the source and the calculation, so you can check each figure yourself. Do that before you file, because AI can make mistakes.
 
 **Is this tax advice?**
 No. It helps you prepare. You decide and you are responsible for your return. For a complicated or high-stakes situation, see a tax adviser. Your prepared figures will save them time too.
