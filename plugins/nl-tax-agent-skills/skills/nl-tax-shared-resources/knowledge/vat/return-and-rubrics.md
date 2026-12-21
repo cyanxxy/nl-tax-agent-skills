@@ -4,8 +4,7 @@ source_ids: bd_vat_return_walkthrough, bd_vat_rubric_structure, bd_vat_return_ob
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -14,6 +13,15 @@ on 16 and 17 December 2026. No human or tax-professional review has taken
 place. Where two official sources disagree, this note says so and the point
 is a manual review item.
 These notes support bounded preparation of a btw-aangifte (VAT return for omzetbelasting) for an entrepreneur established in the Netherlands; they do not establish final tax liability or authorize filing.
+
+## Contents
+
+- Period, obligation, and deadline
+- Supported entries
+- Rounding and handoff
+- Authorization for someone helping with business tax (machtigen)
+- Official sources
+- Extended preparation links
 
 ## Period, obligation, and deadline
 
@@ -42,7 +50,7 @@ The Belastingdienst explanation of the btw-aangifte for entrepreneurs in the Net
 | --- | --- |
 | 1a | Domestic net sales and output VAT at an already confirmed 21% rate. |
 | 1b | Domestic net sales and output VAT at an already confirmed 9% rate. The plugin does not decide an unfamiliar activity's rate. |
-| 1d | An evidenced private-use adjustment from the bounded VAT-adjustments helper or confirmed adviser amount; unresolved classification/inputs stay blocked. Fill 1d only in the last return of the year (bd_vat_return_explanation: "Vul deze vraag alleen in de laatste aangifte van het jaar in"); exception: goods kept for private use after the business ends are reported in the return for the period in which they pass to private assets. Manual review item, timing: for goods withdrawn wholly to private use while the business continues, bd_vat_private_only_use says the VAT is declared in rubriek 1 in the period in which the private use starts, not in the last return; when this affects the taxpayer's case, name both pages and both periods and do not choose one. |
+| 1d | An evidenced private-use adjustment from the VAT-adjustments calculation guide or confirmed adviser amount; unresolved classification/inputs stay blocked. Fill 1d only in the last return of the year (bd_vat_return_explanation: "Vul deze vraag alleen in de laatste aangifte van het jaar in"); exception: goods kept for private use after the business ends are reported in the return for the period in which they pass to private assets. Manual review item, timing: for goods withdrawn wholly to private use while the business continues, bd_vat_private_only_use says the VAT is declared in rubriek 1 in the period in which the private use starts, not in the last return; when this affects the taxpayer's case, name both pages and both periods and do not choose one. |
 | 1e | 'Leveringen/diensten belast met 0% of niet bij u belast': confirmed domestic supplies and services taxed at 0% or not taxed with the supplier, including domestic reverse charge to a Dutch business customer; net amount only. Exports (3a), supplies to or services in other EU member states (3b) and exempt supplies never go here. |
 | 2a | Confirmed domestic purchases subject to reverse charge: taxable base and Dutch VAT payable by the recipient. |
 | 3b | 'Leveringen naar/diensten in landen binnen de EU': net amount of confirmed intra-Community supplies of goods and services to business customers in other EU member states, the amount that the opgaaf ICP specifies (bd_vat_icp); a single amount, no VAT column. The explanation lists services that may not be included in the return or the opgaaf ICP, among them services that are exempt or taxed at 0% in the customer's country (bd_vat_return_explanation, bd_vat_icp); check that list before including a service. Reconcile it with the separate ICP workflow; never place it in 1e. |
@@ -80,24 +88,24 @@ A ZZP'er or eenmanszaak logs in to Mijn Belastingdienst Zakelijk with DigiD or e
 
 - bd_vat_return_walkthrough: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/ik-moet-btw-aangifte-doen-hoe-vul-ik-die-in
 - bd_vat_rubric_structure: https://stichtingenvereniging.belastingdienst.nl/aangifte/aangifte-omzetbelasting/invullen-rubrieken/
-- bd_vat_return_obligation: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/moet-ik-altijd-btw-aangifte-doen
-- bd_vat_return_deadlines: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/uiterste-aangifte-en-betaaldatums
+- bd_vat_return_obligation: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/moet-ik-altijd-btw-aangifte-doen (rolling page — checked 2026-12-20)
+- bd_vat_return_deadlines: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/uiterste-aangifte-en-betaaldatums (rolling page — checked 2026-12-20)
 - bd_vat_rounding: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/btw-bedrag_afronden
 - bd_vat_domestic_reverse_charge: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/welke_btw_is_aftrekbaar/verlegde_btw_aftrekken
 - bd_vat_eu_acquisitions: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_afnemen_uit_andere_eu_landen/aangifte_doen/aangifte-doen-van-goederen-en-diensten-uit-andere-eu-landen
 - bd_vat_non_eu_services: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/zakendoen_buiten_de_eu/aangifte_doen_als_u_zakendoet_buiten_de_eu/aangifte_doen_als_u_diensten_afneemt_van_leveranciers_uit_niet_eu_landen
-- bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp
+- bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp (rolling page — checked 2026-12-20)
 - bd_vat_eu_b2c_goods: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-goederen-eu-particulieren
 - bd_zakelijk_login_machtigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/hulp-inloggen-belastingdienst-zakelijk
-- bd_vat_return_explanation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting
-- bd_vat_private_only_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/uitsluitend_privegebruik
+- bd_vat_return_explanation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting (rolling page — checked 2026-12-20)
+- bd_vat_private_only_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/uitsluitend_privegebruik (rolling page — checked 2026-12-20)
 - law_awr: https://wetten.overheid.nl/BWBR0002320/2026-10-01
 
 ## Extended preparation links
 
-For private-use/pro-rata/revision/BUA/margin arithmetic the owning VAT skill
-loads `../../helpers/vat-adjustments.md` and the relevant separately sourced
-adjustment note. The helper can calculate a bounded line after classification
+For private-use/pro-rata/revision/BUA/margin arithmetic use
+`../calculations/vat-adjustments.md` and the relevant separately sourced note in
+`../vat-adjustments/`. The guide calculates a bounded line after classification
 and inputs are confirmed; this general rubric note does not supply those
 formulas. ICP and OSS use separate source notes and workpacks; see
 `../../reference/workflow-scopes.yaml` for their current

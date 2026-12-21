@@ -4,8 +4,19 @@ source_ids: bd_provisional_landing_2026, bd_provisional_request_2026
 workflow: provisional_assessment
 tax_year: 2026
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-07-16"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- When a request may be useful to discuss
+- 4-step online process
+- Processing and result
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -91,5 +102,5 @@ must file solely because a provisional assessment exists.
 
 ## Official sources
 
-- `bd_provisional_landing_2026` — Voorlopige aanslag: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/voorlopige-aanslag
-- `bd_provisional_request_2026` — In 4 stappen zelf online een voorlopige aanslag 2026 aanvragen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-4-stappen-zelf-voorlopige-aanslag-aanvragen
+- `bd_provisional_landing_2026` — Voorlopige aanslag: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/voorlopige-aanslag (rolling page — checked 2026-07-16)
+- `bd_provisional_request_2026` — In 4 stappen zelf online een voorlopige aanslag 2026 aanvragen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-4-stappen-zelf-voorlopige-aanslag-aanvragen (rolling page — checked 2026-07-16)

@@ -4,8 +4,7 @@ source_ids: bd_vat_mixed_taxable_exempt, bd_vat_deduction_ratio, bd_vat_ordinary
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -13,6 +12,18 @@ The official sources below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
 place. Where two official sources disagree, this note says so and the point
 is a manual review item.
+
+## Contents
+
+- Direct attribution and period ratio
+- Turnover included in the ratio
+- Year-end reconciliation
+- Actual-use key
+- 2026 amendment and VvE
+- Summary parameters
+- Official sources
+
+## Direct attribution and period ratio
 
 First allocate eligible invoice VAT directly: taxable-only costs are deductible,
 exempt-only costs are not. Apply a ratio only to genuinely shared costs, after
@@ -39,6 +50,8 @@ give different amounts for the same facts. This note calculates with the decree
 rounding; whenever the rounding changes the amount, return the difference as a
 manual review item that names both sources and both amounts.
 
+## Turnover included in the ratio
+
 Disposal of business-used goods is normally excluded from the turnover ratio.
 Include it when the sale is a usual economic activity or is inseparable from,
 or a necessary extension of, that activity. Unclear classification blocks that
@@ -47,6 +60,8 @@ mean zero deduction; it needs an evidenced prospective-use determination. Financ
 incidental, subsidies, foreign supplies and other ambiguous denominator items
 require classification before calculation. A zero-rated taxable supply is not
 an exempt supply merely because no VAT was charged.
+
+## Year-end reconciliation
 
 Initial shared deduction = shared eligible invoice VAT × period ratio.
 For a simple pool used immediately, year-end final deduction = shared eligible
@@ -58,6 +73,8 @@ the invoice period, reconcile at first use and again at year end using the
 deductions actually remaining after the earlier change. Enter the year-end
 correction in the last return of the bookyear; the deduction fixed there is
 final for ordinary goods and services (bd_vat_ordinary_revision).
+
+## Actual-use key
 
 An evidenced actual-use key replaces turnover under the applicable policy
 when it reflects ordinary shared goods/services as a whole. Once the
@@ -77,6 +94,8 @@ while arithmetic on an already accepted key is supported. Return period ratio,
 annual ratio, prior net claim, unrounded delta, relevant invoices and timing to
 the VAT owner. Do not copy a tentative period ratio into a final-year answer.
 
+## 2026 amendment and VvE
+
 The 2026 amendment (Stcrt. 2026, 29217) took effect on 25 August 2026, changes
 investment-service and VvE (vereniging van eigenaren) provisions, and leaves
 the turnover-percentage rounding rule intact. Its investment-service provisions
@@ -90,7 +109,7 @@ may be applied to an open 2025 or 2026 period. The member's deductible share
 still follows the member's documented financial contribution to the association
 and the member's own taxable use.
 
-## Canonical repository parity data
+## Summary parameters
 
 ```yaml
 vat_adjustment_policy:

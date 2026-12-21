@@ -4,8 +4,7 @@ source_ids: svb_aow_leeftijd, rijksoverheid_aow_leeftijd, rijksoverheid_aow_2032
 workflow: all
 tax_year: all
 status: active
-last_reviewed: "2026-07-16"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -70,4 +69,4 @@ For tax years 2025 and 2026 specifically it is 67.
 - `svb_aow_leeftijd` — AOW-leeftijd — Uw AOW-leeftijd: https://www.svb.nl/nl/aow/aow-leeftijd/uw-aow-leeftijd
 - `rijksoverheid_aow_leeftijd` — AOW-leeftijd 2026-2032: https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/algemene-ouderdomswet-aow/aow-leeftijd
 - `rijksoverheid_aow_2032_news` — Rijksoverheid, AOW-leeftijd stijgt niet in 2032 (13 November 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/11/13/aow-leeftijd-stijgt-niet-in-2032
-- `bd_heffingskortingen_aow_2025_2026` — Heffingskortingen voor AOW-gerechtigden (ouderenkorting en alleenstaande-ouderenkorting): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/heffingskortingen_voor_aow_gerechtigden
+- `bd_heffingskortingen_aow_2025_2026` — Heffingskortingen voor AOW-gerechtigden (ouderenkorting en alleenstaande-ouderenkorting): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/heffingskortingen_voor_aow_gerechtigden (rolling page — checked 2026-12-20)

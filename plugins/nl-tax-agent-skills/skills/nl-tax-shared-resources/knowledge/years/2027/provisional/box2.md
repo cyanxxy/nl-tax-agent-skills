@@ -4,8 +4,7 @@ source_ids: bd_fisin_aanmerkelijk_belang_2027, bd_fisin_2027_belastingberekening
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-11"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -81,5 +80,5 @@ Do not reuse the 2026 rates. Do not automate portal access or submission.
 
 - `bd_fisin_aanmerkelijk_belang_2027` — Fiscale informatie 2027, hoofdstuk 14 -- Aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/aanmerkelijk_belang
 - `bd_fisin_2027_belastingberekening` — Fiscale informatie 2027, hoofdstuk 29 -- Hoe wordt de belasting berekend?: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening
-- `bd_box2_income_ab_guidance` — Inkomsten uit aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang
+- `bd_box2_income_ab_guidance` — Inkomsten uit aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang (rolling page — checked 2026-12-17)
 - `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027

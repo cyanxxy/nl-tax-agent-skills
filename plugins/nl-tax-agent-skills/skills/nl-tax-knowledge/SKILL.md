@@ -16,9 +16,8 @@ You (the taxpayer) do every step in Mijn Belastingdienst yourself; the assistant
 
 ## Scope
 
-- Income tax: the annual return for 2025, the voorlopige aanslag for 2026 and
-  2027, and the annual return for 2026 from a draft note. Includes ZZP, Box
-  1–3, partners, credits and deductions.
+- Income tax: the annual returns for 2025 and 2026 and the voorlopige aanslag
+  for 2026 and 2027. Includes ZZP, Box 1–3, partners, credits and deductions.
 - VAT for 2025 and 2026: returns, corrections, KOR, VAT adjustments, ICP and
   OSS/IOSS.
 - Migration (M-biljet) and nonresident (C-biljet) returns: 2025 rules and 2026
@@ -26,9 +25,9 @@ You (the taxpayer) do every step in Mijn Belastingdienst yourself; the assistant
 - Rule answers only: erfbelasting, schenkbelasting, werkkostenregeling, what
   changes in 2027, year-end rules and the 2027 tax calendar. An example
   calculation is fine; the plugin prepares no return for these.
-- Earlier years still open for bezwaar or ambtshalve vermindering: the
-  procedure and time limits are in
-  [`year-end-2026.md`](../nl-tax-shared-resources/knowledge/deadlines/year-end-2026.md).
+- Bezwaar, ambtshalve vermindering and voluntary filing up to 5 years back, also
+  for earlier years: the procedure and time limits are in
+  [`objection-and-reduction.md`](../nl-tax-shared-resources/knowledge/procedures/objection-and-reduction.md).
   An earlier year's own thresholds are not in the notes.
 - Not covered: corporate tax, other payroll tax and foreign tax law. OSS rates
   of other countries come only from evidence the user or an adviser supplies.
@@ -43,10 +42,14 @@ conversation.
 ## Look up the answer
 
 1. Open [`knowledge-index.md`](../nl-tax-shared-resources/knowledge-index.md).
-2. Match the year and workflow first, then the topic, and open only the one or
-   two notes it names. For a comparison, open each year's note.
+2. Match the year first, then the topic, and open only the one or two notes it
+   names. For a comparison, open each year's note.
 3. If the index does not settle it, search for the Dutch or English term inside
    `../nl-tax-shared-resources/knowledge/` only.
+4. For a worked example, follow the matching guide in
+   `../nl-tax-shared-resources/knowledge/calculations/`: own home (Box 1), Box 2,
+   Box 3, partner splits, ZZP profit or VAT adjustments. Take the amounts from
+   the year's note.
 
 ## Answer
 
@@ -55,11 +58,14 @@ conversation.
   for a 2026 income tax question. If a voorlopige-aanslag question names no
   year and 2026 and 2027 differ, give both.
 - Give the tax year with every figure and link the official source from the
-  note's `## Official sources`. Never answer one year or workflow from another
-  one's note.
+  note's `## Official sources`. Never answer one year from another year's note.
+- The statutory 2026 tables (brackets, credits, own home, Box 2, Zvw and personal
+  deductions) answer both annual and provisional 2026 questions, although most
+  sit in the `provisional/` folder. Box 3 differs: the voorlopige aanslag uses
+  the fictitious method only; for the annual return use the annual 2026 note.
 - For a note marked `needs_review`, such as annual 2026, say once that it is a
-  draft and not a filing position. For annual 2026 and the 2026 M and C forms,
-  say that the form is not published yet.
+  draft and not a filing position. The 2026 annual, M and C forms are not
+  published yet, so a calculated 2026 annual result is an early estimate.
 - Apply a note's "Developer instruction" and "Common failure" sections without
   quoting them.
 - Box 3, annual 2025: explain both methods. The official filing environment

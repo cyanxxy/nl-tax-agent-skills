@@ -4,10 +4,18 @@ source_ids: bd_annual_return_landing_2025, bd_annual_return_4_steps_2025, bd_fis
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- The four-step filing process
+- Filing deadline
+- Workpack purpose
+- Notes
+- Official sources
 
 ## Rule
 
@@ -143,7 +151,7 @@ The workpack is a preparation tool. The taxpayer retains full responsibility for
 - `bd_annual_return_landing_2025` — Belastingaangifte: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/belastingaangifte
 - `bd_annual_return_4_steps_2025` — Doe online aangifte inkomstenbelasting in 4 stappen: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/online-aangifte-doen-in-4-stappen
 - `bd_fisin_2025_index` — Fiscale Informatie 2025: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/index
-- `bd_annual_deadline_2025` — Wanneer moet mijn aangifte inkomstenbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen
+- `bd_annual_deadline_2025` — Wanneer moet mijn aangifte inkomstenbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen (rolling page — checked 2026-12-17)
 - `bd_annual_filing_obligation_2025` — Moet ik aangifte inkomstenbelasting 2025 doen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen
 - `bd_annual_extension_2025` — Kan ik nog uitstel aanvragen voor de belastingaangifte 2025?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/kan-ik-nog-uitstel-aanvragen-belastingaangifte
 - `bd_annual_extension_eligibility_2025` — Uitstel aanvragen voor de belastingaangifte 2025 - hoe doe ik dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/ik-moet-aangifte-doen-maar-ik-wil-graag-uitstel-kan-dat

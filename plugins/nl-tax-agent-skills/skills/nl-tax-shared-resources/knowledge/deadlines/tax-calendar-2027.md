@@ -4,8 +4,7 @@ source_ids: bd_vat_return_deadlines, bd_va_refund_dates_2027, bd_va_january_paym
 workflow: knowledge_only
 tax_year: 2026, 2027
 status: active
-last_verified: "2026-12-19"
-last_agent_verified: "2026-12-19"
+last_checked: "2026-12-19"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -15,8 +14,8 @@ period each date belongs to: a VAT return due in January 2027 is about 2026.
 ## Contents
 
 - January assessments: when to pay
-- Monthly refund dates
-- VAT returns
+- Monthly refund dates (voorlopige aanslag 2027)
+- VAT returns (btw-aangifte): return and payment received by
 - Other dates
 - Official sources
 
@@ -66,10 +65,10 @@ Year-end dates for 2026 are in `year-end-2026.md`.
 
 ## Official sources
 
-- `bd_vat_return_deadlines` — Wanneer moeten mijn btw-aangifte en betaling binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/uiterste-aangifte-en-betaaldatums
-- `bd_va_refund_dates_2027` — Betaaldatums voorlopige aanslag: https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/betaaldatums-voorlopige-aanslag
+- `bd_vat_return_deadlines` — Wanneer moeten mijn btw-aangifte en betaling binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/uiterste-aangifte-en-betaaldatums (rolling page — checked 2026-12-19)
+- `bd_va_refund_dates_2027` — Betaaldatums voorlopige aanslag: https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/betaaldatums-voorlopige-aanslag (rolling page — checked 2026-12-19)
 - `bd_va_january_payment_2027` — Betaal voorlopige aanslagen van januari pas na 11 januari: https://fiscaaldienstverleners.belastingdienst.nl/betaal-voorlopige-aanslagen-van-januari-pas-na-11-januari/
-- `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag
-- `bd_provisional_stopzetten_2027` — Ik wil mijn voorlopige aanslag 2027 stopzetten - kan dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-stoppen
-- `bd_schenkbelasting_aangiftetermijn` — Wanneer moet mijn aangifte schenkbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn
-- `bd_belastingrente_pay_ib` — Belastingrente betalen bij inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_betalen_bij_inkomstenbelasting
+- `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag (rolling page — checked 2026-12-19)
+- `bd_provisional_stopzetten_2027` — Ik wil mijn voorlopige aanslag 2027 stopzetten - kan dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-stoppen (rolling page — checked 2026-12-19)
+- `bd_schenkbelasting_aangiftetermijn` — Wanneer moet mijn aangifte schenkbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn (rolling page — checked 2026-12-19)
+- `bd_belastingrente_pay_ib` — Belastingrente betalen bij inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_betalen_bij_inkomstenbelasting (rolling page — checked 2026-12-19)

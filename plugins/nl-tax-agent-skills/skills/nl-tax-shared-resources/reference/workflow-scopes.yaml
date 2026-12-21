@@ -259,8 +259,8 @@ workflows:
     field_prefix: international.
     internal_only_tax_years: [2026]
 
-# Tax year 2027 is open only for provisional_2027 (voorlopige aanslag 2027).
-# Every other workflow stays blocked for 2027.
-blocked_tax_years: [2027]
-blocked_tax_year_exceptions:
-  2027: [provisional_2027]
+# Supported preparation years: each workflow's own tax_years list above is the
+# only source. A year that is not listed there is not prepared yet. VAT, ICP,
+# OSS, the annual return and the M and C returns get 2027 once the official
+# 2027 rules and forms are checked. Questions about 2027 rules and dates are
+# already answered by nl-tax-knowledge.

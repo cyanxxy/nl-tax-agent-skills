@@ -65,7 +65,7 @@ from what the taxpayer wants:
   what is not prefilled, such as deductions, foreign or crypto assets, actual
   Box 3 return, business profit and the partner split.
 - **One section**, for example only Box 3 or only the own home: use that phase
-  and its helper, and give a sourced summary in chat. Expand only if asked.
+  and its calculation guide, and give a sourced summary in chat. Expand only if asked.
 
 Points that are easy to get wrong:
 

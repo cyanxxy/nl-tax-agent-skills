@@ -4,8 +4,9 @@ source_ids: bd_fiscal_partnership, bd_joint_filing_2025, bd_fiscal_partner_death
 workflow: all
 tax_year: all
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-07-16"
 review_status: reviewed
+review_basis: human_reviewed
 
 ## Rule
 
@@ -75,6 +76,6 @@ When a fiscal partner dies, the surviving partner can choose to be fiscal partne
 ## Official sources
 
 - `bd_fiscal_partnership` — Fiscaal partnerschap - Wanneer ben ik fiscaal partner?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/relatie_familie_en_gezondheid/relatie/fiscaal_partnerschap/fiscaal_partnerschap
-- `bd_joint_filing_2025` — Hoe kan ik samen met mijn partner aangifte doen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/samen-met-mijn-partner-aangifte-doen
+- `bd_joint_filing_2025` — Hoe kan ik samen met mijn partner aangifte doen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/samen-met-mijn-partner-aangifte-doen (rolling page — checked 2026-07-16)
 - `bd_fiscal_partner_death_return` — Ik ben fiscale partner van de overledene - hoe doe ik aangifte inkomstenbelasting voor mijzelf?: https://www.belastingdienst.nl/wps/wcm/connect/nl/na-een-overlijden/content/inkomstenbelasting-fiscale-partner-hoe-aangifte-doen-na-overlijden
 - `bd_fiscal_partner_separation` — Is mijn ex nog mijn fiscale partner?: https://www.belastingdienst.nl/wps/wcm/connect/nl/scheiden/content/zijn-we-nog-fiscale-partners

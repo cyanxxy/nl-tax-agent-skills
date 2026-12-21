@@ -4,10 +4,22 @@ source_ids: bd_partner_gaat_meewerken, bd_meewerkaftrek_algemeen, bd_meewerkaftr
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- The four routes at a glance
+- Route 1 -- Meewerkaftrek (art. 3.78 Wet IB 2001)
+- Route 2 -- Arbeidsbeloning to the fiscale partner: the EUR 5,000 cliff
+- Route 3 -- Partner in an echte dienstbetrekking: MANUAL REVIEW
+- Route 4 -- Partner becomes medeondernemer
+- Winst uit onderneming is not a gemeenschappelijk inkomensbestanddeel
+- Manual-review boundaries
+- Developer instruction
+- Official sources
 
 ## Rule
 

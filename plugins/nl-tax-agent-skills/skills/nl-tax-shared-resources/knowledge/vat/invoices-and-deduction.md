@@ -4,8 +4,7 @@ source_ids: bd_vat_invoice_basis, bd_vat_cash_basis, bd_vat_cash_basis_eligibili
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -47,6 +46,6 @@ Never reconstruct VAT by dividing every business expense by 1.21. Confirm the ac
 - bd_vat_invoice_requirements: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/factuureisen/factuureisen
 - bd_vat_non_deductible: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/welke_btw_is_aftrekbaar/welke_btw_mag_u_niet_aftrekken
 - bd_vat_eu_supply_timing: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_afnemen_uit_andere_eu_landen/aangifte_doen/factuurdatum_of_leverdatum/aangifte_doen_factuurdatum_of_leverdatum
-- bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp
-- bd_vat_return_explanation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting
+- bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp (rolling page — checked 2026-12-17)
+- bd_vat_return_explanation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting (rolling page — checked 2026-12-17)
 - law_wet_ob_1968: https://wetten.overheid.nl/BWBR0002629/2026-01-01

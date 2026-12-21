@@ -4,8 +4,7 @@ source_ids: bd_vat_capital_revision, bd_vat_investment_services, bd_vat_investme
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -13,6 +12,14 @@ The official sources below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
 place. Where two official sources disagree, this note says so and the point
 is a manual review item.
+
+## Contents
+
+- First use and later years
+- Investment services from 2026
+- KOR and source conflict checks
+- Summary parameters
+- Official sources
 
 ## First use and later years
 
@@ -146,7 +153,7 @@ that inconsistency if relying on the example. The formula in this
 note and the capital-revision source supply consistent arithmetic; do not copy
 the conflicting example amount as an authoritative result.
 
-## Canonical repository parity data
+## Summary parameters
 
 ```yaml
 vat_adjustment_policy:
@@ -166,7 +173,7 @@ vat_adjustment_policy:
 - bd_vat_capital_revision: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/belaste_en_vrijgestelde_omzet/inschatting_van_het_gebruik2/herziening_aftrek_bij_investeringsgoederen2/herziening_aftrek_bij_investeringsgoederen
 - bd_vat_investment_services: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-aftrek-investeringsdiensten
 - bd_vat_investment_services_regulation: https://zoek.officielebekendmakingen.nl/stcrt-2024-41523.html
-- bd_vat_kor_revision: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/wat-betekent-meedoen-met-de-kleineondernemersregeling/moet-ik-mijn-btw-aftrek-herzien-vanwege-de-kleineondernemersregeling
+- bd_vat_kor_revision: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/wat-betekent-meedoen-met-de-kleineondernemersregeling/moet-ik-mijn-btw-aftrek-herzien-vanwege-de-kleineondernemersregeling (rolling page — checked 2026-12-17)
 - bd_vat_property_revision: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/onroerende_zaken/herziening_btw/
 - bd_vat_deduction_policy: https://zoek.officielebekendmakingen.nl/stcrt-2020-63000.html
 - bd_vat_deduction_policy_amendment_2026: https://zoek.officielebekendmakingen.nl/stcrt-2026-29217.html

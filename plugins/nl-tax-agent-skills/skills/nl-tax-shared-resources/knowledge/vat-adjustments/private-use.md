@@ -4,8 +4,7 @@ source_ids: bd_vat_private_use, bd_vat_mixed_investment_allocation, bd_vat_movab
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -13,6 +12,11 @@ The official sources below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
 place. Where two official sources disagree, this note says so and the point
 is a manual review item.
+
+## Contents
+
+- Cost/asset treatment
+- Official sources
 
 ## Cost/asset treatment
 
@@ -92,20 +96,20 @@ price cannot be established. Uncertain valuation/classification stays a
 specific question. Staff/relationship gifts require BUA screening instead of
 automatically stacking a private-use charge.
 
-The helper can return an evidenced split or cost-based draft calculation;
+`../calculations/vat-adjustments.md` gives an evidenced split or cost-based draft calculation;
 missing allocation, cost base, rate, use evidence, or prior deduction blocks
 only that affected line. Preserve unrounded components and distinct input/
 output effects for the owner and field map.
 
 ## Official sources
 
-- bd_vat_private_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/
+- bd_vat_private_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/ (rolling page — checked 2026-12-17)
 - bd_vat_mixed_investment_allocation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/gemengd_gebruik/investeringsgoederen/investeringsgoederen
 - bd_vat_movable_private_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/gemengd_gebruik/investeringsgoederen/roerende_investeringsgoederen/
-- bd_vat_computer_private_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/gemengd_gebruik/investeringsgoederen/roerende_investeringsgoederen/voorbeeld_computer_geheel_bedrijfsvermogen
+- bd_vat_computer_private_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/gemengd_gebruik/investeringsgoederen/roerende_investeringsgoederen/voorbeeld_computer_geheel_bedrijfsvermogen (rolling page — checked 2026-12-17)
 - bd_vat_free_services: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_berekenen_aan_uw_klanten/waarover_btw_berekenen/diensten/btw_betalen_over_gratis_diensten
 - bd_vat_mixed_other_goods_services: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/gemengd_gebruik/overige_roerende_goederen_en_diensten/overige_roerende_goederen_en_diensten
 - bd_vat_computer_partial_allocation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/gemengd_gebruik/investeringsgoederen/roerende_investeringsgoederen/voorbeeld_computer_gedeeltelijk_bedrijfsvermogen
-- bd_vat_private_only_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/uitsluitend_privegebruik
-- bd_vat_year_end_adjustments: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/btw-aangifte-waar-moet-u-aan-denken/laatste-btw-aangifte-van-het-jaar
-- bd_vat_return_explanation (Toelichting bij de btw-aangifte, 2025 and 2026 editions): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting
+- bd_vat_private_only_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/uitsluitend_privegebruik (rolling page — checked 2026-12-17)
+- bd_vat_year_end_adjustments: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/btw-aangifte-waar-moet-u-aan-denken/laatste-btw-aangifte-van-het-jaar (rolling page — checked 2026-12-17)
+- bd_vat_return_explanation (Toelichting bij de btw-aangifte, 2025 and 2026 editions): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting (rolling page — checked 2026-12-17)

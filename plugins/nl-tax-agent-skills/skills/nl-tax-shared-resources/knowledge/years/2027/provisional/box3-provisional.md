@@ -4,8 +4,7 @@ source_ids: bd_box3_2027_provisional, bd_provisional_rates_2027, bd_fisin_box3_a
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-11"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-21"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -14,6 +13,21 @@ Targeted agent check, 19 December 2026 — Allowance conflict, thresholds, two-d
 The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
 The source conflicts this note names were rechecked on 17 December 2026 and
 were unchanged on the official pages.
+
+## Contents
+
+- Rule
+- Actual-return boundary
+- Reference date (peildatum)
+- Heffingsvrij vermogen (tax-free allowance) 2027
+- Drempel schulden
+- Asset categories and fictitious return percentages
+- Box 3 tax rate 2027
+- Calculation method for provisional assessment
+- Partner allocation
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -118,6 +132,7 @@ overige bezittingen is already fixed.
    - Overige bezittingen * 6.38%
    - Aftrekbare schulden * 2.85%, subtracted from the asset returns
    - Aftrekbare schulden = max(0, total accepted qualifying Box 3 debts minus the debt threshold)
+   - If the resulting belastbaar rendement is negative, set it to EUR 0 (art. 5.2 lid 2 Wet IB 2001 / Overbruggingswet box 3): fictitious Box 3 income and tax are EUR 0 and cannot be negative
 2. **Bereken de rendementsgrondslag**
    - Rendementsgrondslag = banktegoeden + overige bezittingen - aftrekbare schulden
 3. **Bereken de grondslag sparen en beleggen**
@@ -138,9 +153,10 @@ overige bezittingen is already fixed.
      examples; note that the live Mijn Belastingdienst calculation and resulting
      beschikking remain authoritative.
 5. **Bereken het voordeel uit sparen en beleggen**
-   - Box 3 income = belastbaar rendement × (truncated percentage / 100)
-6. **Bereken hoeveel belasting moet worden betaald**
-   - Direct Box 3 tax = box 3 income * 36%
+   - Voordeel uit sparen en beleggen = belastbaar rendement × (truncated percentage / 100)
+6. **Bereken het belastbaar inkomen uit sparen en beleggen en de belasting**
+   - Subtract any remaining persoonsgebonden aftrek not absorbed in Box 1 (statutory order Box 1 → Box 3 → Box 2, art. 6.2 Wet IB 2001) once, floored at EUR 0: `belastbaar inkomen uit sparen en beleggen = max(0, voordeel uit sparen en beleggen − remaining persoonsgebonden aftrek)`. Any still-unused remainder passes to Box 2.
+   - Direct Box 3 tax = belastbaar inkomen uit sparen en beleggen * 36%
    - **Downstream effect on `algemene heffingskorting`:** Box 3 income raises
      `verzamelinkomen`. When `verzamelinkomen` falls in the 2027 AHK phase-out
      range (**EUR 30,910 to EUR 80,819**), each euro of Box 3 income also
@@ -196,6 +212,6 @@ partners for the fictitious calculation.
 ## Official sources
 
 - `bd_box3_2027_provisional` — Hoe is het box 3-inkomen op mijn voorlopige aanslag 2027 berekend?: https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-2027
-- `bd_provisional_rates_2027` — Voorlopige aanslag 2027: gebruikte tarieven en heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen
+- `bd_provisional_rates_2027` — Voorlopige aanslag 2027: gebruikte tarieven en heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen (rolling page — checked 2026-12-17)
 - `bd_fisin_box3_assets_debts_2027` — Fiscale informatie 2027, hoofdstuk 13 -- Bezittingen en schulden (box 3): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/bezittingen_en_schulden_box_3_
 - `bd_fisin_2027_belastingberekening` — Fiscale informatie 2027, hoofdstuk 29 -- Hoe wordt de belasting berekend?: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening

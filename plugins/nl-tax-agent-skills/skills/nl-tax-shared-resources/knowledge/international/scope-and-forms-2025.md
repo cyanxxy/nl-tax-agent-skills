@@ -4,8 +4,7 @@ source_ids: bd_intl_m_return, bd_intl_c_return, bd_intl_m_notes_2025, bd_intl_c_
 workflow: all
 tax_year: 2025
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -16,6 +15,17 @@ December 2026. No human or tax-professional review has taken place. Where two
 official sources disagree, this note says so and the point is a manual review
 item. The note supports preparation of the 2025 M or C return; it never
 computes the final liability, which the Belastingdienst sets.
+
+## Contents
+
+- Return and filing basis
+- Filing deadlines and extensions (M and C returns — not resident P deadlines)
+- Exact residence and preparation periods
+- Currency conversion (2025)
+- Partial foreign tax liability (30%-bewijsregel)
+- Conserved income and revisierente (te conserveren inkomen)
+- Runtime instruction
+- Official sources
 
 ## Return and filing basis
 
@@ -220,13 +230,13 @@ certification, paper-return and payment actions belong to a human.
 
 ## Official sources
 
-- bd_intl_m_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/deels-niet-in-nederland-wonen-m-aangifte-doen
+- bd_intl_m_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/deels-niet-in-nederland-wonen-m-aangifte-doen (rolling page — checked 2026-12-20)
 - bd_intl_c_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/buitenlands-belastingplichtig-hoe-doe-ik-aangifte-inkomstenbelasting
 - bd_intl_m_notes_2025: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_m_biljet_ib3271t51fd.pdf
 - bd_intl_c_notes_2025: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_c_biljet_ib3161t51fd.pdf
 - bd_intl_m_window_2025: https://fiscaaldienstverleners.belastingdienst.nl/aangifte-ib-2025-voor-migranten-pas-vanaf-1-mei-2026-mogelijk/
 - bd_intl_uitstel_buitenland: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/uitstel-aanvragen-belastingaangifte-buitenland-hoe-doe-ik-dat
-- bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel
+- bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel (rolling page — checked 2026-12-20)
 - bd_intl_refund_interest: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_ontvangen_bij_inkomstenbelasting
 - bd_intl_fisin_2025_revisierente: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/revisierente
 - bd_odb_ihz_biljetten_2025: https://odb.belastingdienst.nl/wp-content/uploads/2026/05/IHZ-VPB-Biljetten-2025-v07.zip

@@ -97,7 +97,7 @@ Keep foreign-service country/treatment and any ICP follow-up visible.
 | [purchase group] | [period] | [ev_ID] | [confirmed/open] | [EUR] | [EUR] | [F/U/C/?] |
 | [carried 5b correction from <year> <original period>] | [next return after discovery] | [ev_ID] | [confirmed/open] | [signed EUR] | [signed EUR] | [F/U/C/?] |
 
-Record exclusions, accepted helper adjustment formulas and confirmed adviser
+Record exclusions, accepted adjustment formulas and confirmed adviser
 figures with provenance, timing, source IDs and duplicate/cap checks.
 
 ## VAT rubric reconciliation
@@ -162,7 +162,7 @@ operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.7"
+plugin_version: "0.8.8"
 workflow: vat_<year>_<period>
 tax_year: null
 period: ""

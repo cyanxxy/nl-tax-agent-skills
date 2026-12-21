@@ -36,11 +36,11 @@ One ordinary main residence may receive a review estimate. Two homes, sale/purch
 ### 3.6 Tariefsaanpassing
 
 - Treat `tariefsaanpassing` as a separate tax-benefit adjustment; it is never part of `box1_own_home_balance` and is not added to taxable Box 1 income.
-- If the taxpayer's box 1 income falls in the top bracket (threshold per `../../../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md`):
-  - Calculate the portion of deductible own-home costs that falls in the top bracket
-  - Cap the effective deduction rate at the 2025 deduction-rate cap from `../../../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md` (bd_own_home_deduction_cap_2025 / bd_deduction_rate_cap_2025)
-  - Calculate the tariefsaanpassing amount (difference between the top bracket rate and the capped deduction rate)
-- If income is below the top bracket: no tariefsaanpassing applies
+- Follow the gross-cost formula in `../../../nl-tax-shared-resources/knowledge/calculations/box1-own-home.md`: test whether Box 1 taxable income **before** the listed deductions (`I + P`) exceeds the schijf 3 threshold from `../../../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md` — do not test taxable income `I` after deductions alone.
+  - Combine gross `total_deductible_own_home_costs` (not the net own-home balance and not the Hillen deduction) with any other listed deductions (persoonsgebonden aftrek, ondernemersaftrek, positive MKB-winstvrijstelling, positive terbeschikkingstellingsvrijstelling) into one `P`
+  - Compute `grondslag = min(P, max(0, I + P - threshold))`
+  - Multiply `grondslag` by the rate difference between the top bracket rate (`box1-rates.md`) and the 2025 deduction-rate cap (`../../../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md`, `bd_deduction_rate_cap_2025`)
+- If `I + P` does not exceed the top-bracket threshold: no tariefsaanpassing applies
 
 ### 3.7 Hillenregeling
 
@@ -53,7 +53,7 @@ One ordinary main residence may receive a review estimate. Two homes, sale/purch
 
 - `box1_own_home_balance = eigenwoningforfait - total_deductible_own_home_costs - hillen_deduction`
 - `total_deductible_own_home_costs` includes mortgage interest, qualifying financing costs, and periodic erfpacht, opstal, or beklemming.
-- Use the Box 1 helper's verified `total_deductible_own_home_costs`, `hillen_deduction`, and `box1_own_home_balance`, derived from cited evidence, and record missing or uncertain qualification facts for manual review.
+- Calculate `total_deductible_own_home_costs`, `hillen_deduction`, and `box1_own_home_balance` from cited evidence with `../../../nl-tax-shared-resources/knowledge/calculations/box1-own-home.md`, and record missing or uncertain qualification facts for manual review.
 - Add only `box1_own_home_balance` to taxable Box 1 income. Tariefsaanpassing is separate from box1_own_home_balance: keep it in a separate review table as a tax-benefit adjustment.
 
 ### 3.8a Letting part of the home (draft screen)

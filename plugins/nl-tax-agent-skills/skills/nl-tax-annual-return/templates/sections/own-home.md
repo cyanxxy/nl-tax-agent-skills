@@ -29,15 +29,16 @@ One ordinary main residence may receive a review estimate. Two homes, sale/purch
 
 ### Tariefsaanpassing
 
-Tariefsaanpassing is separate from box1_own_home_balance: it is a tax-benefit adjustment and is never added to taxable Box 1 income.
+Tariefsaanpassing is separate from box1_own_home_balance: it is a tax-benefit adjustment and is never added to taxable Box 1 income. Follow the gross-cost formula in `../../../nl-tax-shared-resources/knowledge/calculations/box1-own-home.md`, combining gross `total_deductible_own_home_costs` (not the net own-home balance and not the Hillen deduction) with any other listed deductions in one `P`.
 
-[If taxpayer income is in the top bracket above [threshold from `../../../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md`]:]
+[If Box 1 taxable income before the listed deductions (`I + P`) exceeds [threshold from `../../../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md`]:]
 
-- Portion of deductible own-home costs falling in schijf 3: EUR [amount] -- Src: C:...
-- Tariefsaanpassing: EUR [amount] x ([top bracket rate from `box1-rates.md`] - [deduction-rate cap from `../../../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md`]) = EUR [amount] -- Src: C:...
+- Combined gross listed deductions (`P`, including `total_deductible_own_home_costs`): EUR [amount] -- Src: C:...
+- Grondslag (`min(P, max(0, I + P - threshold))`): EUR [amount] -- Src: C:...
+- Tariefsaanpassing: EUR [grondslag] x ([top bracket rate from `box1-rates.md`] - [deduction-rate cap from `../../../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md`]) = EUR [amount] -- Src: C:...
 - Effective deduction rate for this portion: [deduction-rate cap from `deductions.md`]
 
-[If income is below schijf 3: "Not applicable -- income does not exceed the schijf 3 threshold."]
+[If `I + P` does not exceed the schijf 3 threshold: "Not applicable -- Box 1 income before the listed deductions does not exceed the schijf 3 threshold."]
 
 ### Hillenregeling
 
@@ -60,7 +61,7 @@ Tariefsaanpassing is separate from box1_own_home_balance: it is a tax-benefit ad
 
 `box1_own_home_balance = eigenwoningforfait - total_deductible_own_home_costs - hillen_deduction`
 
-[A negative balance reduces box 1 taxable income. Verify optional helper output against the cited evidence; if any cost qualification or complex-home fact is unresolved, preserve it as manual review.]
+[A negative balance reduces box 1 taxable income. Verify the calculation against the cited evidence; if any cost qualification or complex-home fact is unresolved, preserve it as manual review.]
 
 ### Separate tax-benefit adjustment review
 

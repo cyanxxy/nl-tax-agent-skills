@@ -4,8 +4,19 @@ source_ids: bd_aangifte_ondernemers_2025, bd_ondernemer_cijfers_aangifte_2025, b
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-08-15"
 review_status: reviewed
+review_basis: agent_verified
+
+## Contents
+
+- Rule
+- Portal and channel
+- Structure of the winstaangifte
+- Deadlines (2025 resident return, filed in 2026)
+- Evidence to collect
+- Developer instruction
+- Official sources
 
 ## Rule
 

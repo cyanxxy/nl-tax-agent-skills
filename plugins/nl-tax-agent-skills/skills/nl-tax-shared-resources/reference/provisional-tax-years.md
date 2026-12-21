@@ -47,18 +47,20 @@ and a complete workflow identity in Appendix A.
 | Own home | `../knowledge/years/2026/provisional/own-home.md` | `../knowledge/years/2027/provisional/own-home.md` |
 | Refund and payment timing | `../knowledge/years/2026/provisional/refund-payment-timing.md` | `../knowledge/years/2027/provisional/refund-payment-timing.md` |
 | Expected business profit | `../knowledge/years/2026/provisional/winst-provisional-2026.md` | `../knowledge/years/2027/provisional/winst-provisional-2027.md` |
-| Personal deductions | `../knowledge/years/2025/annual/deductions.md` for the method | `../knowledge/years/2027/personal-deductions.md` (2026 amounts included) |
+| Personal deductions | `../knowledge/deductions/personal-deductions-2026-2027.md` (2026 columns) | `../knowledge/deductions/personal-deductions-2026-2027.md` (2027 columns) |
 | Zvw companion | `../knowledge/years/2026/provisional/zvw-provisional-2026.md` | `../knowledge/years/2027/provisional/zvw-provisional-2027.md` |
-| Baseline and delta (VVA/EVA) | `../knowledge/years/2026/provisional/vva-eva-baseline-delta.md` | `../knowledge/years/2026/provisional/vva-eva-baseline-delta.md` for the shared method only |
+| Baseline and delta (VVA/EVA) | `../knowledge/provisional/vva-eva-baseline-delta.md` | `../knowledge/provisional/vva-eva-baseline-delta.md` |
+| Calculation method, both years | `../knowledge/calculations/` | `../knowledge/calculations/` |
 
 ## Using these sources
 
 The 2027 notes were agent-checked on 11 and 17 December 2026. Targeted
 checks on 19 December are recorded by topic in the notes. Apply the
 agent-verified disclosure and conflict policy in `../boundaries.md`.
-Use the active column for dates, form, sources and figures. For profit and
-Zvw the 2027 notes also use the shared method in the corresponding 2026
-notes. Never carry a figure forward without a reviewed estimate.
+Use the active column for dates, form, sources and figures. The method for the
+profit estimate and the Zvw assessment, the same for both years, is in
+`../knowledge/calculations/winst.md`. Never carry a figure forward without a
+reviewed estimate.
 
 Use the 2027 request note to distinguish normal renewal, a non-renewal
 letter and a pending assessment. For late changes check the baseline against

@@ -4,10 +4,23 @@ source_ids: bd_vermogensetikettering, bd_wat_is_afschrijven, bd_afschrijving_ber
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-12-21"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- Vermogensetikettering: screening thresholds
+- Duurzaam overtollige liquide middelen (explain only)
+- Afschrijving: what it is and how much
+- The EUR 450 small-purchase rule
+- Afschrijvingsbeperking op gebouwen (explain only)
+- Privegebruik woning: woningforfait (art. 3.19 Wet IB 2001)
+- Fiscale reserves -- keep manual review
+- Willekeurige afschrijving -- keep manual review
+- Developer instruction
+- Official sources
 
 ## Rule
 
@@ -284,16 +297,35 @@ paid during the investment year.
   reset to what it would have been without willekeurige afschrijving, and the
   difference between the old and the new boekwaarde is winst. For zeeschepen
   the window is ten years.
-- **Variants other than the starters scheme are manual review.** The Vamil
-  variant for milieubedrijfsmiddelen (its free-depreciation percentage sits in
-  `investeringsaftrek.md`) and the zeeschepen variant both carry their own
-  ceilings, RVO or shipping conditions, and terugname mechanics. Route them.
-- **The temporary 2023 scheme is closed.** It covered only assets for which the
+- **Variants other than the starters scheme are manual review.** First ask
+  which variant applies (Vamil, startende ondernemer, zeeschepen, or the closed
+  2023 scheme) and never blend them. The Vamil variant for
+  milieubedrijfsmiddelen sits in `investeringsaftrek.md` (75% free depreciation,
+  3-month RVO notification deadline, combined EUR 2,500 minimum per melding).
+  Under art. 10-12 Uitvoeringsregeling willekeurige afschrijving 2001, the
+  **zeeschepen** variant caps free depreciation per calendar year at a stated
+  share of the depreciable acquisition or production cost, allows it **only in
+  so far as the winst uit zeescheepvaart remains positive without it**, carries
+  unused headroom to the next year, and sets a **10-year** art. 3.38 terugname
+  period. Route both Vamil and zeeschepen schedules to manual review rather than
+  reasoning from the starters scheme.
+- **The temporary 2023 scheme is closed.** Under art. 13-15 Uitvoeringsregeling
+  willekeurige afschrijving 2001 it covered only assets for which the
   obligations were entered into, or the voortbrengingskosten made, in calendar
-  year 2023, and required the asset to be taken into use before 1 January 2026
-  (art. 13-15 Uitvoeringsregeling willekeurige afschrijving 2001). If an asset in
-  the 2025 accounts was committed to in 2023 under that scheme, route the
-  schedule to manual review; do not extend the scheme to any later investment.
+  year 2023 and which were taken into use before 1 January 2026; allowed
+  willekeurige afschrijving **once only and at most 50%** of the acquisition or
+  production cost (art. 14); ended its art. 3.38 terugname period on
+  **31 December 2025** (art. 15); and excluded gebouwen, schepen, vliegtuigen,
+  bromfietsen, motorrijwielen, personenauto's other than zero-CO2 cars and cars
+  for beroepsvervoer, immateriele activa, dieren, public roads, paths, bridges
+  and tunnels, assets mainly made available to third parties (short-term
+  successive rental excepted), and assets already written off freely on another
+  basis (art. 13 lid 2). If an asset in the 2025 accounts was committed to in
+  2023 under that scheme, route the schedule to manual review; do not extend the
+  scheme to any later investment. Also recognise historical lapsed chapters
+  (arbo-bedrijfsmiddelen lapsed 1 January 2005; continentaal plat, film, and
+  nieuwe gebouwen in aangewezen gemeenten lapsed 1 January 2003) and route them
+  to manual review rather than applying them.
 - **Startende ondernemer variant.** It exists in its own right, is restricted to
   an eenmanszaak, maatschap, commanditaire vennootschap or vennootschap onder
   firma that meets the startersaftrek conditions, and applies to assets bought in

@@ -4,8 +4,22 @@ source_ids: bd_kosten_aanloopfase, bd_urencriterium_2025, bd_startersaftrek_2025
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-08-15"
 review_status: reviewed
+review_basis: agent_verified
+
+## Contents
+
+- Rule
+- Aanloopkosten -- costs made before the enterprise started
+- Assets acquired before the start
+- Urencriterium in a first partial year
+- Startersaftrek (art. 3.76 lid 3)
+- Startersaftrek bij arbeidsongeschiktheid (art. 3.78a)
+- Willekeurige afschrijving voor startende ondernemers
+- Manual-review boundaries
+- Developer instruction
+- Official sources
 
 ## Rule
 

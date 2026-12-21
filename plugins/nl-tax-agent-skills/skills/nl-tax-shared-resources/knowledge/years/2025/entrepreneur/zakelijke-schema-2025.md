@@ -4,10 +4,25 @@ source_ids: bd_aangifte_ondernemers_2025, bd_ondernemer_cijfers_aangifte_2025, b
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
+
+## Contents
+
+- Rule
+- The two-part return, and what is never prefilled
+- What the taxpayer enters, and what the aangifte computes
+- Ordering: a checklist, not a wizard
+- Winst-en-verliesrekening -- rubriek inventory
+- Balans -- rubriek inventory, two columns
+- Entrepreneur questions the form asks
+- Priveonttrekkingen en -stortingen
+- Double-entry fields -- the same fact on two screens
+- Vermogensvergelijking -- the self-check
+- Field identifiers
+- Developer instruction
+- Official sources
 
 ## Rule
 

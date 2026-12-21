@@ -4,8 +4,9 @@ source_ids: bd_box2_income_ab_guidance
 workflow: annual_return, provisional_assessment
 tax_year: 2025, 2026
 status: active
-last_reviewed: "2026-05-20"
+last_checked: "2026-05-20"
 review_status: reviewed
+review_basis: human_reviewed
 
 ## Rule
 
@@ -36,4 +37,4 @@ submission.
 
 ## Official sources
 
-- `bd_box2_income_ab_guidance` — Inkomsten uit aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang
+- `bd_box2_income_ab_guidance` — Inkomsten uit aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang/inkomsten_uit_aanmerkelijk_belang (rolling page — checked 2026-05-20)

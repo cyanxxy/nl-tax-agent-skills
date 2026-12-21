@@ -92,6 +92,6 @@ question is open, do not preload Phase 5.5 or the credits note.
 
 - Total persoonsgebonden aftrek
 - Note the allocation order: box 1 first, then box 3, then box 2
-- If fiscal partners: note allocation options and model scenarios; do not assume the highest marginal-rate partner is always best. Partner allocation of these deductions is finalized in Phase 6 via `../../../nl-tax-shared-resources/helpers/partner-deductions.md`.
+- If fiscal partners: note allocation options and model scenarios; do not assume the highest marginal-rate partner is always best. Partner allocation of these deductions is finalized in Phase 6 via `../../../nl-tax-shared-resources/knowledge/calculations/partner-deductions.md`.
 
 ---

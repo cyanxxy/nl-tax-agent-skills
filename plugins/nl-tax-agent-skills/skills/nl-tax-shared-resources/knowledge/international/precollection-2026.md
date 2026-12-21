@@ -4,10 +4,10 @@ source_ids: bd_intl_fisin_2026, bd_intl_partial_foreign_liability, bd_intl_m_not
 workflow: all
 tax_year: 2026
 status: preparation_only
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
+form_published: false
 
 The official sources below were read and compared with this note by the
 agent on 16 and 17 December 2026. No human or tax-professional review has
@@ -81,6 +81,6 @@ separate workflow with its own sources and consent.
 ## Official sources
 
 - bd_intl_fisin_2026: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/u_woont_buiten_nederland
-- bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel
+- bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel (rolling page — checked 2026-12-17)
 - bd_intl_m_notes_2026: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_m_biljet_ib3271t61fd.pdf
-- bd_intl_m_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/deels-niet-in-nederland-wonen-m-aangifte-doen
+- bd_intl_m_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/deels-niet-in-nederland-wonen-m-aangifte-doen (rolling page — checked 2026-12-17)

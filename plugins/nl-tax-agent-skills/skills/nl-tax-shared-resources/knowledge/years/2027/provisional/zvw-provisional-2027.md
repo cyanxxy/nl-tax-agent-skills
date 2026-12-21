@@ -4,8 +4,7 @@ source_ids: bd_fisin_zvw_2027, bd_zvw_provisional_aanslag, bd_provisional_change
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-11"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -90,5 +89,5 @@ estimate outside the field map is permitted only when explicitly asked).
 ## Official sources
 
 - `bd_fisin_zvw_2027` — Fiscale informatie 2027, hoofdstuk 28 -- Inkomensafhankelijke bijdrage Zorgverzekeringswet: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/inkomensafhankelijke_bijdrage_zorgverzekeringswet
-- `bd_zvw_provisional_aanslag` — Waarom krijg ik een voorlopige aanslag Zvw?: https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/voorlopige-aanslag-zvw
-- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
+- `bd_zvw_provisional_aanslag` — Waarom krijg ik een voorlopige aanslag Zvw?: https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/voorlopige-aanslag-zvw (rolling page — checked 2026-12-17)
+- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen (rolling page — checked 2026-12-17)

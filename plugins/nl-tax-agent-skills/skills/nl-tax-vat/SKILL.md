@@ -52,7 +52,7 @@ start a second filing only when the taxpayer needs it. Common links:
   in draft as the `VAT source-content review` blocker. Give the review-basis
   notice once per `boundaries.md` before the first figures.
 - **Adjustments.** For private use, pro-rata, revision, property, BUA or margin,
-  use [the VAT adjustments helper](../nl-tax-shared-resources/helpers/vat-adjustments.md).
+  use [the VAT adjustments guide](../nl-tax-shared-resources/knowledge/calculations/vat-adjustments.md).
   An unresolved classification or election blocks only its own line. Do not
   elect KOR or a property or margin treatment for the taxpayer.
 - **No silent zeros.** Figures stated in chat are valid sourced inputs. A missing

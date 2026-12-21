@@ -4,8 +4,9 @@ source_ids: bd_provisional_change_2026
 workflow: provisional_assessment
 tax_year: 2026
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-07-16"
 review_status: reviewed
+review_basis: agent_verified
 
 ## Rule
 
@@ -31,7 +32,7 @@ No live page states until when a change to the voorlopige aanslag 2025 was
 carried into 2026. If the taxpayer changed 2025 after 15 October 2025, do not
 assume the change followed: check whether it shows on the 2026 assessment and
 re-derive the 2026 estimate from the taxpayer's own current forecast. The
-cutoffs for a late 2026 change are in the 2027 `change-flow.md`.
+cutoffs for a late 2026 change are in `../../2027/provisional/change-flow.md`.
 
 ## Common reasons to change
 
@@ -81,4 +82,4 @@ Do not prepare only the changed fields. The Belastingdienst guidance requires al
 
 ## Official sources
 
-- `bd_provisional_change_2026` — In 4 stappen zelf online uw voorlopige aanslag 2026 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
+- `bd_provisional_change_2026` — In 4 stappen zelf online uw voorlopige aanslag 2026 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen (rolling page — checked 2026-07-16)

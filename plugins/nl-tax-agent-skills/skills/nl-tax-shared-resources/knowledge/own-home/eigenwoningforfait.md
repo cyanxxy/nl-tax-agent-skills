@@ -4,8 +4,7 @@ source_ids: bd_fisin_2025_eigen_woning, bd_eigenwoningforfait_2025_2026, bd_eige
 workflow: all
 tax_year: all
 status: active
-last_reviewed: "2026-07-16"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -20,7 +19,7 @@ The eigenwoningforfait is the deemed owner-occupied-home income added to box 1 f
 - Hillen compares eigenwoningforfait with `total_deductible_own_home_costs`, not mortgage interest alone.
 - `box1_own_home_balance = eigenwoningforfait - total_deductible_own_home_costs - hillen_deduction`.
 - Tariefsaanpassing is separate from box1_own_home_balance: it is a tax-benefit adjustment and is not taxable Box 1 income.
-- The agent may use optional helper values as review inputs after verifying the cited evidence. Missing or uncertain qualification facts remain manual review.
+- The agent may use calculated values as review inputs after verifying the cited evidence. Missing or uncertain qualification facts remain manual review.
 - One ordinary main residence may receive a review estimate. Two homes, sale/purchase overlap, temporary double-home deductions, divorce use, and other complex cases must collect facts and route to manual review.
 
 ## 2025 table
@@ -68,6 +67,6 @@ For 2026, the aftrek wegens geen of geringe eigenwoningschuld applies to 71.867%
 ## Official sources
 
 - `bd_fisin_2025_eigen_woning` — Fiscale informatie 2025 — Eigen woning en restschuld vroegere eigen woning (2025 eigenwoningforfait table): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/eigen_woning_en_restschuld_vroegere
-- `bd_eigenwoningforfait_2025_2026` — Eigenwoningforfait - wat is het en hoe bereken ik het? (2026+ table): https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait
-- `bd_eigenwoningforfait_multiple_homes` — Verschillende woningen in het jaar: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/eigenwoningforfait/verschillende_woningen_in_het_jaar/
-- `bd_woz_value_provisional_2026` — Hulp bij de voorlopige aanslag — wat neemt u mee?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hulp-bij-de-voorlopige-aanslag-wat-neemt-u-mee
+- `bd_eigenwoningforfait_2025_2026` — Eigenwoningforfait - wat is het en hoe bereken ik het? (2026+ table): https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait (rolling page — checked 2026-12-20)
+- `bd_eigenwoningforfait_multiple_homes` — Verschillende woningen in het jaar: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/eigenwoningforfait/verschillende_woningen_in_het_jaar/ (rolling page — checked 2026-12-20)
+- `bd_woz_value_provisional_2026` — Hulp bij de voorlopige aanslag — wat neemt u mee?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hulp-bij-de-voorlopige-aanslag-wat-neemt-u-mee (rolling page — checked 2026-12-20)

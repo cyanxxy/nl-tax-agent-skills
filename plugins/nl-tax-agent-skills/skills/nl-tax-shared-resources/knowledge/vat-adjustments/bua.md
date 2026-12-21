@@ -4,8 +4,7 @@ source_ids: bd_vat_bua_scope, bd_vat_bua_threshold, bd_vat_bua_exceptions, bd_va
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -61,7 +60,7 @@ Return incomplete beneficiary coverage and special-benefit classification as
 explicit questions. Do not infer a complete annual threshold from one quarter
 or one gift invoice.
 
-## Canonical repository parity data
+## Summary parameters
 
 ```yaml
 vat_adjustment_policy:
@@ -75,4 +74,4 @@ vat_adjustment_policy:
 - bd_vat_bua_threshold: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/personeelsvoorzieningen_en_relatiegeschenken/drempelbedrag_personeelsvoorzieningen_giften_en_relatiegeschenken
 - bd_vat_bua_exceptions: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/personeelsvoorzieningen_en_relatiegeschenken/toegestane_aftrek_personeelsvoorzieningen
 - bd_vat_bua_contribution_policy: https://zoek.officielebekendmakingen.nl/stcrt-2023-28124.html
-- bd_vat_year_end_adjustments: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/btw-aangifte-waar-moet-u-aan-denken/laatste-btw-aangifte-van-het-jaar
+- bd_vat_year_end_adjustments: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/btw-aangifte-waar-moet-u-aan-denken/laatste-btw-aangifte-van-het-jaar (rolling page — checked 2026-12-17)

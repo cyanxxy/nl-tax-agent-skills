@@ -4,8 +4,7 @@ source_ids: bd_reisaftrek_conditions, bd_reisaftrek_tables, bd_fisin_2027_reisaf
 workflow: knowledge_only
 tax_year: 2025, 2026, 2027
 status: active
-last_verified: "2026-12-19"
-last_agent_verified: "2026-12-19"
+last_checked: "2026-12-19"
 review_status: reviewed
 review_basis: agent_verified
 

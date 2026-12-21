@@ -1,13 +1,27 @@
 # Rule note: Vervoer en autokosten 2025
 
-source_ids: bd_bijtelling_auto_2025, bd_bijtelling_privegebruik_auto_2021, bd_bijtelling_privegebruik_auto_2022, bd_bijtelling_privegebruik_auto_2023, bd_bijtelling_privegebruik_auto_2024, bd_privegebruik_auto_ondernemer, bd_bijzondere_situaties_privegebruik_auto, bd_waarde_van_de_auto, bd_rittenregistratie, bd_uitsluitend_zakelijk_gebruik_bestelauto, bd_bestelauto_niet_prive_gebruiken, bd_verklaring_geen_privegebruik_auto, bd_keuzemogelijkheden_auto, bd_vermogensetikettering, bd_privevervoermiddel_2025, bd_zakelijk_gebruik_privevervoermiddel, bd_privegebruik_andere_vervoermiddelen, bd_overzicht_aftrekbare_zakelijke_kosten, bd_fisin2025_h6_winst_uit_onderneming, ola_ih2025_wa_privegebruik_auto, wet_ib_3_20_2025, wet_ib_3_20a_2025, wet_ib_3_14_2025, law_wet_inkomstenbelasting_2001
+source_ids: bd_bijtelling_auto_2025, bd_bijtelling_privegebruik_auto_2021, bd_bijtelling_privegebruik_auto_2022, bd_bijtelling_privegebruik_auto_2023, bd_bijtelling_privegebruik_auto_2024, bd_privegebruik_auto_ondernemer, bd_bijzondere_situaties_privegebruik_auto, bd_waarde_van_de_auto, bd_rittenregistratie, bd_uitsluitend_zakelijk_gebruik_bestelauto, bd_bestelauto_niet_prive_gebruiken, bd_verklaring_geen_privegebruik_auto, bd_keuzemogelijkheden_auto, bd_vermogensetikettering, bd_privevervoermiddel_2025, bd_zakelijk_gebruik_privevervoermiddel, bd_privegebruik_andere_vervoermiddelen, bd_overzicht_aftrekbare_zakelijke_kosten, bd_fisin2025_h6_winst_uit_onderneming, ola_ih2025_wa_privegebruik_auto, wet_ib_3_20_2025, wet_ib_3_20a_2025, wet_ib_3_14_2025, stcrt_2026_6596_youngtimer, rijk_2027_changes_dec16, law_wet_inkomstenbelasting_2001
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-12-21"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- Car in the ondernemingsvermogen or in privevermogen
+- Bijtelling privegebruik auto: car first admitted in 2025
+- Rittenregistratie and the 500-kilometre test
+- Bestelauto
+- Prive-auto or other private vehicle used for business
+- Fiets van de zaak
+- Scooter, motor and other vehicles on the balance sheet -- explain only
+- Openbaar vervoer, taxi and air travel
+- Geldboetes and related costs
+- Developer instruction
+- Official sources
 
 ## Rule
 
@@ -185,9 +199,12 @@ the same rule.
   the moment the car is older than 15 years. Fisin 2025 hoofdstuk 6 example: a
   car that turns 15 on 1 May uses the cataloguswaarde for the first 4 months and
   the waarde in het economisch verkeer for the remaining months.
-- **2026 is different.** From 2026 the age is 16 years
-  (bd_privegebruik_auto_ondernemer, bd_waarde_van_de_auto: "regeling t/m 2025"
-  is 15 years). Never carry the 16-year rule into the 2025 return.
+- **Later years are different.** In 2026 the age is 16 years
+  (`bd_privegebruik_auto_ondernemer`, `bd_waarde_van_de_auto`: "regeling t/m
+  2025" is 15 years), with a one-year transitional decree
+  (`stcrt_2026_6596_youngtimer`) for qualifying cars that already reached 15 in
+  2025; in 2027 the age rises to 17 years (`rijk_2027_changes_dec16`). Never
+  carry those later-year rules into the 2025 return.
 - **What to collect.** Ask for the date of first use (in the Netherlands or
   abroad) and the waarde in het economisch verkeer with its substantiation, plus
   the private-kilometre evidence. The cap at the actual car costs, the eigen
@@ -416,4 +433,6 @@ car belongs to the ondernemingsvermogen.
 - `wet_ib_3_20_2025` — Artikel 3.20 Wet IB 2001 - Bijtelling privegebruik auto (geldend 1-1-2025): https://wetten.overheid.nl/BWBR0011353/2025-01-01/0/Hoofdstuk3/Afdeling3.2/Paragraaf3.2.2/Artikel3.20/afdrukken
 - `wet_ib_3_20a_2025` — Artikel 3.20a Wet IB 2001 - Bijtelling privegebruik fiets (geldend 1-1-2025): https://wetten.overheid.nl/BWBR0011353/2025-01-01/0/Hoofdstuk3/Afdeling3.2/Paragraaf3.2.2/Artikel3.20a/afdrukken
 - `wet_ib_3_14_2025` — Artikel 3.14 Wet IB 2001 - Algemeen niet aftrekbare kosten (geldend 01-01-2025): https://wetten.overheid.nl/BWBR0011353/2025-01-01/0/Hoofdstuk3/Afdeling3.2/Paragraaf3.2.2/Artikel3.14/afdrukken
+- `stcrt_2026_6596_youngtimer` — Besluit van 12 februari 2026, nr. 2026-2493 (overgangstermijn versobering youngtimerregeling 2026): https://zoek.officielebekendmakingen.nl/stcrt-2026-6596.html
+- `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0011353/

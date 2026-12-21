@@ -4,8 +4,19 @@ source_ids: bd_box3_2025_calc, bd_box3_2025_actual_return, bd_box3_2025_worked_e
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-05-15"
+last_checked: "2026-05-15"
 review_status: reviewed
+review_basis: agent_verified
+
+## Contents
+
+- Rule
+- Example 1: Savings only, single taxpayer
+- Example 2: Mixed portfolio, actual return lower
+- Example 3: Fiscal partners, savings only
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -141,7 +152,7 @@ Use these constants for 2025 annual return examples:
 When generating box 3 examples or performing calculations in the workpack:
 
 1. Always show the official calculation chain: belastbaar rendement, rendementsgrondslag, grondslag sparen en beleggen, aandeel in rendementsgrondslag, box 3 income, and tax.
-2. For actual return comparisons, show both methods side by side with a clear recommendation note.
+2. For actual return comparisons, show both calculations side by side and note that the official filing environment compares them and uses the lower amount. Never recommend or select a method.
 3. For fiscal partners, compute allocation scenarios for the grondslag sparen en beleggen.
 4. Present monetary outputs in whole euros and truncate the aandeel percentage toward zero to two decimal places, matching the official examples.
 5. Do not deduct custody fees, transaction costs, management fees, maintenance costs, or adviser fees from actual return.

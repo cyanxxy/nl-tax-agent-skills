@@ -4,8 +4,7 @@ source_ids: bd_vat_car_private_use, bd_vat_car_commuting, bd_vat_car_policy, bd_
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -18,6 +17,13 @@ These are VAT rules for both years, separate from income-tax
 bijtelling. An IB no-bijtelling conclusion is not proof of no VAT private use.
 VAT commuting includes travel between home and a fixed workplace; ordinary
 customer-site travel is not automatically commuting.
+
+## Contents
+
+- Forfait and cap
+- Actual use
+- Summary parameters
+- Official sources
 
 ## Forfait and cap
 
@@ -127,4 +133,4 @@ vat_adjustment_policy:
 - bd_vat_car_policy: https://zoek.officielebekendmakingen.nl/stcrt-2020-35053.html
 - bd_vat_car_ib_2025: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/winst_uit_onderneming
 - bd_vat_car_ib_2026: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/winst_uit_onderneming
-- bd_vat_computer_private_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/gemengd_gebruik/investeringsgoederen/roerende_investeringsgoederen/voorbeeld_computer_geheel_bedrijfsvermogen
+- bd_vat_computer_private_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/gemengd_gebruik/investeringsgoederen/roerende_investeringsgoederen/voorbeeld_computer_geheel_bedrijfsvermogen (rolling page — checked 2026-12-17)

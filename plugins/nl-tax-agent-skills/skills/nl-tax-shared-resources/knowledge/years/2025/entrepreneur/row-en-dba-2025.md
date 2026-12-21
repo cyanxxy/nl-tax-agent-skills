@@ -4,10 +4,32 @@ source_ids: bd_bron_van_inkomen, bd_ondernemer_criteria_2025, bd_ondernemerschec
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- Step 0 -- the bron van inkomen pre-screen (mandatory, runs first)
+- Step 1 -- the three box 1 labour-income sources
+- Step 2 -- winst uit onderneming: three cumulative requirements
+- Step 3 -- the eight ondernemer criteria
+- What does NOT decide IB-ondernemerschap
+- Medegerechtigde and other forms outside standard scope
+- What resultaat uit overige werkzaamheden keeps
+- What resultaat uit overige werkzaamheden loses -- and what that costs
+- Special categories with their own 2025 limits
+- Bijdrage Zvw over the resultaat uit overig werk
+- Where the resultaat is reported, and what evidence is needed
+- Fiscal-partner allocation
+- What the joint assessment decides -- and what it does not
+- The loondienst test, in outline
+- Handhaving from 1 January 2025 onward
+- What an arbeidsrelatie correction does to the ZZP'er's own return
+- A modelovereenkomst does not prove IB-ondernemerschap
+- Developer instruction
+- Official sources
 
 ## Rule
 
@@ -697,7 +719,7 @@ Current status of the scheme:
 - `bd_fisin2025_row` — Fiscale informatie 2025, hoofdstuk 5 Inkomsten uit overig werk: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/inkomsten_uit_overig_werk
 - `fisin2025_fiscaal_partnerschap` — Fiscale informatie 2025 - hoofdstuk 1 Fiscaal partnerschap: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/fiscaal_partnerschap
 - `bd_beperkt_aftrekbare_kosten_2025` — Drempel beperkt aftrekbare kosten 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/drempel-beperkt-aftrekbare-kosten-2025
-- `bd_zvw_resultaat_overig_werk` — Bijdrage Zorgverzekeringswet over resultaat uit overig werk: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/werken/niet_in_loondienst_werken/zorgverzekeringswet
+- `bd_zvw_resultaat_overig_werk` — Bijdrage Zorgverzekeringswet over resultaat uit overig werk: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/werken/niet_in_loondienst_werken/zorgverzekeringswet (rolling page — checked 2026-12-17)
 - `bd_wanneer_loondienst` — Wanneer is sprake van loondienst?: https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/wanneer-is-sprake-van-loondienst
 - `bd_beoordeel_samen` — Samen verantwoordelijk voor uw arbeidsrelatie: https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/beoordeel-samen-uw-arbeidsrelatie
 - `bd_handhaving_arbeidsrelaties` — Arbeidsrelaties en handhaving door de Belastingdienst (einde handhavingsmoratorium): https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/handhaving

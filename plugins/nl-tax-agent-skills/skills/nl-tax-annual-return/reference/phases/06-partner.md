@@ -2,12 +2,10 @@
 
 If the taxpayer has a fiscal partner, compile the partner section.
 
-Read and apply `../../../nl-tax-shared-resources/helpers/partner-deductions.md` for
-fiscal-partner determination and allocation modelling under the helper rules in
-`../annual-flow.md`.
-Record the returned facts and open questions in the Fiscal partner notes, ask
-the user, and re-invoke the helper with newly sourced answers. The helper
-writes nothing; this skill owns the annual workpack and its section status.
+Use the calculation guide
+`../../../nl-tax-shared-resources/knowledge/calculations/partner-deductions.md`
+for fiscal-partner determination and allocation modelling. Record the facts
+and open questions in the Fiscal partner notes.
 
 ### 6.1 Partner status confirmation
 
@@ -36,7 +34,7 @@ List items that are personal and cannot be allocated:
 ### 6.4 Allocation comparison scenarios
 
 - Follow the partner-allocation rule in
-  `../../../nl-tax-shared-resources/helpers/partner-deductions.md`: compare at least two
+  `../../../nl-tax-shared-resources/knowledge/calculations/partner-deductions.md`: compare at least two
   relevant splits (accounting for the 37.48% gross-cost `tariefsaanpassing` and
   `algemene heffingskorting` phase-out), name which evaluated split gives the
   lowest combined estimated tax with assumptions and sources, and leave the

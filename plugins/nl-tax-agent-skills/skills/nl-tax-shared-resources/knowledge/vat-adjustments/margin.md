@@ -4,8 +4,7 @@ source_ids: bd_vat_margin_goods, bd_vat_margin_calculation, bd_vat_margin_return
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -13,6 +12,12 @@ The official sources below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
 place. Where two official sources disagree, this note says so and the point
 is a manual review item.
+
+## Contents
+
+- Eligibility and existing method
+- Bounded arithmetic
+- Official sources
 
 ## Eligibility and existing method
 

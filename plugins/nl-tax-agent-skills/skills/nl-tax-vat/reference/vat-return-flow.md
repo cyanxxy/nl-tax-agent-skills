@@ -26,16 +26,16 @@ Load the following directly when the active topic needs them:
 | KOR, foreign services and special-case screening | `../../nl-tax-shared-resources/knowledge/vat/kor-and-special-cases.md` |
 | Filed-period error | `../../nl-tax-shared-resources/knowledge/vat/corrections.md`, then `vat-correction-flow.md` |
 | Small earlier-period correction carried into this return (sources `bd_vat_corrections`, `bd_vat_suppletie_explanation`) | `../../nl-tax-shared-resources/knowledge/vat/corrections.md` |
-| Bounded private use, pro-rata, revision, property, BUA, margin | `../../nl-tax-shared-resources/helpers/vat-adjustments.md` and its relevant named adjustment note |
+| Bounded private use, pro-rata, revision, property, BUA, margin | `../../nl-tax-shared-resources/knowledge/calculations/vat-adjustments.md` and its relevant named adjustment note |
 | EU business-customer declaration | `icp-flow.md`, as a separate ICP workpack |
 | Confirmed OSS/IOSS scheme | `oss-flow.md`, as a separate scheme workpack |
 
 Record every actually consulted note's `source_ids` once in Sources used and
 Appendix A `sources_loaded`. Verify year applicability, `review_status`, and
-`last_reviewed` / `last_verified` from the note header and inline `## Official
+`last_checked` from the note header and inline `## Official
 sources` links. Warn once if that date is more than 12 months old; keep it in
 human review. The VAT notes carry `review_status: reviewed` with
-`review_basis: agent_verified` and `last_agent_verified`: the agent compared
+`review_basis: agent_verified`: the agent compared
 them with the cited official pages and no tax professional reviewed them. Say
 so once, before the first figures. A note marked
 `needs_review`, or a missing required note, blocks review readiness and
@@ -95,7 +95,7 @@ OSS/IOSS preparation uses `oss-flow.md`; those foreign VAT
 amounts do not silently become ordinary domestic VAT liabilities. Work on
 one filing at a time, with separate files, consent and source lists.
 
-Read and apply `../../nl-tax-shared-resources/helpers/vat-adjustments.md` for an applicable adjustment. Supply
+Read and apply `../../nl-tax-shared-resources/knowledge/calculations/vat-adjustments.md` for an applicable adjustment. Supply
 confirmed workflow/year/period, item or cost pool, acquisition/first-use dates,
 accepted VAT treatment, relevant amounts/use shares, prior deductions and
 provenance. Read only its applicable named note. Accept bounded complete

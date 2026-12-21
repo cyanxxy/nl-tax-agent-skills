@@ -4,8 +4,22 @@ source_ids: bd_box3_2025_actual_return, bd_fisin_box3_actual_return_2025, bd_box
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-07-16"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- What counts as actual return
+- What does NOT count as actual return
+- Costs under actual return
+- Data required for actual return calculation
+- Comparison method
+- Fiscal partner allocation
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 

@@ -4,8 +4,7 @@ source_ids: bd_erfbelasting_tarieven_2026, bd_erfbelasting_tarieven_2025, bd_erf
 workflow: knowledge_only
 tax_year: 2025, 2026, 2027
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -13,6 +12,18 @@ The official pages below were read on 11 December 2026 and compared with this
 note again by the agent on 17 December 2026. No human or tax-professional
 review has taken place. The 2027 amounts come from the definitive tariff sheet of
 15 December 2026, read on 19 December 2026.
+
+## Contents
+
+- Scope of this note
+- Erfbelasting rates
+- Erfbelasting exemptions
+- Filing the aangifte erfbelasting
+- Schenkbelasting exemptions
+- Filing the aangifte schenkbelasting
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Scope of this note
 
@@ -151,10 +162,10 @@ year. Do not treat each parent as a separate giver.
 - `bd_erfbelasting_aangiftetermijn` — Wanneer moet ik uiterlijk aangifte erfbelasting doen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/wanneer-moet-mijn-aangifte-erfbelasting-binnen-zijn
 - `bd_erfbelasting_belastingrente` — Betaal ik belastingrente over de aanslag erfbelasting?: https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/belastingrente-over-de-aanslag-erfbelasting
 - `bd_erfbelasting_aangifteplicht` — Moet ik aangifte erfbelasting doen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/erfbelasting_wanneer_doe_ik_aangifte
-- `bd_schenkbelasting_vrijstelling_2026` — Tot welk bedrag is een schenking belastingvrij in 2026?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/tot-welk-bedrag-belastingvrij-schenken
+- `bd_schenkbelasting_vrijstelling_2026` — Tot welk bedrag is een schenking belastingvrij in 2026?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/tot-welk-bedrag-belastingvrij-schenken (rolling page — checked 2026-12-17)
 - `bd_schenkbelasting_vrijstelling_2025` — Tot welk bedrag is een schenking belastingvrij in 2025?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/tot-welk-bedrag-belastingvrij-schenken-in-2025
 - `bd_schenken_dure_studie` — Hoe zit het met belastingvrij schenken voor een studie?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/schenken-voor-een-dure-studie
-- `bd_schenkbelasting_aangiftetermijn` — Wanneer moet mijn aangifte schenkbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn
-- `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente
+- `bd_schenkbelasting_aangiftetermijn` — Wanneer moet mijn aangifte schenkbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn (rolling page — checked 2026-12-17)
+- `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente (rolling page — checked 2026-12-17)
 - `bd_successie_tariefblad_2027` — Tariefblad 2027 erf- en schenkbelasting, definitief 15 december 2026: https://odb.belastingdienst.nl/wp-content/uploads/2026/12/Fiscale-jaargegevens-Erfbelasting-en-Schenkbelasting-2027.pdf
 - `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027

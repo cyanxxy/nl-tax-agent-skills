@@ -4,8 +4,20 @@ source_ids: bd_provisional_stopzetten_2026
 workflow: provisional_assessment
 tax_year: 2026
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-07-16"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- When stopzetten is appropriate
+- How to stop
+- Effect of stopzetten
+- Warning
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -125,4 +137,4 @@ Do not leave a payment case in `provisional_2026_stopzetten` after redirecting i
 
 ## Official sources
 
-- `bd_provisional_stopzetten_2026` — Ik wil mijn voorlopige aanslag 2026 stopzetten - kan dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-stoppen
+- `bd_provisional_stopzetten_2026` — Ik wil mijn voorlopige aanslag 2026 stopzetten - kan dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-stoppen (rolling page — checked 2026-07-16)

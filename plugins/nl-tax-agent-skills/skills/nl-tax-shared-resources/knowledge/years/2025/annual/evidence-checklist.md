@@ -4,10 +4,21 @@ source_ids: bd_annual_data_checklist_2025, bd_jaaropgaaf_fields_2025, bd_woz_val
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- Personal details (persoonsgegevens) -- required
+- Income from employment and benefits (inkomen uit werk en uitkeringen) -- required
+- Own home (eigen woning) -- conditional
+- Savings and investments (sparen en beleggen / box 3) -- conditional
+- Deductions (aftrekposten) -- conditional
+- Other situations -- conditional
+- Notes
+- Official sources
 
 ## Rule
 
@@ -117,5 +128,5 @@ These are reference notes for workpack preparation -- not final tax advice.
 - `bd_annual_data_checklist_2025` — Deze gegevens hebt u nodig bij het invullen van uw belastingaangifte: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/welke_gegevens_heb_ik_nodig_voor_mijn_belastingaangifte
 - `bd_jaaropgaaf_fields_2025` — Wat staat er in een jaaropgaaf?: https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/wat-staat-er-in-een-jaaropgaaf
 - `bd_woz_value_annual_2025` — Fiscale informatie 2025 — Eigen woning en restschuld vroegere eigen woning: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/eigen_woning_en_restschuld_vroegere
-- `bd_joint_filing_2025` — Hoe kan ik samen met mijn partner aangifte doen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/samen-met-mijn-partner-aangifte-doen
-- `bd_box1_rates_2025` — Box 1: uitleg en tarieven: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
+- `bd_joint_filing_2025` — Hoe kan ik samen met mijn partner aangifte doen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/samen-met-mijn-partner-aangifte-doen (rolling page — checked 2026-12-17)
+- `bd_box1_rates_2025` — Box 1: uitleg en tarieven: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1 (rolling page — checked 2026-12-17)

@@ -1,6 +1,6 @@
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.8.7",
+  "version": "0.8.8",
   "description": "Dutch tax preparation and sourced answers for 2025–2026 and the 2027 voorlopige aanslag. You file manually.",
   "author": {
     "name": "Mansour Damanpak",
@@ -60,7 +60,7 @@
         "countries": [
           "NL"
         ],
-        "release_notes": "Consolidates 12 public skills into 5 focused entry points (knowledge, annual return, provisional assessment, international return and VAT), replaces the duplicated runtime contracts with one concise boundaries file (adding web-research privacy, clear read-vs-write resume consent and unified review-basis honesty), switches every internal link to standard file-relative paths, removes the Claude-only reviewer agent and fixes the shipped README partnership scope. Filing remains manual."
+        "release_notes": "Replaces legacy YAML-packet helpers with six dual-use calculation guides shared by rule questions and tax preparation, fixes tax-calculation edge cases (gross-cost tariefsaanpassing, Box 3 zero floor and personal-deduction offset order, Box 2 negative results, youngtimer 2025/2026/2027 thresholds, and 2026 personal deductions), adds an objection and late-reduction guide, slims the knowledge index to 139 lines with uniform headers and TOCs across all 95 notes, and splits the 2025 M and C field tables losslessly by topic. Filing remains manual."
       }
     }
   }

@@ -5,6 +5,81 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.8] — 2026-12-21 — Dual-use calculation guides, tax-accuracy fixes and multi-year knowledge hygiene
+
+### Added — dual-use calculation guides and procedures
+
+- **Six shared calculation guides under `knowledge/calculations/`.** Replaced
+  the 8 internal `helpers/` YAML-packet files with plain Markdown calculation
+  guides (`box1-own-home.md`, `box2.md`, `box3.md`, `partner-deductions.md`,
+  `winst.md`, `vat-adjustments.md`) that both `nl-tax-knowledge` and all
+  preparation skills can read directly, keeping every year-specific figure in
+  its year note.
+- **Objection, late reduction and earlier-year filing guide.** Added
+  `knowledge/procedures/objection-and-reduction.md` covering `bezwaar`
+  (including *afwijkingsbeschikking* rejections under art. 9.5 Wet IB 2001),
+  *verzoek om ambtshalve vermindering* (art. 9.6 Wet IB 2001 and art. 45aa
+  URIB 2001 exceptions), partner-split irrevocability (*onherroepelijk*, art.
+  2.17 lid 4), and voluntary 5-year earlier-year returns.
+
+### Fixed — Dutch tax calculation accuracy and official-source consistency
+
+- **Gross-cost `tariefsaanpassing` across Box 1 and own home.** Fixed the
+  annual own-home phase, template, and year notes to test taxable Box 1 income
+  *before* listed deductions (`I + P > threshold`) on gross deductible costs
+  (`grondslag = min(P, max(0, I + P − threshold))`), restricting MKB and TBS
+  exemptions in `P` to positive exemptions (art. 2.10 lid 2–3 Wet IB 2001).
+  Recalculated and verified the 2025 partner-split worked example (`100/0`
+  €3,257, `50/50` €2,656, `0/100` €1,054).
+- **Box 3 zero floor and *persoonsgebonden aftrek* offset order.** Added the
+  statutory zero floor on `belastbaar rendement` (art. 5.2 lid 2 Wet IB 2001 /
+  Overbruggingswet box 3), explicit `max(0, debts − threshold)`, and the
+  Box 1 → Box 3 → Box 2 personal-deduction reduction (art. 6.2 Wet IB 2001)
+  before applying the 36% Box 3 rate across 2025, 2026 and 2027 notes.
+- **Box 2 negative results, conflict materiality and loss review.** Restored
+  manual review for negative Box 2 results and unverified losses, applied
+  partner splits before individual loss set-offs and remaining personal
+  deductions, documented the 2025 `fisin2025/belastingberekening` €67,000 /
+  33% vs. €67,804 / 31% conflict under `boundaries.md` §1 (~€50 threshold),
+  and removed legacy `"recommendation note"` wording from Box 3 examples.
+- **Youngtimer thresholds (2025 / 2026 transition / 2027), payroll
+  `arbeidskorting` and 2026 deductions.** Dated youngtimer age thresholds
+  explicitly (15 years in 2025, 16 years in 2026 with transitional decree
+  Stcrt. 2026, 6596 for cars that reached 15 in 2025, and 17 years in 2027),
+  retained `verrekende arbeidskorting` from the jaaropgaaf for the
+  higher-payroll-credit check, restored statutory Vamil / zeeschepen / closed
+  2023 *willekeurige afschrijving* rules in the 2025 entrepreneur notes, fixed
+  the 2026 AOW-age `35.75%` misprint, added 2026 ANBI €0.23/km, 2026
+  study-cost conversion, the exact-€660 clothing/bedding source conflict, and
+  parenthesized the movable-capital-goods VAT formula.
+- **Honest `review_basis` and source-ID uniqueness.** Resolved both
+  `source_id` URL collisions in `winstberekening-2025.md` and removed the
+  phantom `bd_own_home_deduction_cap_2025` ID, achieving 0 collisions across
+  all 466 unique source IDs; updated edited 2025/2026 notes to
+  `review_basis: agent_verified` with accurate `last_checked` dates.
+
+### Changed — multi-year scaling and progressive disclosure
+
+- **Slimmer index and uniform knowledge notes.** Slimmed `knowledge-index.md`
+  to 139 lines / 10.7 KB covering all 95 notes; consolidated 5 verbose law
+  files into `knowledge/laws/statute-reference.md`; moved cross-year notes
+  (`personal-deductions-2026-2027.md`, `vva-eva-baseline-delta.md`,
+  `reference/interactive-elicitation.md`); retired `docs/maintainers/source-register.yaml`;
+  unlocked 2026 statutory tables for both annual and provisional queries while
+  keeping annual 2026 draft (`form_published: false`); standardized all 95
+  notes on `last_checked` / `review_status` / `review_basis`, rolling-URL
+  annotations and `## Contents` TOCs on every note over 100 lines.
+- **Lossless M and C 2025 field-table splits.** Split `international-m-2025-fields.md`
+  (957 data rows) into 3 topic files and `international-c-2025-fields.md`
+  (608 data rows) into 2 topic files with verbatim row preservation so agents
+  load only the relevant sections.
+- **Synced contributor and layout docs.** Updated `CONTRIBUTING.md`,
+  `AGENTS.md`, `skills.sh.json` and `submission/openai/release-notes.md` to
+  match the 5-skill layout and dual-use calculation guides.
+
+The rules come from official Belastingdienst pages checked mostly by AI, not by
+a tax professional.
+
 ## [0.8.7] — 2026-12-21 — Five focused skills, one boundaries file and cleaner cross-host packaging
 
 ### Changed — simpler skill layout

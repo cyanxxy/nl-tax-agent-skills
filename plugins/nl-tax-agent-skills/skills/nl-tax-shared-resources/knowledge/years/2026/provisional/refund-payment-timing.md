@@ -4,10 +4,9 @@ source_ids: bd_provisional_refund_timing_2026
 workflow: provisional_assessment
 tax_year: 2026
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
 
 ## Rule
 
@@ -47,4 +46,4 @@ Do not promise a lump-sum refund for a mid-year request — a refund is paid in 
 
 ## Official sources
 
-- `bd_provisional_refund_timing_2026` — Voorlopige aanslag aangevraagd en ik krijg geld terug — hoe en wanneer? (now titled for 2027; as read on 17 December 2026 the payment rules on it name no year-specific figure): https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-en-wanneer-krijg-ik-mijn-geld
+- `bd_provisional_refund_timing_2026` — Voorlopige aanslag aangevraagd en ik krijg geld terug — hoe en wanneer? (now titled for 2027; as read on 17 December 2026 the payment rules on it name no year-specific figure): https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-en-wanneer-krijg-ik-mijn-geld (rolling page — checked 2026-12-17)

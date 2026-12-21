@@ -44,7 +44,7 @@ tell normal renewal, non-renewal and a pending assessment apart.
 A focused comparison can end with the discrepancy and what remains uncertain.
 Answer a rule question that comes up from the same shared notes. For a full
 workpack, use [the provisional flow](reference/provisional-flow.md) for sections,
-statuses, evidence and helpers. Credit facts and documents already supplied.
+statuses, evidence and calculation guides. Credit facts and documents already supplied.
 
 ## Rules specific to this workflow
 

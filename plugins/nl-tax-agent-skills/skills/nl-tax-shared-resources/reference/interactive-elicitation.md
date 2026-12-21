@@ -3,11 +3,19 @@
 workflow: all
 tax_year: all
 status: active
-last_reviewed: "2026-09-26"
+last_checked: "2026-12-21"
 review_status: reviewed
-# Internal methodology contract (no external source_id — this file is authored
-# in-repo, like the other methods/ playbooks, and is exempt from the
-# source-citation rule).
+# Internal methodology contract (no external source_id — authored in-repo,
+# exempt from the external source-citation rule).
+
+## Contents
+
+- Evidence and consent
+- Provenance for every recorded value
+- Section status and the resume record
+- Workpack generation gate
+- Readiness authority
+- Credential handling
 
 All taxpayer-facing NL tax skills are **conversational**. The user does not
 pre-stage a folder of evidence and then run a skill once. They talk with the
@@ -15,7 +23,7 @@ model, share documents or state values when asked, and the owning workflow
 drives a turn-by-turn dialogue that asks only what is needed next. The
 conversation is the working record. One workpack file per workflow is written
 only when the user asks to keep it; file rules live in
-`../../runtime-workpack-files.md`.
+`../runtime-workpack-files.md`.
 
 Section statuses and the resume record describe what has been established and
 what remains open. They are a record, not a state machine: they do not
@@ -24,16 +32,13 @@ agent's judgment about the clearest next question.
 
 This contract applies to all taxpayer-facing preparation skills
 (`nl-tax-annual-return`, `nl-tax-provisional-assessment`,
-`nl-tax-international-return`, `nl-tax-vat`) and the internal domain
-helpers under `../../helpers/`.
-
-Internal domain helpers return their questions to the owning workflow, which asks
-them in the main conversation.
+`nl-tax-international-return`, `nl-tax-vat`) and the calculation guides under
+`../knowledge/calculations/`.
 
 ## Evidence and consent
 
 Use the taxpayer's existing facts and accept typed amounts or redacted
-evidence. Consult `../../runtime-workpack-files.md`
+evidence. Consult `../runtime-workpack-files.md`
 before a save offer, resume, generation, correction or write. Reconfirm
 amounts lost to context compaction instead of reconstructing them.
 
@@ -55,8 +60,8 @@ the existing voorlopige-aanslag baseline, as the provisional output contract
 defines.
 
 Read documents directly inside the owning workflow. Classify each one with
-`../../reference/evidence-types.md` and take values only
-within `../../reference/extraction-boundaries.md`. Keep a
+`evidence-types.md` and take values only
+within `extraction-boundaries.md`. Keep a
 row short: no file hashes and no copied content beyond the short quote that
 provenance needs.
 
@@ -79,7 +84,7 @@ record` as one fenced `yaml` block:
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.7"
+plugin_version: "0.8.8"
 workflow: annual_2025            # or provisional_{year}_{subflow}
 tax_year: 2025                   # 2026 or 2027 for provisional
 created_at: ""                   # ISO 8601
@@ -146,7 +151,7 @@ conversation or written to the saved file:
    exact status wording.
 5. If a changed fact feeds a mapped value, field, eligibility/allocation
    decision, tax year, or route after generation, apply `Stale outputs after a
-   change` in `../../runtime-workpack-files.md` (reset
+   change` in `../runtime-workpack-files.md` (reset
    `generation_confirmed` to `false` and mark existing map and checklist
    sections `STALE`). Administrative updates that change no mapped value or
    route (such as a *herinnering* or *aanmaning* reminder letter) do not

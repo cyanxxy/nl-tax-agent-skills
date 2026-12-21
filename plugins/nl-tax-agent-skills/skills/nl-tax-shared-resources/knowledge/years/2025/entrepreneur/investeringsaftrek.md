@@ -1,13 +1,26 @@
 # Rule note: Investeringsaftrek 2025
 
-source_ids: bd_kia_2025, bd_eia_2025, bd_eia_mia_vamil_2025, rvo_mia_vamil_2025_maximum, bd_voorwaarden_investeringsregelingen, bd_desinvesteringsbijtelling, bd_geen_recht_op_investeringsaftrek, bd_fisin_2025_h8, law_wet_inkomstenbelasting_2001
+source_ids: bd_kia_2025, bd_eia_2025, bd_eia_mia_vamil_2025, rvo_mia_vamil_2025_maximum, bd_voorwaarden_investeringsregelingen, bd_desinvesteringsbijtelling, bd_geen_recht_op_investeringsaftrek, bd_fisin_2025_h8, law_uwa_2001, law_wet_inkomstenbelasting_2001
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-26"
+last_checked: "2026-12-21"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- What counts as investeren, and in which year
+- Kleinschaligheidsinvesteringsaftrek (KIA) -- art. 3.41
+- The KIA bracket is set per onderneming
+- Samenwerkingsverband: the bracket is set on the partnership total
+- Desinvesteringsbijtelling -- art. 3.47
+- Events treated as a disposal, including fictieve desinvestering
+- Excluded bedrijfsmiddelen (art. 3.45 / 3.46)
+- EIA, MIA, and Vamil (art. 3.42 / 3.42a / 3.31)
+- Developer instruction
+- Official sources
 
 ## Rule
 
@@ -223,7 +236,15 @@ required and the asset must not have been used before.
   code-specific maximum to manual review.
 - **Vamil 2025:** 75% of the acquisition/production cost may be depreciated at
   will (willekeurige afschrijving); the remaining 25% follows normal
-  depreciation.
+  depreciation. Under art. 2 lid 1 and art. 4 lid 2 Uitvoeringsregeling
+  willekeurige afschrijving 2001 (`law_uwa_2001`) and RVO notification rules,
+  the investment must be reported to RVO **within 3 months** (within 3 months
+  after entering into the purchase commitment, or within 3 months after the end
+  of the calendar quarter in which voortbrengingskosten were incurred), and the
+  obligations and production costs covered by a single melding must reach the
+  combined minimum of **EUR 2,500**. Do not reconstruct an RVO melding or
+  confirm that the 3-month deadline was met: ask for the RVO confirmation and
+  route Vamil schedules to manual review.
 - Combination rules: KIA may be combined with EIA or with MIA for the same
   investment; EIA and MIA cannot both be chosen for the same bedrijfsmiddel.
 
@@ -270,4 +291,5 @@ required and the asset must not have been used before.
 - `bd_desinvesteringsbijtelling` — Desinvesteringsbijtelling: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/investeringsaftrek_en_desinvesteringsbijtelling/desinvesteringsbijtelling
 - `bd_geen_recht_op_investeringsaftrek` — Geen recht op investeringsaftrek | Belastingdienst: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/investeringsaftrek_en_desinvesteringsbijtelling/geen_recht_op_investeringsaftrek
 - `bd_fisin_2025_h8` — Fiscale informatie 2025 - 8 Ondernemersaftrek en investeringsaftrek | Belastingdienst: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/ondernemersaftrek_en_investeringsaftrek
+- `law_uwa_2001` — Uitvoeringsregeling willekeurige afschrijving 2001 (BWBR0012035): https://wetten.overheid.nl/BWBR0012035
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0011353/

@@ -91,7 +91,7 @@ first writing; never invent facts to pass a check.
   no target return file is changed silently.
   Suppletie rows use revised full figures, never differences as totals.
   Zero-delta reporting treatment is confirmed rather than assumed.
-- Bounded supported adjustments carry accepted treatment, helper formula,
+- Bounded supported adjustments carry accepted treatment, formula,
   period and source IDs. Unsettled classification/elections remain blocked;
   adviser figures have year/period/rubric/sign/amount/derivation provenance.
   Separate ICP/OSS corrections never use this domestic correction threshold.
