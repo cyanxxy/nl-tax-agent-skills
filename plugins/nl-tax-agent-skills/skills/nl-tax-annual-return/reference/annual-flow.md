@@ -5,9 +5,9 @@ annual-return workflow. Follow all 14 phases for coverage, but choose questions
 within the active phase from the facts and documents already in the
 conversation. The phase order is a review structure, not a fixed interview,
 state machine, or tax-decision engine. If a phase cannot be completed because
-data is missing, record the gap and continue. The owning workflow keeps the
-facts, section status, and (only with consent) the saved workpack; background
-helpers return facts and questions only.
+data is missing, record the gap and continue. This workflow keeps the
+facts, section status, and (only with consent) the saved workpack; helper
+modules return facts and questions only.
 
 Every time a knowledge file or rate sheet is loaded, add its `source_id`s (from
 the note's `source_ids` header and inline `## Official sources` section) once to
@@ -22,7 +22,7 @@ the workpack's Sources used section. Only annual IDs belong in that list.
 
 ## Progressive loading
 
-Load this common index when the annual workflow starts. Then load exactly one active phase file at a time, immediately before performing that phase. Each phase is linked directly here and from `SKILL.md`; do not follow a deeper reference chain.
+Load this common index when the annual workflow starts. Then load exactly one active phase file at a time, immediately before performing that phase. Each phase is linked directly here and from `../SKILL.md`; do not follow a deeper reference chain.
 
 1. [Phase 1 — Pre-flight checks](phases/01-preflight.md)
 2. [Phase 1.5 — Filing status and late-filing exposure](phases/01-5-filing-status.md)
@@ -72,16 +72,17 @@ from silence. Each section's open Q-IDs sit beside its status.
 
 ## Common contract
 
-- Apply `../nl-tax-shared-resources/runtime-contract.md` and
-  `../nl-tax-shared-resources/knowledge/methods/interactive-elicitation.md`
+- Apply `../../nl-tax-shared-resources/boundaries.md` and
+  `../../nl-tax-shared-resources/knowledge/methods/interactive-elicitation.md`
   throughout. Keep resource loading, helper selection, and validation
   implementation invisible to the taxpayer.
 - Keep annual and provisional sources, facts, and outputs separate.
 - Never invent a missing amount or silently treat it as zero.
 - Load phase-specific reviewed knowledge only when that phase needs it.
-- Load the core workpack template (`templates/annual-workpack.md`) plus only
-  applicable conditional snippets under `templates/sections/` (`winst.md`,
-  `own-home.md`, `box2.md`, `partner.md`) only when the taxpayer consents to
+- Load the core workpack template (`../templates/annual-workpack.md`) plus only
+  applicable conditional snippets (`../templates/sections/winst.md`,
+  `../templates/sections/own-home.md`, `../templates/sections/box2.md`,
+  `../templates/sections/partner.md`) only when the taxpayer consents to
   saving or the generation gate opens; load the output contract only after the
   generation gate opens in Phase 10.
 - Cover all applicable phase requirements for a full workpack. For a VIA check, verify prefilled
@@ -103,8 +104,8 @@ For every active phase:
    documents already shared. Group related gaps as useful.
 3. Accept a document or a chat answer. Read a shared document yourself, assign
    its canonical type from
-   `../nl-tax-shared-resources/reference/evidence-types.md`, extract only what
-   `../nl-tax-shared-resources/reference/extraction-boundaries.md` allows, and
+   `../../nl-tax-shared-resources/reference/evidence-types.md`, extract only what
+   `../../nl-tax-shared-resources/reference/extraction-boundaries.md` allows, and
    record it as the next `ev_NNN` row for `Documents and sources` (never
    renumber). Cite its values as `F:ev_NNN`. A chat value gets a row too
    (named `chat YYYY-MM-DD`, type `user_chat`) and is cited as
@@ -141,33 +142,23 @@ The first time a source note is loaded in a session, check its `last_reviewed`
 more than 12 months old; name the stale IDs and carry them into the Human
 review checklist. Never stale-check an inapplicable branch.
 
-### Helper and reviewer delegation
+### Helpers
 
-For the active phase, read the needed internal helper module inline via `Read`
-from `../nl-tax-shared-resources/helpers/` (resolved from this skill directory
-and part of this workflow's resource allowlist). Helpers write nothing and
+For the active phase, read the needed internal helper module inline from
+`../../nl-tax-shared-resources/helpers/`. Helpers write nothing and
 return structured facts, arithmetic checks, and open questions. The owning
 workflow records those results, asks the user, and re-applies the helper after
-newly sourced answers. Keep the delegation invisible and speak in one voice.
+newly sourced answers. Speak in one voice.
 
-- Box 1 / own home: `../nl-tax-shared-resources/helpers/box1-home.md`
-- Winst uit onderneming: `../nl-tax-shared-resources/helpers/winst.md` only when
+- Box 1 / own home: `../../nl-tax-shared-resources/helpers/box1-home.md`
+- Winst uit onderneming: `../../nl-tax-shared-resources/helpers/winst.md` only when
   `business.has_onderneming` is true. It runs the income-category pre-screen,
   then the ordered chain from the saldo fiscale winstberekening through
   investeringsaftrek, ondernemersaftrek and MKB-winstvrijstelling to the
   belastbare winst uit onderneming, which feeds the box 1 total. It also returns
-  the vermogensvergelijking self-check, the bijdrage Zvw and lijfrente handoffs,
+  the vermogensvergelijking self-check, the bijdrage Zvw and lijfrente follow-ups,
   the loss path, and the per-form routing markers that stay manual review.
-- Box 2: `../nl-tax-shared-resources/helpers/box2.md` only when an aanmerkelijk belang exists.
-- Box 3: `../nl-tax-shared-resources/helpers/box3.md`, collecting both fictitious and actual-return data for
+- Box 2: `../../nl-tax-shared-resources/helpers/box2.md` only when an aanmerkelijk belang exists.
+- Box 3: `../../nl-tax-shared-resources/helpers/box3.md`, collecting both fictitious and actual-return data for
   the official comparison.
-- Partner / deductions: `../nl-tax-shared-resources/helpers/partner-deductions.md`.
-
-After independent sections have been collected, the owning agent may request a
-bounded specialist cross-check under the optional reviewer contract in
-`../nl-tax-shared-resources/runtime-contract.md`. Give the reviewer the facts,
-the section, and the source IDs (plus the workpack path when saved). The
-reviewer never writes, and returns conflicts, missing facts, and source checks
-without selecting a Box 3 result, partner allocation, or readiness. The owning
-agent reconciles every finding and remains the only writer and readiness
-authority. Review inline when a specialist agent is unavailable.
+- Partner / deductions: `../../nl-tax-shared-resources/helpers/partner-deductions.md`.

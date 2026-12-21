@@ -22,12 +22,13 @@ YAML.]
 ## How to use this file
 
 - This is your own working file for your 2025 Dutch income-tax return, built only from what you shared in the conversation.
+- The rules come from official Belastingdienst pages checked mostly by AI, not by a tax professional; you check the figures and file.
 - To continue later, keep it in your working folder or attach it to a new conversation.
 - Filing is always manual: you (the taxpayer) or an authorized human enter, sign, and submit the return in Mijn Belastingdienst.
 
 ## Manual-entry checklist
 
-[Written only by the submit companion, and only when the taxpayer asks for it.
+[Written only when the taxpayer asks for it.
 Until then this section holds the single line `not requested`. Placed near the
 top so the taxpayer finds what to enter immediately. If a changed fact feeds
 the map after generation, the annual workflow adds the stale line at the top.]
@@ -36,9 +37,9 @@ not requested
 
 ## Field map summary
 
-[Written only by the field mapper, from the canonical map in Appendix B. Until
-mapping runs, this section holds the single line `not yet mapped`; the mapper
-replaces it with its summary table. Specific to annual 2025 and separate from
+[Rendered from the canonical map in Appendix B. Until
+mapping runs, this section holds the single line `not yet mapped`; mapping
+replaces it with the summary table. Specific to annual 2025 and separate from
 any provisional field map.]
 
 not yet mapped
@@ -188,7 +189,7 @@ zero belastingrente: it can still apply if the return was received on or after
 
 - Granted uitsteldatum: [YYYY-MM-DD] -- Src: [U/F]
 - Belastingrente still accrues from 1 July 2026 if tax is owed on the eventual aanslag.
-- Belastingrente rate from 1 January 2026: [rate from `late-filing.md`] -- Src: bd_belastingrente_overview
+- Belastingrente rate from 1 January 2026: [rate from `../../nl-tax-shared-resources/knowledge/years/2025/annual/late-filing.md`] -- Src: bd_belastingrente_overview
 
 ### Late (deadline passed, no uitstel)
 
@@ -293,7 +294,7 @@ relevant] -- Src: [F/U/A/?]. Do not include this line in taxable benefit or box
 |-------------|--------|-----|
 | [e.g., alimentatie received] | EUR [amount] | [F/U/A/?] |
 
-[If no other income, state "Not applicable." Winst uit onderneming (eenmanszaak / ZZP) is NOT recorded here -- it has its own "Winst uit onderneming notes" section below. Resultaat uit overige werkzaamheden IS prepared here, under `row-en-dba-2025.md`: record the opbrengsten and the costs that note allows, note that ondernemersaftrek, MKB-winstvrijstelling and investeringsaftrek never apply to it, and note that the bijdrage Zvw does. Route anything that note leaves open to manual review.]
+[If no other income, state "Not applicable." Winst uit onderneming (eenmanszaak / ZZP) is NOT recorded here -- it has its own "Winst uit onderneming notes" section below. Resultaat uit overige werkzaamheden IS prepared here, under `../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/row-en-dba-2025.md`: record the opbrengsten and the costs that note allows, note that ondernemersaftrek, MKB-winstvrijstelling and investeringsaftrek never apply to it, and note that the bijdrage Zvw does. Route anything that note leaves open to manual review.]
 
 ### Box 1 income total
 
@@ -310,15 +311,15 @@ relevant] -- Src: [F/U/A/?]. Do not include this line in taxable benefit or box
 
 ## Winst uit onderneming notes
 
-[If `business.has_onderneming` is `no`, emit: `Not applicable — no business income (Src: profile.business.has_onderneming).` If applicable, load `templates/sections/winst.md` and fill that section here.]
+[If `business.has_onderneming` is `no`, emit: `Not applicable — no business income (Src: profile.business.has_onderneming).` If applicable, load `sections/winst.md` and fill that section here.]
 
 ## Own-home notes
 
-[If the taxpayer had no eigen woning in 2025, emit: `Not applicable — no own home in 2025 (Src: <U/F>).` If applicable, load `templates/sections/own-home.md` and fill that section here.]
+[If the taxpayer had no eigen woning in 2025, emit: `Not applicable — no own home in 2025 (Src: <U/F>).` If applicable, load `sections/own-home.md` and fill that section here.]
 
 ## Box 2 notes
 
-[If `box2.has_aanmerkelijk_belang` is `no`, emit: `Not applicable — no substantial interest (aanmerkelijk belang) in 2025 (Src: profile.box2.has_aanmerkelijk_belang).` If applicable, load `templates/sections/box2.md` and fill that section here.]
+[If `box2.has_aanmerkelijk_belang` is `no`, emit: `Not applicable — no substantial interest (aanmerkelijk belang) in 2025 (Src: profile.box2.has_aanmerkelijk_belang).` If applicable, load `sections/box2.md` and fill that section here.]
 
 ## Box 3 notes
 
@@ -373,7 +374,7 @@ threshold only to the qualifying total.
 
 ### Heffingsvrij vermogen
 
-- Single taxpayer: EUR [from `../nl-tax-shared-resources/knowledge/years/2025/box3/fictitious.md`]
+- Single taxpayer: EUR [from `../../nl-tax-shared-resources/knowledge/years/2025/box3/fictitious.md`]
 - Fiscal partners (combined): EUR [from `fictitious.md`]
 - Applicable heffingsvrij vermogen: EUR [amount] -- Src: C:depends_on_partner_status
 
@@ -451,7 +452,7 @@ informational; it does not make a tax-method election or override the portal.
 Taxpayer-selected allocation: [not selected / user-confirmed split] -- Src: [U:?]
 
 Lowest-tax evaluated split may be named for review; the taxpayers choose before
-mapping (see `runtime-contract.md`).
+mapping.
 
 Note: The allocation percentage applies to the entire box 3 base (assets minus debts). Partners cannot allocate asset-by-asset. Both partners must use the same ratio in their respective returns.
 
@@ -515,7 +516,7 @@ Total periodieke giften before the annual maximum/transition review: EUR [amount
 | [name] | EUR [amount] | [yes/no] | [F/U/A/?] |
 
 - Total gewone giften: EUR [amount] -- Src: C:sum
-- Cultural ANBI multiplier applied: EUR [amount] ([multiplier and maximum from `deductions.md`]) -- Src: C:formula
+- Cultural ANBI multiplier applied: EUR [amount] ([multiplier and maximum from `../../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md`]) -- Src: C:formula
 - Drempel ([threshold formula and minimum from `deductions.md`]): EUR [amount] -- Src: C:formula
 - Cap ([cap formula from `deductions.md`]): EUR [amount] -- Src: C:formula
 - **Deductible gewone giften:** EUR [amount] -- Src: C:formula
@@ -588,7 +589,7 @@ it does not decide the result. Do not calculate amounts.]
 
 ## Fiscal partner notes
 
-[If `partner.has_fiscal_partner` is `no`, emit: `Not applicable — no fiscal partner in 2025 (Src: profile.partner.has_fiscal_partner).` If applicable, load `templates/sections/partner.md` and fill that section here.]
+[If `partner.has_fiscal_partner` is `no`, emit: `Not applicable — no fiscal partner in 2025 (Src: profile.partner.has_fiscal_partner).` If applicable, load `sections/partner.md` and fill that section here.]
 
 ## Open questions
 
@@ -597,7 +598,7 @@ Q-IDs are stable: never renumber, and reuse the same Q-ID when a deferred
 question is asked again. Remove a row once its answer is recorded in the tax
 section. Appendix A lists the same Q-IDs under each section's `open`. Order the
 rows by impact: filing possible at all, then tax amount, then accuracy. The
-field mapper adds its own rows for mapping gaps, continuing the Q001 numbering,
+mapping step adds rows for mapping gaps, continuing the Q001 numbering,
 so every field-map `open_question_id` resolves here.]
 
 | Q-ID | Section | Question | Blocking | Status |
@@ -610,7 +611,7 @@ so every field-map `open_question_id` resolves here.]
 
 [Every row marked `Src: ?` must appear here. Each item says what is needed and
 where the taxpayer can obtain it, and links the open Q-ID when one exists. The
-field mapper adds its own rows for missing mapped values, continuing the M001
+mapping step adds rows for missing mapped values, continuing the M001
 numbering.]
 
 ### Critical (blocks accurate filing)
@@ -723,7 +724,7 @@ equals the Sources used list.]
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.6"
+plugin_version: "0.8.7"
 workflow: annual_2025
 tax_year: 2025
 created_at: ""
@@ -749,11 +750,11 @@ sources_loaded: []
 
 ## Appendix B — Field map
 
-[Written only by the field mapper: one fenced `yaml` block holding the canonical
-annual field map (`workflow: annual_return`, schema v1.1 from the field-mapper
-template). Until mapping runs, this section holds the single literal line
+[Written by the mapping step: one fenced `yaml` block holding the canonical
+annual field map (`workflow: annual_return`, schema v1.1 from
+`../../nl-tax-shared-resources/reference/mapping/field-map-template.yaml`). Until mapping runs, this section holds the single literal line
 below. After a change affecting a mapped value, field, eligibility/allocation,
-or route, the annual workflow adds the stale line above the `yaml` block; the
-mapper removes it only by regenerating the map from the recorded facts.]
+or route, the annual workflow adds the stale line above the `yaml` block; remove
+it only by regenerating the map from the recorded facts.]
 
 not yet mapped

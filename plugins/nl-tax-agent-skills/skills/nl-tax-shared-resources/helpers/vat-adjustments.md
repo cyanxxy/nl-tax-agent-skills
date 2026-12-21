@@ -18,16 +18,14 @@ file, field map, manual-entry checklist, evidence ledger, or workspace tree.
 - **Only inside an owning workflow.** Run only when a VAT return or VAT correction workflow is already
   active in this conversation and has handed you its facts. If none is, collect
   nothing and answer nothing here: send a preparation request to
-  `nl-tax-intake` and a question about how a rule works to `nl-tax-knowledge`.
+  the matching workflow skill and a question about how a rule works to
+  `nl-tax-knowledge`.
 - Use only the confirmed `2025` or `2026` VAT year and exact assigned filing
   period supplied by the owner. Annual income-tax bijtelling is a separate
   calculation; neither its private-distance exception nor its amount determines
   VAT private use.
-- Every authenticated portal action remains human-only. Never open or operate
-  Mijn Belastingdienst Zakelijk through a browser, Claude in Chrome, computer use, screen
-  interaction, connector, or another tool; never log in, enter or change values,
-  sign, submit, retrieve private account data, or request/process credentials or
-  sessions. State an explicit human subject when describing a portal action.
+- Every authenticated portal action remains human-only; follow
+  `../boundaries.md`.
 - Work only from the owner's facts and provenance, or the attached/named saved
   workpack it supplied. Never reconstruct a missing verbatim value from memory,
   read unnamed taxpayer files, execute attachment code, or introduce a second
@@ -38,19 +36,17 @@ file, field map, manual-entry checklist, evidence ledger, or workspace tree.
 
 ## Resources and evidence
 
-Resolve paths relative to the active owning skill directory using the host's file/resource
-tools. Read `../nl-tax-shared-resources/runtime-contract.md`, then only the
-relevant shared note under `../nl-tax-shared-resources/knowledge/vat-adjustments/`:
+Read only the relevant shared note under `../knowledge/vat-adjustments/`:
 
 | Trigger | Note |
 |---|---|
-| Business car, actual use or forfait | `../nl-tax-shared-resources/knowledge/vat-adjustments/car-private-use.md` |
-| Other business/private expenditure, asset use, free services | `../nl-tax-shared-resources/knowledge/vat-adjustments/private-use.md` |
-| Taxable/exempt direct attribution and pro-rata | `../nl-tax-shared-resources/knowledge/vat-adjustments/mixed-deduction.md` |
-| First use, investment goods/services, KOR change, disposal | `../nl-tax-shared-resources/knowledge/vat-adjustments/revision.md` |
-| Property sale/rent, business/private property | `../nl-tax-shared-resources/knowledge/vat-adjustments/property.md` |
-| Gifts, staff facilities, beneficiary limit | `../nl-tax-shared-resources/knowledge/vat-adjustments/bua.md` |
-| Reseller margin goods | `../nl-tax-shared-resources/knowledge/vat-adjustments/margin.md` |
+| Business car, actual use or forfait | `../knowledge/vat-adjustments/car-private-use.md` |
+| Other business/private expenditure, asset use, free services | `../knowledge/vat-adjustments/private-use.md` |
+| Taxable/exempt direct attribution and pro-rata | `../knowledge/vat-adjustments/mixed-deduction.md` |
+| First use, investment goods/services, KOR change, disposal | `../knowledge/vat-adjustments/revision.md` |
+| Property sale/rent, business/private property | `../knowledge/vat-adjustments/property.md` |
+| Gifts, staff facilities, beneficiary limit | `../knowledge/vat-adjustments/bua.md` |
+| Reseller margin goods | `../knowledge/vat-adjustments/margin.md` |
 
 Use each selected note's `source_ids` header and `## Official sources` section. Missing named resources block
 that topic. These notes are agent-verified (`review_status: reviewed`,
@@ -127,4 +123,4 @@ Return to the owner, in chat/structured findings only:
 - Questions/conflicts: distinguish missing facts, classification/election
   uncertainty, external specialist decision, and a `needs_review` note. Return
   no fabricated readiness. The owning workflow preserves its source ledger,
-  numbers Q/M rows, and requests mapper work only after accepting findings.
+  numbers Q/M rows, and builds the field map only after accepting findings.

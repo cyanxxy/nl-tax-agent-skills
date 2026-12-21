@@ -28,8 +28,8 @@ authenticated action in Mijn Belastingdienst.
 
 ## Unsupported-case checks
 
-- Deceased taxpayer (F-biljet): [not applicable, sourced / outside this owner] — Src: [F/U/?]
-- Other tax year than 2025 or 2026: [not applicable / outside this owner] — Src: [F/U/?]
+- Deceased taxpayer (F-biljet): [not applicable, sourced / outside this workflow] — Src: [F/U/?]
+- Other tax year than 2025 or 2026: [not applicable / outside this workflow] — Src: [F/U/?]
 - Disputed treaty residence, government posting, special pension or treaty issue, or exit-tax issue: [not applicable, sourced / open review blocker] — Src: [F/U/?]
 
 ## Taxpayer profile summary
@@ -201,7 +201,7 @@ yourself in Mijn Belastingdienst. The assistant must not access or operate it.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.6"
+plugin_version: "0.8.7"
 workflow: international_<year>_<form>
 tax_year: null
 return_form: ""

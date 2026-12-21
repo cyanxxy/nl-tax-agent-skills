@@ -17,21 +17,21 @@ Track exact Appendix A section keys `international_scope`,
 Use `not_started | in_progress | complete | chat_only | deferred` with open
 Q-IDs. Fully sourced document inputs are complete; complete chat inputs are
 chat_only. Neither clears source-content or legal-treatment blockers.
-Load `../nl-tax-shared-resources/reference/workflow-scopes.yaml` for the exact
+Load `../../nl-tax-shared-resources/reference/workflow-scopes.yaml` for the exact
 year/form identity, section inventory and per-year readiness ceiling:
 `review_ready_tax_years: [2025]` and `checklist_tax_years: [2025]` (mapped to
 the question numbers of the published paper M- and C-biljet), and
 `draft_tax_years: [2026]`, whose forms are not published, so 2026 stays draft
 with no checklist.
 
-Load only the active topic's named resource, relative to this skill directory:
+Load only the active topic's named resource:
 
 | Topic | Knowledge note |
 |---|---|
-| 2025 M/C selection, filing status, residence timeline, currency conversion, 30%-ruling partial foreign tax liability choice, conserved income and revisierente | `../nl-tax-shared-resources/knowledge/international/scope-and-forms-2025.md` |
-| Qualifying status, world-income measure and income statement | `../nl-tax-shared-resources/knowledge/international/qualification-2025.md` |
-| Insurance periods, country allocation and treaty questions | `../nl-tax-shared-resources/knowledge/international/insurance-and-treaty-review.md` |
-| Any 2026 international collection | `../nl-tax-shared-resources/knowledge/international/precollection-2026.md` |
+| 2025 M/C selection, filing status, residence timeline, currency conversion, 30%-ruling partial foreign tax liability choice, conserved income and revisierente | `../../nl-tax-shared-resources/knowledge/international/scope-and-forms-2025.md` |
+| Qualifying status, world-income measure and income statement | `../../nl-tax-shared-resources/knowledge/international/qualification-2025.md` |
+| Insurance periods, country allocation and treaty questions | `../../nl-tax-shared-resources/knowledge/international/insurance-and-treaty-review.md` |
+| Any 2026 international collection | `../../nl-tax-shared-resources/knowledge/international/precollection-2026.md` |
 
 Record actually consulted `source_ids` once in Sources used and Appendix A
 `sources_loaded`; check their year applicability, `review_status`, and
@@ -39,20 +39,20 @@ Record actually consulted `source_ids` once in Sources used and Appendix A
 more than 12 months old. The international notes are agent-verified
 (`review_status: reviewed`, `review_basis: agent_verified`): the agent
 compared them with the cited official pages and no tax professional reviewed
-them; say so once, before the first figures, as `SKILL.md` words it. A
+them; say so once, before the first figures, as `../SKILL.md` words it. A
 missing note or a note marked `needs_review` is a named `International
 source-content review` blocker. For 2025 the form inventory is the two
 agent-verified field files
-`../nl-tax-field-mapper/reference/international-m-2025-fields.md` and
-`../nl-tax-field-mapper/reference/international-c-2025-fields.md`, built from
-the official 2025 paper forms; the field mapper loads the one that matches
+`international-m-2025-fields.md` and
+`international-c-2025-fields.md`, built from
+the official 2025 paper forms; load the one that matches
 the form. For 2026 no form is published, so `International 2026 form not
 published` stays a blocker. A network fetch or user acceptance in the
 conversation never changes a note's status.
 
 When reading evidence, load
-`../nl-tax-shared-resources/reference/evidence-types.md` and
-`../nl-tax-shared-resources/reference/extraction-boundaries.md`. Read each
+`../../nl-tax-shared-resources/reference/evidence-types.md` and
+`../../nl-tax-shared-resources/reference/extraction-boundaries.md`. Read each
 document where supplied, assign stable next `ev_NNN` and canonical type,
 and record only needed facts. Chat values use `user_chat`, short quote and
 date. Preserve conflicting inputs as needs review and ask which controls.
@@ -69,8 +69,7 @@ Unsupported-case checks section: a deceased taxpayer's return (F-biljet),
 another tax year than 2025 or 2026, and disputed treaty residence, a
 government posting, a special pension or treaty issue, or an exit-tax issue
 that stays an open review blocker. A full-year Netherlands resident with foreign income belongs
-to `../nl-tax-annual-return/SKILL.md` for 2025 or
-`../nl-tax-annual-return-2026/SKILL.md` for 2026. Preserve unresolved foreign
+to `../../nl-tax-annual-return/SKILL.md`. Preserve unresolved foreign
 treatment for review. Do not create an M/C case merely because income came
 from abroad.
 
@@ -203,17 +202,21 @@ Review facts, residence coverage, supported totals, qualification test,
 statement status, insurance periods, deductions and all treaty/source/form
 gaps. Ask one contextual generation question. The opening request does not
 authorize final generation. After acceptance set `confirm: complete` and
-`generation_confirmed: true`, load the template/output contract, and run the
-owner checks. Missing inputs may appear only in a clearly marked draft.
+`generation_confirmed: true`, load
+`../templates/international-workpack.md` and
+`international-output-contract.md`, and run the
+completion checks. Missing inputs may appear only in a clearly marked draft.
 
 Readiness can become `review_ready` for 2025 when all applicable sections
 are complete/chat_only, every used note has `review_status: reviewed`,
-figures reconcile and no legal/treatment/missing/stale blocker remains. An
-open source-conflict item follows the source-conflict rule in `SKILL.md`: it
-is raised only when it affects this case, marks the affected field
-`manual_review_required`, and does not by itself keep the workpack draft.
-All 2026 precollection remains draft. The owner passes
-`international_return`, year, `return_form`, sourced facts, calculations and
-blockers to `../nl-tax-field-mapper/SKILL.md`; it alone maps exact supported
-fields. Offer saving if due after mapping. Offer a human-only checklist only
-for a `review_ready` 2025 map, in a later reply; the submit companion alone writes it.
+figures reconcile and no legal/treatment/missing/stale blocker remains. A material official-page discrepancy per
+`../../nl-tax-shared-resources/boundaries.md` (more than about €50, or changing
+a route or deadline) marks the affected field `manual_review_required` and does
+not by itself keep the workpack draft.
+All 2026 precollection remains draft. Map
+`international_return` with the year, `return_form`, sourced facts,
+calculations and blockers by following
+`../../nl-tax-shared-resources/reference/mapping/mapper-flow.md` with
+`international-field-map.md`. Offer saving if due after mapping. Offer a human-only checklist only
+for a `review_ready` 2025 map, in a later reply, built from
+`international-submit-steps.md`.

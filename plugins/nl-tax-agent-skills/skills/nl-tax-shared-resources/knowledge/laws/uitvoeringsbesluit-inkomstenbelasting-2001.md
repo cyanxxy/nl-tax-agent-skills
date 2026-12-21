@@ -55,7 +55,7 @@ This list is orientation only and is not complete.
 
 ## Common failure
 
-Do not look up specific rates or thresholds in this file. This is a structural reference that explains what the Uitvoeringsbesluit covers. Specific rates and thresholds are in year-specific knowledge files under `nl-tax-shared-resources/knowledge/years/`.
+Do not look up specific rates or thresholds in this file. This is a structural reference that explains what the Uitvoeringsbesluit covers. Specific rates and thresholds are in year-specific knowledge files under `../years/`.
 
 ## Official sources
 

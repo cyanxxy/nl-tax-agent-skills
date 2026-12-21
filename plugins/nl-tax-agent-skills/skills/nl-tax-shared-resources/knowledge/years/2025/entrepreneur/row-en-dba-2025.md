@@ -375,9 +375,9 @@ restate a percentage from memory. The points specific to this category:
   of the woongedeelte (waardepeildatum 1 January 2024) times the percentage in
   that table. Ask whether this applies; route the forfait computation to manual
   review if the woongedeelte or the business treatment is unclear.
-- The field mapper's identifier for the row is
-  `box1.resultaat_overige_werkzaamheden`. The field-map reference under
-  `nl-tax-field-mapper/reference/annual-field-map.md` is canonical for the row
+- The field-map identifier for the row is
+  `box1.resultaat_overige_werkzaamheden`. The field-map reference
+  `../../../../../nl-tax-annual-return/reference/annual-field-map.md` is canonical for the row
   itself.
 - No official page publishes the exact on-screen path or the exact screen order
   for this section. **Do not print a click path** and do not present the entry as

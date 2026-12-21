@@ -5,6 +5,67 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.7] — 2026-12-21 — Five focused skills, one boundaries file and cleaner cross-host packaging
+
+### Changed — simpler skill layout
+
+- **Consolidated 12 public skills into 5.** Everything now lives under five clear
+  entry points — `nl-tax-knowledge` (rule questions and dates),
+  `nl-tax-annual-return` (all supported resident return years, merging 2025 and
+  2026), `nl-tax-provisional-assessment` (2026 and 2027 *voorlopige aanslag*),
+  `nl-tax-international-return` (M- and C-biljet), and `nl-tax-vat` (combining
+  *btw-aangifte*, *suppletie*, *opgaaf ICP* and *OSS/IOSS*) — plus the internal
+  `nl-tax-shared-resources` bundle.
+- **No separate intake, field-mapper or submit-companion handoffs.** Each
+  workflow skill now owns its own screening, field mapping and human-only
+  manual-entry list directly, cutting always-loaded frontmatter by ~70% and
+  preventing skill-trigger collisions on both description-based and name-only
+  hosts (such as Codex CLI).
+- **One concise boundaries file.** Replaced the 482-line `runtime-contract.md`
+  and `runtime-contract-extended.md` pair with a single 77-line `boundaries.md`
+  covering sourced Dutch facts, the human-only portal rule, data minimization,
+  honest review basis, save consent, year/workflow isolation and transparent
+  math — without vendor-specific tool names.
+
+### Fixed — privacy, consent and consistency
+
+- **Clear read-vs-write resume consent.** Confirming you want to continue from
+  a saved workpack (`"Continue from it?"`) is now explicitly separate from
+  agreeing to keep writing updates to it (`"... and keep it updated?"`) across
+  every workflow and contract.
+- **Main-agent web-research privacy.** Public web searches for official Dutch
+  tax rules must now omit taxpayer amounts, names, dates, employers and
+  addresses everywhere — not only in an optional subagent.
+- **Consistent review-basis notice and official-page discrepancies.** Every
+  workflow and saved workpack now carries the same honest review-basis notice
+  from `boundaries.md`; official-page discrepancies use the note's primary
+  figure, appear as **Warnings** (when changing the result by more than ~€50 or
+  changing a route/deadline) rather than blocking checklists, and never force a
+  workpack to stay draft.
+- **Provisional partner splits, annual-to-provisional handoff and VOF README.**
+  Aligned provisional workpack contracts to allow naming the lowest-tax
+  evaluated partner split (while leaving the choice to both partners), allowed
+  combined annual-then-provisional requests to continue after a mapped draft
+  annual return, fixed a 2025 company-car link leaking into 2026/2027
+  provisional guidance, and synced the shipped plugin README's VOF/maatschap
+  scope with the root README.
+
+### Improved — cross-host portability
+
+- **Standard file-relative links everywhere.** Replaced the custom
+  active-skill-relative path rule with normal file-relative Markdown paths
+  across the entire plugin (811 verified paths, 0 broken), and added fail-closed
+  missing-bundle guidance to every public `SKILL.md` plus a redirect fallback on
+  `nl-tax-shared-resources/SKILL.md` for hosts that ignore hidden-skill flags.
+- **Retired Claude-only reviewer agent and synced packaging.** Removed
+  `agents/nl-tax-specialist-reviewer.md`, added all 8 retired skill folders to
+  `submission/openai/build_bundle.py`'s `RETIRED_SKILLS` guard, and updated
+  `skills.sh.json`, `submission/openai/README.md`, `submission/openai/release-notes.md`
+  and `AGENTS.md`.
+
+The rules come from official Belastingdienst pages checked mostly by AI, not by
+a tax professional.
+
 ## [0.8.6] — 2026-12-20 — Better field maps, adopted 2027 figures and cleaner workpacks
 
 ### Fixed — portal fields and workpacks

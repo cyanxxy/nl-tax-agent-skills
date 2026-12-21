@@ -28,26 +28,26 @@ check the current date; a row whose date has passed is history.
 
 | What | The rule on timing | Tax year affected | More |
 |---|---|---|---|
-| Lijfrentepremie or deposit | Deductible only in the year it is paid. A payment after 31 December 2026 is a 2027 payment. One exception on the page: an (ex-)entrepreneur who uses the oudedagsreserve or stakingswinst to buy a lijfrente must have paid before 1 July of the following calendar year; additional rules apply. | 2026 | `years/2025/annual/deductions.md` for the mechanism; amounts for 2026 come from the official Hulpmiddel Lijfrentepremie |
+| Lijfrentepremie or deposit | Deductible only in the year it is paid. A payment after 31 December 2026 is a 2027 payment. One exception on the page: an (ex-)entrepreneur who uses the oudedagsreserve or stakingswinst to buy a lijfrente must have paid before 1 July of the following calendar year; additional rules apply. | 2026 | `../years/2025/annual/deductions.md` for the mechanism; amounts for 2026 come from the official Hulpmiddel Lijfrentepremie |
 | Reserveringsruimte | The 2026 reserveringsruimte uses unused jaarruimte from 2016 to 2025. Unused room from 2016 lapses in 2027. | 2026 | same |
 | A lijfrente whose contract end date fell in 2025 | The taxpayer has until and including 31 December 2026 to fix the payout terms or convert it. If that is not done in time, the lijfrente is treated as surrendered (afgekocht) on 31 December 2026. An extension can be requested from the belastingkantoor in special circumstances. | 2026 | official lijfrente page |
 | A nabestaandenlijfrente after a death in 2024 | The terms must be fixed within the year of death plus the 2 following calendar years: for a death in 2024, until and including 31 December 2026. | 2026 | official lijfrente page |
-| Periodic gift | Gifts made before the agreement or deed is concluded do not count as a periodic gift. | 2026 | `years/2025/annual/deductions.md` |
+| Periodic gift | Gifts made before the agreement or deed is concluded do not count as a periodic gift. | 2026 | `../years/2025/annual/deductions.md` |
 | Ordinary gifts | Threshold 1% of drempelinkomen (minimum EUR 60), maximum 10%. The pages read do not state in one sentence that a gift counts in the year of payment; record payment dates and keep the year as a review point. | 2026 | same |
 | Late objection / request to reduce a final income-tax assessment (*verzoek om ambtshalve vermindering*) | Ordinary objection (*bezwaar*) runs for **6 weeks** from the assessment date. If that 6-week window has passed (e.g., for a forgotten deduction), the taxpayer can still request an *ambtshalve vermindering* within **5 years after the end of the tax year** (for example: 2021 by 31 December 2026; 2022 by 31 December 2027; 2023 by 31 December 2028) — usually online by amending and resending that year's return in Mijn Belastingdienst (`bd_ambtshalve_vermindering`, `bd_verzoek_vermindering_ib`). Does **not** apply to a *voorlopige aanslag* (change or await the final assessment instead). | Any open tax year within 5 years (e.g. 2021–2025) | `bd_ambtshalve_vermindering`, `bd_verzoek_vermindering_ib` |
 | Filing a return without an invitation | Can be filed up to **5 years back** after the tax year: for 2021, received by 31 December 2026. | Any open tax year within 5 years | `bd_aangifte_jaren_terug` |
-| Gift-tax yearly exemption | Applies per calendar year: EUR 6,908 from parents to a child and EUR 2,769 to anyone else in 2026. | 2026 (schenkbelasting) | `other-taxes/erf-en-schenkbelasting.md` |
-| Hours for the urencriterium | The 1,225 hours are counted in the calendar year. They are not reduced pro rata when the business started during the year. | 2026 | `years/2026/annual/preparation.md` |
+| Gift-tax yearly exemption | Applies per calendar year: EUR 6,908 from parents to a child and EUR 2,769 to anyone else in 2026. | 2026 (schenkbelasting) | `../other-taxes/erf-en-schenkbelasting.md` |
+| Hours for the urencriterium | The 1,225 hours are counted in the calendar year. They are not reduced pro rata when the business started during the year. | 2026 | `../years/2026/annual/preparation.md` |
 
 ## On 1 January 2027
 
 | What | The rule on timing | Tax year affected | More |
 |---|---|---|---|
-| Box 3 reference date | Box 3 for 2027 uses the value of assets and debts on 1 January 2027. | 2027 | `years/2027/provisional/box3-provisional.md` |
+| Box 3 reference date | Box 3 for 2027 uses the value of assets and debts on 1 January 2027. | 2027 | `../years/2027/provisional/box3-provisional.md` |
 | Moving assets out of box 3 around 1 January | The rule covers assets or debts moved temporarily from box 3 to box 1 or box 2 and then back to box 3. They still count in box 3 when the move lasts no more than 3 consecutive months and 1 January falls in that period. The same applies when the move lasts more than 3 and up to 6 consecutive months and 1 January falls in that period, and when it lasted more than 6 and up to 18 consecutive months and the assets were moved to a vrijgestelde beleggingsinstelling (Vbi) or a foreign beleggingslichaam. For an asset held in box 1 or box 2 for more than 3 consecutive months, it does not count in box 3 when the taxpayer makes business reasons for the move plausible. | 2027 | official page |
-| Green investments | The handbook for 2027 gives a box 3 exemption of at most EUR 200 per person (EUR 400 for fiscal partners) for green investments held on 1 January 2027, against EUR 26,715 (EUR 53,430) in the handbook for 2026. | 2027 | `years/2027/provisional/box3-provisional.md` |
-| Lower entrepreneur deductions | Zelfstandigenaftrek EUR 900 and startersaftrek EUR 10 in 2027 (2026: EUR 1,200 and EUR 2,123). | 2027 | `years/2027/provisional/winst-provisional-2027.md` |
-| Box 2 rates | 23.5% and 29% in 2027 per the 2027 handbook (2026: 24.5% and 31%). | 2027 | `years/2027/provisional/box2.md` |
+| Green investments | The handbook for 2027 gives a box 3 exemption of at most EUR 200 per person (EUR 400 for fiscal partners) for green investments held on 1 January 2027, against EUR 26,715 (EUR 53,430) in the handbook for 2026. | 2027 | `../years/2027/provisional/box3-provisional.md` |
+| Lower entrepreneur deductions | Zelfstandigenaftrek EUR 900 and startersaftrek EUR 10 in 2027 (2026: EUR 1,200 and EUR 2,123). | 2027 | `../years/2027/provisional/winst-provisional-2027.md` |
+| Box 2 rates | 23.5% and 29% in 2027 per the 2027 handbook (2026: 24.5% and 31%). | 2027 | `../years/2027/provisional/box2.md` |
 | Periodic gifts agreed before 4 October 2022, 16:00 | The official page says these can still be deducted in full "tot 2027". For other periodic gifts it gives a maximum of EUR 1,500,000 a year for 2025, 2026 and 2027. | 2027 | official page |
 
 ## Around the turn of the year: voorlopige aanslag 2027
@@ -67,7 +67,8 @@ check the current date; a row whose date has passed is history.
 - An assessment to pay that was sent without a request can be paid in at most 11 instalments;
   the first must be received before 1 March 2027.
 
-See `years/2027/provisional/review-flow.md` and `change-flow.md`.
+See `../years/2027/provisional/review-flow.md` and
+`../years/2027/provisional/change-flow.md`.
 
 ## Early 2027
 

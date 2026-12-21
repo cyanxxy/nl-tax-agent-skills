@@ -95,7 +95,7 @@ automatically stacking a private-use charge.
 The helper can return an evidenced split or cost-based draft calculation;
 missing allocation, cost base, rate, use evidence, or prior deduction blocks
 only that affected line. Preserve unrounded components and distinct input/
-output effects for the owner and mapper.
+output effects for the owner and field map.
 
 ## Official sources
 

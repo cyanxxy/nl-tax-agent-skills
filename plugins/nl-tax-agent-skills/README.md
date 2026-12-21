@@ -24,7 +24,9 @@ Ask in English or Dutch, for example:
 | Moving or living abroad (M and C returns) | 2025 | Your figures per question of the official form |
 | Questions and dates | 2025 to 2027 | A direct answer with the official source |
 
-Not for partnerships (VOF, maatschap), company (BV) profits, closing down a business, returns for someone who has died, and foreign tax returns.
+**Partnerships (VOF, maatschap, man-vrouwfirma):** it can help prepare each partner's own income-tax return once your personal profit share is established.
+
+**Not for:** company (BV) corporate tax, partnership profit-split accounting or VOF VAT returns, closing down a business, returns for someone who has died, and foreign tax returns.
 
 ## Good to know
 
@@ -71,19 +73,12 @@ You don't need to know these; just ask. To start one directly, use `/nl-tax-agen
 
 | Skill | What it does |
 |---|---|
-| `nl-tax-intake` | Finds out what you need |
-| `nl-tax-knowledge` | Answers questions |
-| `nl-tax-annual-return` | Income tax return 2025 |
-| `nl-tax-annual-return-2026` | Getting ready for the 2026 return |
+| `nl-tax-knowledge` | Answers questions about rules, amounts, dates and letters |
+| `nl-tax-annual-return` | Income tax return 2025, and getting ready for the 2026 return |
 | `nl-tax-provisional-assessment` | Voorlopige aanslag 2026 and 2027 |
-| `nl-tax-international-return` | M and C returns |
-| `nl-tax-vat-return` | VAT return |
-| `nl-tax-vat-correction` | VAT correction (suppletie) |
-| `nl-tax-icp` | EU sales list (opgaaf ICP) |
-| `nl-tax-oss` | OSS and IOSS returns |
-| `nl-tax-field-mapper` | Matches your figures to the form |
-| `nl-tax-submit-companion` | Makes the list of what to enter |
+| `nl-tax-international-return` | M and C returns for moving or living abroad |
+| `nl-tax-vat` | VAT returns, corrections (suppletie), EU sales lists (opgaaf ICP) and OSS/IOSS |
 
-`nl-tax-shared-resources` holds the tax notes the other skills use.
+Each preparation skill also makes the list of what to enter. `nl-tax-shared-resources` holds the tax notes the other skills use.
 
 [Website and source](https://github.com/cyanxxy/nl-tax-agent-skills) · [Report a mistake](https://github.com/cyanxxy/nl-tax-agent-skills/issues/new/choose) · Apache-2.0 · Not affiliated with the Belastingdienst.

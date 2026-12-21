@@ -4,38 +4,28 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Start here",
-      "description": "Entry router and read-only rule lookup. Install every skill together: they read shared files from sibling folders.",
-      "skills": ["nl-tax-intake", "nl-tax-knowledge"]
+      "title": "Tax questions",
+      "description": "Read-only answers on Dutch tax rules, rates, deadlines and form locations. Install every skill together: they read shared files from a sibling folder.",
+      "skills": ["nl-tax-knowledge"]
     },
     {
-      "title": "Income-tax workflows",
-      "description": "Annual 2025 and voorlopige aanslag 2026 workpacks (reviewed) and voorlopige aanslag 2027 (agent-verified), the field map, and the manual-entry checklist.",
+      "title": "Income tax",
+      "description": "Resident annual return, voorlopige aanslag, and M/C returns for moving or living abroad, each with a list for manual entry. Years whose official forms are not published yet cover missing documents, evidence and early estimates.",
       "skills": [
         "nl-tax-annual-return",
         "nl-tax-provisional-assessment",
-        "nl-tax-field-mapper",
-        "nl-tax-submit-companion"
+        "nl-tax-international-return"
       ]
     },
     {
-      "title": "VAT, cross-border and M/C workflows",
-      "description": "Btw-aangifte, suppletie, ICP, OSS/IOSS and 2025 M/C-biljet workpacks from rules the agent checked against official sources (not by a tax professional), plus annual 2026 and 2026 M/C evidence collection until those forms are published.",
-      "skills": [
-        "nl-tax-vat-return",
-        "nl-tax-vat-correction",
-        "nl-tax-icp",
-        "nl-tax-oss",
-        "nl-tax-international-return",
-        "nl-tax-annual-return-2026"
-      ]
+      "title": "VAT",
+      "description": "Btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS for sole traders, from rules the agent checked against official sources (not by a tax professional).",
+      "skills": ["nl-tax-vat"]
     },
     {
       "title": "Shared resources",
-      "description": "Shared runtime contracts, source-cited tax notes, and internal domain helpers required by the workflows above; not meant to be started directly.",
-      "skills": [
-        "nl-tax-shared-resources"
-      ]
+      "description": "Shared boundaries, source-cited tax notes and internal helpers required by the skills above; not meant to be started directly.",
+      "skills": ["nl-tax-shared-resources"]
     }
   ]
 }

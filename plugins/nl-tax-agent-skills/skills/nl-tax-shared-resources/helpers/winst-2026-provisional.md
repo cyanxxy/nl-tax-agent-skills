@@ -15,7 +15,7 @@ This reference supports one preparation-only value in a request or change of a
 forecast for the portal section `Winst uit onderneming`.
 
 Use the active column of
-`../nl-tax-shared-resources/reference/provisional-tax-years.md` for the
+`../reference/provisional-tax-years.md` for the
 profit and Zvw notes. Read those two notes and never restate a figure from memory. Do not load annual
 entrepreneur material, annual rates, or an annual profit chain for this flow.
 
@@ -47,7 +47,7 @@ Ask for the expected full-year profit, the period covered by current
 bookkeeping, known changes for the remaining months, and confirmation that the
 result is the taxpayer's reviewed best estimate. Then ask about each item the
 invulhulp lists that plausibly applies to this taxpayer, reading that list from
-`winst-provisional-{year}.md`. If the user has no supportable forecast, leave the
+`../knowledge/years/{year}/provisional/winst-provisional-{year}.md`. If the user has no supportable forecast, leave the
 field missing; never invent a zero, and never assume an item is nil because the
 taxpayer did not mention it.
 
@@ -73,7 +73,7 @@ flow with the most practical value for an ondernemer.
   mkb-winstvrijstelling), while `onderneming.geschatte_winst` is the winst
   before them. Never present the income-tax estimate as the Zvw base.
 - Read the percentage and the maximumbijdrage-inkomen from
-  `zvw-provisional-{year}.md`. Do not print a maximum bijdrage amount as an
+  `../knowledge/years/{year}/provisional/zvw-provisional-{year}.md`. Do not print a maximum bijdrage amount as an
   official figure and do not predict what the aanslag will say. Only when the
   taxpayer explicitly asks how much to set aside may you include a clearly
   labelled rough planning estimate of the separate Zvw contribution (strictly

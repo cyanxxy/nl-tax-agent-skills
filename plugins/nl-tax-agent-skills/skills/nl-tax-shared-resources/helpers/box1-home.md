@@ -19,8 +19,7 @@ Writes nothing.
 - **Only inside an owning workflow.** Apply only when `nl-tax-annual-return` or
   `nl-tax-provisional-assessment` is active. Never persist files, workpacks,
   field maps, or checklists.
-- **Human-only portal & no identifiers.** Follow
-  `../nl-tax-shared-resources/runtime-contract.md`: never operate Mijn
+- **Human-only portal & no identifiers.** Follow `../boundaries.md`: never operate Mijn
   Belastingdienst or collect/record BSN, IBAN, policy, contract, or aanslag
   numbers, or credentials; identify documents by provider + year.
 - **Annual and provisional stay separate.** Annual 2025 uses actual 2025
@@ -31,21 +30,20 @@ Writes nothing.
 
 ## Canonical knowledge sources (never paraphrase rates)
 
-Load only the notes matching the active workflow (resolve relative to the active
-owning skill directory):
+Load only the notes matching the active workflow:
 
 - **Annual 2025:**
-  - `../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md` (brackets, AOW rates, bijtelling, stock options)
-  - `../nl-tax-shared-resources/knowledge/years/2025/annual/own-home.md` (WOZ peildatum, eigenwoningforfait, tariefsaanpassing cap, Hillen percentage)
-  - `../nl-tax-shared-resources/knowledge/own-home/eigenwoningforfait.md` and `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply)
+  - `../knowledge/years/2025/annual/box1-rates.md` (brackets, AOW rates, bijtelling, stock options)
+  - `../knowledge/years/2025/annual/own-home.md` (WOZ peildatum, eigenwoningforfait, tariefsaanpassing cap, Hillen percentage)
+  - `../knowledge/own-home/eigenwoningforfait.md` and `../knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply)
 - **Provisional 2026:**
-  - `../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md` (2026 provisional brackets, AOW transition rates, credits)
-  - `../nl-tax-shared-resources/knowledge/years/2026/provisional/own-home.md` (2026 WOZ peildatum 1 Jan 2025, 2026 forfait, cap rate, Hillen percentage)
-  - `../nl-tax-shared-resources/knowledge/own-home/eigenwoningforfait.md` and `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply)
+  - `../knowledge/years/2026/provisional/rates-and-credits.md` (2026 provisional brackets, AOW transition rates, credits)
+  - `../knowledge/years/2026/provisional/own-home.md` (2026 WOZ peildatum 1 Jan 2025, 2026 forfait, cap rate, Hillen percentage)
+  - `../knowledge/own-home/eigenwoningforfait.md` and `../knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply)
 - **Provisional 2027.** Use the shared method and these year-specific sources.
-  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` (2027 provisional brackets, AOW transition rates, credits)
-  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/own-home.md` (WOZ peildatum 1 Jan 2026, 2027 forfait table, Hillen percentage, including the sourced high-income deduction cap)
-  - `../nl-tax-shared-resources/knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply). Do not use `eigenwoningforfait.md` for 2027: it carries the 2025 and 2026 tables only.
+  - `../knowledge/years/2027/provisional/rates-and-credits.md` (2027 provisional brackets, AOW transition rates, credits)
+  - `../knowledge/years/2027/provisional/own-home.md` (WOZ peildatum 1 Jan 2026, 2027 forfait table, Hillen percentage, including the sourced high-income deduction cap)
+  - `../knowledge/own-home/hypotheekrenteaftrek.md` (when own-home details apply). Do not use `../knowledge/own-home/eigenwoningforfait.md` for 2027: it carries the 2025 and 2026 tables only.
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.
@@ -100,8 +98,10 @@ Appendix A `sources_loaded`.
 
 - **Company car (bijtelling):** confirm date of first admission, vehicle/fuel
   regime, cataloguswaarde, and whether private use is substantiated at 500 km or
-  fewer before applying rates from `box1-rates.md`. Otherwise mark manual
-  review. Note bijtelling is normally already inside jaaropgaaf taxable wage;
+  fewer. For annual 2025, then apply the rates in
+  `../knowledge/years/2025/annual/box1-rates.md`; never use them for a
+  provisional year. There, use the employer's or payroll figure for that year,
+  or an official page for that year. Otherwise mark manual review. Note bijtelling is normally already inside jaaropgaaf taxable wage;
   if bijtelling seems incorrect or missing, flag it as a review question.
 - **Stock options & equity awards:** for stock options, **tradability** is the
   default tax point; immediate tradability or an exercise-date election needs
@@ -121,7 +121,7 @@ Appendix A `sources_loaded`.
   different rules may apply — flag for manual review.
 - **Out-of-helper Box 1 items (route, never misclassify as employment wage):**
   self-employment (`winst uit onderneming`) and freelance/side income (`ROW`) go
-  to `../nl-tax-shared-resources/helpers/winst.md`; received partner alimony
+  to `winst.md`; received partner alimony
   (`alimentatie ontvangen`) is Box 1 income — flag if detected.
 
 ## Own-home (eigen woning) rules & arithmetic parity

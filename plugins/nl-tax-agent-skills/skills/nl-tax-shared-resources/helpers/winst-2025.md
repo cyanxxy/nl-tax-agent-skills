@@ -34,11 +34,10 @@ workflow contract: it says which inputs have to exist, in which order the lines
 are combined, which note owns each rule, and where computation stops and manual
 review begins.
 
-The reviewed knowledge notes under `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/`
+The reviewed knowledge notes under `../knowledge/years/2025/entrepreneur/`
 are canonical for every amount, percentage, and threshold; read them and never
 paraphrase a figure from memory. Where this contract and a knowledge note both
-mention a rule, the knowledge note wins. Bare file names below refer to that
-directory; cross-scope notes are named with their full path.
+mention a rule, the knowledge note wins.
 
 Outputs are preparation artifacts the taxpayer reviews themselves. They are not
 a filed return, not an assessment, and not final tax advice. This contract
@@ -54,7 +53,7 @@ income; the annual workflow owns the box 1 total and every artifact.
 
 Two further outputs travel with it, each labelled with the line it is read off:
 the **Zvw bijdrage-inkomen** and the winst component of the **lijfrente
-premiegrondslag**. `winstberekening-2025.md` is canonical for the order of the
+premiegrondslag**. `../knowledge/years/2025/entrepreneur/winstberekening-2025.md` is canonical for the order of the
 chain and for which line each of those bases comes from.
 
 ## Required inputs before the chain runs
@@ -65,38 +64,38 @@ supplies. The zakelijk deel of the aangifte is never prefilled, so an empty box
 carries no information.
 
 1. **Ondernemer status.** Confirmed ondernemerschap voor de inkomstenbelasting
-   (`ondernemer-criteria.md`), and the answer to the urencriterium question, plus
+   (`../knowledge/years/2025/entrepreneur/ondernemer-criteria.md`), and the answer to the urencriterium question, plus
    the verlaagd urencriterium where the startersaftrek bij arbeidsongeschiktheid
    is in play.
 2. **A finalized profit-and-loss statement for 2025**, identified as final or
    reviewed, with the underlying omzet and kosten per rubriek
-   (`zakelijke-schema-2025.md`).
+   (`../knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md`).
 3. **A finalized balance for 2025 with both columns**, begin boekjaar and einde
    boekjaar, asked separately. Never carry a prior year's closing figure into
    the opening column and never enter zero for a column the taxpayer has not
    supplied.
 4. **The beperkt aftrekbare kosten** and which of the two available treatments
-   the finalized accounts applied (`winst-en-kosten.md`). One treatment or the
+   the finalized accounts applied (`../knowledge/years/2025/entrepreneur/winst-en-kosten.md`). One treatment or the
    other, never both.
 5. **Privegebruik onttrekkingen** for a car, a woning, or a fiets held in the
-   onderneming (`vervoer-2025.md`, `afschrijving-en-bedrijfsmiddelen-2025.md`).
+   onderneming (`../knowledge/years/2025/entrepreneur/vervoer-2025.md`, `../knowledge/years/2025/entrepreneur/afschrijving-en-bedrijfsmiddelen-2025.md`).
 6. **Investments and disposals**: the qualifying investments in 2025 and any
    disposal of an asset on which an investeringsaftrek was claimed earlier
-   (`investeringsaftrek.md`).
+   (`../knowledge/years/2025/entrepreneur/investeringsaftrek.md`).
 7. **The ondernemersaftrek eligibility answers**: starter history, S&O-verklaring
    from RVO, hours worked by a meewerkende fiscale partner and whether that
-   partner was paid (`ondernemersaftrek.md`, `partner-en-meewerken-2025.md`,
-   `aanloopfase-en-starters-2025.md`).
+   partner was paid (`../knowledge/years/2025/entrepreneur/ondernemersaftrek.md`, `../knowledge/years/2025/entrepreneur/partner-en-meewerken-2025.md`,
+   `../knowledge/years/2025/entrepreneur/aanloopfase-en-starters-2025.md`).
 8. **Any niet-gerealiseerde zelfstandigenaftrek** from earlier years, with the
-   beschikking that fixed it (`verlies-en-verrekening-2025.md`).
+   beschikking that fixed it (`../knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md`).
 9. **The vermogensvergelijking inputs**: opening and closing ondernemingsvermogen,
    priveonttrekkingen en -stortingen, wijzigingen toelaatbare reserves, niet- of
    gedeeltelijk aftrekbare kosten en lasten, and vrijgestelde winstbestanddelen.
 10. **Other box 1 income** -- loon, pensioen, or an uitkering -- which the loss
     set-off and the tariefsaanpassing threshold both need, together with the
-    "loon Zorgverzekeringswet" shown on each jaaropgaaf (`zvw-2025.md`).
+    "loon Zorgverzekeringswet" shown on each jaaropgaaf (`../knowledge/years/2025/entrepreneur/zvw-2025.md`).
 11. **Lijfrente premiums and deposits paid in 2025 with their payment dates**, and
-    whether the taxpayer holds an AOV (`inkomensvoorzieningen-2025.md`).
+    whether the taxpayer holds an AOV (`../knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md`).
 
 When a required input is missing, ask for it, record it as an open question with
 the evidence that would settle it, and leave that line unresolved. Do not
@@ -105,18 +104,18 @@ or an estimate.
 
 ## The ordered chain
 
-Run the lines in the order `winstberekening-2025.md` publishes. Print each line
+Run the lines in the order `../knowledge/years/2025/entrepreneur/winstberekening-2025.md` publishes. Print each line
 with its amount, the note the rule came from, and the evidence under it, so the
 arithmetic stays traceable for the taxpayer and for a later reviewer.
 
 | Line | Step | Note that owns the rule |
 |------|------|-------------------------|
-| A | Omzet minus zakelijke kosten under goed koopmansgebruik, after the fiscal corrections = winst uit onderneming | `winst-en-kosten.md`; `afschrijving-en-bedrijfsmiddelen-2025.md` for depreciation, asset labelling and the small-purchase boundary; `vervoer-2025.md` for vehicles; `aanloopfase-en-starters-2025.md` for pre-start costs and a first partial year; `partner-en-meewerken-2025.md` for an arbeidsbeloning to the fiscal partner; `zakelijke-schema-2025.md` for the rubrieken it is built from |
-| B | A minus the investeringsaftrek (KIA, EIA, MIA), plus any desinvesteringsbijtelling | `investeringsaftrek.md` |
-| C | B minus the ondernemersaftrek | `ondernemersaftrek.md` |
-| D | C minus the MKB-winstvrijstelling | `mkb-winstvrijstelling.md` |
-| E | The result at line D, being the belastbare winst uit onderneming and a component of box 1 | `winstberekening-2025.md`, with `../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md` for the bracket structure |
-| F | The tariefsaanpassing on the grondslagverminderende posten, charged as a belastingvermeerdering | `winstberekening-2025.md`, with `../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md` |
+| A | Omzet minus zakelijke kosten under goed koopmansgebruik, after the fiscal corrections = winst uit onderneming | `../knowledge/years/2025/entrepreneur/winst-en-kosten.md`; `../knowledge/years/2025/entrepreneur/afschrijving-en-bedrijfsmiddelen-2025.md` for depreciation, asset labelling and the small-purchase boundary; `../knowledge/years/2025/entrepreneur/vervoer-2025.md` for vehicles; `../knowledge/years/2025/entrepreneur/aanloopfase-en-starters-2025.md` for pre-start costs and a first partial year; `../knowledge/years/2025/entrepreneur/partner-en-meewerken-2025.md` for an arbeidsbeloning to the fiscal partner; `../knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md` for the rubrieken it is built from |
+| B | A minus the investeringsaftrek (KIA, EIA, MIA), plus any desinvesteringsbijtelling | `../knowledge/years/2025/entrepreneur/investeringsaftrek.md` |
+| C | B minus the ondernemersaftrek | `../knowledge/years/2025/entrepreneur/ondernemersaftrek.md` |
+| D | C minus the MKB-winstvrijstelling | `../knowledge/years/2025/entrepreneur/mkb-winstvrijstelling.md` |
+| E | The result at line D, being the belastbare winst uit onderneming and a component of box 1 | `../knowledge/years/2025/entrepreneur/winstberekening-2025.md`, with `../knowledge/years/2025/annual/box1-rates.md` for the bracket structure |
+| F | The tariefsaanpassing on the grondslagverminderende posten, charged as a belastingvermeerdering | `../knowledge/years/2025/entrepreneur/winstberekening-2025.md`, with `../knowledge/years/2025/annual/deductions.md` |
 
 Two order rules must never be relaxed: the investeringsaftrek is subtracted
 **before** the ondernemersaftrek, and the MKB-winstvrijstelling base is the
@@ -137,21 +136,21 @@ be waived, and cannot be allocated between fiscal partners.
   Belastingdienst fixes it by beschikking on the aanslagbiljet and does not set
   it off automatically. Report the amount, say that the taxpayer keeps the
   running balance and enters it in a later aangifte, and name the beschikking as
-  the evidence. `ondernemersaftrek.md` owns the amounts and conditions;
-  `verlies-en-verrekening-2025.md` owns the carry-forward window and the set-off
+  the evidence. `../knowledge/years/2025/entrepreneur/ondernemersaftrek.md` owns the amounts and conditions;
+  `../knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md` owns the carry-forward window and the set-off
   condition.
 - A claimed balance the taxpayer cannot evidence with the beschikking is a
   manual-review item, not an input.
 - Do not confuse this cap with the others: it bites on the zelfstandigenaftrek,
   while the startersaftrek bij arbeidsongeschiktheid and the stakingsaftrek carry
-  caps of their own, described in `ondernemersaftrek.md`.
+  caps of their own, described in `../knowledge/years/2025/entrepreneur/ondernemersaftrek.md`.
 
 ## The tariefsaanpassing
 
 State the tariefsaanpassing qualitatively whenever the income threshold is in
 play, reading the threshold, the adjustment percentage and the resulting maximum
-rate from `winstberekening-2025.md` and
-`../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md`.
+rate from `../knowledge/years/2025/entrepreneur/winstberekening-2025.md` and
+`../knowledge/years/2025/annual/deductions.md`.
 
 - It is charged as a belastingvermeerdering on the aanslag; it does not reduce
   the deduction itself, and lines C, D and E are unchanged by it.
@@ -170,11 +169,11 @@ re-read the chain note before emitting either.
 
 - **Zvw bijdrage-inkomen** is the belastbare winst uit onderneming: the **end of
   the chain**, after the ondernemersaftrek and after the MKB-winstvrijstelling.
-  `zvw-2025.md` is canonical for the percentage, the maximumbijdrage-inkomen,
+  `../knowledge/years/2025/entrepreneur/zvw-2025.md` is canonical for the percentage, the maximumbijdrage-inkomen,
   the shared ceiling and every exception.
 - **The winst component of the lijfrente premiegrondslag** is the winst **before
   the ondernemersaftrek**, and therefore also before the MKB-winstvrijstelling.
-  `inkomensvoorzieningen-2025.md` is canonical for the ruimte, the franchise, the
+  `../knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md` is canonical for the ruimte, the franchise, the
   caps, the timing rules, and for **which year's figures** the premiegrondslag is
   measured over. The chain note fixes the line; that note fixes the year.
 - Because the lijfrente base sits earlier in the chain, it is the larger figure
@@ -183,7 +182,7 @@ re-read the chain note before emitting either.
   with its line in the workpack.
 - The arbeidsinkomen used for the arbeidskorting takes the same line as the
   lijfrente base, not the belastbare winst.
-  `../nl-tax-shared-resources/knowledge/years/2025/annual/credits.md` is canonical for it.
+  `../knowledge/years/2025/annual/credits.md` is canonical for it.
 
 An ondernemer receives a **second, separate aanslag for the bijdrage Zvw**
 alongside the aanslag inkomstenbelasting, and one return feeds both. Carry that
@@ -207,7 +206,7 @@ inkomensvoorzieningen and are handled outside this chain.
 The aangifte's Winstberekening screen reproduces the profit from the movement in
 the enterprise's capital and requires the two to agree. For an eenmanszaak the
 comparison figure is the saldo winst-en-verliesrekening.
-`zakelijke-schema-2025.md` is canonical for the screen and its inputs.
+`../knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md` is canonical for the screen and its inputs.
 
 - Carry the reconciliation as an explicit workpack line, as a check on the
   figures and not as a second way to compute the profit.
@@ -230,7 +229,7 @@ This division is load-bearing for the field map.
 
 - **The taxpayer types** the winst-en-verliesrekening rubrieken, both balans
   columns, the priveonttrekkingen en -stortingen, and the answers to the
-  eligibility questions. `zakelijke-schema-2025.md` is canonical for those
+  eligibility questions. `../knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md` is canonical for those
   `onderneming.*` identifiers, and every one of them is conditional or optional
   in a field map, never required.
 - **The aangifte computes** the zelfstandigenaftrek, the startersaftrek, the
@@ -251,7 +250,7 @@ This division is load-bearing for the field map.
 - Present the zakelijk deel as a **checklist of rubrieken and questions**. The
   screen order is not published; never number the sections as portal steps and
   never claim one section comes before another beyond the data dependencies in
-  `zakelijke-schema-2025.md`.
+  `../knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md`.
 
 ## When the chain produces a loss
 
@@ -262,7 +261,7 @@ This division is load-bearing for the field map.
 - An ondernemingsverlies is first set off within the same year against positive
   box 1 income such as loon. Only what remains becomes a verlies uit werk en
   woning.
-- `verlies-en-verrekening-2025.md` is canonical for the carry-back and
+- `../knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md` is canonical for the carry-back and
   carry-forward windows, the verliesbeschikking, the voorlopige verliesverrekening
   and its cap, verdamping, and the niet-gerealiseerde zelfstandigenaftrek. Do not
   restate a window or a percentage here.
@@ -272,7 +271,7 @@ This division is load-bearing for the field map.
 ## Resultaat uit overige werkzaamheden
 
 Resultaat uit overige werkzaamheden is a **prepared path, not a dead end**.
-`row-en-dba-2025.md` is canonical for it.
+`../knowledge/years/2025/entrepreneur/row-en-dba-2025.md` is canonical for it.
 
 - **Run the bron van inkomen pre-screen first**, before any category question and
   before any figure is collected, and run it per activity. Record the taxpayer's
@@ -284,8 +283,8 @@ Resultaat uit overige werkzaamheden is a **prepared path, not a dead end**.
   uit overige werkzaamheden as the residual.
 - **When the outcome is resultaat uit overige werkzaamheden, prepare it.** The
   resultaat is income minus deductible costs on the winstbepalingsregels, with
-  goed koopmansgebruik as the timing framework. Apply `winst-en-kosten.md` for
-  the cost rules and `afschrijving-en-bedrijfsmiddelen-2025.md` for depreciation
+  goed koopmansgebruik as the timing framework. Apply `../knowledge/years/2025/entrepreneur/winst-en-kosten.md` for
+  the cost rules and `../knowledge/years/2025/entrepreneur/afschrijving-en-bedrijfsmiddelen-2025.md` for depreciation
   and vermogensetikettering.
 - **What falls away** is every relief reserved for an ondernemer: the
   ondernemersaftrek, the MKB-winstvrijstelling, the investeringsaftrek, and the
@@ -297,10 +296,10 @@ Resultaat uit overige werkzaamheden is a **prepared path, not a dead end**.
   the reason the reliefs are missing -- the reason is the category.
 - The resultaat is reported in the **privedeel** of the aangifte under inkomsten
   uit overig werk. There is no winst-en-verliesrekening and no balans, so
-  `zakelijke-schema-2025.md` does not apply. The field mapper's row is
+  `../knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md` does not apply. The field-map row is
   `box1.resultaat_overige_werkzaamheden`; do not print a portal click path.
 - A **bijdrage Zvw** applies to the resultaat just as it does to winst uit
-  onderneming, and two separate assessments follow the one return. `zvw-2025.md`
+  onderneming, and two separate assessments follow the one return. `../knowledge/years/2025/entrepreneur/zvw-2025.md`
   is canonical; ask for the "loon Zorgverzekeringswet" on each jaaropgaaf.
 - The income is **not divisible between fiscal partners**. Do not offer an
   allocation scenario for it.
@@ -308,7 +307,7 @@ Resultaat uit overige werkzaamheden is a **prepared path, not a dead end**.
   the lijfrente premiegrondslag** (art. 3.127 lid 3 Wet IB 2001), alongside the
   winst, the belastbaar loon, and the belastbare periodieke uitkeringen en
   verstrekkingen. Like the winst component it is taken from the **preceding
-  calendar year**. `inkomensvoorzieningen-2025.md` is canonical; ask for the
+  calendar year**. `../knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md` is canonical; ask for the
   component separately and never assume it is zero.
 - Terbeschikkingstelling van bezittingen and the special categories -- gastouder,
   artiest, beroepssporter, kostgangers, pgb-zorg, huishoudelijke werkzaamheden,
@@ -323,7 +322,7 @@ Resultaat uit overige werkzaamheden is a **prepared path, not a dead end**.
 Every IB business form is **recognised and routed**. Recognition, the
 per-participant ondernemer tests, the fact and evidence set, and saying which
 reliefs apply or fall away are in scope. Computing a share, a reserve, or a
-special regime is not. `samenwerkingsverband-2025.md` is canonical; place the
+special regime is not. `../knowledge/years/2025/entrepreneur/samenwerkingsverband-2025.md` is canonical; place the
 taxpayer in exactly one row per income stream, and note that one taxpayer can
 occupy more than one row.
 
@@ -340,7 +339,7 @@ occupy more than one row.
 Further routing rules that go with the table:
 
 - Being a participant is not the same as being an ondernemer. Test each
-  participant individually against `ondernemer-criteria.md`; never infer
+  participant individually against `../knowledge/years/2025/entrepreneur/ondernemer-criteria.md`; never infer
   ondernemerschap from a KvK registration.
 - Whether a samenwerkingsverband is **ongebruikelijk** is never decided here.
   Record the facts and route the decision.
@@ -348,7 +347,7 @@ Further routing rules that go with the table:
   participants are not. Btw is outside the workpack; mention it only to prevent
   the taxpayer from reading their btw position as their IB position.
 - Entering, leaving, or dissolving a samenwerkingsverband, and a change of legal
-  form, are staking-adjacent events. Route them with `staking-2025.md`.
+  form, are staking-adjacent events. Route them with `../knowledge/years/2025/entrepreneur/staking-2025.md`.
 
 ## Costs, werkruimte, and car
 
@@ -359,18 +358,18 @@ Further routing rules that go with the table:
   depreciation from price alone. Ask the two separate facts: the cost basis
   (including the correct VAT treatment) and whether the item or cost benefits
   only 2025 or more than one year. Apply the small-purchase boundary and the
-  multi-year treatment from `afschrijving-en-bedrijfsmiddelen-2025.md` and
-  `winst-en-kosten.md` rather than from a remembered amount.
+  multi-year treatment from `../knowledge/years/2025/entrepreneur/afschrijving-en-bedrijfsmiddelen-2025.md` and
+  `../knowledge/years/2025/entrepreneur/winst-en-kosten.md` rather than from a remembered amount.
 - Werkruimte in a private-asset home, the private-use-of-a-business-car
   bijtelling, and the private-vehicle kilometre deduction are prepared from the
-  knowledge notes (`winst-en-kosten.md`, `vervoer-2025.md`); flag anything
+  knowledge notes (`../knowledge/years/2025/entrepreneur/winst-en-kosten.md`, `../knowledge/years/2025/entrepreneur/vervoer-2025.md`); flag anything
   ambiguous for manual review.
 - For a company car, record whether the taxpayer can substantiate **500 private kilometres or fewer**. Confirm the date of first admission, vehicle regime,
   emissions/fuel facts, catalogue value, and private-use evidence before
   showing a rate. When these are not known, withhold the rate and keep the
   bijtelling as manual review.
 - A claimed zonnecelauto is manual review in every case. For a youngtimer the
-  2025 rule is settled (`vervoer-2025.md`): 35% of the waarde in het economisch
+  2025 rule is settled (`../knowledge/years/2025/entrepreneur/vervoer-2025.md`): 35% of the waarde in het economisch
   verkeer once the car is more than 15 years past its first use (art. 3.20 lid 1
   onderdeel b and lid 5 onderdeel b, text of 1 January 2025); the 16-year age
   applies only from 2026. Collect the date of first use, the substantiated
@@ -381,7 +380,7 @@ Further routing rules that go with the table:
 
 - Ask for the finalized profit-and-loss statement, the finalized balance with
   both columns, invoices, the bank jaaroverzicht, investment invoices, and the
-  urenadministratie as gaps when missing (see `entrepreneur-aangifte.md`). Never
+  urenadministratie as gaps when missing (see `../knowledge/years/2025/entrepreneur/entrepreneur-aangifte.md`). Never
   assume zeros and never collect the BSN.
 - For a material depreciation line, also ask for the asset invoice, in-use date,
   expected useful life, residual value, and opening book value or schedule.
@@ -398,7 +397,7 @@ Further routing rules that go with the table:
 ## Question-packet ids
 
 Raise missing inputs to the owning workflow as question-packet entries, using the
-shape in `SKILL.md`. The id inventory for annual mode:
+shape in `winst.md`. The id inventory for annual mode:
 
 | question_id | What it settles |
 |-------------|-----------------|
@@ -427,8 +426,8 @@ computing, when any of these is present:
 
 - Staking or cessation of the whole or part of an onderneming, doorschuiving, a
   stakingslijfrente, a herinvesteringsreserve, a kostenegalisatiereserve
-  movement, or an oudedagsreserve movement (`staking-2025.md`,
-  `afschrijving-en-bedrijfsmiddelen-2025.md`, `inkomensvoorzieningen-2025.md`).
+  movement, or an oudedagsreserve movement (`../knowledge/years/2025/entrepreneur/staking-2025.md`,
+  `../knowledge/years/2025/entrepreneur/afschrijving-en-bedrijfsmiddelen-2025.md`, `../knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md`).
 - Terbeschikkingstelling van bezittingen, including the vrijstelling and the
   exit.
 - The medegerechtigde loss cap, and whether a samenwerkingsverband is

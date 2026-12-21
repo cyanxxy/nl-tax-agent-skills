@@ -59,7 +59,7 @@ manual-entry rows in the field map.]
 ### Tariefsaanpassing on the ondernemersfaciliteiten
 
 [If the inkomen uit werk en woning before deductions exceeds the threshold in
-`winstberekening-2025.md`:]
+`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/winstberekening-2025.md`:]
 
 - Grondslagverminderende posten in scope: [list from the knowledge note] -- Src: C:chain
 - Threshold, adjustment percentage and resulting maximum rate: [from `winstberekening-2025.md`] -- Src: [source_id]
@@ -97,7 +97,7 @@ bijdrage Zorgverzekeringswet** alongside the aanslag inkomstenbelasting. The
 return you file covers both.
 
 - Bijdrage-inkomen component from winst: line E, the belastbare winst uit onderneming -- Src: C:line E
-- Percentage and maximumbijdrage-inkomen: [from `zvw-2025.md`] -- Src: [source_id]
+- Percentage and maximumbijdrage-inkomen: [from `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/zvw-2025.md`] -- Src: [source_id]
 - The bijdrage Zvw is never a business cost and never re-enters the profit chain.
 
 ### Downstream bases from other lines
@@ -109,7 +109,7 @@ return you file covers both.
 
 [Never reuse the Zvw base for these, or these for the Zvw base. The lijfrente
 ruimte itself is computed in the Deductions notes from
-`inkomensvoorzieningen-2025.md`; the arbeidskorting is screened in Credits
+`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md`; the arbeidskorting is screened in Credits
 screening.]
 
 ### Loss outcome
@@ -119,7 +119,7 @@ screening.]
 - Ondernemingsverlies 2025: EUR [amount] -- Src: C:line E
 - The MKB-winstvrijstelling made this loss smaller: [yes] -- Src: C:sign
 - Set off first within 2025 against your own positive box 1 income (such as loon): EUR [amount] -- Src: C:netting
-- Remaining verlies uit werk en woning: [EUR amount / none] -- Src: C:netting. Carry-back and carry-forward windows, the beschikking, and the niet-gerealiseerde zelfstandigenaftrek settlement follow `verlies-en-verrekening-2025.md`.
+- Remaining verlies uit werk en woning: [EUR amount / none] -- Src: C:netting. Carry-back and carry-forward windows, the beschikking, and the niet-gerealiseerde zelfstandigenaftrek settlement follow `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md`.
 - A loss year still requires a filed return.
 
 [If line E is not negative: "Not applicable -- no ondernemingsverlies for 2025."]
@@ -127,7 +127,7 @@ screening.]
 ### Form recognition and routing outcome
 
 - Business form recognised: [eenmanszaak / vof / maatschap / man-vrouwfirma / cv / medegerechtigde or winstdelende geldverstrekker / agrarische onderneming / zeescheepvaart / other] -- Src: [F/U/A/?]
-- Effect on the ondernemer tests: [statement from `samenwerkingsverband-2025.md`]
+- Effect on the ondernemer tests: [statement from `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/samenwerkingsverband-2025.md`]
 - Routing outcome: [chain completed / manual review, with the figure that could not be computed named]
 
 Terminal manual-review computations: samenwerkingsverband profit share and KIA

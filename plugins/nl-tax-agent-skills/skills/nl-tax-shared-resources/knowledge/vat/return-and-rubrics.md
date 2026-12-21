@@ -96,9 +96,9 @@ A ZZP'er or eenmanszaak logs in to Mijn Belastingdienst Zakelijk with DigiD or e
 ## Extended preparation links
 
 For private-use/pro-rata/revision/BUA/margin arithmetic the owning VAT skill
-loads `../nl-tax-shared-resources/helpers/vat-adjustments.md` and the relevant separately sourced
+loads `../../helpers/vat-adjustments.md` and the relevant separately sourced
 adjustment note. The helper can calculate a bounded line after classification
 and inputs are confirmed; this general rubric note does not supply those
-formulas. ICP and OSS use separate owners, source notes and workpacks; see
-`../nl-tax-shared-resources/reference/workflow-scopes.yaml` for their current
+formulas. ICP and OSS use separate source notes and workpacks; see
+`../../reference/workflow-scopes.yaml` for their current
 maturity and readiness ceilings.

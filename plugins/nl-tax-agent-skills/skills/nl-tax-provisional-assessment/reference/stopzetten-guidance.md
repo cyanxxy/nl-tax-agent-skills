@@ -1,6 +1,7 @@
 # Stopping a provisional refund
 
-Use the active year's `stopzetten-flow.md` in the shared year table for
+Use the active year's stopzetten note from
+`../../nl-tax-shared-resources/reference/provisional-tax-years.md` for
 availability, cutoff, effect by component, response time and repayment.
 A taxpayer must have received the assessment. Before then, or at or after
 the cutoff, explain what remains possible without giving stop instructions.
@@ -13,10 +14,9 @@ cash flow. A later annual filing can reconcile the position. Stopping does
 not decide whether a return is required.
 
 A payer cannot use the refund stop. If correcting a payment, record the
-change of subflow and baseline as described in `reference/subflows/stopzetten.md`.
+change of subflow and baseline as described in `subflows/stopzetten.md`.
 Stopping payments on one's own can lead to arrears. If the estimate is
 correct, explain the existing obligation without inventing a change.
 
 Keep `Stopzetten outcome` in the workpack. For applicable human steps use
-`../nl-tax-submit-companion/reference/stopzetten-submit-steps.md`. Never
-operate a portal.
+`stopzetten-submit-steps.md`.

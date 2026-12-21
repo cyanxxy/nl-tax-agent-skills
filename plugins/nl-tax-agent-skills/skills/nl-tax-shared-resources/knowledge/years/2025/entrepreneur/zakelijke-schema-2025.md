@@ -15,7 +15,7 @@ This note is canonical for the **shape** of the zakelijk deel of the 2025
 aangifte inkomstenbelasting: which rubrieken the winst-en-verliesrekening and the
 balans contain, which yes/no questions the form asks the ondernemer, where
 priveonttrekkingen and -stortingen sit, which facts have to be entered twice, and
-the `onderneming.*` field identifiers the field mapper uses for them. It is not
+the `onderneming.*` field identifiers the field map uses for them. It is not
 canonical for amounts: rates, percentages and thresholds stay in the sibling
 notes -- `winst-en-kosten.md` (cost limits, werkruimte, car and per-kilometre
 rules, bewaarplicht), `afschrijving-en-bedrijfsmiddelen-2025.md` (depreciation

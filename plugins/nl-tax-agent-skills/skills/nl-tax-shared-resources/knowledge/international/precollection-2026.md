@@ -74,7 +74,7 @@ Always retain the blocker `International 2026 form not published` and draft
 readiness.
 Do not assert final M/C filing availability, reproduce 2025 screen labels as
 2026 fields, calculate qualification/final tax from 2025 rules or produce a
-manual-entry checklist. The mapper may show collected facts and missing/review
+manual-entry checklist. The field map may show collected facts and missing/review
 rows, but no invented final annual entry rows. A provisional assessment is a
 separate workflow with its own sources and consent.
 

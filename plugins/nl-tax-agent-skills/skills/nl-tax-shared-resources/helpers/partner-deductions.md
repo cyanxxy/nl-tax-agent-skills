@@ -19,36 +19,35 @@ the owning workflow. Writes nothing.
 - **Only inside an owning workflow.** Apply only when `nl-tax-annual-return` or
   `nl-tax-provisional-assessment` is active. Never persist files, workpacks,
   field maps, or checklists.
-- **The partners choose (shared rule).** Follow the partner-allocation rule in
-  `../nl-tax-shared-resources/runtime-contract.md`: compare relevant splits,
-  name which evaluated split gives the lowest combined estimated tax (with
-  assumptions and credit/cap effects), and record a split into the field map
-  only after the partners' explicit choice (`U:` provenance).
+- **The partners choose (shared rule).** Compare relevant splits
+  and show each split's percentages, estimated individual and combined tax,
+  assumptions and credit/cap effects. Name which evaluated split gives the
+  lowest combined estimated tax, noting that other splits or the official
+  calculation may differ. Record a split into the field map only after the
+  partners' explicit choice (`U:` provenance).
 - **Annual and provisional stay separate.** Use 2025 notes for annual 2025 and
   the active year’s provisional notes for provisional estimates. Provisional allocations are
   estimates that affect monthly cash flow and can be changed later or overridden
   in the annual return.
-- **Human-only portal & no identifiers.** Follow
-  `../nl-tax-shared-resources/runtime-contract.md`: never operate Mijn
+- **Human-only portal & no identifiers.** Follow `../boundaries.md`: never operate Mijn
   Belastingdienst or record BSN, IBAN, partner names, policy/
   contract/aanslag numbers, or credentials.
 
 ## Canonical knowledge sources (never paraphrase rates)
 
-Load only the notes matching the active workflow (resolve relative to the active
-owning skill directory):
+Load only the notes matching the active workflow:
 
 - **All workflows (when partner rules apply):**
-  - `../nl-tax-shared-resources/knowledge/partners/fiscal-partnership.md` (married/registered/unmarried conditions, start/end dates, allocatable vs personal items, death/divorce)
+  - `../knowledge/partners/fiscal-partnership.md` (married/registered/unmarried conditions, start/end dates, allocatable vs personal items, death/divorce)
 - **Annual 2025:**
-  - `../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md` (persoonsgebonden aftrek categories, drempels, caps, cultural ANBI multiplier, lijfrente, AOV)
-  - `../nl-tax-shared-resources/knowledge/years/2025/annual/box1-rates.md`, `own-home.md`, and `credits.md` (bracket rates, high-income deduction-rate cap, heffingskorting phase-outs)
+  - `../knowledge/years/2025/annual/deductions.md` (persoonsgebonden aftrek categories, drempels, caps, cultural ANBI multiplier, lijfrente, AOV)
+  - `../knowledge/years/2025/annual/box1-rates.md`, `../knowledge/years/2025/annual/own-home.md`, and `../knowledge/years/2025/annual/credits.md` (bracket rates, high-income deduction-rate cap, heffingskorting phase-outs)
 - **Provisional 2026:**
-  - `../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md` and `own-home.md` (2026 provisional brackets, cap rate, credits)
-  - `../nl-tax-shared-resources/knowledge/years/2027/personal-deductions.md` for the 2026 gift, healthcare and lijfrente amounts in its 2026 columns
+  - `../knowledge/years/2026/provisional/rates-and-credits.md` and `../knowledge/years/2026/provisional/own-home.md` (2026 provisional brackets, cap rate, credits)
+  - `../knowledge/years/2027/personal-deductions.md` for the 2026 gift, healthcare and lijfrente amounts in its 2026 columns
 - **Provisional 2027.** Use the shared method and these year-specific sources.
-  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/rates-and-credits.md` and `own-home.md` (2027 provisional brackets and credits, including the sourced high-income deduction cap)
-  - `../nl-tax-shared-resources/knowledge/years/2027/personal-deductions.md` (gifts, healthcare costs, partner maintenance, lijfrente and AOV, with 2026 thresholds next to 2027)
+  - `../knowledge/years/2027/provisional/rates-and-credits.md` and `../knowledge/years/2027/provisional/own-home.md` (2027 provisional brackets and credits, including the sourced high-income deduction cap)
+  - `../knowledge/years/2027/personal-deductions.md` (gifts, healthcare costs, partner maintenance, lijfrente and AOV, with 2026 thresholds next to 2027)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.
@@ -63,7 +62,7 @@ from sourced facts only:
    year. Do not assume marriage in-year automatically equals full-year
    partnership without checking address/marriage dates and whole-year choice.
 2. For unmarried cohabitants: registered at the same address PLUS at least one
-   official condition in `fiscal-partnership.md` (notarial cohabitation
+   official condition in `../knowledge/partners/fiscal-partnership.md` (notarial cohabitation
    contract, joint child / recognition, pension partner, joint home ownership,
    qualifying samengesteld gezin, prior-year fiscal partnership, or qualifying
    parent-child rule).
@@ -132,7 +131,7 @@ active year's knowledge notes — never guess or recall them:
   situation and note that it can be changed later if circumstances change.
 - **Explicit invariants (record `check_performed_by: checked_by_agent`):**
   1. Set real boolean `has_fiscal_partner` from reviewed facts (never defaulted).
-  2. Set real boolean `allocatable` on EVERY row from `fiscal-partnership.md`
+  2. Set real boolean `allocatable` on EVERY row from `../knowledge/partners/fiscal-partnership.md`
      (never inferred from a row label).
      - *Allocatable:* own-home saldo, Hillen deduction, Box 2 income, joint Box 3
        grondslag, paid partner alimony, zorgkosten excess, giften, prior-year

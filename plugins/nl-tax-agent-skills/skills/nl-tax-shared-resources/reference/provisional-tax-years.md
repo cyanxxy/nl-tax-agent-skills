@@ -19,10 +19,10 @@ and a complete workflow identity in Appendix A.
 | Workflow identity | `provisional_2026_<subflow>` | `provisional_2027_<subflow>` |
 | `tax_year` | `2026` | `2027` |
 | The only file the workflow may write | `workspace/nl-tax-provisional-2026-workpack.md` | `workspace/nl-tax-provisional-2027-workpack.md` |
-| Knowledge directory | `knowledge/years/2026/provisional/` | `knowledge/years/2027/provisional/` |
-| Maturity | reviewed | agent-verified: sources read and checked by the agent on 11 December 2026, rechecked on 17 December 2026; no human or tax-professional review |
+| Knowledge directory | `../knowledge/years/2026/provisional/` | `../knowledge/years/2027/provisional/` |
+| Maturity label (internal) | `reviewed` | `agent_verified`: checked on 11 December 2026, rechecked on 17 December 2026 |
 | Maximum readiness | `review_ready` | `review_ready` |
-| Manual-entry checklist | allowed | allowed, opening with the agent-verified notice |
+| Manual-entry checklist | allowed | allowed |
 | Online form | `Verzoek of wijziging voorlopige aanslag 2026` | `Verzoek of wijziging voorlopige aanslag 2027`, available from 1 December 2026 |
 | Box 3 peildatum | 1 January 2026 | 1 January 2027 |
 | Own-home WOZ peildatum | 1 January 2025 | 1 January 2026 |
@@ -37,27 +37,25 @@ and a complete workflow identity in Appendix A.
 
 | Topic | 2026 note | 2027 note |
 |---|---|---|
-| Request procedure | `years/2026/provisional/request-flow.md` | `years/2027/provisional/request-flow.md` |
-| Change procedure | `years/2026/provisional/change-flow.md` | `years/2027/provisional/change-flow.md` |
-| Review procedure | `years/2026/provisional/review-flow.md` | `years/2027/provisional/review-flow.md` |
-| Stopzetten procedure | `years/2026/provisional/stopzetten-flow.md` | `years/2027/provisional/stopzetten-flow.md` |
-| Rates and credits | `years/2026/provisional/rates-and-credits.md` | `years/2027/provisional/rates-and-credits.md` |
-| Box 2 | `years/2026/provisional/box2.md` and `years/2026/provisional/fisin-aanmerkelijk-belang.md` | `years/2027/provisional/box2.md` (covers both) |
-| Box 3 | `years/2026/provisional/box3-provisional.md` | `years/2027/provisional/box3-provisional.md` |
-| Own home | `years/2026/provisional/own-home.md` | `years/2027/provisional/own-home.md` |
-| Refund and payment timing | `years/2026/provisional/refund-payment-timing.md` | `years/2027/provisional/refund-payment-timing.md` |
-| Expected business profit | `years/2026/provisional/winst-provisional-2026.md` | `years/2027/provisional/winst-provisional-2027.md` |
-| Personal deductions | `years/2025/annual/deductions.md` for the method | `years/2027/personal-deductions.md` (2026 amounts included) |
-| Zvw companion | `years/2026/provisional/zvw-provisional-2026.md` | `years/2027/provisional/zvw-provisional-2027.md` |
-| Baseline and delta (VVA/EVA) | `years/2026/provisional/vva-eva-baseline-delta.md` | `years/2026/provisional/vva-eva-baseline-delta.md` for the shared method only |
-
-All paths are under `nl-tax-shared-resources/knowledge/`.
+| Request procedure | `../knowledge/years/2026/provisional/request-flow.md` | `../knowledge/years/2027/provisional/request-flow.md` |
+| Change procedure | `../knowledge/years/2026/provisional/change-flow.md` | `../knowledge/years/2027/provisional/change-flow.md` |
+| Review procedure | `../knowledge/years/2026/provisional/review-flow.md` | `../knowledge/years/2027/provisional/review-flow.md` |
+| Stopzetten procedure | `../knowledge/years/2026/provisional/stopzetten-flow.md` | `../knowledge/years/2027/provisional/stopzetten-flow.md` |
+| Rates and credits | `../knowledge/years/2026/provisional/rates-and-credits.md` | `../knowledge/years/2027/provisional/rates-and-credits.md` |
+| Box 2 | `../knowledge/years/2026/provisional/box2.md` and `../knowledge/years/2026/provisional/fisin-aanmerkelijk-belang.md` | `../knowledge/years/2027/provisional/box2.md` (covers both) |
+| Box 3 | `../knowledge/years/2026/provisional/box3-provisional.md` | `../knowledge/years/2027/provisional/box3-provisional.md` |
+| Own home | `../knowledge/years/2026/provisional/own-home.md` | `../knowledge/years/2027/provisional/own-home.md` |
+| Refund and payment timing | `../knowledge/years/2026/provisional/refund-payment-timing.md` | `../knowledge/years/2027/provisional/refund-payment-timing.md` |
+| Expected business profit | `../knowledge/years/2026/provisional/winst-provisional-2026.md` | `../knowledge/years/2027/provisional/winst-provisional-2027.md` |
+| Personal deductions | `../knowledge/years/2025/annual/deductions.md` for the method | `../knowledge/years/2027/personal-deductions.md` (2026 amounts included) |
+| Zvw companion | `../knowledge/years/2026/provisional/zvw-provisional-2026.md` | `../knowledge/years/2027/provisional/zvw-provisional-2027.md` |
+| Baseline and delta (VVA/EVA) | `../knowledge/years/2026/provisional/vva-eva-baseline-delta.md` | `../knowledge/years/2026/provisional/vva-eva-baseline-delta.md` for the shared method only |
 
 ## Using these sources
 
 The 2027 notes were agent-checked on 11 and 17 December 2026. Targeted
 checks on 19 December are recorded by topic in the notes. Apply the
-agent-verified disclosure and conflict policy in `runtime-contract.md`.
+agent-verified disclosure and conflict policy in `../boundaries.md`.
 Use the active column for dates, form, sources and figures. For profit and
 Zvw the 2027 notes also use the shared method in the corresponding 2026
 notes. Never carry a figure forward without a reviewed estimate.

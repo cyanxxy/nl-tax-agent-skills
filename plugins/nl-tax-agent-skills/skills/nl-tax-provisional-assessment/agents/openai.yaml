@@ -1,10 +1,10 @@
 interface:
   display_name: "Dutch Provisional Assessment"
-  short_description: "Check or change a voorlopige aanslag for 2026 or 2027."
+  short_description: "Check, request, change, or stop a voorlopige aanslag."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#21468B"
-  default_prompt: "Klopt mijn voorlopige aanslag 2027 na mijn salariswijziging?"
+  default_prompt: "Klopt mijn voorlopige aanslag nog na mijn salariswijziging?"
 
 policy:
   allow_implicit_invocation: true

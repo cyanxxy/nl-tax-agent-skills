@@ -1,6 +1,6 @@
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.8.6",
+  "version": "0.8.7",
   "description": "Dutch tax preparation and sourced answers for 2025–2026 and the 2027 voorlopige aanslag. You file manually.",
   "author": {
     "name": "Mansour Damanpak",
@@ -33,7 +33,7 @@
   "interface": {
     "displayName": "NL Tax Agent Skills",
     "shortDescription": "Conversational Dutch tax prep",
-    "longDescription": "Type figures or share redacted documents to prepare a 2025 Dutch return, a 2026 or 2027 provisional assessment, 2025–2026 VAT, ICP or OSS/IOSS, or a 2025 M/C return. The agent checked the 2027, VAT, ICP, OSS and M/C sources without professional review. For 2026 returns it finds missing documents and gives an early estimate. It also answers questions, shows what changes in 2027 and lists your tax dates. Get sourced answers, review questions and, where applicable, a field map and manual checklist. Your host processes what you share. Saving requires your consent. You control all portal access, entry and submission. Preparation aid only.",
+    "longDescription": "Type figures or share redacted documents to prepare a 2025 Dutch return, a 2026 or 2027 provisional assessment, 2025–2026 VAT, ICP or OSS/IOSS, or a 2025 M/C return. The agent checked the 2027, VAT, ICP, OSS and M/C sources without professional review. For 2026 returns it finds missing documents and gives an early estimate. It also answers questions, shows what changes in 2027 and lists your tax dates. Get sourced answers, review questions and, where applicable, a list of what to enter yourself. Your host processes what you share. Saving requires your consent. You control all portal access, entry and submission. Preparation aid only.",
     "developerName": "Mansour Damanpak",
     "category": "Productivity",
     "capabilities": [
@@ -60,7 +60,7 @@
         "countries": [
           "NL"
         ],
-        "release_notes": "Fixes portal field mapping for 2027 wage tax, mortgage debt, dividend tax and 2025 KIA/meewerkaftrek; updates adopted 2027 entrepreneur and EIA figures, 2026 home-working allowance, AOW 2032, KOR/OSS/M-C rules and partner-split guidance; puts entry checklists near the top of finished files and trims duplicated rules. Filing remains manual."
+        "release_notes": "Consolidates 12 public skills into 5 focused entry points (knowledge, annual return, provisional assessment, international return and VAT), replaces the duplicated runtime contracts with one concise boundaries file (adding web-research privacy, clear read-vs-write resume consent and unified review-basis honesty), switches every internal link to standard file-relative paths, removes the Claude-only reviewer agent and fixes the shipped README partnership scope. Filing remains manual."
       }
     }
   }

@@ -101,7 +101,7 @@ The `Delta summary` section must cover the following categories:
 
 The expected-business-profit row keeps its own category. Read its definition and
 every {year} business figure from
-`../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md`: the row
+`../../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md`: the row
 holds the winst expected as ondernemer in {year}, taken before the
 ondernemersaftrek and before the MKB-winstvrijstelling, excluding btw, with a
 minus sign for an expected loss. Never fold it into generic other income.
@@ -131,7 +131,7 @@ has winst uit onderneming or income from work performed outside employment, the
   MKB-winstvrijstelling. Never reuse one figure for the other, and never
   subtract the bijdrage from the profit estimate.
 
-`../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md` is canonical
+`../../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md` is canonical
 for every Zvw figure; read them there and never restate one from memory.
 
 ---

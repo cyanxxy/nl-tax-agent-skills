@@ -1,6 +1,6 @@
 # International workpack output contract
 
-Use `templates/international-workpack.md` for one confirmed year/form. Keep
+Use `../templates/international-workpack.md` for one confirmed year/form. Keep
 its section order in a saved file: `## How to use this file`, `## Scope`,
 `## Unsupported-case checks`, `## Taxpayer profile summary`, then the
 remaining template sections in template order. Collection drafts may contain `Not yet
@@ -18,7 +18,7 @@ user-stated values and Sources used must match the body and resume record.
 
 - Readiness and ownership
 - Resume record
-- Owner checks
+- Completion checks
 
 ## Readiness and ownership
 
@@ -27,23 +27,23 @@ collection or any source, form, residence, qualification, insurance, treaty,
 reconciliation or stale blocker. State named blockers even if N is zero.
 Every 2026 workpack also states `2026 precollection only — the 2026 M/C form
 is not published`. Load
-`../nl-tax-shared-resources/reference/workflow-scopes.yaml`: its ceiling is
+`../../nl-tax-shared-resources/reference/workflow-scopes.yaml`: its ceiling is
 per tax year, `review_ready_tax_years: [2025]` and `checklist_tax_years:
 [2025]`, with `draft_tax_years: [2026]` capped at `draft`. For 2025, `review_ready` and `STATUS: READY FOR YOUR CHECK AND MANUAL ENTRY`
 (without "not for filing") are possible after every completeness gate passes
 and every used note has `review_status: reviewed`; 2026 workpacks and maps stay
-draft (`not for filing`). An open source-conflict item follows the
-source-conflict rule in `../nl-tax-shared-resources/runtime-contract.md`: it is
-not a draft blocker by itself; it marks the affected field
-`manual_review_required` and the checklist lists it under **Blockers**.
-Banner, Appendix A and map share owner readiness. Keep the template's
+draft (`not for filing`). A material official-page discrepancy per
+`../../nl-tax-shared-resources/boundaries.md` (more than about €50, or changing
+a route or deadline) is not a draft blocker by itself; it marks the affected
+field `manual_review_required` and the checklist lists it under **Warnings**.
+Banner, Appendix A and map share one readiness. Keep the template's
 rules-basis line in every saved or generated workpack.
 
-The owner writes all sections except mapper-owned Field map summary,
-Appendix B and the mapper's own gap rows/section Q-IDs, and companion-owned
-Manual-entry checklist. Before those steps use `not yet mapped` and
-`not requested`. Only the shared STALE line may be added by the owner to
-existing map/checklist sections; do not change their values. No manual-entry
+Field map summary, Appendix B and the mapping gap rows/section Q-IDs are
+filled by the mapping step, and Manual-entry checklist only on request. Before
+those steps use `not yet mapped` and `not requested`. After a changed fact, add
+only the shared STALE line to existing map/checklist sections until
+regeneration; do not change their values. No manual-entry
 checklist is generated for a draft workpack or map, or for 2026
 precollection. The Human review checklist is review questions, not portal
 entry instructions or entry amounts.
@@ -63,11 +63,11 @@ with `open` Q-ID lists. Facts remain in readable sections.
 Recorded `save_consent` defaults to `not_given`; only active conversation
 consent permits a file, which records `given`. `generation_confirmed` is
 true only after contextual confirmation and false after a changed sourced
-fact. Appendix B is `not yet mapped` or one mapper-authored current-schema
+fact. Appendix B is `not yet mapped` or one current-schema
 map using `workflow: international_return`, matching year/form; never an
 annual resident or provisional map.
 
-## Owner checks
+## Completion checks
 
 Before saving or showing generated output, fix structural errors and show
 taxpayer-relevant unresolved items. Partial collection saves need the

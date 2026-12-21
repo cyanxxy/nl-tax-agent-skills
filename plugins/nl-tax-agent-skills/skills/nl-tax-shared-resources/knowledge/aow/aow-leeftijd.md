@@ -48,7 +48,7 @@ never reuse one year's status or transition month for the other.
 
 ## Developer instruction
 
-The conversational intake agent establishes the AOW status per tax year for
+The agent establishes the AOW status per tax year for
 the taxpayer and a fiscal partner from the sourced date of birth, tax year, and
 this reviewed rule; the owning workflow records it in the workpack's
 `Taxpayer profile summary`. Record the classification with

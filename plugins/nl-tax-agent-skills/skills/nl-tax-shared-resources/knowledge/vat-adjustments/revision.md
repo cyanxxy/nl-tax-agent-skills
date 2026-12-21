@@ -36,7 +36,7 @@ last year's use for the original baseline. Positive adjustment adds input VAT
 in 5b; a repayment may be declared as extra VAT under rubric 1
 (bd_vat_capital_revision). The official rule names no subrubric; the
 investment-services example adds its repayment to 1a
-(bd_vat_investment_services). Confirm the subrubric with the mapper rather
+(bd_vat_investment_services). Confirm the subrubric with the VAT field map rather
 than inventing one. Make an ordinary later-year revision in the return for the
 last filing period of the bookyear (law_uitvoeringsbeschikking_ob_1968
 article 13, second and third paragraphs). For property, the year of purchase

@@ -1,10 +1,10 @@
 interface:
-  display_name: "Dutch Annual Tax Workpack 2025"
-  short_description: "Prepare or check aangifte inkomstenbelasting 2025."
+  display_name: "Dutch Annual Income Tax Return"
+  short_description: "Prepare or check your aangifte inkomstenbelasting."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#21468B"
-  default_prompt: "Prepare my 2025 Dutch income-tax workpack from the documents and facts I provide."
+  default_prompt: "Help me prepare or check my Dutch annual income tax return from the documents and facts I provide."
 
 policy:
   allow_implicit_invocation: true

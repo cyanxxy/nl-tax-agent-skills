@@ -28,24 +28,22 @@ owning workflow. Writes nothing.
   Never recommend or elect a method.
 - **Annual and provisional stay separate.** Peildatum 1 January 2025 actuals
   belong to annual 2025. Provisional estimates use 1 January of the assessment year.
-- **Human-only portal & no identifiers.** Follow
-  `../nl-tax-shared-resources/runtime-contract.md`: never operate Mijn
+- **Human-only portal & no identifiers.** Follow `../boundaries.md`: never operate Mijn
   Belastingdienst or record BSN, IBAN, full account numbers,
   policy/contract/aanslag numbers, or credentials.
 
 ## Canonical knowledge sources (never paraphrase rates)
 
-Load only the notes matching the active workflow (resolve relative to the active
-owning skill directory):
+Load only the notes matching the active workflow:
 
 - **Annual 2025:**
-  - `../nl-tax-shared-resources/knowledge/years/2025/box3/fictitious.md` (peildatum, heffingsvrij vermogen, drempel schulden, cash/green exemptions, 3 category rates, tax rate, 6-step model)
-  - `../nl-tax-shared-resources/knowledge/years/2025/box3/actual-return.md` (included/excluded items, non-deductible costs, WOZ investment correction)
-  - `../nl-tax-shared-resources/knowledge/years/2025/box3/examples.md` (optional worked-example parity check)
+  - `../knowledge/years/2025/box3/fictitious.md` (peildatum, heffingsvrij vermogen, drempel schulden, cash/green exemptions, 3 category rates, tax rate, 6-step model)
+  - `../knowledge/years/2025/box3/actual-return.md` (included/excluded items, non-deductible costs, WOZ investment correction)
+  - `../knowledge/years/2025/box3/examples.md` (optional worked-example parity check)
 - **Provisional 2026 (fictitious only):**
-  - `../nl-tax-shared-resources/knowledge/years/2026/provisional/box3-provisional.md` (2026 peildatum, allowances, exemptions, provisional category rates, tax rate)
+  - `../knowledge/years/2026/provisional/box3-provisional.md` (2026 peildatum, allowances, exemptions, provisional category rates, tax rate)
 - **Provisional 2027 (fictitious only):** the hard rule above applies unchanged, with peildatum 1 January 2027, `workflow: "provisional_2027"`, the line `Werkelijk rendement is not part of provisional 2027.` and the redirect `Werkelijk rendement may become relevant when filing the annual 2027 return in 2028.`
-  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/box3-provisional.md` (2027 peildatum, allowances, debt threshold, category rates, tax rate, and the source conflict on the heffingsvrij vermogen)
+  - `../knowledge/years/2027/provisional/box3-provisional.md` (2027 peildatum, allowances, debt threshold, category rates, tax rate, and the source conflict on the heffingsvrij vermogen)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.
@@ -100,7 +98,7 @@ return and steps 5 and 6 are not needed.
    - **Annual 2025 convention:** express as a percentage **truncated toward zero
      to 2 decimal places** (e.g. `53.189% -> 53.18%`), matching official 2025
      examples.
-   - For a provisional share follow the active year's `box3-provisional.md`.
+   - For a provisional share follow the active year's `../knowledge/years/{year}/provisional/box3-provisional.md`.
      Convert a displayed percentage back to a fraction before multiplication.
 6. `box3_income = belastbaar_rendement * aandeel_in_rendementsgrondslag`
    `box3_tax = box3_income * box3_tax_rate`.
@@ -122,7 +120,8 @@ return and steps 5 and 6 are not needed.
 - **No heffingsvrij vermogen** is deducted from actual return.
 - **No costs deducted** (custody, management, transaction, maintenance, bank,
   or adviser fees are excluded), except **interest paid on Box 3 debts** and
-  qualifying WOZ investment corrections per `actual-return.md`.
+  qualifying WOZ investment corrections per
+  `../knowledge/years/2025/box3/actual-return.md`.
 - **Section status:** when complete actual inputs are provided, mark
   `box3_actual` `complete` (or `chat_only` if all from chat) and compare side by
   side, noting the arithmetically lower outcome for user review without

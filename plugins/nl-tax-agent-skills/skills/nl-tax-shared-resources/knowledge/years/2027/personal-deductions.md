@@ -118,8 +118,9 @@ to 49.50%. See `bd_tariefsaanpassing_aftrekposten`.
 phase-out band (**2026:** EUR 29,736–EUR 78,426 at 6.398% below AOW age;
 **2027:** EUR 30,910–EUR 80,819 at 6.340% below AOW age), a deduction also
 **increases** the `algemene heffingskorting` on top of the Box 1 bracket tax
-saving. Include that credit effect when estimating a total refund (see the
-year's `rates-and-credits.md`).
+saving. Include that credit effect when estimating a total refund (see
+`../2026/provisional/rates-and-credits.md` or
+`provisional/rates-and-credits.md`).
 
 ## Official sources
 
