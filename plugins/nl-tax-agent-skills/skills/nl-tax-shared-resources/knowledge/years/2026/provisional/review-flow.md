@@ -4,8 +4,20 @@ source_ids: bd_provisional_review_2026
 workflow: provisional_assessment
 tax_year: 2026
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-07-16"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- Situations that warrant a conversation review
+- How to check
+- If amounts are wrong
+- Risk of incorrect voorlopige aanslag
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -94,4 +106,4 @@ Do not assume that an existing voorlopige aanslag is correct just because the Be
 
 ## Official sources
 
-- `bd_provisional_review_2026` — Hoe controleer ik mijn voorlopige aanslag en in welke situaties moet ik hem wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen
+- `bd_provisional_review_2026` — Hoe controleer ik mijn voorlopige aanslag en in welke situaties moet ik hem wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen (rolling page — checked 2026-07-16)

@@ -4,8 +4,7 @@ source_ids: bd_fisin_2027_eigen_woning, bd_fisin_2027_belastingberekening, bd_pr
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-11"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -15,6 +14,18 @@ The initial agent review was on 11 December 2026. Later checks are dated separat
 Earlier source conflicts were checked on 17 December 2026. The
 general eigenwoningforfait page and the 2027 tariefsaanpassing percentage had
 been published by then and are recorded below.
+
+## Contents
+
+- Rule
+- Own-home calculation contract
+- Eigenwoningforfait 2027
+- Aftrek wegens geen of geringe eigenwoningschuld
+- Tariefsaanpassing eigen woning 2027
+- Financing and purchase costs
+- Mortgage interest estimates
+- Workpack handling
+- Official sources
 
 ## Rule
 
@@ -121,9 +132,9 @@ or annuitair within 30 years.
 
 - `bd_fisin_2027_eigen_woning` — Fiscale informatie 2027, hoofdstuk 10 -- Eigen woning en restschuld vroegere eigen woning: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/eigen_woning_en_restschuld_vroegere
 - `bd_fisin_2027_belastingberekening` — Fiscale informatie 2027, hoofdstuk 29 -- Hoe wordt de belasting berekend?: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening
-- `bd_provisional_request_2027` — In 4 stappen zelf online een voorlopige aanslag 2027 aanvragen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-4-stappen-zelf-voorlopige-aanslag-aanvragen
-- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
-- `bd_woz_value_provisional_2027` — Hulp bij de voorlopige aanslag -- wat neemt u mee?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hulp-bij-de-voorlopige-aanslag-wat-neemt-u-mee
-- `bd_eigenwoningforfait_2027` — Eigenwoningforfait - wat is het en hoe bereken ik het? (2027): https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait
-- `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning
-- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
+- `bd_provisional_request_2027` — In 4 stappen zelf online een voorlopige aanslag 2027 aanvragen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-4-stappen-zelf-voorlopige-aanslag-aanvragen (rolling page — checked 2026-12-17)
+- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen (rolling page — checked 2026-12-17)
+- `bd_woz_value_provisional_2027` — Hulp bij de voorlopige aanslag -- wat neemt u mee?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hulp-bij-de-voorlopige-aanslag-wat-neemt-u-mee (rolling page — checked 2026-12-17)
+- `bd_eigenwoningforfait_2027` — Eigenwoningforfait - wat is het en hoe bereken ik het? (2027): https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait (rolling page — checked 2026-12-17)
+- `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning (rolling page — checked 2026-12-17)
+- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen (rolling page — checked 2026-12-17)

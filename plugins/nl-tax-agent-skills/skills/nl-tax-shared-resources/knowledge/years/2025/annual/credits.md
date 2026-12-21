@@ -4,10 +4,20 @@ source_ids: bd_general_tax_credit_2025, bd_labour_tax_credit_2025, bd_tax_credit
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- Algemene heffingskorting (general tax credit)
+- Arbeidskorting (labour tax credit)
+- Other heffingskortingen
+- Applying credits in the workpack
+- Fiscal partner allocation
+- Notes
+- Official sources
 
 ## Rule
 
@@ -256,12 +266,12 @@ as employment income.
 
 - `bd_general_tax_credit_2025` — Tabel algemene heffingskorting 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2025
 - `bd_labour_tax_credit_2025` — Tabel arbeidskorting 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2025
-- `bd_tax_credit_payout_2025` — Heffingskortingen laten uitbetalen: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/heffingskortingen-laten-uitbetalen
+- `bd_tax_credit_payout_2025` — Heffingskortingen laten uitbetalen: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/heffingskortingen-laten-uitbetalen (rolling page — checked 2026-12-17)
 - `bd_iack_conditions` — Inkomensafhankelijke combinatiekorting (IACK) - voorwaarden: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting
 - `bd_fisin_2025_heffingskortingen` — Fiscale informatie 2025, hoofdstuk 21 -- Heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/heffingskortingen
-- `bd_box1_rates_2025` — Box 1: uitleg en tarieven: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
+- `bd_box1_rates_2025` — Box 1: uitleg en tarieven: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1 (rolling page — checked 2026-12-17)
 - `bd_iack_2025` — Tabel inkomensafhankelijke combinatiekorting 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2025
-- `bd_heffingskortingen_aow_2025_2026` — Heffingskortingen voor AOW-gerechtigden (ouderenkorting en alleenstaande-ouderenkorting): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/heffingskortingen_voor_aow_gerechtigden
+- `bd_heffingskortingen_aow_2025_2026` — Heffingskortingen voor AOW-gerechtigden (ouderenkorting en alleenstaande-ouderenkorting): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/heffingskortingen_voor_aow_gerechtigden (rolling page — checked 2026-12-17)
 - `bd_jonggehandicaptenkorting_2025` — Jonggehandicaptenkorting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/jonggehandicaptenkorting
 - `bd_heffingskortingen_how_2025` — Hoe werken heffingskortingen?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/hoe_werken_heffingskortingen
 - `bd_arbeidsinkomen_definition_2025` — Arbeidsinkomen (inkomen uit werk voor arbeidskorting): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/inkomen_uit_werk

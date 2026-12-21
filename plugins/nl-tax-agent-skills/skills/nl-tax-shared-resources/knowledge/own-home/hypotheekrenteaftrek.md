@@ -4,8 +4,19 @@ source_ids: bd_hypotheekrenteaftrek_conditions, bd_hypotheek_oversluiten, bd_own
 workflow: all
 tax_year: all
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-07-16"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- Own-home calculation contract
+- Mortgage interest conditions
+- Deductible and non-deductible costs
+- Temporarily two homes
+- Workpack handling
+- Official sources
 
 ## Rule
 
@@ -18,7 +29,7 @@ Mortgage interest and certain own-home costs are deductible only when they relat
 - Hillen uses `total_deductible_own_home_costs`, not mortgage interest alone.
 - `box1_own_home_balance = eigenwoningforfait - total_deductible_own_home_costs - hillen_deduction`.
 - Tariefsaanpassing is separate from box1_own_home_balance: it is a tax-benefit adjustment and must not be added to taxable Box 1 income.
-- Optional helper facts remain subject to agent verification. Missing evidence or uncertain qualification stays visible as manual review.
+- Calculated amounts remain subject to agent verification. Missing evidence or uncertain qualification stays visible as manual review.
 - One ordinary main residence may receive a review estimate. Two homes, sale/purchase overlap, temporary double-home deductions, divorce use, and other complex cases must collect facts and route to manual review.
 
 ## Mortgage interest conditions
@@ -113,7 +124,7 @@ When the taxpayer reports two homes during the tax year:
 
 ## Official sources
 
-- `bd_hypotheekrenteaftrek_conditions` — Mag ik mijn hypotheekrente altijd aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrente-aftrekken
-- `bd_hypotheek_oversluiten` — Ik ga mijn hypotheek oversluiten — hoe zit het met mijn hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrenteaftrek-bij-oversluiten-hypotheek
-- `bd_own_home_deductible_costs` — Eigen woning - welke kosten mag ik aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/eigen-woning-aftrekbare-kosten
-- `bd_temporary_two_homes_interest` — Ik heb tijdelijk 2 woningen - hoe zit het dan met de hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tijdelijk-2-woningen-renteaftrek
+- `bd_hypotheekrenteaftrek_conditions` — Mag ik mijn hypotheekrente altijd aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrente-aftrekken (rolling page — checked 2026-07-16)
+- `bd_hypotheek_oversluiten` — Ik ga mijn hypotheek oversluiten — hoe zit het met mijn hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrenteaftrek-bij-oversluiten-hypotheek (rolling page — checked 2026-07-16)
+- `bd_own_home_deductible_costs` — Eigen woning - welke kosten mag ik aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/eigen-woning-aftrekbare-kosten (rolling page — checked 2026-07-16)
+- `bd_temporary_two_homes_interest` — Ik heb tijdelijk 2 woningen - hoe zit het dan met de hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tijdelijk-2-woningen-renteaftrek (rolling page — checked 2026-07-16)

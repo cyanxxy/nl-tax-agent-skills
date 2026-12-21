@@ -4,10 +4,22 @@ source_ids: ola_va2026_schatting_winst, ola_va2026_winst_als_ondernemer, bd_prov
 workflow: provisional_assessment
 tax_year: 2026
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- The one figure the form asks for
+- What the voorlopige aanslag 2026 does NOT contain for an ondernemer
+- 2026 sanity-check figures -- explanation and plausibility only
+- THE ROLLOVER TRAP
+- A voorlopige aanslag does not prevent belastingrente
+- When the actual profit turns out very different from the estimate
+- Manual-review boundaries
+- Developer instruction
+- Official sources
 
 ## Rule
 
@@ -17,7 +29,7 @@ ondernemer needs in order to produce, sanity-check, and later correct that one
 figure. It sits alongside `request-flow.md` and `change-flow.md` (which own the
 subflow mechanics), `stopzetten-flow.md` (which owns the stop route),
 `rates-and-credits.md` (which owns the 2026 box 1 brackets and heffingskortingen),
-`review-flow.md`, and `vva-eva-baseline-delta.md`. It never produces a final tax
+`review-flow.md`, and `../../../provisional/vva-eva-baseline-delta.md`. It never produces a final tax
 amount and it never produces annual accounts.
 
 These are reference notes for workpack preparation -- not final tax advice.
@@ -304,15 +316,15 @@ flow:
 
 - `ola_va2026_schatting_winst` — Voorlopige aanslag 2026 online - invulhulp 'Winst als ondernemer' (schatting): https://www.belastingdienst.nl/data/online_aangifte/va2026/contextafhankelijkehelp/nlw/invulhulp/inkwinstondbdrg.htm
 - `ola_va2026_winst_als_ondernemer` — Voorlopige aanslag 2026 online - hulponderwerp 'Winst uit onderneming': https://www.belastingdienst.nl/data/online_aangifte/va2026/contextafhankelijkehelp/nlw/wa/winst_als_ondernemer.htm
-- `bd_provisional_check_and_change_2026` — Hoe controleer ik mijn voorlopige aanslag en in welke situaties moet ik hem wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen
-- `bd_provisional_annual_renewal` — Moet ik ieder jaar opnieuw een voorlopige aanslag aanvragen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/moet-ik-ieder-jaar-opnieuw-een-maandelijkse-voorlopige-aanslag-aanvragen
-- `bd_provisional_change_2026` — In 4 stappen zelf online uw voorlopige aanslag 2026 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
-- `bd_provisional_stopzetten_2026` — Ik wil mijn voorlopige aanslag 2026 stopzetten - kan dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-stoppen
+- `bd_provisional_check_and_change_2026` — Hoe controleer ik mijn voorlopige aanslag en in welke situaties moet ik hem wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen (rolling page — checked 2026-12-17)
+- `bd_provisional_annual_renewal` — Moet ik ieder jaar opnieuw een voorlopige aanslag aanvragen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/moet-ik-ieder-jaar-opnieuw-een-maandelijkse-voorlopige-aanslag-aanvragen (rolling page — checked 2026-12-17)
+- `bd_provisional_change_2026` — In 4 stappen zelf online uw voorlopige aanslag 2026 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen (rolling page — checked 2026-12-17)
+- `bd_provisional_stopzetten_2026` — Ik wil mijn voorlopige aanslag 2026 stopzetten - kan dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-stoppen (rolling page — checked 2026-12-17)
 - `bd_zelfstandigenaftrek_2026` — Zelfstandigenaftrek 2026: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/ondernemersaftrek-2026/zelfstandigenaftrek-2026
 - `bd_mkb_winstvrijstelling_2026` — Mkb-winstvrijstelling 2026: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/mkb-winstvrijstelling-2026
-- `bd_tariefsaanpassing_aftrekposten` — Belastingdienst - Afbouw tarief aftrekposten als u een hoog inkomen hebt (tariefsaanpassing): https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
+- `bd_tariefsaanpassing_aftrekposten` — Belastingdienst - Afbouw tarief aftrekposten als u een hoog inkomen hebt (tariefsaanpassing): https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen (rolling page — checked 2026-12-17)
 - `bd_privevervoermiddel_2026` — Zakelijk gebruik privevervoermiddel 2026: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/zakelijk-gebruik-privevervoermiddel-2026
 - `bd_fisin2026_h8` — Fiscale informatie 2026, hoofdstuk 8 - Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek
 - `bd_fisin_2025_h8` — Fiscale informatie 2025, hoofdstuk 8 - Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/ondernemersaftrek_en_investeringsaftrek
-- `bd_belastingrente_pay_ib` — Belastingrente betalen bij inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_betalen_bij_inkomstenbelasting
-- `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente
+- `bd_belastingrente_pay_ib` — Belastingrente betalen bij inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_betalen_bij_inkomstenbelasting (rolling page — checked 2026-12-17)
+- `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente (rolling page — checked 2026-12-17)

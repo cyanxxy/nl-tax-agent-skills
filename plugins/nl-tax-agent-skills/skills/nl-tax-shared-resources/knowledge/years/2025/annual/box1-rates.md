@@ -4,8 +4,23 @@ source_ids: bd_box1_rates_2025, bd_bijtelling_auto_2025, bd_stock_options_2025, 
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-07-16"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- Tax brackets for taxpayers who are 66 or younger in 2025
+- Composition of the combined rates
+- Tax brackets for taxpayers who reach AOW age during 2025
+- Tax brackets for taxpayers who have reached AOW age for all of 2025
+- Calculation example (non-AOW-age)
+- Taxable income determination
+- Company car private-use addition 2025
+- Stock options and tradability
+- Notes
+- Official sources
 
 ## Rule
 
@@ -145,7 +160,7 @@ date.
 
 ## Official sources
 
-- `bd_box1_rates_2025` — Box 1: uitleg en tarieven: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
+- `bd_box1_rates_2025` — Box 1: uitleg en tarieven: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1 (rolling page — checked 2026-07-16)
 - `bd_bijtelling_auto_2025` — Bijtelling privegebruik auto 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/bijtelling-privegebruik-auto-2025
 - `bd_stock_options_2025` — Handboek Loonheffingen 2025 (aandelenopties): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/handboek-loonheffingen
 - `bd_jaaropgaaf_fields_2025` — Wat staat er in een jaaropgaaf?: https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/wat-staat-er-in-een-jaaropgaaf

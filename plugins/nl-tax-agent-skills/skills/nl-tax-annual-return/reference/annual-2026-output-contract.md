@@ -3,7 +3,7 @@
 Use the shared single-file and provenance rules in
 `../../nl-tax-shared-resources/runtime-workpack-files.md` and the filled
 `../templates/annual-2026-workpack.md`. Appendix A uses format `nl-tax-workpack`, version `2.0`, plugin
-`0.8.7`, workflow `annual_2026`, tax_year `2026` and exactly the flow section
+`0.8.8`, workflow `annual_2026`, tax_year `2026` and exactly the flow section
 keys. Actual evidence coverage is recorded in profile rows, not inferred from
 the workflow name.
 

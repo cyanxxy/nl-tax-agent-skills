@@ -4,10 +4,25 @@ source_ids: bd_zakelijke_kosten_2025, bd_zakelijke_kosten_een_jaar_2025, bd_zake
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- Deducting costs
+- Non-deductible and limited costs (art. 3.14 - 3.17)
+- Werkruimte in the home (art. 3.16)
+- Privegebruik auto van de zaak (art. 3.20)
+- Inkomensafhankelijke bijdrage Zvw is not a business cost
+- AOV premiums
+- Private vehicle used for business
+- Oudedagsreserve (overgangsrecht)
+- Administratie and bewaarplicht
+- Resultaat uit overige werkzaamheden
+- Developer instruction
+- Official sources
 
 ## Rule
 

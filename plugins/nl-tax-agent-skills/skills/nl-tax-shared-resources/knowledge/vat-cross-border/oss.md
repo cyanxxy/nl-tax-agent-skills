@@ -4,8 +4,7 @@ source_ids: bd_oss_reporting, bd_oss_start_factsheet, bd_oss_non_union, bd_oss_n
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -15,6 +14,15 @@ place. Where two official sources disagree, this note says so and the point
 is a manual review item.
 Keep the schemes and years separate. The 2026 customs addendum below is
 applicable to the stated 2026 IOSS transactions, not 2025 supplies.
+
+## Contents
+
+- Select an established scheme
+- Destination and threshold screening
+- Period, currency and records
+- Corrections and country balances
+- IOSS and the 2026 customs change
+- Official sources
 
 ## Select an established scheme
 

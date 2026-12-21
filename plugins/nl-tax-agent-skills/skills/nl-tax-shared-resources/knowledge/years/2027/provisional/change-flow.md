@@ -4,14 +4,25 @@ source_ids: bd_provisional_change_2027, bd_provisional_carryover_2027, bd_provis
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-11"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
 Targeted agent check, 19 December 2026 — Both late-change pages.
 
 The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
+
+## Contents
+
+- Rule
+- CRITICAL RULE -- Every field must be complete
+- A change to the 2026 assessment may not have reached 2027
+- Common reasons to change
+- Effect of a change
+- How to change
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -109,6 +120,6 @@ carried into 2027. Do not use 2026 rates or peildata for a 2027 change.
 
 ## Official sources
 
-- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
-- `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt
-- `bd_provisional_review_2027` — Hoe controleer ik mijn voorlopige aanslag en in welke situaties moet ik hem wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen
+- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen (rolling page — checked 2026-12-17)
+- `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt (rolling page — checked 2026-12-17)
+- `bd_provisional_review_2027` — Hoe controleer ik mijn voorlopige aanslag en in welke situaties moet ik hem wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-welke-situaties-moet-ik-mijn-voorlopige-aanslag-wijzigen (rolling page — checked 2026-12-17)

@@ -4,8 +4,7 @@ source_ids: bd_provisional_rates_2027, bd_fisin_2027_belastingberekening, bd_fis
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -16,6 +15,18 @@ Earlier source conflicts were checked on 17 December 2026. The
 2027 tariefsaanpassing percentage and a second AOW month table had been
 published by then and are recorded below. The live Mijn
 Belastingdienst calculation and the resulting beschikking are binding.
+
+## Contents
+
+- Rule
+- Box 1 rates 2027 (provisional)
+- Box 3 rates 2027 (provisional)
+- Heffingskortingen 2027 (provisional)
+- Other 2027 parameters on the consulted pages
+- Important caveats
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -282,15 +293,15 @@ to alleenstaandeouderenkorting.
 
 ## Official sources
 
-- `bd_provisional_rates_2027` — Voorlopige aanslag 2027: gebruikte tarieven en heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen
+- `bd_provisional_rates_2027` — Voorlopige aanslag 2027: gebruikte tarieven en heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen (rolling page — checked 2026-12-20)
 - `bd_fisin_2027_belastingberekening` — Fiscale informatie 2027, hoofdstuk 29 -- Hoe wordt de belasting berekend?: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening
 - `bd_fisin_2027_heffingskortingen` — Fiscale informatie 2027, hoofdstuk 21 -- Heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen
 - `bd_fisin_2027_premie_volksverzekeringen` — Fiscale informatie 2027, hoofdstuk 27 -- Premie volksverzekeringen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/premie_volksverzekeringen
-- `bd_box1_rates_2027` — Box 1: inkomen uit werk en woning (tarieven 2027): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
+- `bd_box1_rates_2027` — Box 1: inkomen uit werk en woning (tarieven 2027): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1 (rolling page — checked 2026-12-20)
 - `bd_labour_tax_credit_2027` — Tabel arbeidskorting 2027: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2027
 - `bd_iack_2027` — Inkomensafhankelijke combinatiekorting 2027: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2027
-- `bd_credit_payout` — Heffingskortingen laten uitbetalen: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/heffingskortingen-laten-uitbetalen
-- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
-- `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning
+- `bd_credit_payout` — Heffingskortingen laten uitbetalen: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/heffingskortingen-laten-uitbetalen (rolling page — checked 2026-12-20)
+- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen (rolling page — checked 2026-12-20)
+- `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning (rolling page — checked 2026-12-20)
 - `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027
 - `rijk_2027_income` — Rijksoverheid, Belastingen voor inkomen: https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/belastingplan/plannen-kabinet-belastingen-voor-inkomen

@@ -65,8 +65,8 @@ Use these canonical type tokens exactly as the headings below in the row's type 
 
 ## Business / Enterprise (Winst uit onderneming)
 
-Evidence for an IB-ondernemer with an eenmanszaak / ZZP. Used by the annual
-`../helpers/winst.md` helper (Phase 2A). Collect only what the winst section needs; never
+Evidence for an IB-ondernemer with an eenmanszaak / ZZP. Used for the annual
+profit calculation in `../knowledge/calculations/winst.md`. Collect only what the winst section needs; never
 gather the BSN.
 
 Three Belastingdienst documents that belong to a business case are listed under
@@ -408,9 +408,9 @@ customer personal identifiers, VAT registration numbers, or payment references.
 - **Typical fields:** adviser-confirmed adjustment, relevant period,
   rubric, amount, explanation and deduction treatment.
 - **Boundary:** record accepted treatment, period and calculation provenance.
-  The VAT owner may obtain bounded supported arithmetic from
-  `../helpers/vat-adjustments.md`; unresolved classification/elections
-  remain named blockers. An adviser statement is not required for every
+  The VAT workflow calculates supported adjustments with
+  `../knowledge/calculations/vat-adjustments.md`; unresolved
+  classification/elections remain named blockers. An adviser statement is not required for every
   complete car, property, mixed-use or capital-goods calculation.
 
 ## Cross-border and international evidence
@@ -492,7 +492,7 @@ whether the human checked needed identity fields without copying them.
 - **Boundary:** dated actuals stay distinct from forecasts/incomplete annual
   totals. Reuse common annual evidence types where appropriate, validating
   year/category under the annual 2026 owner; do not import resident 2025
-  helper/rate contracts.
+  rates or figures.
 
 ## Catch-all
 

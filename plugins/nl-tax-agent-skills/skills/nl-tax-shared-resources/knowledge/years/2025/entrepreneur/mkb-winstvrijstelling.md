@@ -4,8 +4,20 @@ source_ids: bd_mkb_winstvrijstelling_2025, bd_mkb_winstvrijstelling_general, law
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-08-15"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- Rate and base
+- Conditions
+- The aangifte applies the vrijstelling itself
+- Bases measured before and after this step
+- Loss interaction
+- Developer instruction
+- Official sources
 
 ## Rule
 
@@ -118,5 +130,5 @@ and ondernemersaftrek).
 ## Official sources
 
 - `bd_mkb_winstvrijstelling_2025` — MKB-winstvrijstelling 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/mkb-winstvrijstelling-2025
-- `bd_mkb_winstvrijstelling_general` — Mkb-winstvrijstelling: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/mkb_winstvrijstelling
+- `bd_mkb_winstvrijstelling_general` — Mkb-winstvrijstelling: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/mkb_winstvrijstelling (rolling page — checked 2026-08-15)
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0011353/

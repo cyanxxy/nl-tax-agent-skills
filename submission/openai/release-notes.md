@@ -1,4 +1,4 @@
-# OpenAI Plugin Directory release 0.8.7
+# OpenAI Plugin Directory release 0.8.8
 
 NL Tax Agent Skills is a skills-only plugin with five public skills
 (`nl-tax-knowledge`, `nl-tax-annual-return`, `nl-tax-provisional-assessment`,
@@ -8,6 +8,16 @@ workpacks for manual Mijn Belastingdienst and Mijn Belastingdienst Zakelijk
 entry, covering annual 2025 preparation, annual 2026 evidence checks and early
 estimates, provisional 2026 and 2027 requests, changes, reviews and eligible
 refund stops, and sourced rule questions.
+
+Version 0.8.8 replaces the legacy internal `helpers/` YAML-packet files with
+six dual-use calculation guides under `knowledge/calculations/` shared by both
+read-only rule questions and preparation workflows, adds a dedicated objection
+and late-reduction guide (`bezwaar` and `ambtshalve vermindering`), fixes
+several tax-calculation edge cases against live official sources, standardizes
+all 95 knowledge notes on uniform `last_checked` / `review_status` /
+`review_basis` headers with 1:1 `source_id` → URL uniqueness and tables of
+contents on long notes, slims `knowledge-index.md` to 139 lines, and splits the
+2025 M- and C-biljet field tables losslessly into topic-sized files.
 
 It also prepares VAT returns (`btw-aangifte`), corrections (`suppletie`),
 `opgaaf ICP`, `OSS`/`IOSS` returns, and the 2025 M- and C-biljet. The rules

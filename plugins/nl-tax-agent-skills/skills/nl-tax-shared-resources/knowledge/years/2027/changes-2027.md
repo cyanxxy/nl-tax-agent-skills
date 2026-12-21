@@ -4,8 +4,7 @@ source_ids: rijk_2027_changes_dec16, rijk_2027_changes_list, law_bp2027_37022, l
 workflow: knowledge_only
 tax_year: 2026, 2027
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-21"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -41,6 +40,9 @@ notes hold the conditions and the 2026 sources.
 - Employers pay an extra 12% levy on a non-electric company car that is also
   used privately. Cars already provided before 1 January 2027 are exempt until
   2031. The employer pays, not the employee.
+- The youngtimer threshold rises to **17 years** in 2027 (up from 16 years in
+  2026, when a one-year transitional decree applied to cars that reached 15 in
+  2025; `rijk_2027_changes_dec16`).
 - The targeted WKR exemption for staff discounts on products of the employer's
   own business (*branche-eigen producten*, up to 20% / EUR 500 per year through
   2026) ends on 1 January 2027; from 2027 such discounts are tax-free only if
@@ -174,7 +176,7 @@ possible from 2027. Note: `../../other-taxes/erf-en-schenkbelasting.md`.
 - `bd_nieuwsbrief_lh_2027_2` — Belastingdienst, Nieuwsbrief Loonheffingen 2027, tweede uitgave (section 4): https://download.belastingdienst.nl/belastingdienst/docs/nieuwsbrief-loonheffingen-2027-lh2091t72fd.pdf
 - `bd_fisin_2027_belastingberekening` — Fiscale informatie 2027 -- Belastingberekening: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening
 - `bd_fisin_2027_heffingskortingen` — Fiscale informatie 2027 -- Heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/heffingskortingen
-- `bd_provisional_rates_2027` — Voorlopige aanslag 2027: gebruikte tarieven en heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen
+- `bd_provisional_rates_2027` — Voorlopige aanslag 2027: gebruikte tarieven en heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen (rolling page — checked 2026-12-20)
 - `bd_fisin2027_h8` — Fiscale informatie 2027 -- Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek
 - `bd_successie_tariefblad_2027` — Tariefblad 2027 erf- en schenkbelasting, definitief 15 december 2026: https://odb.belastingdienst.nl/wp-content/uploads/2026/12/Fiscale-jaargegevens-Erfbelasting-en-Schenkbelasting-2027.pdf
 - `bd_loonheffingen_tarieven_2027` — Tarieven, bedragen en percentages loonheffingen vanaf 1 januari 2027: https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf

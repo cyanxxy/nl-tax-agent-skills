@@ -27,7 +27,7 @@ Read each note when its topic needs it:
   timing and deduction when an invoice/error changes those facts.
 - `../../nl-tax-shared-resources/knowledge/vat/kor-and-special-cases.md` —
   KOR/foreign-service/special-case treatment when relevant.
-- `../../nl-tax-shared-resources/helpers/vat-adjustments.md` — bounded private-use, pro-rata,
+- `../../nl-tax-shared-resources/knowledge/calculations/vat-adjustments.md` — bounded private-use, pro-rata,
   revision, property, BUA and margin findings from its named notes.
 - `icp-flow.md` or `oss-flow.md` — the separate ICP/OSS
   correction when the error belongs to that reporting scheme.
@@ -90,9 +90,9 @@ the map inventory is `vat-field-map.md`.
 
 For each rubric show original, corrected and signed difference with source
 components. Apply the invoice-period and deduction tests from their notes.
-No invoice is counted twice. For a confirmed bounded adjustment, supply the
-read-only VAT-adjustments helper with the original period, sourced complete
-cost/use/first-use facts and prior corrections. Accept its formula, signed
+No invoice is counted twice. For a confirmed bounded adjustment, apply the
+VAT adjustments guide to the original period, sourced complete
+cost/use/first-use facts and prior corrections. Take its formula, signed
 result, correct-year timing and consulted source IDs into corrected full
 rubrics once. Unknown classification/elections stay affected-line blockers;
 complete routine private-use/pro-rata/revision arithmetic is supported.

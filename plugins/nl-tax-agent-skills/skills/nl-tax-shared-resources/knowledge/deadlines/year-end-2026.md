@@ -4,8 +4,7 @@ source_ids: bd_lijfrente_aftrekken, bd_lijfrente_overview, bd_giften_periodiek_v
 workflow: knowledge_only
 tax_year: 2026, 2027
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -14,6 +13,18 @@ Targeted agent check, 19 December 2026 — Non-renewal letter only. The page tex
 The original sources were checked on 11 and 17 December 2026. No human or tax-professional
 review has taken place. Where two official pages disagree, this note says so
 and the point is a manual review item.
+
+## Contents
+
+- What this note is
+- By 31 December 2026
+- On 1 January 2027
+- Around the turn of the year: voorlopige aanslag 2027
+- Early 2027
+- No longer available
+- Developer instruction
+- Common failure
+- Official sources
 
 ## What this note is
 
@@ -28,14 +39,14 @@ check the current date; a row whose date has passed is history.
 
 | What | The rule on timing | Tax year affected | More |
 |---|---|---|---|
-| Lijfrentepremie or deposit | Deductible only in the year it is paid. A payment after 31 December 2026 is a 2027 payment. One exception on the page: an (ex-)entrepreneur who uses the oudedagsreserve or stakingswinst to buy a lijfrente must have paid before 1 July of the following calendar year; additional rules apply. | 2026 | `../years/2025/annual/deductions.md` for the mechanism; amounts for 2026 come from the official Hulpmiddel Lijfrentepremie |
+| Lijfrentepremie or deposit | Deductible only in the year it is paid. A payment after 31 December 2026 is a 2027 payment. One exception on the page: an (ex-)entrepreneur who uses the oudedagsreserve or stakingswinst to buy a lijfrente must have paid before 1 July of the following calendar year; additional rules apply. | 2026 | `../deductions/personal-deductions-2026-2027.md`; the official Hulpmiddel Lijfrentepremie gives the exact room |
 | Reserveringsruimte | The 2026 reserveringsruimte uses unused jaarruimte from 2016 to 2025. Unused room from 2016 lapses in 2027. | 2026 | same |
 | A lijfrente whose contract end date fell in 2025 | The taxpayer has until and including 31 December 2026 to fix the payout terms or convert it. If that is not done in time, the lijfrente is treated as surrendered (afgekocht) on 31 December 2026. An extension can be requested from the belastingkantoor in special circumstances. | 2026 | official lijfrente page |
 | A nabestaandenlijfrente after a death in 2024 | The terms must be fixed within the year of death plus the 2 following calendar years: for a death in 2024, until and including 31 December 2026. | 2026 | official lijfrente page |
-| Periodic gift | Gifts made before the agreement or deed is concluded do not count as a periodic gift. | 2026 | `../years/2025/annual/deductions.md` |
+| Periodic gift | Gifts made before the agreement or deed is concluded do not count as a periodic gift. | 2026 | `../deductions/personal-deductions-2026-2027.md` |
 | Ordinary gifts | Threshold 1% of drempelinkomen (minimum EUR 60), maximum 10%. The pages read do not state in one sentence that a gift counts in the year of payment; record payment dates and keep the year as a review point. | 2026 | same |
-| Late objection / request to reduce a final income-tax assessment (*verzoek om ambtshalve vermindering*) | Ordinary objection (*bezwaar*) runs for **6 weeks** from the assessment date. If that 6-week window has passed (e.g., for a forgotten deduction), the taxpayer can still request an *ambtshalve vermindering* within **5 years after the end of the tax year** (for example: 2021 by 31 December 2026; 2022 by 31 December 2027; 2023 by 31 December 2028) — usually online by amending and resending that year's return in Mijn Belastingdienst (`bd_ambtshalve_vermindering`, `bd_verzoek_vermindering_ib`). Does **not** apply to a *voorlopige aanslag* (change or await the final assessment instead). | Any open tax year within 5 years (e.g. 2021–2025) | `bd_ambtshalve_vermindering`, `bd_verzoek_vermindering_ib` |
-| Filing a return without an invitation | Can be filed up to **5 years back** after the tax year: for 2021, received by 31 December 2026. | Any open tax year within 5 years | `bd_aangifte_jaren_terug` |
+| Late reduction of a final income-tax assessment (*verzoek om ambtshalve vermindering*), for example for a forgotten deduction after the 6-week *bezwaar* period | Received within **5 years after the end of the tax year**: for 2021, by 31 December 2026. Not for a *voorlopige aanslag*: change that instead. | 2021 is the last year that closes now; 2022 to 2025 stay open | `../procedures/objection-and-reduction.md` (`bd_ambtshalve_vermindering`, `bd_verzoek_vermindering_ib`) |
+| Filing a return without an invitation | Received within **5 years after the end of the tax year**: for 2021, by 31 December 2026. | 2021 is the last year that closes now | `../procedures/objection-and-reduction.md` (`bd_aangifte_jaren_terug`) |
 | Gift-tax yearly exemption | Applies per calendar year: EUR 6,908 from parents to a child and EUR 2,769 to anyone else in 2026. | 2026 (schenkbelasting) | `../other-taxes/erf-en-schenkbelasting.md` |
 | Hours for the urencriterium | The 1,225 hours are counted in the calendar year. They are not reduced pro rata when the business started during the year. | 2026 | `../years/2026/annual/preparation.md` |
 
@@ -122,29 +133,29 @@ another year.
 - `bd_lijfrente_aftrekken` — Aftrekken lijfrentepremies: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/lijfrente/aftrekken-lijfrentepremies
 - `bd_lijfrente_overview` — Lijfrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/lijfrente/
 - `bd_giften_periodiek_voorwaarden` — Voorwaarden voor het aftrekken van periodieke giften: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/aftrekposten/persoonsgebonden-aftrek/giften_aan_goede_doelen/periodieke_en_gewone_giften/voorwaarden_aftrek_periodieke_giften
-- `bd_giften_hoeveel_aftrek` — Hoeveel aftrek krijgt u?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/aftrekposten/persoonsgebonden-aftrek/giften_aan_goede_doelen/hoeveel_aftrek_krijg_u/hoeveel_aftrek
+- `bd_giften_hoeveel_aftrek` — Hoeveel aftrek krijgt u?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/aftrekposten/persoonsgebonden-aftrek/giften_aan_goede_doelen/hoeveel_aftrek_krijg_u/hoeveel_aftrek (rolling page — checked 2026-12-20)
 - `bd_box3_vermogen_verplaatsen` — Vermogen verplaatsen vanuit box 3: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/vermogen_verplaatsen_vanuit_box_3
 - `bd_box3_2027_provisional` — Hoe is het box 3-inkomen op mijn voorlopige aanslag 2027 berekend?: https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-2027
 - `bd_ambtshalve_vermindering` — Te laat voor bezwaar? Doe een verzoek om vermindering: https://www.belastingdienst.nl/wps/wcm/connect/nl/bezwaar-en-beroep/content/te-laat-voor-bezwaar-wat-nu
 - `bd_verzoek_vermindering_ib` — Verzoek om vermindering van een aanslag inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/nl/bezwaar-en-beroep/content/verzoek-om-vermindering-van-aanslag-inkomstenbelasting
 - `bd_aangifte_jaren_terug` — Hoeveel jaar terug kan ik nog aangifte inkomstenbelasting doen?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen
-- `bd_schenkbelasting_vrijstelling_2026` — Tot welk bedrag is een schenking belastingvrij in 2026?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/tot-welk-bedrag-belastingvrij-schenken
-- `bd_schenkbelasting_aangiftetermijn` — Wanneer moet mijn aangifte schenkbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn
-- `bd_provisional_availability_2027` — Vanaf wanneer kan ik een voorlopige aanslag aanvragen of wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/vanaf-wanneer-een-voorlopige-aanslag-aanvragen-of-wijzigen
-- `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt
-- `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag
-- `bd_provisional_requested_payment` — Ik heb een voorlopige aanslag aangevraagd en ik moet betalen - hoe gaat dit?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-gaat-het-met-betalen
-- `bd_middeling` — Teruggaaf door middeling berekenen: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/bijzondere_situaties/teruggaaf_door_middeling_berekenen/teruggaaf-door-middeling-berekenen
-- `bd_belastingrente_pay_ib` — Belastingrente betalen bij inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_betalen_bij_inkomstenbelasting
-- `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente
+- `bd_schenkbelasting_vrijstelling_2026` — Tot welk bedrag is een schenking belastingvrij in 2026?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/tot-welk-bedrag-belastingvrij-schenken (rolling page — checked 2026-12-20)
+- `bd_schenkbelasting_aangiftetermijn` — Wanneer moet mijn aangifte schenkbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/wanneer-moet-mijn-aangifte-schenkbelasting-binnen-zijn (rolling page — checked 2026-12-20)
+- `bd_provisional_availability_2027` — Vanaf wanneer kan ik een voorlopige aanslag aanvragen of wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/vanaf-wanneer-een-voorlopige-aanslag-aanvragen-of-wijzigen (rolling page — checked 2026-12-20)
+- `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt (rolling page — checked 2026-12-20)
+- `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag (rolling page — checked 2026-12-20)
+- `bd_provisional_requested_payment` — Ik heb een voorlopige aanslag aangevraagd en ik moet betalen - hoe gaat dit?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-gaat-het-met-betalen (rolling page — checked 2026-12-20)
+- `bd_middeling` — Teruggaaf door middeling berekenen: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/bijzondere_situaties/teruggaaf_door_middeling_berekenen/teruggaaf-door-middeling-berekenen (rolling page — checked 2026-12-20)
+- `bd_belastingrente_pay_ib` — Belastingrente betalen bij inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_betalen_bij_inkomstenbelasting (rolling page — checked 2026-12-20)
+- `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente (rolling page — checked 2026-12-20)
 - `bd_fisin2027_h8` — Fiscale informatie 2027, hoofdstuk 8 -- Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek
 - `bd_fisin2026_h8` — Fiscale informatie 2026, hoofdstuk 8 -- Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek
-- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen
+- `bd_provisional_change_2027` — In 4 stappen zelf online uw voorlopige aanslag 2027 wijzigen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-wijzigen (rolling page — checked 2026-12-20)
 - `bd_fisin_box3_assets_debts_2027` — Fiscale informatie 2027, hoofdstuk 13 -- Bezittingen en schulden (box 3): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/bezittingen_en_schulden_box_3_
 - `bd_fisin_box3_assets_debts_2026` — Fiscale informatie 2026, hoofdstuk 13 -- Bezittingen en schulden (box 3): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/bezittingen_en_schulden_box_3_
 - `bd_fisin_aanmerkelijk_belang_2027` — Fiscale informatie 2027, hoofdstuk 14 -- Aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/aanmerkelijk_belang
 - `bd_fisin_aanmerkelijk_belang_2026` — Fiscale informatie 2026, hoofdstuk 14 -- Aanmerkelijk belang: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/aanmerkelijk_belang
-- `bd_middeling_aanvragen` — Mijn jaarinkomens verschillen: kan ik geld terugvragen door middeling?: https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoe-kan-ik-mijn-inkomen-middelen-en-geld-terugkrijgen
-- `bd_aangifte_wanneer_binnen` — Wanneer moet mijn aangifte inkomstenbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen
+- `bd_middeling_aanvragen` — Mijn jaarinkomens verschillen: kan ik geld terugvragen door middeling?: https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoe-kan-ik-mijn-inkomen-middelen-en-geld-terugkrijgen (rolling page — checked 2026-12-20)
+- `bd_aangifte_wanneer_binnen` — Wanneer moet mijn aangifte inkomstenbelasting binnen zijn?: https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen (rolling page — checked 2026-12-20)
 - `bd_aangifte_doen_overview` — Aangifte inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/
-- `bd_provisional_no_renewal_2027` — Brief dat u geen voorlopige aanslag krijgt: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/brief-gekregen-geen-voorlopige-aanslag
+- `bd_provisional_no_renewal_2027` — Brief dat u geen voorlopige aanslag krijgt: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/brief-gekregen-geen-voorlopige-aanslag (rolling page — checked 2026-12-20)

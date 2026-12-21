@@ -4,8 +4,7 @@ source_ids: bd_vat_icp, bd_icp_periods, bd_icp_annual_permit, bd_icp_explanation
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -16,6 +15,13 @@ is a manual review item.
 Use only the explanation for the declaration's year. The 2025 document
 currently linked by the Belastingdienst was revised in June 2026; an older
 search result is not its replacement.
+
+## Contents
+
+- Scope and period
+- Customer verification and data minimization
+- Current supplies, credit notes and correction errors
+- Official sources
 
 ## Scope and period
 
@@ -221,7 +227,7 @@ bd_icp_explanation_2026, selected by year.
 
 ## Official sources
 
-- bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp
+- bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp (rolling page — checked 2026-12-17)
 - bd_icp_periods: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/tijdvak_opgaaf_icp/
 - bd_icp_annual_permit: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/tijdvak_opgaaf_icp/toestemming_aanvragen_voor_jaaropgaaf_icp
 - bd_icp_explanation_2025: https://download.belastingdienst.nl/belastingdienst/docs/toelichting-digitale-opgaaf-intracomm-pres-ob1291t53fd.pdf

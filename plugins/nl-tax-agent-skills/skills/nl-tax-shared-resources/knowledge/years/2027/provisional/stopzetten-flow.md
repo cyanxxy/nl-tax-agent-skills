@@ -4,14 +4,23 @@ source_ids: bd_provisional_stopzetten_2027
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-11"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
 Targeted agent check, 19 December 2026 — Effective dates and cutoff. The page text covers 2027, although its browser title still says 2026.
 
 The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
+
+## Contents
+
+- Rule
+- When stopzetten is appropriate
+- Effect of stopzetten
+- Warning
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -123,4 +132,4 @@ redirecting it.
 
 ## Official sources
 
-- `bd_provisional_stopzetten_2027` — Ik wil mijn voorlopige aanslag 2027 stopzetten - kan dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-stoppen
+- `bd_provisional_stopzetten_2027` — Ik wil mijn voorlopige aanslag 2027 stopzetten - kan dat?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/hoe-kan-ik-mijn-voorlopige-aanslag-stoppen (rolling page — checked 2026-12-17)

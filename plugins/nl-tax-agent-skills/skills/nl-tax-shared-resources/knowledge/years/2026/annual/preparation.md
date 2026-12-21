@@ -4,8 +4,10 @@ source_ids: bd_annual2026_fisin, bd_annual2026_calculation, bd_annual2026_box1_r
 workflow: annual_return
 tax_year: 2026
 status: preparation_only
-last_verified: "2026-10-02"
+last_checked: "2026-10-02"
 review_status: needs_review
+review_basis: agent_verified
+form_published: false
 
 This note supports preparing the resident annual income-tax return for 2026
 (aangifte inkomstenbelasting 2026). Public research on 2 October 2026 supports
@@ -17,6 +19,20 @@ actual full-year facts and the exact annual schema. No filing-season opening
 or personal deadline is established here. Provisional 2026 estimates and the
 reviewed resident 2025 schema cannot substitute for annual 2026 facts or
 schema.
+
+The statutory 2026 tables also apply to annual 2026 questions and early
+estimates: Box 1 brackets and credits in `../provisional/rates-and-credits.md`,
+own home in `../provisional/own-home.md`, Box 2 in `../provisional/box2.md`, Zvw
+in `../provisional/zvw-provisional-2026.md` and personal deductions in
+`../../../deductions/personal-deductions-2026-2027.md`. Provisional Box 3 is
+fictitious-only and does not replace the Box 3 rules below.
+
+## Contents
+
+- Income, business and evidence
+- Box 2 and Box 3: transitional partial foreign tax liability
+- Box 3: distinguish annual evidence and forecasts
+- Official sources
 
 ## Income, business and evidence
 
@@ -127,10 +143,10 @@ Do not copy 2025 values or call provisional 2026 rates final.
 
 - bd_annual2026_fisin: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/
 - bd_annual2026_calculation: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/belastingberekening
-- bd_annual2026_box1_rates: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
+- bd_annual2026_box1_rates: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1 (rolling page — checked 2026-10-02)
 - bd_annual2026_business: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/winst_uit_onderneming
 - bd_annual2026_deductions: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek
 - bd_annual2026_actual_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/wat-is-mijn-werkelijk-rendement
 - bd_annual2026_forfait_status: https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/met-welke-percentages-is-het-fictief-rendement-berekend
-- bd_annual2026_mkb: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/mkb_winstvrijstelling
-- bd_annual2026_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel
+- bd_annual2026_mkb: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/mkb_winstvrijstelling (rolling page — checked 2026-10-02)
+- bd_annual2026_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel (rolling page — checked 2026-10-02)

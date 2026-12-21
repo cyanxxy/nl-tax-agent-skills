@@ -24,7 +24,7 @@
     },
     {
       "title": "Shared resources",
-      "description": "Shared boundaries, source-cited tax notes and internal helpers required by the skills above; not meant to be started directly.",
+      "description": "Shared boundaries, source-cited tax notes and calculation guides required by the skills above; not meant to be started directly.",
       "skills": ["nl-tax-shared-resources"]
     }
   ]

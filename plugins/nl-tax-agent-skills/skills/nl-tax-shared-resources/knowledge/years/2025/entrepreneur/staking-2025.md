@@ -4,8 +4,26 @@ source_ids: bd_u_staakt_uw_onderneming, bd_stakingswinst_berekenen, bd_gedeeltel
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-08-15"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- The explain-only boundary -- read this before anything else
+- What counts as a staking
+- What the stakingswinst consists of
+- Stakingsaftrek (art. 3.79 Wet IB 2001)
+- Gedeeltelijke staking versus volledige staking
+- Doorschuiffaciliteiten -- keep manual review
+- Stakingslijfrente -- explain only
+- Oudedagsreserve at staking (overgangsrecht art. 10a.29)
+- Change of legal form or partnership -- manual review
+- Stopping mid-year and going into loondienst
+- Deregistration checklist -- an explicit human subject throughout
+- Developer instruction
+- Official sources
 
 ## Rule
 

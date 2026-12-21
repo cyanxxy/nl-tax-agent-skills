@@ -4,8 +4,20 @@ source_ids: bd_fisin_2025_index, bd_partneralimentatie_2025, bd_fisin_partnerali
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-10-01"
+last_checked: "2026-10-01"
 review_status: reviewed
+review_basis: agent_verified
+
+## Contents
+
+- Rule
+- Persoonsgebonden aftrek (personal deductions)
+- Lijfrentepremie (annuity premium deduction)
+- AOV premie (disability insurance for self-employed)
+- Partner allocation (verdeling aftrekposten)
+- Common errors to flag in the workpack
+- Notes
+- Official sources
 
 ## Rule
 

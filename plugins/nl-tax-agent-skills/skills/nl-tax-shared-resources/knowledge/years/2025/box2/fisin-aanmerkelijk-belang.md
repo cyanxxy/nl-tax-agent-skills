@@ -4,10 +4,9 @@ source_ids: bd_fisin_aanmerkelijk_belang_2025
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-05-20"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
 
 ## Rule
 

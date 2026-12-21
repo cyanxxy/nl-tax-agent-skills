@@ -1,11 +1,12 @@
-# Rule note: VVA/EVA algorithm-register handling for provisional assessment 2026
+# Rule note: VVA/EVA algorithm-register handling for the voorlopige aanslag 2026 and 2027
 
 source_ids: bd_algoritmeregister_vva_eva
 workflow: provisional_assessment
-tax_year: 2026
+tax_year: 2026, 2027
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-07-16"
 review_status: reviewed
+review_basis: human_reviewed
 
 ## Rule
 
@@ -22,7 +23,7 @@ controls the actual payment or refund amount and schedule.
 
 ### EVA -- Eerste Voorlopige Aanslag
 
-An EVA is a first provisional assessment that the Belastingdienst may issue without a taxpayer request, using earlier available data. This later **unsolicited** VA **may be issued**, but it is **not guaranteed**. If one arrives and the taxpayer's situation has changed, it should be reviewed and potentially changed (see review-flow.md and change-flow.md).
+An EVA is a first provisional assessment that the Belastingdienst may issue without a taxpayer request, using earlier available data. This later **unsolicited** VA **may be issued**, but it is **not guaranteed**. If one arrives and the taxpayer's situation has changed, it should be reviewed and potentially changed (see `../years/2026/provisional/review-flow.md` and `../years/2026/provisional/change-flow.md`, or for 2027 `../years/2027/provisional/review-flow.md` and `../years/2027/provisional/change-flow.md`).
 
 ## Official algorithm-register scope
 
@@ -37,7 +38,7 @@ The algorithm-register entry describes two official processes:
 ### EVA business rules
 
 - EVA uses business rules to estimate a first provisional assessment, based on the most recent definitive or provisional assessment data available to the Belastingdienst.
-- If the taxpayer's situation has changed, the EVA should be reviewed and potentially changed (see review-flow.md and change-flow.md).
+- If the taxpayer's situation has changed, the EVA should be reviewed and potentially changed (see `../years/2026/provisional/review-flow.md` and `../years/2026/provisional/change-flow.md`, or for 2027 `../years/2027/provisional/review-flow.md` and `../years/2027/provisional/change-flow.md`).
 
 ## Important distinctions
 
@@ -71,7 +72,7 @@ When modeling the provisional assessment workflow:
 3. Do not state that the Belastingdienst processes or receives a delta
 4. Present any comparison as informational; the official portal recalculates from the complete submitted data
 5. Do not reuse annual return data structures or flows for the provisional assessment -- build separate, purpose-built flows
-6. Accept estimates and label their limits. If a 2026 annual return is filed,
+6. Accept estimates and label their limits. If the annual return for that year is filed,
    its assessment can reconcile the provisional amounts; do not infer from the
    VVA alone that filing is mandatory
 7. When an EVA is present, use it as the current assessment to review and allow the user to adjust it through a VVA

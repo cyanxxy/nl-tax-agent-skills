@@ -724,7 +724,7 @@ equals the Sources used list.]
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.7"
+plugin_version: "0.8.8"
 workflow: annual_2025
 tax_year: 2025
 created_at: ""

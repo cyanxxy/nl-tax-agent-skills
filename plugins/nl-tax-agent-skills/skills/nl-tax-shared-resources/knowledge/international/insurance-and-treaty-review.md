@@ -4,8 +4,7 @@ source_ids: bd_intl_social_insurance, bd_intl_country_and_treaty
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -61,4 +60,4 @@ settle social-insurance coverage.
 ## Official sources
 
 - bd_intl_social_insurance: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/uw-volksverzekeringen-als-u-emigreert
-- bd_intl_country_and_treaty: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/wanneer_aangifte_doen/in_welk_land_moet_u_aangifte_doen
+- bd_intl_country_and_treaty: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/wanneer_aangifte_doen/in_welk_land_moet_u_aangifte_doen (rolling page — checked 2026-12-17)

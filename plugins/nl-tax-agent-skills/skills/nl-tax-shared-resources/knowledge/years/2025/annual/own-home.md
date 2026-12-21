@@ -4,10 +4,21 @@ source_ids: bd_ola_ih2025_tariefsaanpassing, bd_woz_value_annual_2025, bd_fisin_
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-07-16"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-21"
 review_status: reviewed
 review_basis: agent_verified
+
+## Contents
+
+- Rule
+- Eigenwoningforfait (deemed rental value)
+- Hypotheekrenteaftrek (mortgage interest deduction)
+- Tariefsaanpassing eigen woning (rate adjustment for high-income earners)
+- Hillenregeling (aftrek geen of geringe eigenwoningschuld)
+- Fiscal partner and eigen woning
+- Moving during 2025
+- Notes
+- Official sources
 
 ## Rule
 
@@ -79,13 +90,13 @@ Mortgage interest paid on the eigen woning loan is deductible in box 1.
 
 ## Tariefsaanpassing eigen woning (rate adjustment for high-income earners)
 
-For taxpayers with box 1 income in the highest bracket (schijf 3, above EUR 76,817 at 49.50%), the effective tax benefit of deductible own-home costs is capped.
+When Box 1 taxable income **before** the listed deductions (`I + P`) exceeds the highest-bracket threshold (schijf 3, above EUR 76,817 at 49.50%), the effective tax benefit of deductible own-home costs is capped — even if taxable income `I` after deductions falls below EUR 76,817.
 
 ### 2025 cap
 
 - In 2025, deductible own-home costs are effectively limited to 37.48% (the schijf 2 rate).
-- This means that for high-income taxpayers, the portion of own-home costs that would otherwise be deductible at 49.50% is only deductible at 37.48%.
-- The difference (49.50% - 37.48% = 12.02% of the deductible own-home costs falling in schijf 3) is added back as a tariefsaanpassing, reducing the tax benefit.
+- Under art. 2.10 lid 2 and 3 Wet IB 2001, compute `grondslag = min(P, max(0, I + P - 76,817))`, where `I` is taxable Box 1 income after deductions and `P` is the sum of the **gross** listed deductions (`total_deductible_own_home_costs` — not the net own-home balance and not the Hillen deduction — combined with any persoonsgebonden aftrek, ondernemersaftrek, positive MKB-winstvrijstelling, and positive terbeschikkingstellingsvrijstelling); see `../../../calculations/box1-own-home.md`.
+- The difference (49.50% - 37.48% = 12.02% of `grondslag`) is added back as a tariefsaanpassing, reducing the tax benefit.
 - Keep this adjustment in its own review table; it does not change the taxable own-home balance.
 
 ### Calculation in the workpack
@@ -94,7 +105,7 @@ For taxpayers with box 1 income in the highest bracket (schijf 3, above EUR 76,8
 2. Determine `total_deductible_own_home_costs`, including mortgage interest, qualifying financing costs, and periodic erfpacht/opstal/beklemming
 3. Calculate Hillen against that total when applicable
 4. Calculate `box1_own_home_balance` using the contract above
-5. If the taxpayer's income falls in schijf 3, record the tariefsaanpassing separately and note the reduced tax benefit
+5. If Box 1 taxable income before the listed deductions (`I + P`) exceeds EUR 76,817, record the tariefsaanpassing separately using `grondslag = min(P, max(0, I + P - 76,817))` and note the reduced tax benefit
 
 ## Hillenregeling (aftrek geen of geringe eigenwoningschuld)
 
@@ -136,8 +147,8 @@ The Hillenregeling reduces a positive own-home balance when a homeowner has no o
 - `bd_ola_ih2025_tariefsaanpassing` — Online aangifte IH 2025 — Tariefsaanpassing aftrekposten (2025 cap 37.48% / 12.02% above EUR 76,817): https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/da/tariefsaanpassing_aftrekposten.htm
 - `bd_woz_value_annual_2025` — Fiscale informatie 2025 — Eigen woning en restschuld vroegere eigen woning (2025 eigenwoningforfait table and WOZ peildatum): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/eigen_woning_en_restschuld_vroegere
 - `bd_fisin_2025_fiscaal_partnerschap` — Fiscale informatie 2025 — Fiscaal partnerschap (worked examples of 2025 37.48% deduction cap): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/fiscaal_partnerschap
-- `bd_eigenwoningforfait_multiple_homes` — Verschillende woningen in het jaar: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/eigenwoningforfait/verschillende_woningen_in_het_jaar/
-- `bd_hypotheekrenteaftrek_conditions` — Mag ik mijn hypotheekrente altijd aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrente-aftrekken
-- `bd_hypotheek_oversluiten` — Ik ga mijn hypotheek oversluiten — hoe zit het met mijn hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrenteaftrek-bij-oversluiten-hypotheek
-- `bd_own_home_deductible_costs` — Eigen woning - welke kosten mag ik aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/eigen-woning-aftrekbare-kosten
-- `bd_temporary_two_homes_interest` — Ik heb tijdelijk 2 woningen - hoe zit het dan met de hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tijdelijk-2-woningen-renteaftrek
+- `bd_eigenwoningforfait_multiple_homes` — Verschillende woningen in het jaar: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/woning/eigenwoningforfait/verschillende_woningen_in_het_jaar/ (rolling page — checked 2026-12-20)
+- `bd_hypotheekrenteaftrek_conditions` — Mag ik mijn hypotheekrente altijd aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrente-aftrekken (rolling page — checked 2026-12-20)
+- `bd_hypotheek_oversluiten` — Ik ga mijn hypotheek oversluiten — hoe zit het met mijn hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrenteaftrek-bij-oversluiten-hypotheek (rolling page — checked 2026-12-20)
+- `bd_own_home_deductible_costs` — Eigen woning - welke kosten mag ik aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/eigen-woning-aftrekbare-kosten (rolling page — checked 2026-12-20)
+- `bd_temporary_two_homes_interest` — Ik heb tijdelijk 2 woningen - hoe zit het dan met de hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tijdelijk-2-woningen-renteaftrek (rolling page — checked 2026-12-20)

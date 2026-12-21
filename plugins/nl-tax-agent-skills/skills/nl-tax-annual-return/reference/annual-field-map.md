@@ -490,7 +490,7 @@ MKB-winstvrijstelling, or the kleinschaligheidsinvesteringsaftrek.
 - Allocation choices (verdeling) determine how shared Box 2 income, the joint
   box 3 base, and deductions are split between partners. Box 2 allocation must
   total 100% for full-year fiscal partners. Follow the partner-allocation
-  rule in `../../nl-tax-shared-resources/helpers/partner-deductions.md`: map
+  rule in `../../nl-tax-shared-resources/knowledge/calculations/partner-deductions.md`: map
   only an explicit taxpayer choice with `U:` provenance; otherwise leave the
   allocation unresolved.
 - Fiscal partners may file together online or file separate returns. When they

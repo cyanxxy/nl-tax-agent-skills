@@ -39,7 +39,7 @@ not yet mapped
 
 Confirm Netherlands-established eenmanszaak/ZZP scope, actual original filing, KOR
 status/dates and relevant transaction screens. Supported mixed-use, margin,
-property/revision and car/private-use adjustments carry helper formulas and
+property/revision and car/private-use adjustments carry their formulas and
 accepted sourced treatment; unresolved classification/elections remain blocked.
 ICP/OSS corrections use their own separate files and thresholds. Record
 confirmed adviser figures with provenance, without recomputing their basis.
@@ -180,7 +180,7 @@ operate the portal.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.7"
+plugin_version: "0.8.8"
 workflow: vat_correction_<year>_<period>
 tax_year: null
 period: ""

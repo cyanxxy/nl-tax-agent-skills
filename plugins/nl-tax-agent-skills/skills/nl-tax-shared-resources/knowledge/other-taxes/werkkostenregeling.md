@@ -4,14 +4,26 @@ source_ids: bd_wkr_overview, bd_fisin_2025_loon, bd_fisin_2026_loon, bd_fisin_20
 workflow: knowledge_only
 tax_year: 2025, 2026, 2027
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
 The official pages below were read and compared with this note by the agent
 on 11 and 17 December 2026. No human or tax-professional review has taken
 place.
+
+## Contents
+
+- Scope of this note
+- Rule
+- Vrije ruimte
+- Gerichte vrijstellingen
+- Expat ruling (expatregeling, formerly 30%-regeling) in 2027
+- Normbedragen and nihilwaarderingen
+- Link with the income-tax return
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Scope of this note
 

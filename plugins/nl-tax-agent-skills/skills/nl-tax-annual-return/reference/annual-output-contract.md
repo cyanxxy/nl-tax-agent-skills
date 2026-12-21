@@ -118,7 +118,7 @@ The own-home section must itemize mortgage interest, qualifying financing costs,
 
 `box1_own_home_balance = eigenwoningforfait - total_deductible_own_home_costs - hillen_deduction`
 
-Tariefsaanpassing is separate from box1_own_home_balance. Show it in a separate review table as a tax-benefit adjustment and never add it to taxable Box 1 income. Optional helper fields are review inputs only: the agent verifies their evidence and keeps unresolved qualification or amount questions visible as manual review.
+Tariefsaanpassing is separate from box1_own_home_balance. Show it in a separate review table as a tax-benefit adjustment and never add it to taxable Box 1 income. Verify the evidence behind each calculated amount and keep unresolved qualification or amount questions visible as manual review.
 
 One ordinary main residence may receive a review estimate. Two homes, sale/purchase overlap, temporary double-home deductions, divorce use, and other complex cases must collect facts and route to manual review.
 
@@ -445,7 +445,7 @@ calculation and selection.
 ### Partner allocation
 
 If fiscal partners are present, follow the partner-allocation rule in
-`../../nl-tax-shared-resources/helpers/partner-deductions.md`:
+`../../nl-tax-shared-resources/knowledge/calculations/partner-deductions.md`:
 - Show at least two labeled, traceable comparison scenarios (for example, 50/50
   and 100/0) with percentages, estimated individual and combined effects,
   assumptions, uncertainty, and official sources; you may name which evaluated
@@ -575,7 +575,7 @@ checklist may reject an impossible `review_ready` declaration but never promotes
 
 Appendix A is one fenced `yaml` block with exactly these keys:
 `workpack_format: nl-tax-workpack`, `workpack_version: "2.0"`,
-`plugin_version: "0.8.7"`, `workflow: annual_2025`, `tax_year: 2025`,
+`plugin_version: "0.8.8"`, `workflow: annual_2025`, `tax_year: 2025`,
 `created_at`, `updated_at` (ISO 8601), `save_consent`, `readiness`,
 `generation_confirmed`, `queued_workflow`, `sections`, and `sources_loaded`.
 

@@ -4,10 +4,19 @@ source_ids: bd_ondernemer_criteria_2025, bd_ondernemerscheck_2025, bd_urencriter
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
-last_agent_verified: "2026-12-17"
+
+## Contents
+
+- Rule
+- Step 0 -- bron van inkomen, before either test
+- Three box 1 labour-income sources
+- Ondernemer voor de inkomstenbelasting (art. 3.4 / 3.5)
+- Urencriterium (art. 3.6)
+- Developer instruction
+- Official sources
 
 ## Rule
 

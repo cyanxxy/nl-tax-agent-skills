@@ -4,14 +4,24 @@ source_ids: bd_provisional_landing_2027, bd_provisional_request_2027, bd_provisi
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-11"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
 Targeted agent check, 19 December 2026 — Non-renewal letter only. The page text covers 2027. Check the year on the taxpayer's letter.
 
 The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
+
+## Contents
+
+- Rule
+- Availability and automatic renewal
+- When a request may be useful to discuss
+- 4-step online process
+- Processing and result
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -133,10 +143,10 @@ Do not use 2026 rates, peildata or the 2026 form name for a 2027 request.
 
 ## Official sources
 
-- `bd_provisional_landing_2027` — Voorlopige aanslag: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/voorlopige-aanslag
-- `bd_provisional_request_2027` — In 4 stappen zelf online een voorlopige aanslag 2027 aanvragen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-4-stappen-zelf-voorlopige-aanslag-aanvragen
-- `bd_provisional_availability_2027` — Vanaf wanneer kan ik een voorlopige aanslag aanvragen of wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/vanaf-wanneer-een-voorlopige-aanslag-aanvragen-of-wijzigen
-- `bd_provisional_annual_renewal` — Moet ik ieder jaar opnieuw een voorlopige aanslag aanvragen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/moet-ik-ieder-jaar-opnieuw-een-maandelijkse-voorlopige-aanslag-aanvragen
-- `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag
-- `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt
-- `bd_provisional_no_renewal_2027` — Brief dat u geen voorlopige aanslag krijgt: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/brief-gekregen-geen-voorlopige-aanslag
+- `bd_provisional_landing_2027` — Voorlopige aanslag: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/voorlopige-aanslag (rolling page — checked 2026-12-17)
+- `bd_provisional_request_2027` — In 4 stappen zelf online een voorlopige aanslag 2027 aanvragen: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/in-4-stappen-zelf-voorlopige-aanslag-aanvragen (rolling page — checked 2026-12-17)
+- `bd_provisional_availability_2027` — Vanaf wanneer kan ik een voorlopige aanslag aanvragen of wijzigen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/vanaf-wanneer-een-voorlopige-aanslag-aanvragen-of-wijzigen (rolling page — checked 2026-12-17)
+- `bd_provisional_annual_renewal` — Moet ik ieder jaar opnieuw een voorlopige aanslag aanvragen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/moet-ik-ieder-jaar-opnieuw-een-maandelijkse-voorlopige-aanslag-aanvragen (rolling page — checked 2026-12-17)
+- `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag (rolling page — checked 2026-12-17)
+- `bd_provisional_carryover_2027` — Hebt u uw voorlopige aanslag 2026 gewijzigd na 15 oktober? Wijzig dan ook uw voorlopige aanslag 2027: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/wijzig-nieuwe-voorlopige-aanslag-als-wijziging-oude-voorlopige-aanslag-niet-is-verwerkt (rolling page — checked 2026-12-17)
+- `bd_provisional_no_renewal_2027` — Brief dat u geen voorlopige aanslag krijgt: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/brief-gekregen-geen-voorlopige-aanslag (rolling page — checked 2026-12-17)

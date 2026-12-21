@@ -1,11 +1,30 @@
 # Rule note: Winstberekening -- ordered computation chain 2025
 
-source_ids: bd_ondernemer_cijfers_aangifte_2025, bd_fisin_2025_h7, bd_fisin_2025_h8, bd_ola_ih2025_winstberekening, bd_kia_2025, bd_ondernemersaftrek_2025, bd_verrekenen_ngz, bd_mkb_winstvrijstelling_2025, bd_tariefsaanpassing_aftrekposten, bd_deduction_rate_cap_2025, bd_box1_rates_2025, bd_arbeidsinkomen_definition_2025, bd_zvw_inkomensafhankelijke_bijdrage, bd_verlies_uit_onderneming, bd_beperkt_aftrekbare_kosten_2025, law_wet_inkomstenbelasting_2001
+source_ids: bd_ondernemer_cijfers_aangifte_2025, bd_fisin_2025_h7, bd_fisin_2025_h8, bd_ola_ih2025_winstberekening, bd_kia_2025, bd_ondernemersaftrek_2025, bd_verrekenen_ngz, bd_mkb_winstvrijstelling_2025, bd_deduction_rate_cap_2025, bd_fisin_2025_fiscaal_partnerschap, bd_box1_rates_2025, bd_arbeidsinkomen_definition_2025, bd_zvw_inkomensafhankelijke_bijdrage, bd_verlies_uit_onderneming, bd_beperkt_aftrekbare_kosten_2025, law_wet_inkomstenbelasting_2001
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-08-15"
 review_status: reviewed
+review_basis: agent_verified
+
+## Contents
+
+- Rule
+- The chain at a glance
+- Step 1 -- Line A: winst uit onderneming
+- Step 2 -- Line B: minus investeringsaftrek
+- Step 3 -- Line C: minus ondernemersaftrek
+- Step 4 -- Line D: minus the MKB-winstvrijstelling
+- Step 5 -- Line E: belastbare winst uit onderneming
+- Step 6 -- Line F: the tariefsaanpassing correction
+- Step 7 -- Two different bases: Zvw and lijfrente
+- Step 8 -- Arbeidsinkomen for the arbeidskorting
+- Step 9 -- The vermogensvergelijking self-check
+- When the chain produces a loss
+- Boundaries of this chain
+- Developer instruction
+- Official sources
 
 ## Rule
 
@@ -371,11 +390,11 @@ following is present:
 - `bd_ondernemersaftrek_2025` — Ondernemersaftrek: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/
 - `bd_verrekenen_ngz` — Verrekenen niet-gerealiseerde zelfstandigenaftrek: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/zelfstandigenaftrek1/verrekenen_niet_gerealiseerde_zelfstandigenaftrek
 - `bd_mkb_winstvrijstelling_2025` — MKB-winstvrijstelling 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/mkb-winstvrijstelling-2025
-- `bd_tariefsaanpassing_aftrekposten` — Online aangifte IH 2025 — Tariefsaanpassing aftrekposten (2025 cap 37.48% / 12.02% above EUR 76,817): https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/da/tariefsaanpassing_aftrekposten.htm
-- `bd_deduction_rate_cap_2025` — Fiscale informatie 2025 — Fiscaal partnerschap (2025 37.48% deduction-cap examples): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/fiscaal_partnerschap
-- `bd_box1_rates_2025` — Box 1: uitleg en tarieven: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
+- `bd_deduction_rate_cap_2025` — Online aangifte IH 2025 — Tariefsaanpassing aftrekposten (2025 cap 37.48% / 12.02% above EUR 76,817): https://www.belastingdienst.nl/data/online_aangifte/ih2025/contextafhankelijkehelp/nlw/da/tariefsaanpassing_aftrekposten.htm
+- `bd_fisin_2025_fiscaal_partnerschap` — Fiscale informatie 2025 — Fiscaal partnerschap (2025 37.48% deduction-cap examples): https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/fiscaal_partnerschap
+- `bd_box1_rates_2025` — Box 1: uitleg en tarieven: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1 (rolling page — checked 2026-08-15)
 - `bd_arbeidsinkomen_definition_2025` — Arbeidsinkomen (inkomen uit werk voor arbeidskorting): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/inkomen_uit_werk
-- `bd_zvw_inkomensafhankelijke_bijdrage` — Inkomensafhankelijke bijdrage Zvw: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/inkomensafhankelijke_bijdrage_zorgverzekeringswet
+- `bd_zvw_inkomensafhankelijke_bijdrage` — Inkomensafhankelijke bijdrage Zvw: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/inkomensafhankelijke_bijdrage_zorgverzekeringswet (rolling page — checked 2026-08-15)
 - `bd_verlies_uit_onderneming` — Verlies uit onderneming | Belastingdienst: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/verlies_uit_onderneming
 - `bd_beperkt_aftrekbare_kosten_2025` — Drempel beperkt aftrekbare kosten 2025: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/verandering_inkomstenbelasting_vorige_jaren/veranderingen-inkomstenbelasting-2025/drempel-beperkt-aftrekbare-kosten-2025
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001: https://wetten.overheid.nl/BWBR0011353/

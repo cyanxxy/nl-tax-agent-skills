@@ -48,9 +48,16 @@ entries. Never borrow the resident or provisional sequence.
 Open with one line: the rules were read from the official sources and checked
 by the agent, not reviewed by a tax professional.
 
-Question numbers and labels come from the paper form, in
-`international-m-2025-fields.md` or
-`international-c-2025-fields.md`:
+Question numbers and labels come from the paper form. Open only the parts that
+hold the map's rows:
+
+- M: `international-m-2025-box1-box2.md` (vragen 1–30),
+  `international-m-2025-box3.md` (31–66),
+  `international-m-2025-deductions-other.md` (67–108);
+- C: `international-c-2025-income-box2-box3.md` (vragen 1–36),
+  `international-c-2025-world-deductions-other.md` (37–72).
+
+Then:
 
 1. **You (the taxpayer):** open the 2025 M or C return online in Mijn
    Belastingdienst, or use the paper form you requested. Online screen labels

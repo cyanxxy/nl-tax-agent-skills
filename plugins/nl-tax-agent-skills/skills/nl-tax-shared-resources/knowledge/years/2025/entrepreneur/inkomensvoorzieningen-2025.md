@@ -4,8 +4,23 @@ source_ids: bd_aftrekken_lijfrentepremies, bd_hoe_bereken_ik_mijn_jaarruimte, bd
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-08-15"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- Jaarruimte 2025
+- Reserveringsruimte 2025
+- Timing: the year of payment only
+- AOV premiums
+- Oudedagsreserve: overgangsrecht only
+- Stakingslijfrente -- explain only
+- Payout-form limits (explain only)
+- Negative guard: basisverzekering arbeidsongeschiktheid zelfstandigen
+- Developer instruction
+- Official sources
 
 ## Rule
 

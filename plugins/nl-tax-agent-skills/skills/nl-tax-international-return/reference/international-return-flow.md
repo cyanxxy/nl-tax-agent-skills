@@ -35,18 +35,23 @@ Load only the active topic's named resource:
 
 Record actually consulted `source_ids` once in Sources used and Appendix A
 `sources_loaded`; check their year applicability, `review_status`, and
-`last_reviewed` / `last_verified` in the note header. Warn once if that date is
+`last_checked` in the note header. Warn once if that date is
 more than 12 months old. The international notes are agent-verified
 (`review_status: reviewed`, `review_basis: agent_verified`): the agent
 compared them with the cited official pages and no tax professional reviewed
 them; say so once, before the first figures, as `../SKILL.md` words it. A
 missing note or a note marked `needs_review` is a named `International
-source-content review` blocker. For 2025 the form inventory is the two
-agent-verified field files
-`international-m-2025-fields.md` and
-`international-c-2025-fields.md`, built from
-the official 2025 paper forms; load the one that matches
-the form. For 2026 no form is published, so `International 2026 form not
+source-content review` blocker. For 2025 the form inventory is the
+agent-verified field tables built from the official 2025 paper forms. Load
+only the parts of the active form that the case needs:
+
+- M: `international-m-2025-box1-box2.md` (vragen 1–30),
+  `international-m-2025-box3.md` (31–66),
+  `international-m-2025-deductions-other.md` (67–108);
+- C: `international-c-2025-income-box2-box3.md` (vragen 1–36),
+  `international-c-2025-world-deductions-other.md` (37–72).
+
+For 2026 no form is published, so `International 2026 form not
 published` stays a blocker. A network fetch or user acceptance in the
 conversation never changes a note's status.
 

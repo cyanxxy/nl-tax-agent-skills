@@ -4,8 +4,26 @@ source_ids: bd_vof_rechtsvorm, bd_maatschap_rechtsvorm, bd_cv_rechtsvorm, bd_med
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-08-15"
 review_status: reviewed
+review_basis: human_reviewed
+
+## Contents
+
+- Rule
+- What this note does and does not do
+- Recognition table
+- Vof, maatschap and cv -- the shared rules
+- KIA in a samenwerkingsverband
+- Medegerechtigde and geldverstrekker -- manual review
+- Ongebruikelijk samenwerkingsverband -- manual review
+- Terbeschikkingstellingsregeling (art. 3.91 and art. 3.92) -- manual review
+- Agrarische ondernemingen and zeescheepvaart -- manual review
+- Employing staff -- a separate obligation, explain only
+- Entering, leaving and dissolving a samenwerkingsverband
+- Manual-review boundaries
+- Developer instruction
+- Official sources
 
 ## Rule
 

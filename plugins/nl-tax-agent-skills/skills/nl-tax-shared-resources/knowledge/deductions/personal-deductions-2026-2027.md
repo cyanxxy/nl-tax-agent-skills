@@ -1,18 +1,17 @@
 # Rule note: Personal deductions 2026 and 2027 (giften, zorgkosten, alimentatie, lijfrente, AOV)
 
-source_ids: bd_fisin_2027_giften, bd_fisin_2027_zorgkosten, bd_fisin_2027_partneralimentatie, bd_fisin_2027_inkomensvoorzieningen, bd_fisin_2027_studiekosten, bd_fisin_2026_giften, bd_fisin_2026_zorgkosten, bd_fisin_2026_inkomensvoorzieningen, bd_tariefsaanpassing_aftrekposten, bd_giften_hoeveel_aftrek
-workflow: provisional_assessment
+source_ids: bd_fisin_2027_giften, bd_fisin_2027_zorgkosten, bd_fisin_2027_partneralimentatie, bd_fisin_2027_inkomensvoorzieningen, bd_fisin_2027_studiekosten, bd_fisin_2026_giften, bd_fisin_2026_zorgkosten, bd_fisin_2026_inkomensvoorzieningen, bd_fisin_2026_studiekosten, bd_zorgkosten_kleding_beddengoed, bd_tariefsaanpassing_aftrekposten, bd_giften_hoeveel_aftrek
+workflow: annual_return, provisional_assessment
 tax_year: 2026, 2027
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-21"
 review_status: reviewed
 review_basis: agent_verified
 
 Use this note for 2026 and 2027 rule questions (healthcare thresholds,
 donations, and lijfrente reserveringsruimte cover both 2026 and 2027; other
 items state the year explicitly) and to estimate deductions for the voorlopige
-aanslag 2027.
+aanslag 2026 or 2027 or an early annual 2026 estimate.
 
 ## Contents
 
@@ -34,7 +33,7 @@ together.
 | Ordinary gifts | The part above 1% of threshold income (at least EUR 60), up to 10% of it |
 | Periodic gifts | No threshold, at most EUR 1,500,000 a year with partner. Agreed before 4 October 2022, 16:00: no maximum in 2026 |
 | Cultural ANBI | Count the gift 25% higher, at most EUR 1,250 extra in total |
-| Unreimbursed car costs as a volunteer for an ANBI | 2027: EUR 0.25 per km |
+| Unreimbursed car costs as a volunteer for an ANBI | 2026: EUR 0.23 per km; 2027: EUR 0.25 per km |
 
 - The receiver is an ANBI (or a support foundation SBBI for ordinary gifts),
   nothing is received in return, the gift can be shown, and an ordinary gift
@@ -63,7 +62,14 @@ who cannot pay themselves.
 
 **What counts:** medical and dental treatment, prescribed medicines, certain
 aids, prescribed diets (fixed amounts), extra home help, extra clothing and
-bedding (EUR 330, or EUR 825 with proof), transport to a doctor or hospital
+bedding (EUR 330, or EUR 825 with proof that extra expenditure was at least
+EUR 660 higher than a healthy person's, in both 2026 and 2027 — note an
+official source conflict at **exactly EUR 660**: `bd_fisin_2026_zorgkosten`
+and `bd_fisin_2027_zorgkosten` say "tenminste € 660", while
+`bd_zorgkosten_kleding_beddengoed` says "hoger dan € 660"; because that shifts
+the deduction by EUR 495, flag an exact EUR 660 claim under
+`../../boundaries.md` section 1 for manual portal review), transport to a
+doctor or hospital
 (EUR 0.25 per km by car, actual cost otherwise), travel to visit a sick
 household member, and travel vaccinations. Someone who cannot walk more than
 100 metres, shown for example with a disabled parking card, can add a fixed
@@ -97,16 +103,20 @@ are not deductible. A written agreement helps as proof.
 | Unused room counted from | 2017 to 2026 | 2016 to 2025 |
 
 A payment is deductible in the year it is made, within jaarruimte and
-reserveringsruimte. Jaarruimte for 2027 depends on income and pension built up
-in 2026. The official Hulpmiddel Lijfrentepremie gives the exact room. An
-employee's own pension contributions are already handled in payroll.
+reserveringsruimte. Jaarruimte depends on the previous year's income and
+pension accrual: 2026 jaarruimte uses 2025 income and pension accrual, and
+2027 jaarruimte uses 2026 income and pension accrual. The official Hulpmiddel
+Lijfrentepremie gives the exact room. An employee's own pension contributions
+are already handled in payroll.
 
 ## Disability insurance and study costs
 
 - **AOV:** premiums for private insurance that pays a periodic benefit are
   fully deductible. Policies paying a lump sum are not.
-- **Study costs:** abolished, apart from an old performance grant from study
-  years 2011/2012 to 2014/2015 that definitively became a loan in 2027.
+- **Study costs:** abolished, apart from a pre-1 July 2015 performance grant
+  (*prestatiebeurs*) with an extended diploma term that definitively became a
+  loan in the tax year — covering study years 2010/2011 to 2014/2015 when
+  converted in 2026, or 2011/2012 to 2014/2015 when converted in 2027.
 
 In the top bracket, relief on gifts, healthcare costs and partner maintenance is
 at most 38.02% in 2027 (37.56% in 2026). Lijfrente and AOV premiums are not on
@@ -119,8 +129,8 @@ phase-out band (**2026:** EUR 29,736–EUR 78,426 at 6.398% below AOW age;
 **2027:** EUR 30,910–EUR 80,819 at 6.340% below AOW age), a deduction also
 **increases** the `algemene heffingskorting` on top of the Box 1 bracket tax
 saving. Include that credit effect when estimating a total refund (see
-`../2026/provisional/rates-and-credits.md` or
-`provisional/rates-and-credits.md`).
+`../years/2026/provisional/rates-and-credits.md` or
+`../years/2027/provisional/rates-and-credits.md`).
 
 ## Official sources
 
@@ -132,5 +142,7 @@ saving. Include that credit effect when estimating a total refund (see
 - `bd_fisin_2026_giften` — Fiscale informatie 2026 -- Aftrek giften: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/aftrek_giften
 - `bd_fisin_2026_zorgkosten` — Fiscale informatie 2026 -- Aftrek specifieke zorgkosten: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/aftrek_specifieke_zorgkosten
 - `bd_fisin_2026_inkomensvoorzieningen` — Fiscale informatie 2026 -- Uitgaven voor inkomensvoorzieningen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/uitgaven_voor_inkomensvoorzieningen
-- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
-- `bd_giften_hoeveel_aftrek` — Hoeveel aftrek krijgt u?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/aftrekposten/persoonsgebonden-aftrek/giften_aan_goede_doelen/hoeveel_aftrek_krijg_u/hoeveel_aftrek
+- `bd_fisin_2026_studiekosten` — Fiscale informatie 2026 -- Aftrek studiekosten: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/aftrek_studiekosten
+- `bd_zorgkosten_kleding_beddengoed` — Extra kleding en beddengoed (prints "hoger dan € 660" for 2026; conflicts with FISIN "tenminste € 660" at exactly EUR 660): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/relatie_familie_en_gezondheid/gezondheid/aftrek_zorgkosten/overzicht_zorgkosten/extra_kleding_en_beddengoed (rolling page — checked 2026-12-21)
+- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen (rolling page — checked 2026-12-20)
+- `bd_giften_hoeveel_aftrek` — Hoeveel aftrek krijgt u?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/aftrekposten/persoonsgebonden-aftrek/giften_aan_goede_doelen/hoeveel_aftrek_krijg_u/hoeveel_aftrek (rolling page — checked 2026-12-20)

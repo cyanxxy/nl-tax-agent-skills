@@ -4,8 +4,7 @@ source_ids: bd_fisin_2025_eigen_woning, bd_fisin_2026_eigen_woning, bd_fisin_202
 workflow: all
 tax_year: 2025, 2026, 2027
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -13,6 +12,17 @@ The official pages below were read on 11 December 2026 and compared with this
 note again by the agent on 17 December 2026. No human or tax-professional
 review has taken place. The note supports a rule answer or a manual-review
 item in a workpack, never a computed amount. Say which tax year every amount belongs to.
+
+## Contents
+
+- Rule
+- Maximum rent per year
+- Conditions (the same wording in all three years)
+- When a condition is not met
+- Related: temporarily letting the whole own home
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 

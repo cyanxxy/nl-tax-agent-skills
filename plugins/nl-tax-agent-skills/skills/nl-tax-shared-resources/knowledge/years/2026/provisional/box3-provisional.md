@@ -4,8 +4,24 @@ source_ids: bd_box3_2026_provisional, bd_fisin_box3_assets_debts_2026
 workflow: provisional_assessment
 tax_year: 2026
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-12-21"
 review_status: reviewed
+review_basis: agent_verified
+
+## Contents
+
+- Rule
+- Actual-return boundary
+- Reference date (peildatum)
+- Heffingsvrij vermogen (tax-free allowance) 2026
+- Drempel schulden
+- Asset categories and fictitious return percentages
+- Box 3 tax rate 2026
+- Calculation method for provisional assessment
+- Partner allocation
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -81,7 +97,8 @@ The percentages for banktegoeden and schulden are provisional for the 2026 provi
    - Banktegoeden * 1.28%
    - Overige bezittingen * 6.00%
    - Aftrekbare schulden * 2.70%, subtracted from the asset returns
-   - Aftrekbare schulden = total accepted qualifying Box 3 debts minus the debt threshold
+   - Aftrekbare schulden = max(0, total accepted qualifying Box 3 debts minus the debt threshold)
+   - If the resulting belastbaar rendement is negative, set it to EUR 0 (art. 5.2 lid 2 Wet IB 2001 / Overbruggingswet box 3): fictitious Box 3 income and tax are EUR 0 and cannot be negative
 2. **Bereken de rendementsgrondslag**
    - Rendementsgrondslag = banktegoeden + overige bezittingen - aftrekbare schulden
 3. **Bereken de grondslag sparen en beleggen**
@@ -99,9 +116,10 @@ The percentages for banktegoeden and schulden are provisional for the 2026 provi
      used), and note that the live Mijn Belastingdienst calculation and
      resulting beschikking remain authoritative.
 5. **Bereken het voordeel uit sparen en beleggen**
-   - Box 3 income = belastbaar rendement * (truncated percentage / 100)
-6. **Bereken hoeveel belasting moet worden betaald**
-   - Direct Box 3 tax = box 3 income * 36%
+   - Voordeel uit sparen en beleggen = belastbaar rendement * (truncated percentage / 100)
+6. **Bereken het belastbaar inkomen uit sparen en beleggen en de belasting**
+   - Subtract any remaining persoonsgebonden aftrek not absorbed in Box 1 (statutory order Box 1 → Box 3 → Box 2, art. 6.2 Wet IB 2001) once, floored at EUR 0: `belastbaar inkomen uit sparen en beleggen = max(0, voordeel uit sparen en beleggen - remaining persoonsgebonden aftrek)`. Any still-unused remainder passes to Box 2.
+   - Direct Box 3 tax = belastbaar inkomen uit sparen en beleggen * 36%
    - **Downstream effect on `algemene heffingskorting`:** Box 3 income raises
      `verzamelinkomen`. When `verzamelinkomen` falls in the 2026 AHK phase-out
      range (**EUR 29,736 to EUR 78,426**), each euro of Box 3 income also

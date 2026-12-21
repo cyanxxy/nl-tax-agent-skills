@@ -4,8 +4,7 @@ source_ids: bd_vat_property_delivery, bd_vat_property_delivery_option, bd_vat_pr
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 

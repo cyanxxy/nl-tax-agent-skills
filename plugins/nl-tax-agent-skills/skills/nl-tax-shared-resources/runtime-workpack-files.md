@@ -2,7 +2,8 @@
 
 Every workflow that offers to save, writes, shows, marks stale, or resumes a
 workpack applies this file together with `boundaries.md`. The read-only
-`nl-tax-knowledge` skill and the modules under `helpers/` do not need it.
+`nl-tax-knowledge` skill and the guides in `knowledge/calculations/` do not
+need it.
 
 ## Contents
 
@@ -176,7 +177,8 @@ Appendix A, map and filename before resuming or writing.
 - No skill pre-approves writing. Whether a save shows a permission prompt
   depends on the host and the user's settings, so never promise that one will
   or will not appear.
-- `nl-tax-knowledge` and the modules under `helpers/` write nothing.
+- `nl-tax-knowledge` writes nothing, and reading a guide in
+  `knowledge/calculations/` never writes anything.
 - From a multi-year note, record only the source IDs and rule passages that
   apply to the active year and workflow in `Sources used` and `sources_loaded`.
 

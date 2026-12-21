@@ -4,8 +4,23 @@ source_ids: bd_box3_2025_calc, bd_fisin_box3_assets_debts_2025
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-07-16"
+last_checked: "2026-12-21"
 review_status: reviewed
+review_basis: agent_verified
+
+## Contents
+
+- Rule
+- Reference date (peildatum)
+- Heffingsvrij vermogen (tax-free allowance)
+- Drempel schulden
+- Asset categories and fictitious return percentages
+- Calculation method
+- Box 3 tax rate
+- Partner allocation
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Rule
 
@@ -73,7 +88,8 @@ Use the Belastingdienst step model. Do not present this as a free-form weighted-
    - Banktegoeden * 1.37%
    - Overige bezittingen * 5.88%
    - Aftrekbare schulden * 2.70%, subtracted from the asset returns
-   - Aftrekbare schulden = total box 3 debts minus the debt threshold
+   - Aftrekbare schulden = max(0, total qualifying box 3 debts minus the debt threshold)
+   - If the resulting belastbaar rendement is negative, set it to EUR 0 (art. 5.2 lid 2 Wet IB 2001 / Overbruggingswet box 3): fictitious Box 3 income and tax are EUR 0 and cannot be negative
 2. **Bereken de rendementsgrondslag**
    - Rendementsgrondslag = banktegoeden + overige bezittingen - aftrekbare schulden
 3. **Bereken de grondslag sparen en beleggen**
@@ -83,9 +99,10 @@ Use the Belastingdienst step model. Do not present this as a free-form weighted-
    - Aandeel = taxpayer's share of the grondslag sparen en beleggen divided by the rendementsgrondslag
    - Use the percentage as displayed in the official examples: truncate toward zero to 2 decimals
 5. **Bereken het voordeel uit sparen en beleggen**
-   - Box 3 income = belastbaar rendement * aandeel in de rendementsgrondslag
-6. **Bereken hoeveel belasting moet worden betaald**
-   - Box 3 tax = box 3 income * 36%
+   - Voordeel uit sparen en beleggen = belastbaar rendement * aandeel in de rendementsgrondslag
+6. **Bereken het belastbaar inkomen uit sparen en beleggen en de belasting**
+   - Subtract any remaining persoonsgebonden aftrek not absorbed in Box 1 (statutory order Box 1 → Box 3 → Box 2, art. 6.2 Wet IB 2001) once — in the annual return, after comparing the fictitious and actual return to pick the lower `voordeel uit sparen en beleggen` — floored at EUR 0: `belastbaar inkomen uit sparen en beleggen = max(0, voordeel uit sparen en beleggen - remaining persoonsgebonden aftrek)`. Any still-unused remainder passes to Box 2.
+   - Box 3 tax = belastbaar inkomen uit sparen en beleggen * 36%
 
 ## Box 3 tax rate
 

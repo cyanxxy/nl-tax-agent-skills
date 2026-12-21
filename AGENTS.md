@@ -179,19 +179,27 @@ says to avoid offering many options.
   manual-entry list.
 - `nl-tax-shared-resources` holds `boundaries.md` (the hard boundaries, stated
   once), `runtime-workpack-files.md` (saving and resuming workpacks),
-  `knowledge-index.md` and the notes in `knowledge/`, `helpers/` (domain
-  helper files) and `reference/` (shared references, including
-  `workflow-scopes.yaml`: per-workflow maturity, readiness ceiling and file
-  path).
+  `knowledge-index.md` and the notes in `knowledge/`, and `reference/` (shared
+  references, including `workflow-scopes.yaml`: per-workflow supported tax
+  years, maturity, readiness ceiling and file path, and
+  `interactive-elicitation.md`: how preparation skills ask and record).
+- In `knowledge/`, year notes hold the figures. `knowledge/calculations/` holds
+  six calculation guides (own home, Box 2, Box 3, partners, business profit,
+  VAT adjustments) that rule questions and preparation both use: the method and
+  worked examples, with figures read from the year note.
+  `knowledge/procedures/` holds lasting procedures such as bezwaar and
+  ambtshalve vermindering, and `knowledge/laws/statute-reference.md` lists the
+  articles.
 - Links and paths are file-relative: every one resolves from the file that
   contains it, not from the active skill's folder or the plugin root. From a
   `SKILL.md`, write `../nl-tax-shared-resources/boundaries.md`; from a file in
   that skill's `reference/`, `../../nl-tax-shared-resources/boundaries.md`.
 - Each knowledge note names its sources in a `source_ids:` header and an
-  `## Official sources` section with URLs. Review status is in the header:
-  `reviewed` with a human `last_reviewed` date, or `reviewed` with
-  `review_basis: agent_verified` and `last_agent_verified`; `needs_review`
-  for a draft note. Add a new note to `knowledge-index.md`.
+  `## Official sources` section with URLs; one source id always means one URL.
+  The header has a single date, `last_checked: "YYYY-MM-DD"`, with
+  `review_status: reviewed` or `needs_review` (a draft note) and
+  `review_basis: agent_verified` or `human_reviewed`. A note over 100 lines
+  starts with a `## Contents` list. Add a new note to `knowledge-index.md`.
 - One consented workpack file per workflow under `workspace/` in the user's
   folder; the field map is Appendix B and the checklist a section of that
   same file.

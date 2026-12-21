@@ -4,8 +4,7 @@ source_ids: bd_fisin_2025_tijdelijk_verblijf_thuis, bd_fisin_2026_tijdelijk_verb
 workflow: all
 tax_year: 2025, 2026, 2027
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -13,6 +12,19 @@ The official pages below were read on 11 December 2026 and compared with this
 note again by the agent on 17 December 2026. No human or tax-professional
 review has taken place. The note supports a rule answer or a manual-review
 item in a workpack, never a computed amount. Say which tax year every amount belongs to.
+
+## Contents
+
+- Name
+- Rule
+- Fixed amounts per year
+- For whom
+- Conditions
+- Calculation
+- Tariefsaanpassing
+- Developer instruction
+- Common failure
+- Official sources
 
 ## Name
 
@@ -119,4 +131,4 @@ actual costs. Do not use one year's amounts for another year.
 - `bd_fisin_2025_tijdelijk_verblijf_thuis` — Fiscale informatie 2025, hoofdstuk 20 -- Aftrek voor tijdelijk verblijf thuis van ernstig gehandicapten: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/aftrek_voor_tijdelijk_verblijf_thuis
 - `bd_fisin_2026_tijdelijk_verblijf_thuis` — Fiscale informatie 2026, hoofdstuk 20 -- Aftrek voor tijdelijk verblijf thuis van ernstig gehandicapten: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/aftrek_voor_tijdelijk_verblijf_thuis
 - `bd_fisin_2027_tijdelijk_verblijf_thuis` — Fiscale informatie 2027, hoofdstuk 20 -- Aftrek voor tijdelijk verblijf thuis van ernstig gehandicapten: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/aftrek_voor_tijdelijk_verblijf_thuis
-- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen
+- `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen (rolling page — checked 2026-12-17)

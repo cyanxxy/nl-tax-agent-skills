@@ -4,8 +4,7 @@ source_ids: bd_provisional_refund_timing_2027, bd_provisional_unsolicited_2027, 
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -86,8 +85,8 @@ one-payment situations applies.
 
 ## Official sources
 
-- `bd_provisional_refund_timing_2027` — Ik heb een voorlopige aanslag 2027 aangevraagd en ik krijg geld terug - hoe gaat dit?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-en-wanneer-krijg-ik-mijn-geld
-- `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag
-- `bd_provisional_requested_payment` — Ik heb een voorlopige aanslag aangevraagd en ik moet betalen - hoe gaat dit?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-gaat-het-met-betalen
-- `bd_va_refund_dates_2027` — Betaaldatums voorlopige aanslag: https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/betaaldatums-voorlopige-aanslag
+- `bd_provisional_refund_timing_2027` — Ik heb een voorlopige aanslag 2027 aangevraagd en ik krijg geld terug - hoe gaat dit?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-en-wanneer-krijg-ik-mijn-geld (rolling page — checked 2026-12-20)
+- `bd_provisional_unsolicited_2027` — Waarom krijg ik een voorlopige aanslag 2027, terwijl ik er geen heb aangevraagd?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/waarom-ongevraagd-een-voorlopige-aanslag (rolling page — checked 2026-12-20)
+- `bd_provisional_requested_payment` — Ik heb een voorlopige aanslag aangevraagd en ik moet betalen - hoe gaat dit?: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-aangevraagd-hoe-gaat-het-met-betalen (rolling page — checked 2026-12-20)
+- `bd_va_refund_dates_2027` — Betaaldatums voorlopige aanslag: https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/betaaldatums-voorlopige-aanslag (rolling page — checked 2026-12-20)
 - `bd_va_january_payment_2027` — Betaal voorlopige aanslagen van januari pas na 11 januari: https://fiscaaldienstverleners.belastingdienst.nl/betaal-voorlopige-aanslagen-van-januari-pas-na-11-januari/

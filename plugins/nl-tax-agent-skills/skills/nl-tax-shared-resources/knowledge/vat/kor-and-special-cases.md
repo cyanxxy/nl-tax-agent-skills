@@ -4,8 +4,7 @@ source_ids: bd_vat_kor, bd_vat_kor_effects, bd_vat_kor_conditions, bd_vat_kor_wi
 workflow: all
 tax_year: 2025, 2026
 status: active
-last_verified: "2026-12-20"
-last_agent_verified: "2026-12-20"
+last_checked: "2026-12-20"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -30,7 +29,7 @@ EU-KOR exists from 1 January 2025 and is a separate scheme. Do not confuse Dutch
 
 EU business customer supplies may require opgaaf ICP in addition to VAT returns. The ICP totals reconcile to the relevant VAT 3b amount for the same period; goods and services can have different reporting periods. The VAT return does not fulfil ICP. Detect export, installation/distance supplies, EU consumer services, foreign establishment, OSS/IOSS, and special place-of-supply cases before routing.
 
-Private use, gifts/staff benefits, investments and deduction revisions, vehicles, real estate, margin schemes, and cessation can require adjustments or separate rules. The VAT owner can invoke the bounded VAT-adjustments helper with the relevant sourced note and complete inputs; otherwise obtain confirmed adviser figures and keep the affected classification open. Property elections and disputed facts are never chosen by the helper. An unresolved adjustment prevents a ready label for the affected period, particularly the last return of the calendar year.
+Private use, gifts/staff benefits, investments and deduction revisions, vehicles, real estate, margin schemes, and cessation can require adjustments or separate rules. Use `../calculations/vat-adjustments.md` with the relevant sourced note and complete inputs; otherwise obtain confirmed adviser figures and keep the affected classification open. Property elections and disputed facts are never chosen for the taxpayer. An unresolved adjustment prevents a ready label for the affected period, particularly the last return of the calendar year.
 
 Confirm the actual activity's rate for each relevant year. For example, ordinary short-stay accommodation changed to 21% on 1 January 2026, including special advance-payment treatment; a prior-year lower-rate categorization must not be carried forward without review. Unfamiliar rate categories or combined supplies require review.
 
@@ -40,11 +39,11 @@ Confirm the actual activity's rate for each relevant year. For example, ordinary
 - bd_vat_kor_effects: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/wat-betekent-meedoen-met-de-kleineondernemersregeling/wat-betekent-meedoen-met-de-kleineondernemersregeling
 - bd_vat_kor_conditions: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/kor-voorwaarden
 - bd_vat_kor_withdrawal: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/afmelden-kor
-- bd_vat_kor_revision: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/wat-betekent-meedoen-met-de-kleineondernemersregeling/moet-ik-mijn-btw-aftrek-herzien-vanwege-de-kleineondernemersregeling
+- bd_vat_kor_revision: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/wat-betekent-meedoen-met-de-kleineondernemersregeling/moet-ik-mijn-btw-aftrek-herzien-vanwege-de-kleineondernemersregeling (rolling page — checked 2026-12-20)
 - bd_vat_incidental_return: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/btw-aangifte-waar-moet-u-aan-denken/incidentele-btw-aangifte
-- bd_vat_return_obligation: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/moet-ik-altijd-btw-aangifte-doen
-- bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp
-- bd_vat_private_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/
+- bd_vat_return_obligation: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/moet-ik-altijd-btw-aangifte-doen (rolling page — checked 2026-12-20)
+- bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp (rolling page — checked 2026-12-20)
+- bd_vat_private_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/ (rolling page — checked 2026-12-20)
 - bd_vat_logies_2026: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-logies
 - law_wet_ob_1968: https://wetten.overheid.nl/BWBR0002629/2026-01-01
 - law_wet_ob_1968_2024: https://wetten.overheid.nl/BWBR0002629/2024-01-01

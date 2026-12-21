@@ -50,8 +50,8 @@ Contents:
   `../../../nl-tax-international-return/SKILL.md` as `international_2025_migration`
   (part-year residence) or `international_2025_nonresident` (no Dutch
   residence in 2025). That skill prepares the 2025 M or C workpack from
-  agent-verified rules and the 2025 paper-form question numbers. Do not reuse the resident 2025 field map,
-  helpers or workpack file for it.
+  agent-verified rules and the 2025 paper-form question numbers. Do not reuse the resident 2025 field map
+  or workpack file for it.
 - If the taxpayer lived in the Netherlands all year, already used the expat
   ruling (30%-regeling) on their wages before 2024 and the ruling still ran in
   2025, record a named human-review question on the

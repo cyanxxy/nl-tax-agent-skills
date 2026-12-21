@@ -69,9 +69,16 @@ per `boundaries.md` before the first figures.
 3. Build the field map from the
    [international field reference](reference/international-field-map.md) with the
    [mapping flow](../nl-tax-shared-resources/reference/mapping/mapper-flow.md).
-   For 2025, load only the question list for the active form:
-   [M-biljet](reference/international-m-2025-fields.md) or
-   [C-biljet](reference/international-c-2025-fields.md).
+   For 2025, load only the parts of the active form that the case needs:
+   - M-biljet: [vragen 1–30](reference/international-m-2025-box1-box2.md)
+     (personal situation, Box 1, Box 2),
+     [31–66](reference/international-m-2025-box3.md) (Box 3) and
+     [67–108](reference/international-m-2025-deductions-other.md) (foreign tax,
+     world income, deductions, own home, credits, Zvw);
+   - C-biljet: [vragen 1–36](reference/international-c-2025-income-box2-box3.md)
+     (personal situation, Boxes 1–3) and
+     [37–72](reference/international-c-2025-world-deductions-other.md) (world
+     income, deductions, own home, credits, Zvw).
 4. When the taxpayer asks what to enter and the 2025 map is `review_ready`, use
    the [entry steps](reference/international-submit-steps.md) in the
    [checklist layout](../nl-tax-shared-resources/reference/manual-entry-checklist.md).

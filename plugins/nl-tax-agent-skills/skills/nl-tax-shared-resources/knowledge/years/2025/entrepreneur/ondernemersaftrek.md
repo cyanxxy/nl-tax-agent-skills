@@ -4,8 +4,24 @@ source_ids: bd_ondernemersaftrek_2025, bd_zelfstandigenaftrek_2025, bd_startersa
 workflow: annual_return
 tax_year: 2025
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-08-15"
 review_status: reviewed
+review_basis: agent_verified
+
+## Contents
+
+- Rule
+- Where the ondernemersaftrek sits in the calculation order
+- Zelfstandigenaftrek (art. 3.76)
+- Startersaftrek (art. 3.76 lid 3)
+- Aftrek voor speur- en ontwikkelingswerk (S&O) (art. 3.77)
+- Meewerkaftrek (art. 3.78)
+- Startersaftrek bij arbeidsongeschiktheid (art. 3.78a)
+- Stakingsaftrek (art. 3.79)
+- Oudedagsreserve
+- Tariefsaanpassing (art. 2.10 lid 2)
+- Developer instruction
+- Official sources
 
 ## Rule
 

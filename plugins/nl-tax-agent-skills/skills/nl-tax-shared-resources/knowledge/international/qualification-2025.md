@@ -4,8 +4,7 @@ source_ids: bd_intl_c_notes_2025, bd_intl_fisin_2025, bd_intl_income_statement, 
 workflow: all
 tax_year: 2025
 status: active
-last_verified: "2026-12-17"
-last_agent_verified: "2026-12-17"
+last_checked: "2026-12-17"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -15,6 +14,12 @@ place. Where two official sources disagree, this note says so and the point
 is a manual review item.
 This note supports sourced tests, not an eligibility decision: the
 Belastingdienst decides qualifying status.
+
+## Contents
+
+- Conditions and proof
+- Supported preparation test
+- Official sources
 
 ## Conditions and proof
 
@@ -107,4 +112,4 @@ credits on the general page alone.
 - bd_intl_c_notes_2025: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_c_biljet_ib3161t51fd.pdf
 - bd_intl_fisin_2025: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/u_woont_buiten_nederland
 - bd_intl_income_statement: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/inkomensverklaring-aangifte-inkomstenbelasting-buitenlandse-belastingplichtigen
-- bd_intl_country_and_treaty: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/wanneer_aangifte_doen/in_welk_land_moet_u_aangifte_doen
+- bd_intl_country_and_treaty: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/wanneer_aangifte_doen/in_welk_land_moet_u_aangifte_doen (rolling page — checked 2026-12-17)

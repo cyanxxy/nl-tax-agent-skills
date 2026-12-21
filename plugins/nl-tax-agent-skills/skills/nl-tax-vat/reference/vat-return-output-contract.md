@@ -72,7 +72,7 @@ facts to satisfy a check.
   component formulas and official rounding separate from raw amounts.
 - Period/invoice timing, deduction entitlement, KOR effective dates and any
   foreign-service treatment are confirmed. Nil returns use sourced zeroes.
-  Complete bounded adjustments carry helper formulas, accepted treatment,
+  Complete bounded adjustments carry their formulas, accepted treatment,
   source IDs and timing; unresolved classification/elections remain blocked.
   An adviser adjustment has provenance and confirmed period/rubric. ICP/OSS
   follow-up is separately prepared and no adjustment is counted twice.

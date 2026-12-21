@@ -1,11 +1,26 @@
 # Rule note: Bijdrage Zorgverzekeringswet and the voorlopige aanslag Zvw 2026
 
 source_ids: bd_zvw_percentages_2025_2026, bd_zvw_provisional_aanslag_2026, bd_zvw_inkomensafhankelijke_bijdrage, bd_zvw_resultaat_overig_werk, bd_zvw_hoe_betalen, bd_zvw_werkgeversheffing_of_bijdrage_tabel, bd_zvw_teruggaaf, bd_fisin_zvw_2026, reg_zorgverzekering_h5_2026, wet_zvw_art41_49_2026, law_wet_inkomstenbelasting_2001
-workflow: provisional_assessment
+workflow: annual_return, provisional_assessment
 tax_year: 2026
 status: active
-last_reviewed: "2026-08-15"
+last_checked: "2026-12-21"
 review_status: reviewed
+review_basis: agent_verified
+
+## Contents
+
+- Rule
+- Who pays the bijdrage themselves
+- Percentages and ceiling for 2026
+- The base is a different figure from the income-tax estimate
+- The bijdrage is levied by a SEPARATE aanslag
+- THERE IS A SEPARATE VOORLOPIGE AANSLAG ZORGVERZEKERINGSWET
+- The shared ceiling when the taxpayer also has loon
+- The bijdrage is not deductible
+- Manual-review boundaries
+- Developer instruction
+- Official sources
 
 ## Rule
 
@@ -21,6 +36,10 @@ When the taxpayer explicitly asks how much to set aside, a clearly labelled
 rough planning estimate of the separate Zvw contribution (over estimated taxable
 profit after deductions, accounting for any loon against the shared ceiling)
 may be given strictly outside the field map.
+
+The 2026 percentages, ceiling and base rules also apply to annual 2026 questions
+and early annual 2026 estimates; the separate voorlopige aanslag Zvw is a
+provisional route only.
 
 These are reference notes for workpack preparation -- not final tax advice.
 
@@ -190,6 +209,13 @@ here:
 
 ## Developer instruction
 
+Steps 1–4 and 9–10 below govern the **2026 `provisional_assessment`** workflow
+(where a separate voorlopige aanslag Zvw exists). For annual 2026 rule
+questions or early annual 2026 estimates, apply the statutory 2026 figures and
+base rules (steps 5–8 and 11) and follow
+`../../../../../nl-tax-annual-return/SKILL.md` for draft-only annual 2026
+handling.
+
 1. Raise the Zvw proactively in every 2026 provisional flow where the taxpayer
    has winst uit onderneming or income from work outside employment. Do not wait
    for the taxpayer to ask; most taxpayers do not know the second aanslag exists.
@@ -225,18 +251,18 @@ here:
 10. Phrase every portal step with an explicit human subject. This plugin never
     opens, operates, signs, or sends anything in Mijn Belastingdienst, and never
     asks for DigiD details; the taxpayer performs every authenticated action.
-11. This is a 2026 provisional note. Do not import figures or outputs from any
-    other tax year into this flow.
+11. These figures are for tax year 2026. Do not import figures or outputs from
+    any other tax year into this flow.
 
 ## Official sources
 
-- `bd_zvw_percentages_2025_2026` — Percentages inkomensafhankelijke bijdrage Zvw: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw
-- `bd_zvw_provisional_aanslag_2026` — Voorlopige aanslag Zorgverzekeringswet (Zvw): https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/voorlopige-aanslag-zvw
-- `bd_zvw_inkomensafhankelijke_bijdrage` — Inkomensafhankelijke bijdrage Zvw: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/inkomensafhankelijke_bijdrage_zorgverzekeringswet
-- `bd_zvw_resultaat_overig_werk` — Bijdrage Zorgverzekeringswet over resultaat uit overig werk: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/werken/niet_in_loondienst_werken/zorgverzekeringswet
-- `bd_zvw_hoe_betalen` — Hoe betaal ik mijn bijdrage Zorgverzekeringswet (Zvw)?: https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoe-betaal-ik-mijn-bijdrage-zorgverzekeringswet
-- `bd_zvw_werkgeversheffing_of_bijdrage_tabel` — Werkgeversheffing Zvw of bijdrage Zvw?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/tabel_werkgeversheffing_zvw_of_bijdrage_zvw/tabel_werkgeversheffing_zvw_of_bijdrage_zvw
-- `bd_zvw_teruggaaf` — Teruggaaf bijdrage Zvw: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/teruggaaf_bijdrage_zvw/teruggaaf_bijdrage_zvw
+- `bd_zvw_percentages_2025_2026` — Percentages inkomensafhankelijke bijdrage Zvw: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/veranderingen-bijdrage-zvw/percentages-zvw (rolling page — checked 2026-08-15)
+- `bd_zvw_provisional_aanslag_2026` — Voorlopige aanslag Zorgverzekeringswet (Zvw): https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/voorlopige-aanslag-zvw (rolling page — checked 2026-08-15)
+- `bd_zvw_inkomensafhankelijke_bijdrage` — Inkomensafhankelijke bijdrage Zvw: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/inkomensafhankelijke_bijdrage_zorgverzekeringswet (rolling page — checked 2026-08-15)
+- `bd_zvw_resultaat_overig_werk` — Bijdrage Zorgverzekeringswet over resultaat uit overig werk: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/werken/niet_in_loondienst_werken/zorgverzekeringswet (rolling page — checked 2026-08-15)
+- `bd_zvw_hoe_betalen` — Hoe betaal ik mijn bijdrage Zorgverzekeringswet (Zvw)?: https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoe-betaal-ik-mijn-bijdrage-zorgverzekeringswet (rolling page — checked 2026-08-15)
+- `bd_zvw_werkgeversheffing_of_bijdrage_tabel` — Werkgeversheffing Zvw of bijdrage Zvw?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/bijdrage_zorgverzekeringswet/tabel_werkgeversheffing_zvw_of_bijdrage_zvw/tabel_werkgeversheffing_zvw_of_bijdrage_zvw (rolling page — checked 2026-08-15)
+- `bd_zvw_teruggaaf` — Teruggaaf bijdrage Zvw: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/zorgverzekeringswet/teruggaaf_bijdrage_zvw/teruggaaf_bijdrage_zvw (rolling page — checked 2026-08-15)
 - `bd_fisin_zvw_2026` — Fiscale informatie 2026, hoofdstuk 28: Inkomensafhankelijke bijdrage Zorgverzekeringswet: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/inkomensafhankelijke_bijdrage_zorgverzekeringswet
 - `reg_zorgverzekering_h5_2026` — Regeling zorgverzekering, hoofdstuk 5 (geldende tekst 29-07-2026): https://wetten.overheid.nl/BWBR0018715
 - `wet_zvw_art41_49_2026` — Zorgverzekeringswet, artikelen 41-49 (geldende tekst 01-01-2026): https://wetten.overheid.nl/BWBR0018450/2026-01-01
