@@ -1,8 +1,11 @@
 name: CI
 
-# Official Anthropic plugin validator plus a JSON check of the Codex manifests.
-# Offline, no API key, under a minute. Model behaviour is tested by
-# plugin-eval.yml (manual, billed).
+# Two jobs, no API key and no model calls:
+# - validate: Anthropic's plugin validator and this repository's package rules;
+# - packages: builds the Claude and ChatGPT ZIPs, checks them, tries the install
+#   commands from the README, and keeps the ZIPs as a downloadable artifact.
+#   release.yml publishes those same files.
+# Model behaviour is tested by plugin-eval.yml (manual, billed).
 
 on:
   push:
@@ -67,3 +70,98 @@ jobs:
           stale=$(grep -rnE 'plugin_version: *"?[0-9]+\.[0-9]+\.[0-9]+' plugins/nl-tax-agent-skills/skills | grep -v "plugin_version: *\"\?$v_re\b" || true)
           if [ -n "$stale" ]; then echo "::error::plugin_version differs from manifest $v:"; echo "$stale"; exit 1; fi
           grep -q "^## \[$v_re\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no ## [$v] section"; exit 1; }
+
+  packages:
+    name: Build and install packages
+    runs-on: ubuntu-latest
+    env:
+      PLUGIN: plugins/nl-tax-agent-skills
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - run: npm install -g @anthropic-ai/claude-code@2.1.317 @openai/codex@0.179.0 skills@1.12.1
+
+      - name: Build the Claude and ChatGPT ZIPs
+        run: |
+          mkdir -p packages
+          git archive --format=zip -o packages/nl-tax-agent-skills-claude.zip "HEAD:$PLUGIN"
+          python3 submission/openai/build_bundle.py \
+            --output-dir "$RUNNER_TEMP/build/nl-tax-agent-skills" \
+            --zip-path packages/nl-tax-agent-skills-chatgpt.zip
+
+      - name: Check the Claude ZIP
+        run: |
+          unzip -q packages/nl-tax-agent-skills-claude.zip -d "$RUNNER_TEMP/claude"
+          claude plugin validate --strict --profile directory "$RUNNER_TEMP/claude"
+
+      # Limits from https://developers.openai.com/plugins/deploy/submission-errors
+      - name: Check the ChatGPT ZIP
+        run: |
+          unzip -q packages/nl-tax-agent-skills-chatgpt.zip -d "$RUNNER_TEMP/chatgpt"
+          python3 - "$RUNNER_TEMP/chatgpt" "$PLUGIN" <<'EOF'
+          import json, pathlib, re, sys
+
+          out, source = map(pathlib.Path, sys.argv[1:])
+          errors = []
+          if [p.name for p in out.iterdir()] != ["nl-tax-agent-skills"]:
+              sys.exit("::error::The ZIP must hold exactly one top-level plugin folder")
+          root = out / "nl-tax-agent-skills"
+
+          def skills(base):
+              return {p.parent.name for p in base.glob("skills/*/SKILL.md")}
+
+          if skills(root) != skills(source):
+              errors.append(f"skills differ from the plugin: {skills(root) ^ skills(source)}")
+
+          manifest = json.loads((root / ".codex-plugin/plugin.json").read_text())
+          listing = manifest["interface"]
+          for field, limit in {"displayName": 30, "shortDescription": 30,
+                               "longDescription": 4000, "developerName": 80}.items():
+              if not 0 < len(listing[field]) <= limit:
+                  errors.append(f"interface.{field} must have 1 to {limit} characters")
+          prompts = listing["defaultPrompt"]
+          if len(prompts) > 3 or any(not 0 < len(p) <= 128 for p in prompts):
+              errors.append("at most 3 starter prompts of 1 to 128 characters")
+          for field in ("logo", "composerIcon"):
+              if not (root / listing[field]).is_file():
+                  errors.append(f"interface.{field} points to a missing file")
+
+          for path in root.rglob("*"):
+              if path.is_file() and path.suffix not in {".md", ".yaml", ".json", ".png", ""}:
+                  errors.append(f"unexpected file: {path.relative_to(root)}")
+          for path in root.rglob("*.md"):
+              for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text()):
+                  if re.match(r"[a-z]+:|#", target):
+                      continue
+                  if not (path.parent / target.split("#")[0]).exists():
+                      errors.append(f"broken link in {path.relative_to(root)}: {target}")
+
+          for error in errors:
+              print(f"::error::{error}")
+          sys.exit(bool(errors))
+          EOF
+
+      # The README install commands, run against this checkout.
+      - name: Install in Claude Code, Codex and the skills CLI
+        run: |
+          version=$(jq -r .version "$PLUGIN/.claude-plugin/plugin.json")
+          claude plugin install nl-tax-agent-skills --marketplace "$PWD"
+          claude plugin list --json | jq -e --arg v "$version" \
+            'any(.[]; .id == "nl-tax-agent-skills@nl-tax-agent-skills-marketplace" and .version == $v and .enabled)'
+          codex plugin marketplace add "$PWD"
+          codex plugin add nl-tax-agent-skills@nl-tax-agent-skills-local
+          codex plugin list --json | jq -e --arg v "$version" \
+            'any(.installed[]; .name == "nl-tax-agent-skills" and .version == $v and .enabled)'
+          skills add "$PWD" --skill '*' -g -a cursor -y
+          diff <(ls "$PLUGIN/skills") <(ls ~/.agents/skills)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: packages/*.zip
+          if-no-files-found: error

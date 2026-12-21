@@ -61,6 +61,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   version. They replace the `-cowork.zip` and `-openai.zip` files.
 - **Plainer listing text** in the Claude and Codex marketplaces. The Codex
   listing no longer says "Local"; its install name is unchanged.
+- **Every pull request builds both packages.** CI checks the Claude and ChatGPT
+  ZIPs, runs the README install commands and keeps the ZIPs to try out. A
+  release publishes the files built in its own run.
 
 ### Known gap
 

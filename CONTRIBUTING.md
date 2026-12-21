@@ -57,7 +57,7 @@ plugins/nl-tax-agent-skills/
     nl-tax-vat/                     # btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS (2025 and 2026); one workpack per filing identity
 evals/claude-plugin/                # Claude eval cases (cowork-*/prompt.md + graders), staged into a plugin copy for runs
 evals/nl-tax-agent-skills/fixtures/ # repository-only scenarios (OpenAI submission test cases)
-submission/openai/build_bundle.py   # builds the OpenAI ZIP (release workflow)
+submission/openai/build_bundle.py   # builds the ChatGPT ZIP (CI)
 ```
 
 There are no standalone `.claude/skills` or `.agents/skills` trees — portable
@@ -370,6 +370,13 @@ the two manifests disagree on the version, a `plugin_version` anywhere under
 `skills/` differs from it, or `CHANGELOG.md` has no section for it. CI runs on
 pull requests and on `main`; the release workflow reruns it and publishes only
 from `main` after it passes.
+
+A second job builds the Claude and ChatGPT ZIPs, checks both (Anthropic's
+directory profile; OpenAI's listing limits, file types and relative links), and
+runs the README's install commands for Claude Code, Codex and `npx skills`
+against the checkout. Download the ZIPs from the run's `packages` artifact to try
+a pull request in Claude or ChatGPT; a release publishes the files its own run
+built.
 
 `claude plugin validate` is Anthropic's official check of the manifests and the
 skill and agent frontmatter. It runs offline and needs no API key.

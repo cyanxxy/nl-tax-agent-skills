@@ -226,7 +226,8 @@ claude --plugin-dir ./plugins/nl-tax-agent-skills
 ```
 
 The CI checks are in `.github/workflows/ci.yml` (package rules, read-only
-`allowed-tools`, matching versions, a CHANGELOG section for the version).
+`allowed-tools`, matching versions, a CHANGELOG section for the version). A second
+job builds and checks the Claude and ChatGPT ZIPs and tests the install commands.
 `.github/workflows/plugin-eval.yml` runs the billed eval cases on request.
 
 ## Privacy
