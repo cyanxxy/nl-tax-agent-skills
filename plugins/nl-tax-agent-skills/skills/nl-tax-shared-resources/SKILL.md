@@ -8,8 +8,12 @@ disable-model-invocation: true
 
 # NL Tax shared resources
 
-This folder holds what the Dutch tax skills share. If you were started here
-with a user request, help with that request straight away, under
+This folder holds what the Dutch tax skills share — [`boundaries.md`](boundaries.md),
+[`runtime-workpack-files.md`](runtime-workpack-files.md),
+[`reference/workpack.md`](reference/workpack.md),
+[`reference/evidence.md`](reference/evidence.md), and the sourced notes indexed
+in [`knowledge-index.md`](knowledge-index.md). If you were started here with a
+user request, help with that request straight away, under
 [`boundaries.md`](boundaries.md). Do not mention this folder, its files or the
 switch to another skill.
 

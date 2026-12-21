@@ -222,12 +222,17 @@ not or partly deductible, and exempt profit.
 - **The taxpayer types** the rubrieken of the profit-and-loss statement, both
   balance columns, private withdrawals and deposits, and the answers to the
   eligibility questions.
-- **The return calculates** the zelfstandigenaftrek, startersaftrek, S&O-aftrek,
-  meewerkaftrek, stakingsaftrek, the total ondernemersaftrek, the KIA, the
-  MKB-winstvrijstelling, the fiscal profit and the belastbare winst.
+- **The return calculates** the zelfstandigenaftrek, startersaftrek,
+  meewerkaftrek, the total ondernemersaftrek, the KIA deduction (from entered
+  KIA investments), the MKB-winstvrijstelling, the fiscal profit and the
+  belastbare winst.
+- **S&O-aftrek and stakingsaftrek screens** are not universally established in
+  reviewed 2025 help: ask the taxpayer what the live screen asks and follow
+  their `U` confirmation for that case (keeping stakingswinst computation in
+  specialist review; see `zakelijke-schema-2025.md`).
 
-So the calculated amounts are something to check on screen, not something to
-type. They never become manual-entry rows, which rules out
+So the unconditionally calculated amounts are something to check on screen, not
+something to type. They never become manual-entry rows, which rules out
 `onderneming.belastbare_winst`, `onderneming.zelfstandigenaftrek`,
 `onderneming.startersaftrek`, `onderneming.ondernemersaftrek_totaal`,
 `onderneming.mkb_winstvrijstelling` and
@@ -270,7 +275,8 @@ One person can be in more than one row.
 | Form | What can be prepared | Manual review |
 |---|---|---|
 | Eenmanszaak | The full chain | — |
-| Vof partner, maat, managing cv partner | Whether each person meets the ondernemer tests, the facts, which reliefs apply; each person files their own return | Profit share, KIA apportionment, buitenvennootschappelijk vermogen and every figure per participant |
+| Vof partner, maat, man-vrouwfirma vennoot | Individual vennoot's own separate IB return once personal profit share and investment/KIA share are established (reconciling against `Totaal winstaandeel`); whether each person meets ondernemer tests and which reliefs apply | Computing an unestablished partnership profit split, KIA apportionment, or buitenvennootschappelijk vermogen |
+| Managing cv partner | Recognising it; whether the person meets the ondernemer tests and which reliefs apply | The profit share and everything computed from it |
 | Silent cv partner or profit-sharing lender (medegerechtigde) | Recognising it; no ondernemersaftrek and no MKB-winstvrijstelling | The whole calculation, including the loss cap |
 | Property or loan made available to a connected person's business | Recognising it and collecting facts | The result, the exemption and the exit |
 | Farming | Recognising it and collecting facts | The landbouwvrijstelling and other farming rules |
@@ -372,7 +378,7 @@ Record the facts and do not calculate:
   herinvesteringsreserve, kostenegalisatiereserve or oudedagsreserve movement;
 - terbeschikkingstelling, including its exemption and exit;
 - the loss cap of a medegerechtigde, or whether a partnership is ongebruikelijk;
-- a profit share or any other figure per participant;
+- an unestablished profit share or other figure per participant, and any cv share;
 - BV or DGA profit;
 - farming and seafaring;
 - a zonnecelauto, or a youngtimer without a supported date and value;

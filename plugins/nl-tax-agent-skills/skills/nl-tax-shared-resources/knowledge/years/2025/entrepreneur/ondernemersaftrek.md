@@ -237,7 +237,8 @@ deduction-rate cap in `../annual/deductions.md` (bd_deduction_rate_cap_2025).
    it is not carried over by the aangifte. If the beschikking cannot be produced,
    record the balance as not established and route it to manual review rather
    than entering a figure. `verlies-en-verrekening-2025.md` carries the rules.
-5. Staking and any samenwerkingsverband allocation stay manual-review items;
+5. Staking and any unestablished samenwerkingsverband allocation stay
+   manual-review items;
    record the facts and hand the checking step to the taxpayer with an explicit
    human subject -- "You (the taxpayer) check these amounts in Mijn
    Belastingdienst." This plugin never opens or operates the portal.

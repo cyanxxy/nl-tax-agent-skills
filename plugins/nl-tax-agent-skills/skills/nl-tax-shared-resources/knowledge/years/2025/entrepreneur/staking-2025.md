@@ -313,8 +313,8 @@ Consequences that reach beyond the inkomstenbelasting:
 - Any doorschuiffaciliteit here needs a verzoek to the belastingkantoor that
   handles your inkomstenbelasting.
 
-**Manual-review boundary:** partnerships and legal-form changes are outside the
-preparable scope of this plugin. The agent records the change, the date, the
+**Manual-review boundary:** a change of legal form or of the partnership's
+participants is outside the preparable scope of this plugin. The agent records the change, the date, the
 parties and the three consequence areas above, then routes the whole case --
 including the question whether a staking occurred at all -- to a tax adviser.
 

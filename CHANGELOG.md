@@ -5,6 +5,46 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] — 2026-12-21 — Agent-led workflows and a single-table workpack
+
+### Changed — how the preparation skills work
+
+- **Shorter, agent-led skills.** The annual, provisional, international and VAT
+  skills now state goals, Dutch tax traps and boundaries, and leave the order
+  and wording of the conversation to the agent. The phase files, output
+  contracts, templates and mapping rules they used to load are gone: 70 files
+  removed, and the workflow material outside the knowledge notes is about 88%
+  shorter. Sourced tax facts and the 2025 M/C field tables are kept.
+- **New workpack format (v3.0).** One table near the top shows what to enter and
+  check, with the source of every value, replacing the separate field map
+  summary, Appendix A, Appendix B and checklist. Saved files end with a compact
+  `## Resume` block. The format works in a local folder, as a download, or fully
+  in chat.
+- **Saved v2.x workpacks still resume.** They are converted to v3.0 only when
+  you agree to save updates.
+
+### Fixed
+
+- **Corrections after generation.** A second or third correction to a finished
+  workpack is now kept until it is regenerated, instead of only the first.
+- **Vof, maatschap and man-vrouwfirma partners.** The notes now agree with the
+  annual skill: once your own profit and investment shares are established, your
+  own return can be prepared. Working out a share that is not established, and
+  every cv share, stays in manual review.
+- **S&O-aftrek and stakingsaftrek screens** follow what the taxpayer sees on the
+  live form instead of a blanket "never enter" rule.
+- **Provisional manual steps** are scoped per subflow: a review has none, and a
+  stop has them only before the cutoff.
+- **VAT routing** now covers eligible non-EU OSS/IOSS suppliers that use the
+  Netherlands as identification state.
+- **OpenAI submission test cases** use the five current skills and the new
+  workpack format.
+
+### Known gap
+
+- Several eval cases in `evals/` still expect skill names retired in 0.8.7 or
+  the v2.x workpack layout and need updating before the next billed run.
+
 ## [0.8.8] — 2026-12-21 — Dual-use calculation guides, tax-accuracy fixes and multi-year knowledge hygiene
 
 ### Added — dual-use calculation guides and procedures

@@ -5,12 +5,12 @@ workflow identity with its own knowledge notes and its own workpack file. This
 file is the single place that says what differs between them. It records scope
 and facts; it never chooses a question or a tax treatment.
 
-Use the year established by the request, assessment or matching resume record.
+Use the year established by the request, assessment or matching resume block.
 Clarify genuine ambiguity. Handle multiple years separately, never by assuming
-the current year. In provisional references and templates, `{year}` is that tax
-year, `{woz_year}` is the WOZ reference year below and `{subflow}` is the active
+the current year. In provisional references, `{year}` is that tax year,
+`{woz_year}` is the WOZ reference year below and `{subflow}` is the active
 intent. Fill them with concrete values in output, including an integer year
-and a complete workflow identity in Appendix A.
+and a complete workflow identity in `## Resume`.
 
 ## Year table
 

@@ -9,8 +9,8 @@ It ships one product: `nl-tax-agent-skills`, an **Agent Skills plugin** under
 `plugins/nl-tax-agent-skills/`. It is not an application. There is no runtime
 code, state engine, validator or calculator at run time. The product is what a
 capable model reads while it helps a taxpayer prepare Dutch tax paperwork for
-manual entry in Mijn Belastingdienst: `SKILL.md` files, reference files,
-templates and sourced knowledge notes, in Markdown and YAML.
+manual entry in Mijn Belastingdienst: `SKILL.md` files, reference files and
+sourced knowledge notes, in Markdown and YAML.
 
 The same package runs on Claude (Cowork tasks in the Claude desktop app, which
 is the primary host; Claude Code; claude.ai) and on OpenAI hosts (Codex,
@@ -64,7 +64,9 @@ Match how prescriptive an instruction is to how fragile the task is
 - honesty about the review basis: agent-verified rules are never presented as
   reviewed by a human or tax professional;
 - the output contract where another skill or a later session reads it: the
-  workpack sections, Appendix A resume record and Appendix B field map.
+  single-table Markdown workpack (`reference/workpack.md`) and its compact
+  `## Resume` fenced YAML block (plus backward-compatible resume for legacy
+  v2.x workpacks).
 
 **High freedom for everything else:** which question to ask next, how many
 questions fit in one reply, wording, order, how to explain a rule, how to
@@ -178,11 +180,13 @@ says to avoid offering many options.
   preparation skill owns its workflow from the first question to the
   manual-entry list.
 - `nl-tax-shared-resources` holds `boundaries.md` (the hard boundaries, stated
-  once), `runtime-workpack-files.md` (saving and resuming workpacks),
-  `knowledge-index.md` and the notes in `knowledge/`, and `reference/` (shared
-  references, including `workflow-scopes.yaml`: per-workflow supported tax
-  years, maturity, readiness ceiling and file path, and
-  `interactive-elicitation.md`: how preparation skills ask and record).
+  once), `runtime-workpack-files.md` (saving, stale state, cross-host delivery
+  and resuming workpacks), `knowledge-index.md` and the notes in `knowledge/`,
+  and `reference/` (`workpack.md`: the single-table v3.0 workpack contract and
+  example; `evidence.md`: extraction and data-minimization rules;
+  `workflow-scopes.yaml`: canonical registry of workflow identities, supported
+  tax years, readiness ceilings and save paths; `provisional-tax-years.md`:
+  2026 vs 2027 provisional year table).
 - In `knowledge/`, year notes hold the figures. `knowledge/calculations/` holds
   six calculation guides (own home, Box 2, Box 3, partners, business profit,
   VAT adjustments) that rule questions and preparation both use: the method and
@@ -200,9 +204,14 @@ says to avoid offering many options.
   `review_status: reviewed` or `needs_review` (a draft note) and
   `review_basis: agent_verified` or `human_reviewed`. A note over 100 lines
   starts with a `## Contents` list. Add a new note to `knowledge-index.md`.
-- One consented workpack file per workflow under `workspace/` in the user's
-  folder; the field map is Appendix B and the checklist a section of that
-  same file.
+- One consented workpack file per workflow identity under `workspace/` in the
+  user's folder (or delivered as a chat reply / consented download on hosts
+  without a persistent local folder). One visible Markdown table or outcome
+  section near the top (`## What to enter and check`, `## Evidence and checks`,
+  `## Review summary`, or `## Outcome`) is the single source of truth; saved
+  workpacks end with a compact `## Resume` fenced YAML block (no YAML
+  frontmatter on shipped non-skill Markdown files, and no separate Appendix B
+  YAML).
 - Manifests: `plugins/nl-tax-agent-skills/.claude-plugin/plugin.json` and
   `.codex-plugin/plugin.json` (versions must match; the release workflow
   publishes when a new version reaches `main`); marketplace files in

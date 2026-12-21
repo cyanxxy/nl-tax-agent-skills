@@ -30,8 +30,7 @@ python3 submission/openai/build_bundle.py
 ```
 
 Upload `dist/openai/nl-tax-agent-skills.zip`. The builder includes the Codex
-manifest, skills (Markdown and YAML only, with their references and workpack
-templates), assets, license, and package README. The skills are the five public
+manifest, skills (Markdown and YAML only, with their references), assets, license, and package README. The skills are the five public
 skills (`nl-tax-knowledge`, `nl-tax-annual-return`,
 `nl-tax-provisional-assessment`, `nl-tax-international-return`, `nl-tax-vat`)
 plus the internal `nl-tax-shared-resources` bundle they read from. The builder
@@ -44,7 +43,7 @@ skill resources and excluded files against that revision. Record the revision,
 SHA-256, review scope and host results for that exact candidate. Keep experiments
 separate with `--output-dir`. October review records and old local archives are
 historical and establish no approval or publication for a new build.
-Update both manifests, template versions, changelog and submission notes
+Update both manifests, the workpack example version, changelog and submission notes
 together at release. A GitHub release does not establish directory availability.
 
 ## Reviewer material

@@ -253,8 +253,9 @@ Record the facts, do not compute, and route to manual review:
 2. Complex, rented-out, mixed-use, or multi-asset willekeurige afschrijving
    schedules (see `afschrijving-en-bedrijfsmiddelen-2025.md` for straightforward
    starter equipment comparisons).
-3. Any samenwerkingsverband (vof, maatschap, cv), including the ongebruikelijk
-   samenwerkingsverband hours exclusion and the allocation between participants.
+3. In a samenwerkingsverband: the ongebruikelijk samenwerkingsverband hours
+   exclusion, and any allocation between participants that is not established
+   (`samenwerkingsverband-2025.md`).
 4. Any geruisloze terugkeer uit een bv (art. 14c Wet Vpb 1969) in the year or the
    five preceding years, which blocks both the startersaftrek and the
    startersaftrek bij arbeidsongeschiktheid.

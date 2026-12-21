@@ -294,13 +294,17 @@ A negative line E is an ondernemingsverlies and leaves this note.
 
 ## Boundaries of this chain
 
-The chain above is written for a single IB-ondernemer with one eenmanszaak. Stop
-and route to manual review, recording the facts collected so far, when any of the
-following is present:
+The chain above is written for a single IB-ondernemer with an eenmanszaak, or
+for an individual vennoot in a vof, maatschap, or man-vrouwfirma whose personal
+profit share (`Totaal winstaandeel`) and investment/KIA share are already
+established (from finalized partnership accounts or confirmed with an adviser;
+reconcile against `Totaal winstaandeel` rather than the full partnership P&L
+saldo). Stop and route to manual review, recording the facts collected so far,
+when any of the following is present:
 
-- A **samenwerkingsverband** (vof, maatschap, man-vrouwfirma, cv) or
-  buitenvennootschappelijk vermogen. The winstaandeel, the KIA apportionment and
-  the per-partner figures are outside this chain.
+- Computing an **unestablished partnership profit split or KIA apportionment**
+  for a samenwerkingsverband (vof, maatschap, man-vrouwfirma, cv), CV-specific
+  allocations, or buitenvennootschappelijk vermogen.
 - **Staking** of the whole or part of an onderneming, doorschuiving, a
   herinvesteringsreserve, or an oudedagsreserve movement.
 - Profit enjoyed as a **medegerechtigde** or geldverstrekker: no ondernemersaftrek
@@ -370,9 +374,10 @@ following is present:
     as a manual-entry field-map row -- the aangifte derives it from the figures the
     taxpayer types. If it appears in a field map at all, it is a calculated review
     row with its inputs named.
-13. **Stop at the boundaries listed above** -- samenwerkingsverband, staking,
-    medegerechtigde, unevidenced carry-forwards -- and hand the collected facts to
-    manual review instead of finishing the chain.
+13. **Stop at the boundaries listed above** -- unestablished partnership split
+    or KIA apportionment, CV/buitenvennootschappelijk vermogen, staking,
+    medegerechtigde, unevidenced carry-forwards -- and hand the collected
+    facts to manual review instead of finishing the chain.
 14. **Preparation only.** This plugin never opens or operates Mijn
     Belastingdienst. Write portal steps with an explicit human subject, for
     example: "You (the taxpayer) open the zakelijk deel in Mijn Belastingdienst

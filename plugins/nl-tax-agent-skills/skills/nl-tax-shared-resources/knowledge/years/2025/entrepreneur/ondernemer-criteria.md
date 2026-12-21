@@ -192,8 +192,9 @@ ondermaatschap). Record that fact as well and route it to manual review.
    is in play -- vof, maatschap, cv, man-vrouwfirma, stille vennoot,
    profit-sharing geldverstrekker -- use the recognition table in
    `samenwerkingsverband-2025.md` to name the form, note what it does to the
-   ondernemer tests and which reliefs fall away, then route the computation to
-   manual review. Name the form and the next step; do not dead-end the taxpayer.
+   ondernemer tests and which reliefs fall away, and follow its route: an
+   established personal share can be prepared, the rest goes to manual review.
+   Name the form and the next step; do not dead-end the taxpayer.
 5. DGA/BV profit, agrarische ondernemingen, and zeevarenden stay out of standard
    scope -- record the facts and route to manual review.
 6. Once both tests are settled, follow `winstberekening-2025.md` for the order in
