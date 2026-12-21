@@ -50,6 +50,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **OpenAI submission test cases** use the five current skills and the new
   workpack format.
 
+### Changed — installation
+
+- **Shorter install steps.** The README links straight to the Plugins pages of
+  Claude and ChatGPT and to the ZIP files, uses one command for Claude Code, and
+  explains how to update on each app. The `npx skills` command now installs for
+  all projects (`-g`) and names the Node.js version it needs.
+- **Release files have fixed names**: `nl-tax-agent-skills-claude.zip` and
+  `nl-tax-agent-skills-chatgpt.zip`, so a download link always gives the newest
+  version. They replace the `-cowork.zip` and `-openai.zip` files.
+- **Plainer listing text** in the Claude and Codex marketplaces. The Codex
+  listing no longer says "Local"; its install name is unchanged.
+
 ### Known gap
 
 - Several eval cases in `evals/` still expect skill names retired in 0.8.7 or

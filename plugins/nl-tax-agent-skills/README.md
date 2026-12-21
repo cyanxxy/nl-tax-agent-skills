@@ -43,26 +43,25 @@ Ask in English or Dutch, for example:
 
 ## Install
 
-- **Claude app or website:** Plugins (or Customize, then Plugins) -> Add -> Add marketplace -> `cyanxxy/nl-tax-agent-skills`.
-- **ChatGPT website:** download the OpenAI ZIP from the latest release, then Plugins -> Add ZIP file, where your plan offers it.
+- **Claude app or website:** [Plugins](https://claude.ai/customize/plugins) -> Add -> Add marketplace -> `cyanxxy/nl-tax-agent-skills`.
+- **ChatGPT website:** download the [ChatGPT ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-chatgpt.zip), then [Plugins](https://chatgpt.com/plugins) -> Add ZIP file, where your plan offers it.
 - **Claude Code:**
 
   ```text
-  /plugin marketplace add cyanxxy/nl-tax-agent-skills
-  /plugin install nl-tax-agent-skills@nl-tax-agent-skills-marketplace
+  /plugin install nl-tax-agent-skills --marketplace cyanxxy/nl-tax-agent-skills
   ```
 
 - **Codex CLI:**
 
   ```bash
-  codex plugin marketplace add cyanxxy/nl-tax-agent-skills --ref main
+  codex plugin marketplace add cyanxxy/nl-tax-agent-skills
   codex plugin add nl-tax-agent-skills@nl-tax-agent-skills-local
   ```
 
-- **Other tools:**
+- **Other tools** (Node.js 22.20 or newer):
 
   ```bash
-  npx skills add cyanxxy/nl-tax-agent-skills --skill '*'
+  npx skills add cyanxxy/nl-tax-agent-skills --skill '*' -g
   ```
 
 Install all skills together, because they share the same tax notes.

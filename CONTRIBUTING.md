@@ -489,8 +489,9 @@ omit a version.
 Releases are automatic. `.github/workflows/release.yml` runs on every push to
 `main`. When both plugin manifests carry a version that has no `vX.Y.Z` tag
 yet, it validates the plugin, creates the tag and the GitHub release on that
-commit, attaches `nl-tax-agent-skills-X.Y.Z-cowork.zip` (the tracked plugin
-files) and `nl-tax-agent-skills-X.Y.Z-openai.zip` (the OpenAI bundle), and
+commit, attaches `nl-tax-agent-skills-claude.zip` (the tracked plugin files)
+and `nl-tax-agent-skills-chatgpt.zip` (the OpenAI bundle; keep both names, the
+README links to them under `releases/latest/download/`), and
 uses the `## [X.Y.Z]` section of `CHANGELOG.md` as the notes. The release is
 named after the heading's title part: `## [0.5.5] — 2026-12-01 — Short title`
 becomes "v0.5.5 — Short title"; a heading without one gives "v0.5.5". It

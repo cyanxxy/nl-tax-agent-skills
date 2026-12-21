@@ -53,20 +53,22 @@ Pick the app you already use. It takes about a minute and you don't need any tec
 
 ### Claude (app or website)
 
-1. Open **Plugins** in the sidebar. If you don't see it, open **Customize** first, then **Plugins**.
+1. Open **[Plugins](https://claude.ai/customize/plugins)** in Claude.
 2. Choose **Add**, then **Add marketplace**.
 3. Paste `cyanxxy/nl-tax-agent-skills` and confirm.
 4. Select **NL Tax Agent Skills** and choose **Add**.
 
-Plugins are available on every Claude plan, including Free. New versions arrive automatically.
+It then also works in the desktop app, on your phone and in Claude Code with the same account. To always have the newest rules, turn on **Sync automatically** for the marketplace, or choose **Check for updates** now and then.
+
+Is adding a marketplace blocked? Download the [Claude ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-claude.zip) and choose **Add**, then **Upload plugin**. With a work account, you may need to ask your admin.
 
 ### ChatGPT (website)
 
-1. Open the [latest release](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest) and download the file that ends in **`-openai.zip`**. Don't unzip it.
-2. In ChatGPT on the web, open **Plugins** and choose **Add ZIP file**.
+1. **[Download the ChatGPT ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-chatgpt.zip)**. Don't unzip it.
+2. Open **[Plugins](https://chatgpt.com/plugins)** in ChatGPT on the web and choose **Add ZIP file**.
 3. Select the file you downloaded.
 
-Don't see that option? It depends on your plan and workspace. With a work account, ask your admin. To update later, upload the newest ZIP.
+Don't see that option? It depends on your plan and workspace. With a work account, ask your admin. To update later, download and upload the newest ZIP.
 
 ### Check that it works
 
@@ -84,22 +86,34 @@ You should see 2026 next to 2027, with links to official pages.
 **Claude Code**
 
 ```text
+/plugin install nl-tax-agent-skills --marketplace cyanxxy/nl-tax-agent-skills
+```
+
+If your version doesn't know `--marketplace`, update Claude Code, or run these two instead:
+
+```text
 /plugin marketplace add cyanxxy/nl-tax-agent-skills
 /plugin install nl-tax-agent-skills@nl-tax-agent-skills-marketplace
 ```
 
+To update: `claude plugin update nl-tax-agent-skills@nl-tax-agent-skills-marketplace` in your terminal.
+
 **Codex CLI**
 
 ```bash
-codex plugin marketplace add cyanxxy/nl-tax-agent-skills --ref main
+codex plugin marketplace add cyanxxy/nl-tax-agent-skills
 codex plugin add nl-tax-agent-skills@nl-tax-agent-skills-local
 ```
 
-**Cursor, GitHub Copilot, OpenCode, Antigravity and others** (needs Node.js)
+To update: `codex plugin marketplace upgrade`, then run the second command again.
+
+**Cursor, GitHub Copilot, OpenCode, Antigravity and others** (needs Node.js 22.20 or newer)
 
 ```bash
-npx skills add cyanxxy/nl-tax-agent-skills --skill '*'
+npx skills add cyanxxy/nl-tax-agent-skills --skill '*' -g
 ```
+
+`-g` installs for all your projects; leave it out to install only in the current folder. To update: `npx skills update -g`.
 
 Install all skills together, because they share the same tax notes. Start a new session afterwards.
 

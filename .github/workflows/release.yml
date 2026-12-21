@@ -2,7 +2,8 @@ name: Release
 
 # Every push to main publishes a GitHub release when the plugin manifests carry
 # a version that has no vX.Y.Z tag yet. A merge without a version bump does
-# nothing. The release creates the tag, attaches the Cowork and OpenAI ZIPs,
+# nothing. The release creates the tag, attaches the Claude and ChatGPT ZIPs
+# (names carry no version, so README links to releases/latest/download work),
 # and uses the matching CHANGELOG.md section as its notes and the title after
 # the heading's date as its name.
 
@@ -92,10 +93,10 @@ jobs:
       - name: Build release ZIPs
         run: |
           git archive --format=zip \
-            -o "release/nl-tax-agent-skills-${VERSION}-cowork.zip" \
+            -o "release/nl-tax-agent-skills-claude.zip" \
             "HEAD:plugins/nl-tax-agent-skills"
           python3 submission/openai/build_bundle.py \
-            --zip-path "release/nl-tax-agent-skills-${VERSION}-openai.zip"
+            --zip-path "release/nl-tax-agent-skills-chatgpt.zip"
 
       - name: Publish release
         env:

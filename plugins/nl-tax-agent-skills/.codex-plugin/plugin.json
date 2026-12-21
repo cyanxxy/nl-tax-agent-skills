@@ -60,7 +60,7 @@
         "countries": [
           "NL"
         ],
-        "release_notes": "Replaces legacy YAML-packet helpers with six dual-use calculation guides shared by rule questions and tax preparation, fixes tax-calculation edge cases (gross-cost tariefsaanpassing, Box 3 zero floor and personal-deduction offset order, Box 2 negative results, youngtimer 2025/2026/2027 thresholds, and 2026 personal deductions), adds an objection and late-reduction guide, slims the knowledge index to 139 lines with uniform headers and TOCs across all 95 notes, and splits the 2025 M and C field tables losslessly by topic. Filing remains manual."
+        "release_notes": "The preparation skills are shorter and led by the conversation instead of fixed steps. Your result is now one table that shows what to enter, what to check and where each figure comes from. Work saved by earlier versions can still be continued. Fixes the work credit for maternity benefit (WAZO), keeps every correction you make after a result is finished, clarifies the profit estimate for a voorlopige aanslag, and aligns the rules for vof, maatschap and man-vrouwfirma partners. Filing remains manual."
       }
     }
   }
