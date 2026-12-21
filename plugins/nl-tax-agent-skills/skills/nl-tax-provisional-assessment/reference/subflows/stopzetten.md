@@ -19,13 +19,13 @@ stopzetten note.
 
 ### Output generation
 
-1. At the generation gate, produce the workpack from `templates/provisional-workpack.md` with stopzetten context, including the `Existing baseline, if any` section and the structured `Stopzetten outcome` section; stopzetten produces no field map
+1. At the generation gate, produce the workpack from `../../templates/provisional-workpack.md` with stopzetten context, including the `Existing baseline, if any` section and the structured `Stopzetten outcome` section; stopzetten produces no field map
 2. Record under `Assumptions` only assumptions the user explicitly accepted
 3. If stopzetten is appropriate: include manual checklist for the Mijn Belastingdienst stopzetten process
    and explain the selected component's retroactive or prospective effect;
    show any repayment of prior {year} deductions/IACK payments as a separate
    notice item
-4. If redirecting a payment case to change, record the redirect before the next question: the subflow becomes change in the conversation (and, when saved, in the `Subflow` heading and Appendix A `workflow: provisional_{year}_change`); record the known monthly amount and any stated beschikking details with provenance in `Existing baseline, if any` and mark `baseline` `in_progress`; mark `stopzetten_direction` `complete` with the route `change VA (payment case)` in `Stopzetten outcome`; set `confirm` to `not_started` and `generation_confirmed` to `false`; then stop using this file and load only `reference/subflows/change.md`, starting with the full re-entry notice.
+4. If redirecting a payment case to change, record the redirect before the next question: the subflow becomes change in the conversation (and, when saved, in the `Subflow` heading and Appendix A `workflow: provisional_{year}_change`); record the known monthly amount and any stated beschikking details with provenance in `Existing baseline, if any` and mark `baseline` `in_progress`; mark `stopzetten_direction` `complete` with the route `change VA (payment case)` in `Stopzetten outcome`; set `confirm` to `not_started` and `generation_confirmed` to `false`; then stop using this file and load only `change.md`, starting with the full re-entry notice.
 5. Do NOT calculate final tax consequences unless all assumptions are explicit and confirmed
 
 ---

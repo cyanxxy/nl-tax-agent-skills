@@ -10,7 +10,7 @@ the MKB-winstvrijstelling, excluding the btw payable and the btw reclaimable,
 with a minus sign for an expected loss. It is the only business figure the {year}
 form asks for; the Belastingdienst applies the ondernemersaftrek and the
 MKB-winstvrijstelling itself. Every {year} business figure is read from
-`../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md`.
+`../../../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md`.
 
 ### Rollover check
 
@@ -21,7 +21,7 @@ MKB-winstvrijstelling itself. Every {year} business figure is read from
 | Profit estimate the current {year} voorlopige aanslag uses | EUR [amount / unknown] (from-baseline) | [F/U/B/?] |
 | Still the taxpayer's own best estimate for {year} | [yes / no / unknown] | [F/U/?] |
 | Reasoning still uses an earlier year's zelfstandigenaftrek | [yes / no / unknown] | [F/U/?] |
-| Finding | [carried-over zelfstandigenaftrek above the {year} amount in `winst-provisional-{year}.md` / no rollover issue found / unresolved] | C:review |
+| Finding | [carried-over zelfstandigenaftrek above the {year} amount in the {year} profit note / no rollover issue found / unresolved] | C:review |
 
 [Use the applicable profit and change notes. Flag outdated assumptions in
 the taxpayer's estimate and verify any late change against the actual baseline.
@@ -58,7 +58,7 @@ subtracted from the profit estimate. This section reports the Zvw alongside the
 income-tax dataset and never inside it: no bijdrage amount, no Zvw row in the
 income-tax form, and no Zvw instalment, deadline, payment, or refund timing.
 Percentages and the maximumbijdrage-inkomen are read from
-`../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md`; the
+`../../../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md`; the
 Belastingdienst calculates the bijdrage.
 
 The income-tax field map contains no Zvw field or value: no Zvw `field_id`,

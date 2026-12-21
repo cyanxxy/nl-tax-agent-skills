@@ -25,7 +25,7 @@ These are reference notes for workpack preparation -- not final tax advice.
 ### Step 1: Prepare (Voorbereiden)
 
 - The taxpayer gathers the required documents and data, including rekeningnummer, 2025 jaaropgaven, 2025 bank and investment overviews, crypto exchange overviews if relevant, WOZ-waarde with valuation date 1 January 2024, mortgage annual statement, and evidence for deductions.
-- If filing on behalf of someone else, proper authorization must be in place first. See security/machtigen.md.
+- If filing on behalf of someone else, proper authorization must be in place first. See `../../../security/machtigen.md`.
 
 ### Step 2: Open the return (De aangifte openen)
 

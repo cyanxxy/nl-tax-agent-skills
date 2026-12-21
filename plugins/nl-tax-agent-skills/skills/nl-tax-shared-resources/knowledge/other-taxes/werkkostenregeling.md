@@ -87,7 +87,7 @@ abroad with specific expertise, or 30% for someone under the transitional
 rules. Salary norms for 2027: EUR 53,887, or EUR 40,961 for someone under 30
 (transitional: EUR 49,262 and EUR 37,446). The wage that counts is capped at
 EUR 273,000. The choice for partial foreign tax liability in box 2 and box 3
-ends with tax year 2026; see `years/2026/annual/preparation.md`.
+ends with tax year 2026; see `../years/2026/annual/preparation.md`.
 
 ## Normbedragen and nihilwaarderingen
 

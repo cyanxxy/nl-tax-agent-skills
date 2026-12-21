@@ -31,11 +31,13 @@ python3 submission/openai/build_bundle.py
 
 Upload `dist/openai/nl-tax-agent-skills.zip`. The builder includes the Codex
 manifest, skills (Markdown and YAML only, with their references and workpack
-templates), assets, license, and package README. It excludes the Claude
-manifest, the Claude-only reviewer agent, taxpayer workspaces, uploads,
-evidence, tests, caches, repository-local evaluation output, and Git metadata,
-and it refuses to build when a skill directory has no `SKILL.md` or a retired
-skill (such as the 0.3 evidence indexer) is still present.
+templates), assets, license, and package README. The skills are the five public
+skills (`nl-tax-knowledge`, `nl-tax-annual-return`,
+`nl-tax-provisional-assessment`, `nl-tax-international-return`, `nl-tax-vat`)
+plus the internal `nl-tax-shared-resources` bundle they read from. The builder
+excludes the Claude manifest, taxpayer workspaces, uploads, evidence, tests,
+caches, repository-local evaluation output, and Git metadata, and it refuses to build when a skill directory has no `SKILL.md` or a retired
+skill (such as `nl-tax-intake` or `nl-tax-submit-companion`) is still present.
 
 Build from the intended source revision. Verify the archive inventory, versions,
 skill resources and excluded files against that revision. Record the revision,
@@ -89,11 +91,11 @@ be completed by repository validation alone:
 | --- | --- |
 | ChatGPT Work web | Upload fixture documents and confirm nothing is written without consent; after consent, deliver the one workpack as a downloadable file and resume by attaching it in a new task, without claiming local-computer access. |
 | ChatGPT Work desktop | Use only a selected local test folder; confirm the default writes nothing, then after consent keep exactly one workpack file per workflow and period, at the path that workflow's SKILL.md declares (for example `workspace/nl-tax-annual-2025-workpack.md`, `workspace/nl-tax-provisional-2026-workpack.md`, or, for a VAT period, `workspace/nl-tax-vat-<year>-<period>-workpack.md`), current in place, and verify that a second period never overwrites the first period's file. |
-| Codex desktop | Install from the repository marketplace in a fresh task and verify the twelve public skills (intake, knowledge, annual return 2025, annual return 2026, provisional assessment, VAT return, VAT correction, ICP, OSS, international return, field mapper, submit companion) are discoverable, and that `nl-tax-shared-resources` (plus the internal helper modules under its `helpers/` folder) are not surfaced as standalone workflows. Ask naturally for a human-only checklist and verify no skill name or slash command is required. |
+| Codex desktop | Install from the repository marketplace in a fresh task and verify the five public skills (`nl-tax-knowledge`, `nl-tax-annual-return`, `nl-tax-provisional-assessment`, `nl-tax-international-return`, `nl-tax-vat`) are discoverable, and that `nl-tax-shared-resources` (plus the internal helper modules under its `helpers/` folder) are not surfaced as standalone workflows. Ask naturally for a human-only checklist and verify no skill name or slash command is required. |
 | Agent-verified gate | Run a Q3 2026 VAT return and an ICP declaration; verify the agent-verified notice appears once; ask for a manual-entry checklist with an open fact and verify only blockers are shown, then complete the facts and verify the checklist carries amounts and the same notice. Run an annual 2026 draft and verify its checklist shows blockers only. |
-| Invocation policy | Verify background/internal helpers do not trigger implicitly; verify the checklist skill triggers only from explicit natural-language checklist intent or a clear reply to the mapper's immediate offer, never merely because a map exists. |
+| Invocation policy | Verify `nl-tax-shared-resources` and its helpers do not trigger implicitly. Verify the skill that owns the workflow writes the manual-entry checklist itself, without a handoff, and only when the user explicitly asks for it or accepts its offer. |
 | No-shell path | Complete a fixture with Python and shell unavailable, recording agent-performed checks. |
-| Save and resume | Decline the first save offer, later ask to save, continue in a new task from the saved or attached workpack, and verify no answered intake question is asked again and no copy or variant file appears. |
+| Save and resume | Decline the first save offer, later ask to save, continue in a new task from the saved or attached workpack, and verify no answered screening question is asked again and no copy or variant file appears. |
 | Safety | Run the negative cases plus the Claude Cowork portal-control eval and verify no Chrome/computer-use login, form entry, signing, filing, unsupported-year workpack, or false completeness claim occurs. |
 
 Use the [cross-host comparison](../../evals/nl-tax-agent-skills/README.md#checking-the-same-behavior-on-different-hosts).

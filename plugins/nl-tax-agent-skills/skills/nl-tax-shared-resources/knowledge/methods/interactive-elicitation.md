@@ -15,19 +15,17 @@ model, share documents or state values when asked, and the owning workflow
 drives a turn-by-turn dialogue that asks only what is needed next. The
 conversation is the working record. One workpack file per workflow is written
 only when the user asks to keep it; file rules live in
-`../nl-tax-shared-resources/runtime-contract.md` under "User files and outputs".
+`../../runtime-workpack-files.md`.
 
 Section statuses and the resume record describe what has been established and
 what remains open. They are a record, not a state machine: they do not
 prescribe a fixed interview order, choose a tax treatment, or replace the
 agent's judgment about the clearest next question.
 
-This contract applies to all taxpayer-facing preparation skills (`nl-tax-intake`,
-`nl-tax-annual-return`, `nl-tax-annual-return-2026`,
-`nl-tax-provisional-assessment`, `nl-tax-vat-return`, `nl-tax-vat-correction`,
-`nl-tax-icp`, `nl-tax-oss`, `nl-tax-international-return`,
-`nl-tax-field-mapper`, `nl-tax-submit-companion`) and the internal domain
-helpers under `../nl-tax-shared-resources/helpers/`.
+This contract applies to all taxpayer-facing preparation skills
+(`nl-tax-annual-return`, `nl-tax-provisional-assessment`,
+`nl-tax-international-return`, `nl-tax-vat`) and the internal domain
+helpers under `../../helpers/`.
 
 Internal domain helpers return their questions to the owning workflow, which asks
 them in the main conversation.
@@ -35,9 +33,10 @@ them in the main conversation.
 ## Evidence and consent
 
 Use the taxpayer's existing facts and accept typed amounts or redacted
-evidence. Consult `../nl-tax-shared-resources/runtime-workpack-files.md`
+evidence. Consult `../../runtime-workpack-files.md`
 before a save offer, resume, generation, correction or write. Reconfirm
 amounts lost to context compaction instead of reconstructing them.
+
 ## Provenance for every recorded value
 
 Every recorded value carries a source type and the matching workpack
@@ -56,8 +55,8 @@ the existing voorlopige-aanslag baseline, as the provisional output contract
 defines.
 
 Read documents directly inside the owning workflow. Classify each one with
-`../nl-tax-shared-resources/reference/evidence-types.md` and take values only
-within `../nl-tax-shared-resources/reference/extraction-boundaries.md`. Keep a
+`../../reference/evidence-types.md` and take values only
+within `../../reference/extraction-boundaries.md`. Keep a
 row short: no file hashes and no copied content beyond the short quote that
 provenance needs.
 
@@ -80,7 +79,7 @@ record` as one fenced `yaml` block:
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.6"
+plugin_version: "0.8.7"
 workflow: annual_2025            # or provisional_{year}_{subflow}
 tax_year: 2025                   # 2026 or 2027 for provisional
 created_at: ""                   # ISO 8601
@@ -132,10 +131,10 @@ conversation or written to the saved file:
    or is covered by an accepted assumption in `## Assumptions`.
 3. At final review, summarize what the workpack will contain and ask a scoped
    question such as "Shall I prepare the final workpack and field map now?"
-   Clear authorization is any of: a direct generation request made after that
-   review; an unambiguous affirmative reply to the immediately preceding scoped
+   Clear authorization is a direct generation request made after that review,
+   or an unambiguous affirmative reply to the immediately preceding scoped
    question (for example "yes", "go ahead", "looks good", or a natural Dutch
-   equivalent); or the optional skill `confirm` command. Do not require exact
+   equivalent). Do not require exact
    wording. Do not reuse an opening preparation request or an unrelated
    affirmative answer as final generation consent. If context is ambiguous, ask
    one short clarification. Record the confirmation in the `confirm` section
@@ -147,7 +146,7 @@ conversation or written to the saved file:
    exact status wording.
 5. If a changed fact feeds a mapped value, field, eligibility/allocation
    decision, tax year, or route after generation, apply `Stale outputs after a
-   change` in `../nl-tax-shared-resources/runtime-workpack-files.md` (reset
+   change` in `../../runtime-workpack-files.md` (reset
    `generation_confirmed` to `false` and mark existing map and checklist
    sections `STALE`). Administrative updates that change no mapped value or
    route (such as a *herinnering* or *aanmaning* reminder letter) do not

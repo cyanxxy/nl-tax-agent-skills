@@ -1,10 +1,10 @@
 # Voorlopige Aanslag Workpack — {year}
 
-<!-- Fill the active year, WOZ reference year, source IDs and subflow using the shared provisional year table. -->
+<!-- Fill the active year, WOZ reference year, source IDs and subflow using ../../nl-tax-shared-resources/reference/provisional-tax-years.md. -->
 
 > **STATUS: {DRAFT — N open section(s) — not for filing | READY FOR YOUR CHECK AND MANUAL ENTRY}.** Replace `N` with the number of applicable sections not yet `complete` or `chat_only`; use "READY FOR YOUR CHECK AND MANUAL ENTRY" (without "not for filing") when Appendix A `readiness` is `review_ready`. This workpack is a preparation aid; you (the taxpayer) or an authorized human make every request, change, or stop manually in Mijn Belastingdienst.
 
-[For agent-verified workflows only, add the disclosure from the output contract.]
+[Add the review-basis line for this tax year from ../reference/provisional-output-contract.md.]
 
 > **Provenance convention.** Every numeric line in this workpack records its source in a `Src` column or inline `Src:` note.
 > Source codes:
@@ -33,7 +33,7 @@ not requested
 
 ## Field map summary
 
-[Written by the field mapper for request/change. Until mapping runs: "not yet
+[Filled when the request/change workpack is mapped. Until then: "not yet
 mapped". For review/stopzetten: "N/A — no field map is produced for this
 subflow."]
 
@@ -109,7 +109,7 @@ section:
 
 ## Taxpayer profile summary
 
-[Facts established at intake or in this conversation, one row per fact with its
+[Facts established in this conversation, one row per fact with its
 provenance. The `Key` column is stable so the field map's `source.profile_path`
 can point to a row. No name, BSN, or IBAN is needed; do not record them.]
 
@@ -233,15 +233,15 @@ voorlopige aanslag Zorgverzekeringswet.
 
 ## Delta summary
 
-[For `request`, `review`, or `stopzetten`, emit: `N/A — change subflow only.` For `change`, load `templates/sections/delta-summary.md` and fill that section here.]
+[For `request`, `review`, or `stopzetten`, emit: `N/A — change subflow only.` For `change`, load `sections/delta-summary.md` and fill that section here.]
 
 ## Review questions
 
-[For `request`, `change`, or `stopzetten`, emit: `N/A — review subflow only.` For `review`, load `templates/sections/review-questions.md` and fill that section here.]
+[For `request`, `change`, or `stopzetten`, emit: `N/A — review subflow only.` For `review`, load `sections/review-questions.md` and fill that section here.]
 
 ## Stopzetten outcome
 
-[For `request`, `change`, or `review`, emit: `N/A — stopzetten subflow only.` For `stopzetten`, load `templates/sections/stopzetten-outcome.md` and fill that section here.]
+[For `request`, `change`, or `review`, emit: `N/A — stopzetten subflow only.` For `stopzetten`, load `sections/stopzetten-outcome.md` and fill that section here.]
 
 ## Income estimate
 
@@ -257,7 +257,7 @@ voorlopige aanslag Zorgverzekeringswet.
 
 ## Winst uit onderneming forecast
 
-[If `business.has_onderneming` is `no`, emit: `Not applicable — no business income (Src: profile.business.has_onderneming).` If applicable, load `templates/sections/winst-forecast.md` and fill that section here.]
+[If `business.has_onderneming` is `no`, emit: `Not applicable — no business income (Src: profile.business.has_onderneming).` If applicable, load `sections/winst-forecast.md` and fill that section here.]
 
 ## Own-home estimate
 
@@ -287,7 +287,7 @@ the live portal groups or labels them differently.
 
 ## Box 2 provisional estimate
 
-[If `box2.has_aanmerkelijk_belang` is `no`, emit: `Not applicable — no substantial interest in {year} (Src: profile.box2.has_aanmerkelijk_belang).` If applicable, load `templates/sections/box2-provisional.md` and fill that section here.]
+[If `box2.has_aanmerkelijk_belang` is `no`, emit: `Not applicable — no substantial interest in {year} (Src: profile.box2.has_aanmerkelijk_belang).` If applicable, load `sections/box2-provisional.md` and fill that section here.]
 
 ## Box 3 provisional estimate
 
@@ -352,16 +352,16 @@ a total.
 
 | Item                                  | Amount            | Src |
 |---------------------------------------|-------------------|-----|
-| Heffingsvrij vermogen (single)        | EUR [from `../nl-tax-shared-resources/knowledge/years/{year}/provisional/box3-provisional.md`] | C:[applicable source ID] |
-| Heffingsvrij vermogen (partners)      | EUR [from `box3-provisional.md`] | C:[applicable source ID] |
+| Heffingsvrij vermogen (single)        | EUR [from `../../nl-tax-shared-resources/knowledge/years/{year}/provisional/box3-provisional.md`] | C:[applicable source ID] |
+| Heffingsvrij vermogen (partners)      | EUR [from the {year} Box 3 note] | C:[applicable source ID] |
 | Applied heffingsvrij vermogen         | EUR               | C:depends_on_partner_status |
 
 ### Drempel schulden
 
 | Item                                  | Amount            | Src |
 |---------------------------------------|-------------------|-----|
-| Drempel schulden (single)             | EUR [from `box3-provisional.md`] | C:[applicable source ID] |
-| Drempel schulden (partners)           | EUR [from `box3-provisional.md`] | C:[applicable source ID] |
+| Drempel schulden (single)             | EUR [from the {year} Box 3 note] | C:[applicable source ID] |
+| Drempel schulden (partners)           | EUR [from the {year} Box 3 note] | C:[applicable source ID] |
 | Aftrekbare schulden after threshold   | EUR               | C:debts-threshold |
 
 ### Provisional fictitious return calculation
@@ -372,12 +372,12 @@ a total.
 | Total Categorie II (overige bezittingen) | EUR            | C:above |
 | Total Categorie III (schulden)        | EUR               | C:above |
 | Aftrekbare schulden after threshold   | EUR               | C:above |
-| Belastbaar rendement: I x [bank %] + II x [other-assets %] - aftrekbare schulden x [debt %] ({year} provisional percentages from `box3-provisional.md`) | EUR | C:formula |
+| Belastbaar rendement: I x [bank %] + II x [other-assets %] - aftrekbare schulden x [debt %] ({year} provisional percentages from the {year} Box 3 note) | EUR | C:formula |
 | Rendementsgrondslag: I + II - aftrekbare schulden | EUR      | C:formula |
 | Grondslag sparen en beleggen          | EUR               | C:formula |
 | Aandeel in rendementsgrondslag        | [portal result / labeled workpack estimate] | C:formula; [active year's display convention] |
 | **Box 3 income**                      | EUR (estimate/from-baseline) | C:formula |
-| Box 3 tax rate                        | [from `box3-provisional.md`] | C:[applicable source ID] |
+| Box 3 tax rate                        | [from the {year} Box 3 note] | C:[applicable source ID] |
 | **Box 3 tax**                         | EUR (estimate/from-baseline) | C:formula |
 
 [Use the year's Box 3 rounding convention. If the base is zero or negative, use EUR 0 and leave out the share step.]
@@ -411,9 +411,10 @@ a total.
 
 Taxpayer-selected allocation: [not selected / user-confirmed split] -- Src: [U/?]
 
-Scenarios are traceable comparisons only; none is ranked, recommended, or
-selected automatically. Both partners choose the split; until they explicitly
-do, the allocation stays unresolved. The official portal calculation is binding.
+Scenarios are traceable comparisons: the lowest-tax evaluated split may be
+named, but no split is automatically selected. Both partners choose the split;
+until they explicitly do, the allocation stays unresolved. The official portal
+calculation is binding.
 
 ## Change subflow — full re-entry reminder
 
@@ -426,8 +427,8 @@ You verify all applicable categories, even unchanged items. Check any prefilled 
 [Every question still awaiting your answer, including deferred ones. Q-IDs are
 stable: never renumber, and reuse the same Q-ID when a deferred question is
 asked again. Remove a row once its answer is recorded in its section. Appendix
-A lists the same Q-IDs under each section's `open`. The field mapper adds its
-own rows for mapping gaps, continuing the Q001 numbering, so every field-map
+A lists the same Q-IDs under each section's `open`. Mapping adds rows
+for its gaps, continuing the Q001 numbering, so every field-map
 `open_question_id` resolves here.]
 
 | Q-ID | Section | Question | Blocking | Status |
@@ -439,7 +440,7 @@ own rows for mapping gaps, continuing the Q001 numbering, so every field-map
 ## Missing information
 
 [Every row with `Src: ?` appears here, linked to its open Q-ID when one
-exists. Do not include annual 2025 items. The field mapper adds its own rows
+exists. Do not include annual 2025 items. Mapping adds rows
 for missing mapped values, continuing the M001 numbering.]
 
 | M-ID | Description | Workpack row | Q-ID | How to resolve |
@@ -499,7 +500,7 @@ portal check or action is performed personally, never by the assistant.
 - [ ] Partner data is correct (if applicable)
 - [ ] Allocation scenarios are traceable and the taxpayer-selected split is
   recorded with `U:` provenance, or the allocation remains unresolved (if
-  fiscal partners); no scenario was ranked or automatically selected
+  fiscal partners); no split was automatically selected
 
 ## Not submission advice
 
@@ -519,7 +520,7 @@ appendices.]
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "2.0"
-plugin_version: "0.8.6"
+plugin_version: "0.8.7"
 workflow: "provisional_{year}_{subflow}"
 tax_year: null  # fill with the integer assessment year, 2026 or 2027
 created_at: ""                       # ISO 8601

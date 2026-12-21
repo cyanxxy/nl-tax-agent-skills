@@ -23,7 +23,7 @@ The following items can be freely allocated between partners:
 
 Taxpayer-selected allocations: [not selected / list each user-confirmed split]
 -- Src: [U:?]. Lowest-tax evaluated split may be named for review; partners
-choose before mapping (see `runtime-contract.md`).
+choose before mapping.
 
 Items that CANNOT be allocated:
 - Arbeidskorting (personal, based on individual arbeidsinkomen)

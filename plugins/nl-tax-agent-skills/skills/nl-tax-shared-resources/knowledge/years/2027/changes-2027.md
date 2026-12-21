@@ -45,10 +45,10 @@ notes hold the conditions and the 2026 sources.
   own business (*branche-eigen producten*, up to 20% / EUR 500 per year through
   2026) ends on 1 January 2027; from 2027 such discounts are tax-free only if
   designated within the employer's *vrije ruimte* (`bd_nieuwsbrief_lh_2027_2`,
-  `other-taxes/werkkostenregeling.md`).
+  `../../other-taxes/werkkostenregeling.md`).
 
-Notes: `years/2027/provisional/rates-and-credits.md`,
-`deductions/reisaftrek-openbaar-vervoer.md`.
+Notes: `provisional/rates-and-credits.md`,
+`../../deductions/reisaftrek-openbaar-vervoer.md`.
 
 ## People with AOW
 
@@ -66,7 +66,7 @@ For someone at AOW age all year:
 | Zvw contribution on pension | 4.85% | 5.02% |
 
 AOW age stays 67. Someone who reaches it during 2027 gets a first-bracket rate
-that depends on the month; see `years/2027/provisional/rates-and-credits.md`.
+that depends on the month; see `provisional/rates-and-credits.md`.
 
 ## Homeowners
 
@@ -79,7 +79,7 @@ that depends on the month; see `years/2027/provisional/rates-and-credits.md`.
 
 Someone with a paid-off home pays a little more each year as Hillen is phased
 out. Example: forfait EUR 1,500 and no costs adds EUR 422 to income in 2026
-and EUR 494 in 2027. Note: `years/2027/provisional/own-home.md`.
+and EUR 494 in 2027. Note: `provisional/own-home.md`.
 
 ## Families
 
@@ -122,8 +122,8 @@ and EUR 494 in 2027. Note: `years/2027/provisional/own-home.md`.
 - For a starter the smaller startersaftrek (EUR 10) is usually the biggest
   change, so a provisional assessment based on earlier profit deserves a check.
 
-Notes: `years/2027/provisional/winst-provisional-2027.md`,
-`years/2027/provisional/zvw-provisional-2027.md`.
+Notes: `provisional/winst-provisional-2027.md`,
+`provisional/zvw-provisional-2027.md`.
 
 ## Savings and investments
 
@@ -139,7 +139,7 @@ Notes: `years/2027/provisional/winst-provisional-2027.md`,
 
 Investors see the higher 6.38%, and holders of green funds lose nearly the
 whole exemption. If the real return is lower than the assumed one, the 2027
-return can correct that afterwards. Note: `years/2027/provisional/box3-provisional.md`.
+return can correct that afterwards. Note: `provisional/box3-provisional.md`.
 
 ## Own BV
 
@@ -149,7 +149,7 @@ return can correct that afterwards. Note: `years/2027/provisional/box3-provision
 | Box 2 above that | 31% | 29% |
 | Tax-free borrowing from the own BV | EUR 500,000 | EUR 420,000 |
 
-Note: `years/2027/provisional/box2.md`.
+Note: `provisional/box2.md`.
 
 ## Gifts and inheritance
 
@@ -161,7 +161,7 @@ Note: `years/2027/provisional/box2.md`.
 | Inheritance for a child | EUR 26,230 | EUR 26,912 |
 
 A new papieren schenking (a gift on paper, paid out at death) is no longer
-possible from 2027. Note: `other-taxes/erf-en-schenkbelasting.md`.
+possible from 2027. Note: `../../other-taxes/erf-en-schenkbelasting.md`.
 
 ## Official sources
 

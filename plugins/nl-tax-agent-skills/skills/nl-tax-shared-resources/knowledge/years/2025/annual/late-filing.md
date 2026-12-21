@@ -95,7 +95,7 @@ the Belastingdienst determines fault, applicability, and the amount.
 
 When building the workpack for box 1 / overall filing status:
 
-1. Read the filing status from the intake notes or ask the user explicitly: did they file before the deadline, did they get uitstel, or is the return still outstanding?
+1. Read the filing status from the facts already given or ask the user explicitly: did they file before the deadline, did they get uitstel, or is the return still outstanding?
 2. If the return is outstanding and the deadline has passed:
    - Include a "Filing status and late-filing exposure" section at the top of the workpack, before income notes.
    - For `invited`, quote EUR 469 / up to EUR 6,709 only as potential

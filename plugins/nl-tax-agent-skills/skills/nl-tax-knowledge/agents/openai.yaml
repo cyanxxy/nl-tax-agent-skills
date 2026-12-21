@@ -1,10 +1,10 @@
 interface:
-  display_name: "Dutch Tax Rules Lookup"
-  short_description: "Look up Dutch tax rules · belastingregels 2025–2027 per topic."
+  display_name: "Dutch Tax Questions"
+  short_description: "Answers on Dutch tax rules, rates and deadlines."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#21468B"
-  default_prompt: "How does Box 3 work for my 2025 Dutch income-tax return?"
+  default_prompt: "Which Dutch tax changes and deadlines matter to me in 2027?"
 
 policy:
   allow_implicit_invocation: true

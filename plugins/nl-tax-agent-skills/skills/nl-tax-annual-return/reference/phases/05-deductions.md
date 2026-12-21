@@ -21,7 +21,7 @@ question is open, do not preload Phase 5.5 or the credits note.
 - Inventory potentially qualifying medical expenses. Reimbursed costs,
   premiums, and the statutory excess are excluded. **Wheelchair: not deductible**; scooters and home modifications are also not deductible
   healthcare costs for 2025.
-- Load the reviewed 2025 drempel and increase rules from `deductions.md`. Ask for
+- Load the reviewed 2025 drempel and increase rules from `../../../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md`. Ask for
   full-year partner status, drempelinkomen, AOW age on 1 January 2025, and a
   category-level expense breakdown before calculating. If an input is missing,
   name it and leave the result for review rather than guessing.
@@ -54,7 +54,7 @@ question is open, do not preload Phase 5.5 or the credits note.
 - For reserveringsruimte, gather 2015-2024 unused-jaarruimte and actual-payment
   history; apply the official tool result and the EUR 42,108 2025 cap
 - For an IB-ondernemer, load
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md`; it
+  `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md`; it
   is canonical for the jaarruimte formula, the reserveringsruimte, the timing
   rules, and the extra lijfrentepremieaftrek on staking. The winst component of
   the premiegrondslag is the **winst before ondernemersaftrek**, taken from the
@@ -71,7 +71,7 @@ question is open, do not preload Phase 5.5 or the credits note.
   insurer statement; ambiguous policy types and exact deductibility are manual
   review. Do not reduce business profit by the AOV premium. For an
   IB-ondernemer,
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md` is
+  `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md` is
   canonical for AOV treatment; it sits beside the lijfrente ruimte in the same
   uitgaven voor inkomensvoorzieningen category.
 - Studiekosten: ordinary expenses are not deductible. Screen only for the narrow
@@ -81,7 +81,7 @@ question is open, do not preload Phase 5.5 or the credits note.
 - Weekenduitgaven voor gehandicapten (manual-review screen): ask once whether the
   taxpayer cared at home, at weekends or in holidays, for a disabled child,
   brother, sister or ward aged 21 or older who lives in an institution. If
-  yes, read `../nl-tax-shared-resources/knowledge/deductions/weekenduitgaven-gehandicapten.md`
+  yes, read `../../../nl-tax-shared-resources/knowledge/deductions/weekenduitgaven-gehandicapten.md`
   (an agent-verified note), collect the facts its developer instruction
   lists, and record the item under `Open questions` as a manual-review item
   with the 2025 amounts; tell the taxpayer the rule was checked by the agent
@@ -92,6 +92,6 @@ question is open, do not preload Phase 5.5 or the credits note.
 
 - Total persoonsgebonden aftrek
 - Note the allocation order: box 1 first, then box 3, then box 2
-- If fiscal partners: note allocation options and model scenarios; do not assume the highest marginal-rate partner is always best. Partner allocation of these deductions is finalized in Phase 6 via `../nl-tax-shared-resources/helpers/partner-deductions.md`.
+- If fiscal partners: note allocation options and model scenarios; do not assume the highest marginal-rate partner is always best. Partner allocation of these deductions is finalized in Phase 6 via `../../../nl-tax-shared-resources/helpers/partner-deductions.md`.
 
 ---

@@ -31,7 +31,7 @@ Record one row per document or chat value used:
 - Document: the name the user gave or the attachment name; for a chat value,
   `chat YYYY-MM-DD` (the date it was stated).
 - Type: the canonical token from
-  `../nl-tax-shared-resources/reference/evidence-types.md`, or `user_chat` for
+  `evidence-types.md`, or `user_chat` for
   a chat value.
 - Values taken: only the labelled amounts and facts the workflow uses, each
   with a short quote when provenance needs one.

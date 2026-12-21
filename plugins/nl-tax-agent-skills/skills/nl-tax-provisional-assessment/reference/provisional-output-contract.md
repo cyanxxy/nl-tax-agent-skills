@@ -36,33 +36,31 @@ This document defines the mandatory sections, labeling requirements, and validat
   Appendix A or Appendix B YAML (the field map appears as its summary table).
 - The only file this workflow may write is
   `workspace/nl-tax-provisional-{year}-workpack.md`, and only while save consent
-  is active in this conversation (a fresh yes, a found file the user confirmed
-  resuming, or an attached copy the user agreed to keep saving). Appendix A
+  is active in this conversation (a fresh yes, or a yes to keeping a found or
+  attached workpack updated). Appendix A
   `save_consent` records that decision; it never authorizes a write. Update it
   in place; never create a copy, versioned or dated variant, or second
   `workspace/` tree. A file at that path that the user did not resume is
   replaced only after the replace-or-keep question in
-  `../nl-tax-shared-resources/runtime-workpack-files.md`,
+  `../../nl-tax-shared-resources/runtime-workpack-files.md`,
   never merged into.
 - Never write `workspace/nl-tax-annual-2025-workpack.md` or any path other than
   the provisional workpack.
-- Section owners inside the one file: this skill writes every section except
-  `Field map summary` and `Appendix B — Field map` (written by
-  `nl-tax-field-mapper`), the mapper's own gap rows in `Open questions` and
-  `Missing information` with their Q-IDs in Appendix A (also written by
-  `nl-tax-field-mapper`), and `Manual-entry checklist` (written by
-  `nl-tax-submit-companion`). The first save writes everything established so
-  far from the facts and provenance recorded in the conversation, and
-  otherwise seeds those sections with their template placeholders. An unsaved
-  field map is not state: for that save, and at every regeneration,
-  `nl-tax-field-mapper` rebuilds the map from the recorded facts and re-runs
-  every FM-* check before writing `Field map summary` and Appendix B; a
-  checklist already shown is carried over only when each of its values matches
-  the rebuilt map, otherwise with the stale line below. After that, this skill
-  never edits those sections except to add the stale line.
+- This skill writes every section. `Field map summary`, Appendix B and the
+  mapping gap rows change only through a mapping run under
+  `../../nl-tax-shared-resources/reference/mapping/mapper-flow.md`;
+  `Manual-entry checklist` changes only when the taxpayer asks for it. Outside
+  those runs, add only the stale line below to them. The first save writes
+  everything established so far from the facts and provenance recorded in the
+  conversation, and otherwise seeds those sections with their template
+  placeholders. An unsaved field map is not state: for that save, and at every
+  regeneration, rebuild the map from the recorded facts and re-run every FM-*
+  check before writing `Field map summary` and Appendix B. Carry over a
+  checklist already shown only when each of its values matches the rebuilt
+  map; otherwise add the stale line.
 - Stale outputs: when a changed fact affects a mapped value, field,
   eligibility/allocation decision, or route after generation, follow `Stale
-  outputs after a change` in `../nl-tax-shared-resources/runtime-workpack-files.md`
+  outputs after a change` in `../../nl-tax-shared-resources/runtime-workpack-files.md`
   (reset `generation_confirmed` to `false` and mark existing map and checklist
   sections `STALE` without changing their values). Non-material administrative
   updates that leave every mapped value and route unchanged do not invalidate
@@ -82,7 +80,7 @@ This document defines the mandatory sections, labeling requirements, and validat
 
 ## Required sections
 
-Every provisional workpack follows `templates/provisional-workpack.md` and
+Every provisional workpack follows `../templates/provisional-workpack.md` and
 contains these top-level sections in this order:
 
 | Section                     | Required for subflow(s)                   |
@@ -90,7 +88,7 @@ contains these top-level sections in this order:
 | Title + STATUS banner       | all                                       |
 | How to use this file        | all                                       |
 | Manual-entry checklist      | all ("not requested" until asked; placed near top for fast entry) |
-| Field map summary           | request, change (field mapper)            |
+| Field map summary           | request, change                           |
 | Contents                    | all                                       |
 | Subflow identifier          | all                                       |
 | Scope                       | all                                       |
@@ -141,7 +139,7 @@ each with its A-ID and the `U:` quote and date of that acceptance.
 ## Status banner and readiness
 
 The workpack opens with a STATUS banner derived from the section rollup in
-`reference/provisional-flow.md`:
+`provisional-flow.md`:
 
 - `STATUS: DRAFT — N open section(s) — not for filing` while any applicable
   section is not `complete` or `chat_only`, a blocking open question remains,
@@ -150,18 +148,16 @@ The workpack opens with a STATUS banner derived from the section rollup in
   applicable section is `complete` or `chat_only` and nothing forces a draft.
 
 Appendix A `readiness` (`draft` / `review_ready`) and the field-map
-`readiness` come from the same rollup. This skill is the single readiness
-authority; the mapper's checklist may reject an impossible `review_ready` but never
-promotes `draft`.
+`readiness` come from the same rollup. The field-map checks may
+reject an impossible `review_ready` but never promote `draft`.
 
-For a `provisional_2027_<subflow>` workpack only, the line directly below the
-STATUS banner reads: "The 2027 rules were read from the official
-Belastingdienst pages and checked by the agent, not reviewed by a tax
-professional." A reviewed 2026 workpack has no such line. A 2027 source conflict
-follows the source-conflict rule in
-`../nl-tax-shared-resources/runtime-contract.md` (section "Agent-verified
-workflows"): an open item is listed in Open questions with its field
-`manual_review_required`, and it does not by itself force a draft.
+Every saved provisional workpack carries the one-line review-basis notice from
+`../../nl-tax-shared-resources/boundaries.md` directly below the STATUS banner
+(for 2027, naming the 2027 rules). When official pages disagree materially
+(more than about €50, or changing a route or deadline) per `boundaries.md`, use
+the note's primary figure as an estimate and note the difference in Open
+questions with the affected field marked `manual_review_required`; it does not
+by itself force a draft.
 
 ---
 
@@ -184,7 +180,7 @@ full-year forecast in the portal section `Winst uit onderneming`:
 from-baseline label, and manual review. Do not use the generic Box 1
 other-income field as a business-profit substitute.
 
-`../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md` is
+`../../nl-tax-shared-resources/knowledge/years/{year}/provisional/winst-provisional-{year}.md` is
 canonical for this field and for every {year} business figure named anywhere in
 this contract. Read each figure there; never restate one from memory.
 
@@ -225,7 +221,7 @@ delta and in the Box 1 income-before-own-home rollup. A workpack that records
 
 ## Voorlopige aanslag Zorgverzekeringswet -- REQUIRED companion item
 
-`../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md` is canonical
+`../../nl-tax-shared-resources/knowledge/years/{year}/provisional/zvw-provisional-{year}.md` is canonical
 for the {year} percentage, the maximumbijdrage-inkomen, and every other figure in
 this section. Read them there; never restate one from memory, and never multiply
 the percentage by the ceiling.
@@ -314,7 +310,7 @@ The box 3 section MUST follow this structure:
 7. Grondslag sparen en beleggen
 8. Aandeel in rendementsgrondslag
 9. Box 3 income
-10. Box 3 tax at the rate from `box3-provisional.md`
+10. Box 3 tax at the rate from the year's Box 3 note
 
 Use the year's Box 3 note for rounding and for a zero or negative base. Show the supported steps and label estimates.
 
@@ -349,17 +345,17 @@ Every Box 2 amount must be labeled as estimate or from-baseline. Route valuation
 
 For request and change, the canonical field map is the one fenced `yaml` block
 in `Appendix B — Field map`, with the human-readable table in `Field map
-summary`. `nl-tax-field-mapper` alone authors both, following its own template,
-provisional field reference, mapping principles, and rule data; `field_id`s
-come from its provisional reference and `workflow` is `provisional_assessment`.
+summary`. Compose both under
+`../../nl-tax-shared-resources/reference/mapping/mapper-flow.md`. `field_id`s come
+from `provisional-field-map.md` and `workflow` is
+`provisional_assessment`.
 In the field map, `source.evidence_id` points to a `Documents and sources`
 row, `source.profile_path` to a row `Key` in `Taxpayer profile summary`, and
 `missing_fields[].open_question_id` to `Open questions`.
 
-The mapper shows the `Field map summary` table in the conversation and
-performs every check on the YAML it composes; the YAML is never printed in chat
-and is written only into a saved workpack. The mapper adds its own rows to
-`Open questions` and `Missing information` for mapping gaps, continuing the
+Show the `Field map summary` table in the conversation and perform every check
+on the YAML; the YAML is never printed in chat and is written only into a saved
+workpack. Add rows to `Open questions` and `Missing information` for mapping gaps, continuing the
 Q001/M001 numbering, so every `missing_fields[].open_question_id` resolves. The taxpayer's review before manual
 entry is the final check. Review and stopzetten produce no field map.
 
@@ -373,7 +369,7 @@ Explain before the map that the taxpayer verifies all applicable categories even
 
 ### Delta summary — REQUIRED
 
-The change subflow MUST complete the `Delta summary` section of the workpack, following `reference/delta-rules.md`, containing:
+The change subflow MUST complete the `Delta summary` section of the workpack, following `delta-rules.md`, containing:
 
 - Baseline values (from existing voorlopige aanslag)
 - Current estimate values (from user input)
@@ -401,7 +397,7 @@ complete dataset again; the review itself produces no field map.
 
 ## Stopzetten validation rules
 
-Moving abroad requires residency review and is **not a categorical stopzetten reason**. A workpack must apply the provisional {year} migration boundary in section 1 of `../nl-tax-intake/reference/unsupported-cases.md` (terminal for the provisional workflow) rather than producing a stopzetten outcome solely from the move. That boundary does not send the voorlopige aanslag to the international M/C owner: an annual M or C precollection draft cannot change or stop a voorlopige aanslag.
+Moving abroad requires residency review and is **not a categorical stopzetten reason**. A workpack must apply the provisional {year} migration boundary in section 1 of `../../nl-tax-shared-resources/reference/unsupported-cases.md` (terminal for the provisional workflow) rather than producing a stopzetten outcome solely from the move. That boundary does not send the voorlopige aanslag to `nl-tax-international-return`: an annual M or C precollection draft cannot change or stop a voorlopige aanslag.
 
 For review/change context, an **unsolicited** VA from earlier data **may be issued**, but it is **not guaranteed**; do not present a later VA as automatic.
 
@@ -479,12 +475,12 @@ Do not expand it into generic credential boilerplate.
 
 `Appendix A — Resume record` is one fenced `yaml` block with
 `workpack_format: nl-tax-workpack`, `workpack_version: "2.0"`,
-`plugin_version: "0.8.6"`, `workflow: provisional_{year}_<subflow>`,
+`plugin_version: "0.8.7"`, `workflow: provisional_{year}_<subflow>`,
 `tax_year: {year}`, `created_at`, `updated_at`, `save_consent`, `readiness`,
 `generation_confirmed`, `queued_workflow: null`, `sections`, and
 `sources_loaded`. `save_consent` defaults to `not_given` in the template and is
 `given` in the written file; it is a record, never an authorization to write. `sections` uses the provisional keys from
-`reference/provisional-flow.md` that apply to the subflow, each as
+`provisional-flow.md` that apply to the subflow, each as
 `{status, open}` where `open` lists the open question IDs for that section.
 Facts never live in the resume record; they live in the readable sections with
 provenance.
@@ -517,7 +513,7 @@ Before delivering any workpack, verify (`check_performed_by: checked_by_agent`):
 - [ ] Prior estimates and possible changes to entrepreneur deductions checked where applicable
 - [ ] Own-home review shows the 1 January {woz_year} WOZ peildatum and all components of `box1_own_home_balance`
 - [ ] IACK, ouderenkorting, alleenstaandeouderenkorting, jonggehandicaptenkorting, zorgkosten thresholds, and lijfrente limits are manual-review items unless exact reviewed sources and required inputs are registered
-- [ ] Partner allocation scenarios are traceable and none is ranked or selected; the split is recorded only after both partners choose it
+- [ ] Partner allocation scenarios are traceable (the lowest-tax evaluated split may be named, never auto-selected); the split is recorded only after both partners choose it
 - [ ] Change subflow includes the full re-entry reminder
 - [ ] Change subflow includes a completed Delta summary section
 - [ ] Review subflow includes a completed Review questions section

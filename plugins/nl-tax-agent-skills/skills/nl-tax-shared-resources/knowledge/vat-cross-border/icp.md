@@ -30,7 +30,7 @@ zero-rated in the customer's country are excluded. No supplies in a period
 normally means no ICP declaration, unlike an active OSS scheme's nil-return
 obligation. An outstanding correction or official filing notice still needs
 human follow-up. Source: bd_vat_icp, which
-`knowledge/vat/kor-and-special-cases.md` also cites.
+`../vat/kor-and-special-cases.md` also cites.
 
 Period timing for the taxpayer's own supplies: intracommunautaire goods
 supplies go in the period of the invoice date; intracommunautaire services go

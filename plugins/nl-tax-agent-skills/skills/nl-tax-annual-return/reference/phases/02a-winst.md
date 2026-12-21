@@ -9,7 +9,7 @@ the belastbare winst uit onderneming, which feeds the box 1 income total in
 Phase 2. If the taxpayer has no onderneming, emit the canonical "not applicable"
 line and continue.
 
-Read and apply `../nl-tax-shared-resources/helpers/winst.md`. Require a finalized profit-and-loss statement
+Read and apply `../../../nl-tax-shared-resources/helpers/winst.md`. Require a finalized profit-and-loss statement
 and finalized balance for 2025. Preserve their document provenance and add only
 actually consulted entrepreneur `source_id`s to this workflow's source list.
 
@@ -23,7 +23,7 @@ Contents:
 - 2A.2 Collect the chain inputs
 - 2A.3 Run the ordered chain
 - 2A.4 Vermogensvergelijking self-check
-- 2A.5 Downstream handoffs
+- 2A.5 Downstream effects
 - 2A.6 Loss path
 - 2A.7 Per-form recognition and routing
 - 2A.8 Field-map readiness
@@ -32,8 +32,8 @@ Contents:
 ### 2A.1 Pre-screen: which income category the activity belongs to
 
 Run this before any profit figure is collected. Load
-`../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/row-en-dba-2025.md` and
-`../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/ondernemer-criteria.md`.
+`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/row-en-dba-2025.md` and
+`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/ondernemer-criteria.md`.
 
 - Apply the **bron van inkomen** screen first. Activity that is not a source of
   income at all produces neither winst nor resultaat, and neither its income nor
@@ -48,9 +48,9 @@ Run this before any profit figure is collected. Load
 - **Resultaat uit overige werkzaamheden is a prepared path, not a dead end.**
   When the screen places the activity there, set `business.has_onderneming` to
   `false`, emit the canonical "not applicable" line for this section, and prepare
-  the ROW result in Phase 2 under `row-en-dba-2025.md`. Ondernemersaftrek,
+  the ROW result in Phase 2 under `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/row-en-dba-2025.md`. Ondernemersaftrek,
   MKB-winstvrijstelling and investeringsaftrek never apply to a ROW result; the
-  bijdrage Zvw does, per `zvw-2025.md`.
+  bijdrage Zvw does, per `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/zvw-2025.md`.
 - Where the activity may be a dienstbetrekking, use `row-en-dba-2025.md` for the
   explain-only Wet DBA account. Do not judge the arbeidsrelatie for the taxpayer
   and do not draft or assess a modelovereenkomst.
@@ -62,28 +62,28 @@ Run this before any profit figure is collected. Load
 
 ### 2A.2 Collect the chain inputs
 
-Load `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/winstberekening-2025.md`; it is
+Load `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/winstberekening-2025.md`; it is
 canonical for the order and names the component note behind each amount. Collect
 these before starting the chain, each one as a question and never as an
 assumption or a supplied zero:
 
 - the saldo winst-en-verliesrekening for 2025 and the underlying omzet and
-  kosten, organized under the rubrieken in `zakelijke-schema-2025.md`;
+  kosten, organized under the rubrieken in `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md`;
 - the beperkt aftrekbare kosten and which of the two mutually exclusive routes
-  the taxpayer elects (`winst-en-kosten.md`);
-- any privegebruik onttrekking for a car, woning or fiets (`vervoer-2025.md`,
-  `afschrijving-en-bedrijfsmiddelen-2025.md`);
+  the taxpayer elects (`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/winst-en-kosten.md`);
+- any privegebruik onttrekking for a car, woning or fiets (`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/vervoer-2025.md`,
+  `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/afschrijving-en-bedrijfsmiddelen-2025.md`);
 - the depreciation schedule per asset, with acquisition cost, in-use date,
   useful life and residual value, plus the vermogensetikettering behind each
   asset (`afschrijving-en-bedrijfsmiddelen-2025.md`);
 - aanloopkosten and pre-start assets for a first business year
-  (`aanloopfase-en-starters-2025.md`);
+  (`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/aanloopfase-en-starters-2025.md`);
 - the qualifying investments and any disposals of assets on which
-  investeringsaftrek was claimed (`investeringsaftrek.md`);
+  investeringsaftrek was claimed (`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/investeringsaftrek.md`);
 - which ondernemersaftrek components apply, including any startersaftrek
-  entitlement (`ondernemersaftrek.md`, `partner-en-meewerken-2025.md`);
+  entitlement (`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/ondernemersaftrek.md`, `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/partner-en-meewerken-2025.md`);
 - any niet-gerealiseerde zelfstandigenaftrek from earlier years, with the
-  beschikking (`verlies-en-verrekening-2025.md`);
+  beschikking (`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md`);
 - the opening and closing ondernemingsvermogen, priveonttrekkingen and
   -stortingen, asked as separate figures;
 - any belastbaar loon or other box 1 income, which the loss set-off and the
@@ -155,7 +155,7 @@ for an eenmanszaak it must agree with the saldo winst-en-verliesrekening.
   a herinvesteringsreserve used on a purchased asset -- so each is entered on
   both screens from a single workpack value.
 
-### 2A.5 Downstream handoffs
+### 2A.5 Downstream effects
 
 Three bases come off different lines of the same chain. Label each with its line
 in the workpack and re-read `winstberekening-2025.md` before emitting them.
@@ -164,7 +164,7 @@ in the workpack and re-read `winstberekening-2025.md` before emitting them.
   in the workpack that the ondernemer receives a **second, separate aanslag**
   for the inkomensafhankelijke bijdrage Zorgverzekeringswet alongside the
   aanslag inkomstenbelasting, and that the return covers both. Hand line 5 to
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/zvw-2025.md` for the percentage,
+  `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/zvw-2025.md` for the percentage,
   the maximumbijdrage-inkomen, the interaction with loon, and the treatment of
   an oudedagsreserve release. The bijdrage is never a business cost and never
   re-enters the chain.
@@ -172,7 +172,7 @@ in the workpack and re-read `winstberekening-2025.md` before emitting them.
   the **preceding calendar year** -- for the 2025 return, the 2024 figure, which
   this 2025 chain does not produce. Ask the taxpayer for it separately; record
   this year's line 2 only as an input to the 2026 jaarruimte. Hand the question to
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md` for
+  `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md` for
   the jaarruimte and reserveringsruimte, and record the result for Phase 5. AOV
   premiums belong there too; they are never a business cost.
 - **Arbeidsinkomen for the arbeidskorting** uses that same line 2 figure. Pass
@@ -194,7 +194,7 @@ this chain.
 - Route the carry-back and carry-forward windows, the beschikking, the early
   loss set-off request, and the niet-gerealiseerde zelfstandigenaftrek
   settlement to
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md`.
+  `../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md`.
 - A loss year still requires a filed return. Never treat a loss as a reason to
   skip the aangifte.
 
@@ -203,8 +203,8 @@ this chain.
 Recognising a business form is no longer terminal. Name the form, say what it
 does to the ondernemer tests, and continue preparing the parts of the return it
 does not block, using
-`../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/samenwerkingsverband-2025.md` and
-`../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/staking-2025.md`.
+`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/samenwerkingsverband-2025.md` and
+`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/staking-2025.md`.
 
 Route to manual review, without producing a partial calculation:
 
@@ -230,7 +230,7 @@ For each, record the collected facts, name the figure that could not be computed
 and why, and hand it to professional review.
 
 Where the fiscale partner works in the enterprise, use
-`../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/partner-en-meewerken-2025.md` to pick
+`../../../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/partner-en-meewerken-2025.md` to pick
 between meewerkaftrek, arbeidsbeloning, a real dienstbetrekking, and the partner
 becoming medeondernemer. A real dienstbetrekking is payroll and stays manual
 review. Winst uit onderneming is not a gemeenschappelijk inkomensbestanddeel, so

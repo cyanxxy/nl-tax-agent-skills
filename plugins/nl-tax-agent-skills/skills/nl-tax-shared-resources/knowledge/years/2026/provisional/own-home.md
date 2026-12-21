@@ -25,7 +25,7 @@ For the 2026 voorlopige aanslag, own-home values are estimates for tax year 2026
 
 ## Eigenwoningforfait 2026
 
-Use the 2026 eigenwoningforfait table from `nl-tax-shared-resources/knowledge/own-home/eigenwoningforfait.md`.
+Use the 2026 eigenwoningforfait table from `../../../own-home/eigenwoningforfait.md`.
 
 | WOZ-waarde | Eigenwoningforfait |
 |---|---:|

@@ -162,19 +162,31 @@ says to avoid offering many options.
 
 ## Current layout (verify before relying on it)
 
-- `plugins/nl-tax-agent-skills/skills/`: 12 public skills plus
-  `nl-tax-shared-resources` (not user-invocable), which holds the runtime
-  contract (`runtime-contract.md`, `runtime-workpack-files.md`), the
-  knowledge index and notes (`knowledge/`), helper reference files
-  (`helpers/`), and `reference/workflow-scopes.yaml` (per-workflow maturity,
-  readiness ceiling and file path).
-- Public skills: `nl-tax-intake` (routing), `nl-tax-knowledge` (rule
-  questions), `nl-tax-annual-return` (2025), `nl-tax-annual-return-2026`
-  (draft until the form is published), `nl-tax-provisional-assessment`
-  (voorlopige aanslag 2026 and 2027), `nl-tax-vat-return`,
-  `nl-tax-vat-correction`, `nl-tax-icp`, `nl-tax-oss`,
-  `nl-tax-international-return`, `nl-tax-field-mapper`,
-  `nl-tax-submit-companion`.
+- `plugins/nl-tax-agent-skills/skills/`: 5 public skills plus the internal
+  `nl-tax-shared-resources` (not user-invocable).
+- Public skills:
+  - `nl-tax-knowledge`: read-only rule questions, dates, letters and form
+    locations;
+  - `nl-tax-annual-return`: resident annual return (2025; 2026 stays draft
+    until the form is published);
+  - `nl-tax-provisional-assessment`: voorlopige aanslag 2026 and 2027;
+  - `nl-tax-international-return`: M and C returns (2025; 2026 evidence only
+    until the forms are published);
+  - `nl-tax-vat`: btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS (2025 and
+    2026).
+- There is no separate intake, field-mapping or checklist skill: each
+  preparation skill owns its workflow from the first question to the
+  manual-entry list.
+- `nl-tax-shared-resources` holds `boundaries.md` (the hard boundaries, stated
+  once), `runtime-workpack-files.md` (saving and resuming workpacks),
+  `knowledge-index.md` and the notes in `knowledge/`, `helpers/` (domain
+  helper files) and `reference/` (shared references, including
+  `workflow-scopes.yaml`: per-workflow maturity, readiness ceiling and file
+  path).
+- Links and paths are file-relative: every one resolves from the file that
+  contains it, not from the active skill's folder or the plugin root. From a
+  `SKILL.md`, write `../nl-tax-shared-resources/boundaries.md`; from a file in
+  that skill's `reference/`, `../../nl-tax-shared-resources/boundaries.md`.
 - Each knowledge note names its sources in a `source_ids:` header and an
   `## Official sources` section with URLs. Review status is in the header:
   `reviewed` with a human `last_reviewed` date, or `reviewed` with

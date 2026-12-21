@@ -18,8 +18,7 @@ owning workflow. Writes nothing.
 - **Only inside an owning workflow.** Apply only when `nl-tax-annual-return` or
   `nl-tax-provisional-assessment` is active. Never write files, workpacks,
   field maps, or checklists.
-- **Human-only portal & no identifiers.** Follow
-  `../nl-tax-shared-resources/runtime-contract.md`: never operate Mijn
+- **Human-only portal & no identifiers.** Follow `../boundaries.md`: never operate Mijn
   Belastingdienst or record BSN, IBAN, share-register numbers,
   policy/contract/aanslag numbers, or credentials.
 - **Annual and provisional stay separate.** `annual_2025` uses actual 2025
@@ -29,18 +28,17 @@ owning workflow. Writes nothing.
 
 ## Canonical knowledge sources (never paraphrase rates)
 
-Load only the notes matching the active workflow (resolve relative to the active
-owning skill directory):
+Load only the notes matching the active workflow:
 
 - **Annual 2025:**
-  - `../nl-tax-shared-resources/knowledge/years/2025/box2/box2-rates.md` (2025 Box 2 bracket threshold and rates)
-  - `../nl-tax-shared-resources/knowledge/years/2025/box2/box2-income-guidance.md` (regular benefits, disposal benefits, costs, dividend withholding)
-  - `../nl-tax-shared-resources/knowledge/years/2025/box2/fisin-aanmerkelijk-belang.md` (5% threshold, excessive borrowing)
+  - `../knowledge/years/2025/box2/box2-rates.md` (2025 Box 2 bracket threshold and rates)
+  - `../knowledge/years/2025/box2/box2-income-guidance.md` (regular benefits, disposal benefits, costs, dividend withholding)
+  - `../knowledge/years/2025/box2/fisin-aanmerkelijk-belang.md` (5% threshold, excessive borrowing)
 - **Provisional 2026:**
-  - `../nl-tax-shared-resources/knowledge/years/2026/provisional/box2.md` (2026 provisional Box 2 bracket threshold, rates, and estimate rules)
-  - `../nl-tax-shared-resources/knowledge/years/2026/provisional/fisin-aanmerkelijk-belang.md` (2026 substantial-interest & excessive-borrowing guidance)
+  - `../knowledge/years/2026/provisional/box2.md` (2026 provisional Box 2 bracket threshold, rates, and estimate rules)
+  - `../knowledge/years/2026/provisional/fisin-aanmerkelijk-belang.md` (2026 substantial-interest & excessive-borrowing guidance)
 - **Provisional 2027.** Use the shared method and these year-specific sources.
-  - `../nl-tax-shared-resources/knowledge/years/2027/provisional/box2.md` (2027 rates and bracket boundary, substantial interest, and the excessive-borrowing threshold with its source conflict)
+  - `../knowledge/years/2027/provisional/box2.md` (2027 rates and bracket boundary, substantial interest, and the excessive-borrowing threshold with its source conflict)
 
 Return every consulted `source_id` to the owning workflow for `Sources used` /
 Appendix A `sources_loaded`.
@@ -74,7 +72,8 @@ Before any Box 2 calculation:
    assessment loss statement); otherwise return a review question.
 7. **Fiscal partner allocation:** calculate a split ONLY when the inputs record
    the actual boolean `full_year_fiscal_partner: true` and partner percentages
-   total 100%. Follow `../nl-tax-shared-resources/runtime-contract.md`: show
+   total 100%. Follow the allocation rule in
+   `partner-deductions.md`: show
    each partner's allocated income and indicative tax, name which evaluated
    split gives the lowest combined estimated tax if comparing splits, and leave
    the choice to the partners.
@@ -85,7 +84,7 @@ Before any Box 2 calculation:
    - `box2_taxable = regular_benefits - deductible_direct_costs + disposal_benefit - confirmed_loss_setoff`.
    - Apply the canonical year lower-bracket rate up to the canonical year
      threshold, then the canonical upper-bracket rate above it (from
-     `box2-rates.md` for 2025 or the active year’s `provisional/box2.md`).
+     `../knowledge/years/2025/box2/box2-rates.md` for 2025 or the active year’s `../knowledge/years/{year}/provisional/box2.md`).
    - Credit same-year Dutch dividend withholding tax against gross Box 2 tax; if
      the credit exceeds gross tax, present as refund-facing review data.
    - Label all results as indicative (and as estimates/baseline-derived in
@@ -107,7 +106,7 @@ Route out of standard calculation when any fact involves:
   or fictive disposal event
 - Mixed or unclear legal/advisory/financing costs
 - **Excessive borrowing from own BV (`wet excessief lenen`):** check against the
-  canonical threshold in `fisin-aanmerkelijk-belang.md`. Always flag borrowing
+  canonical threshold in the active year's note listed above. Always flag borrowing
   above or near the threshold for manual review because prior-year threshold
   adjustments, repayments, and qualifying home-loan exceptions change the
   usable amount; never compute a fictitious regular benefit without a

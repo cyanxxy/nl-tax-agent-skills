@@ -1,0 +1,180 @@
+# Field-map validation rules -- canonical policy data
+#
+# This file is the single source for the field-map policy. The agent applies
+# these rules on every host via the checklist in
+# mapping-principles.md; the runtime check is that checklist plus
+# human review, and no bundled validator runs in the workflow.
+#
+# What belongs here: prohibitions, identifiers that carry special meaning, and
+# readiness disqualifiers. What does NOT belong here: the field inventory.
+# Identifiers live in ../../../nl-tax-annual-return/reference/annual-field-map.md and ../../../nl-tax-provisional-assessment/reference/provisional-field-map.md, and a
+# field map may legitimately carry an identifier neither file lists -- portal
+# sections move between filing seasons. An unrecognised identifier is a
+# question for the taxpayer conversation, never a mechanical rejection.
+#
+# Readiness direction (load-bearing): `readiness` in the map is the agent's
+# declaration derived from the owning workflow's section rollup. A check
+# (the agent checklist or a human) may REJECT a declared review_ready via a disqualifier
+# below, but nothing here can prove completeness or promote a draft.
+# Completeness is established in the taxpayer conversation and, when the
+# taxpayer saves the workpack, recorded in its Appendix A resume record.
+
+rules_version: "1.0"
+
+# VAT identifier/reconciliation policy for the agent's checklist checks.
+# This records form shape and checks, not tax rates or eligibility decisions.
+vat:
+  workflows: [vat_return, vat_correction]
+  tax_years: [2025, 2026]
+  period_pattern: '^(?:Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
+  liability_rubrics: [1a, 1b, 1c, 1d, 2a, 4a, 4b]
+  turnover_rubrics: [1a, 1b, 1c, 1d, 1e, 2a, 3a, 3b, 3c, 4a, 4b]
+  liability_total_id: vat.5a.vat
+  input_total_id: vat.5b.vat
+  balance_id: vat.total.balance
+  previous_balance_id: vat.correction.previous_balance
+  correction_delta_id: vat.correction.delta
+  internal_ids: [vat.5a.vat, vat.total.balance, vat.correction.delta]
+  # The suppletie's prior-total field ("Totaalbedrag eerdere btw-aangifte over
+  # dit tijdvak") is a real form entry, so it is not internal; it belongs only
+  # to vat_correction maps.
+  suppletie_entry_ids: [vat.correction.previous_balance]
+  # Every vat_correction map declares its route in exactly one notes line,
+  # "vat_correction_route: <route>". Only the suppletie route maps the
+  # suppletie_entry_ids; the small next-return route puts the correction in
+  # the next return's normal rubrics and maps no previous_balance row.
+  correction_route_note_prefix: 'vat_correction_route:'
+  correction_routes: [suppletie, next_return, letter, human_review]
+  suppletie_route: suppletie
+  # Named blocker for a VAT note whose header says review_status:
+  # needs_review. A note with review_status: reviewed passes, with or without
+  # review_basis: agent_verified in its header.
+  source_review_blocker: VAT source-content review
+  # The VAT notes are agent-verified, so vat_return and vat_correction maps
+  # can reach review_ready. A workflow listed here is capped at draft whatever
+  # its notes say (none is listed now).
+  draft_only_workflows: []
+  draft_ceiling_blocker: VAT draft ceiling
+  require_whole_euro_values: true
+  require_source_review_for_review_ready: true
+  coverage_states: [applicable_mapped, not_applicable_sourced, unresolved]
+  coverage_note_prefix: 'vat_rubric_coverage:'
+
+# --------------------------------------------------------------------------
+# Identifiers that carry special meaning
+# --------------------------------------------------------------------------
+special_ids:
+  # Provisional 2026 and 2027 have exactly one business figure. Every other onderneming
+  # identifier and every entrepreneur deduction stays out of a provisional map.
+  provisional_expected_profit: onderneming.geschatte_winst
+  # Annual business routing hook -- a portal question, not a portal amount.
+  annual_business_hook: business.has_onderneming
+
+# --------------------------------------------------------------------------
+# Prohibitions -- closed-world deny rules, enforced as errors
+#
+# These stay correct no matter what identifier the agent writes, which is why
+# they are errors while identifier validity is not. Each rule is matched
+# against the field identifier, the label, and (where noted) notes and quotes.
+# --------------------------------------------------------------------------
+prohibitions:
+  - id: zvw_entry_row
+    applies_to: [annual_return, provisional_assessment]
+    id_patterns:
+      - '(?:^|[._-])zvw(?:[._-]|$)'
+    label_keywords:
+      - zorgverzekeringswet
+      - bijdrage zvw
+      - inkomensafhankelijke bijdrage
+    message: >-
+      The bijdrage Zvw arrives as a second, separate aanslag computed from the
+      same return. There is no Zvw entry screen and no Zvw box to type into,
+      so a field map never carries a Zvw row. Keep it in the workpack
+      narrative.
+
+  - id: provisional_werkelijk_rendement
+    applies_to: [provisional_assessment]
+    # Matched against identifier, label, notes, and quotes, so a clean
+    # identifier cannot smuggle werkelijk rendement past the box 3
+    # fictitious-only guard through prose.
+    keywords:
+      - werkelijk
+      - werkelijk rendement
+      - werkelijk_rendement
+      - actual_return
+      - actual-return
+      - actual return
+      - actueel rendement
+      - echt rendement
+    message: >-
+      A provisional map uses the fictitious (forfaitair) method only. For
+      2026: werkelijk rendement may become relevant when filing the annual
+      2026 return in 2027. For 2027: when filing the annual 2027 return in
+      2028.
+
+  - id: provisional_entrepreneur_deduction
+    applies_to: [provisional_assessment]
+    keywords:
+      - zelfstandigenaftrek
+      - startersaftrek
+      - mkb-winstvrijstelling
+      - mkb_winstvrijstelling
+      - ondernemersaftrek
+      - investeringsaftrek
+      - kleinschaligheidsinvesteringsaftrek
+    token_patterns:
+      - '\bkia\b'
+    message: >-
+      A provisional map carries the expected profit only. Annual entrepreneur
+      deductions never enter a voorlopige-aanslag dataset.
+
+# --------------------------------------------------------------------------
+# Annual business readiness disqualifiers -- demote-only
+#
+# When an annual 2025 map carries a business section, each condition below
+# keeps (or forces) the map draft with the named blocker. Their absence proves
+# nothing: completeness of the business section is established by auditing the
+# reference inventory in the taxpayer conversation, as ../../../nl-tax-annual-return/reference/annual-field-map.md
+# requires, and is tracked in the owning workflow's section rollup -- a saldo,
+# two equity anchors and an hours answer are never sufficient to grant
+# review_ready.
+# --------------------------------------------------------------------------
+annual_business:
+  section_prefix: onderneming.
+  blocker: business-section schema review
+  # Sourced control records that route the case. They belong to the annual
+  # identifier inventory but describe no box in Mijn Belastingdienst, so they
+  # never reach the Field map summary table or the human manual-entry
+  # checklist. They carry entry_mode: internal_routing.
+  internal_routing_ids:
+    - business.legal_form
+    - onderneming.routing.complex_case
+  # An eenmanszaak is prepared end to end. An individual vennoot in a vof,
+  # maatschap, or man-vrouwfirma is also supported for their own separate IB
+  # return once their personal profit share (and any KIA apportionment) is
+  # established; an unestablished partnership profit split stays draft via
+  # complex_case_id. Every other IB business form stays draft for human review.
+  # An ABSENT legal form is a disqualifier too.
+  legal_form_id: business.legal_form
+  simple_legal_forms:
+    - eenmanszaak
+    - vof_individual_established_share
+    - maatschap_individual_established_share
+    - man_vrouwfirma_individual_established_share
+  complex_case_id: onderneming.routing.complex_case
+  # Deduction screens whose exact input is not yet established by reviewed
+  # 2025 online help. Live ih2025 help confirms both KIA (`investeringen`:
+  # asks for investment amount, date, and description — wkiainvbedr.htm) and
+  # meewerkaftrek ("Wij berekenen uw meewerkaftrek" — wa/meewerkaftrek.htm),
+  # so neither is listed here. Only S&O and staking remain unestablished; for
+  # those two, a taxpayer's report of what the screen asks clears the blocker
+  # for that case (without promoting it to universal schema).
+  unestablished_screen_ids:
+    - onderneming.vraag.so_verklaring
+    - onderneming.vraag.staking
+  # The agent's coverage audit is recorded as map-level notes with this
+  # prefix (see field-map-template.yaml). A note reporting an
+  # unresolved identifier is an explicit disqualifier; the check never
+  # requires the notes to exist and never infers completeness from them.
+  coverage_note_prefix: 'business_schema_coverage:'
+  coverage_unresolved_token: unresolved

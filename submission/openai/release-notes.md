@@ -1,20 +1,23 @@
-# OpenAI Plugin Directory release 0.8.5
+# OpenAI Plugin Directory release 0.8.7
 
-NL Tax Agent Skills is a skills-only plugin for preparing source-traceable Dutch
-individual income-tax workpacks for manual Mijn Belastingdienst entry. It
-supports annual 2025 preparation, provisional 2026 and 2027 requests,
-changes, reviews and eligible refund stops, and sourced rule questions.
+NL Tax Agent Skills is a skills-only plugin with five public skills
+(`nl-tax-knowledge`, `nl-tax-annual-return`, `nl-tax-provisional-assessment`,
+`nl-tax-international-return`, and `nl-tax-vat`) backed by an internal
+`nl-tax-shared-resources` bundle. It prepares source-traceable Dutch tax
+workpacks for manual Mijn Belastingdienst and Mijn Belastingdienst Zakelijk
+entry, covering annual 2025 preparation, annual 2026 evidence checks and early
+estimates, provisional 2026 and 2027 requests, changes, reviews and eligible
+refund stops, and sourced rule questions.
 
-It also prepares VAT returns and corrections, the opgaaf ICP, OSS and IOSS
-returns and the 2025 M- and C-biljet. Their rules and the provisional 2027
-rules were read from the official sources and checked by the agent, not
-reviewed by a tax professional, and each workflow tells the taxpayer so once.
-Skills pre-approve only read tools; whether the host asks before a consented
-save depends on its own permission settings. Skills guide the agent's use of
-the user's evidence and the bundled references. Preparation remains
-conversation-first: nothing is written by default, and saving requires
-consent. Each saved workpack holds the evidence, questions, resume record and
-applicable field map for its workflow and period, scheme or form.
+It also prepares VAT returns (`btw-aangifte`), corrections (`suppletie`),
+`opgaaf ICP`, `OSS`/`IOSS` returns, and the 2025 M- and C-biljet. The rules
+come from official Belastingdienst pages checked mostly by AI, not by a tax
+professional, and each workflow and saved workpack says so once. Skills
+pre-approve only read tools; whether the host asks before a consented save
+depends on its own permission settings. Preparation remains conversation-first:
+nothing is written by default, reading a saved workpack is kept separate from
+consent to keep updating it, and each owning skill writes its own workpack
+sections, field summary and requested manual-entry checklist in place.
 
 Annual 2026 and 2026 M/C workpacks collect evidence only. Provisional
 review and refund stopping produce their own outputs without a field map.

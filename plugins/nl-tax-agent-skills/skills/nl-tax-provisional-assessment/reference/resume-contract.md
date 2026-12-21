@@ -29,8 +29,8 @@ year inside `workflow` must agree, and must be the year the user asked about:
 never continue a 2026 workpack as 2027 or the reverse. A saved workpack of the
 other year is an ordinary source document.
 
-- A workpack with `workflow: annual_2025` belongs to the annual workflow; hand
-  it to `nl-tax-annual-return` and do not use its figures as provisional facts.
+- A workpack with `workflow: annual_2025` belongs to `nl-tax-annual-return`;
+  continue it there and do not use its figures as provisional facts.
 - Without a matching Appendix A, treat the file as an ordinary source document
   (see below).
 
@@ -38,8 +38,8 @@ other year is an ordinary source document.
 
 - Resume the recorded subflow. If the user's goal has changed (for example a
   review that now needs a change), route again under
-  `reference/provisional-flow.md`.
-- Do not re-run intake questions answered in `Taxpayer profile summary`; use
+  `provisional-flow.md`.
+- Do not repeat questions answered in `Taxpayer profile summary`; use
   the active year's AOW status and transition month recorded there as they stand.
 - Do not re-ask answered questions. Open questions come from `Open questions`
   and the Appendix A `open` lists.
@@ -50,12 +50,13 @@ other year is an ordinary source document.
 - `generation_confirmed: true` holds while no fact affecting a mapped value,
   field, eligibility/allocation decision, or route changes; any such change
   resets it to `false` under `Stale outputs after a change` in
-  `../nl-tax-shared-resources/runtime-workpack-files.md`. A regenerated map can
+  `../../nl-tax-shared-resources/runtime-workpack-files.md`. A regenerated map can
   coexist with a stale checklist; replace the old checklist only on a fresh
   request.
 - When resuming a change, explain full re-entry if it remains unclear.
-- Consent is session-scoped. The user's confirmation of a file found at the
-  fixed path activates save consent for this conversation; keep that file
+- Consent is session-scoped. Confirming a file found at the fixed path to read
+  it ("Continue from it?") is separate from agreeing to keep it updated; a yes
+  to keeping it updated activates save consent for this conversation so it stays
   current in place. Its recorded `save_consent: given` is a record, never the
   authorization. For an attached workpack, ask once whether to keep it at the
   fixed path from now on (with the replace-or-keep question if a different file
@@ -75,6 +76,6 @@ write `profile.yaml`, `session-progress.yaml`, or `evidence-index.yaml`.
 ## Background, scheduled, or child tasks
 
 Such a task continues only from a saved workpack the user named. If none
-exists, it reports that and stops. It never re-runs intake and never writes
+exists, it reports that and stops. It never repeats answered questions and never writes
 a file. It never passes the generation gate without the user's confirmation
 in the main conversation.

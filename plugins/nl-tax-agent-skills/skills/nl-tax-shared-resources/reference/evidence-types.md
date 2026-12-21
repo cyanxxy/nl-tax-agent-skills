@@ -5,7 +5,7 @@ VAT, ICP or OSS workflow uses when it reads a document the user shares. Each typ
 description, typical extractable fields, relevant workflow, and common file
 naming patterns. Record each document as one row in the workpack's
 `## Documents and sources` table and take values only within
-`../nl-tax-shared-resources/reference/extraction-boundaries.md`.
+`extraction-boundaries.md`.
 
 ---
 
@@ -66,7 +66,7 @@ Use these canonical type tokens exactly as the headings below in the row's type 
 ## Business / Enterprise (Winst uit onderneming)
 
 Evidence for an IB-ondernemer with an eenmanszaak / ZZP. Used by the annual
-`../nl-tax-shared-resources/helpers/winst.md` helper (Phase 2A). Collect only what the winst section needs; never
+`../helpers/winst.md` helper (Phase 2A). Collect only what the winst section needs; never
 gather the BSN.
 
 Three Belastingdienst documents that belong to a business case are listed under
@@ -106,7 +106,7 @@ documents: `verliesbeschikking`,
 - **Common naming patterns:** `factuur*.pdf`, `invoice*.pdf`, `verkoop*.pdf`, `inkoop*.pdf`
 
 ### urenadministratie
-- **Description:** Hours administration supporting the urencriterium for the zelfstandigenaftrek and related deductions; use the threshold in `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/ondernemer-criteria.md`.
+- **Description:** Hours administration supporting the urencriterium for the zelfstandigenaftrek and related deductions; use the threshold in `../knowledge/years/2025/entrepreneur/ondernemer-criteria.md`.
 - **Typical fields:** date, hours, activity (direct and indirect business hours), running total.
 - **Workflow:** annual
 - **Common naming patterns:** `uren*.xlsx`, `uren*.csv`, `urenregistratie*.pdf`, `hours*.xlsx`
@@ -126,7 +126,7 @@ documents: `verliesbeschikking`,
 ### kilometerregistratie
 - **Description:** Kilometre record for business use of a **private** vehicle,
   supporting the per-kilometre business cost. The per-kilometre amount stays in
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/vervoer-2025.md`.
+  `../knowledge/years/2025/entrepreneur/vervoer-2025.md`.
 - **Typical fields:** datum, vertrek- en aankomstadres, doel van de rit, zakelijke kilometers, running total, vervoermiddel.
 - **Workflow:** annual
 - **Common naming patterns:** `kilometer*.xlsx`, `km*registratie*.csv`, `kilometeradministratie*.pdf`
@@ -135,7 +135,7 @@ documents: `verliesbeschikking`,
 - **Description:** Trip record for a car in the ondernemingsvermogen, supporting
   the taxpayer's position on private kilometres for the bijtelling. Required
   record content and the bijtelling rules stay in
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/vervoer-2025.md`.
+  `../knowledge/years/2025/entrepreneur/vervoer-2025.md`.
 - **Typical fields:** datum, begin- en eindstand kilometerteller, vertrek- en aankomstadres, zakelijke of prive rit, afwijking van de gebruikelijke route, kenteken.
 - **Boundary:** A rittenregistratie evidences the private-kilometre position; it
   does not by itself settle the bijtelling. Keep the treatment as an agent
@@ -151,7 +151,7 @@ documents: `verliesbeschikking`,
 - **Boundary:** Distinct from `woz_beschikking`, which is the taxpayer's own
   home. Copy the labelled waardepeildatum and value exactly; the waardepeildatum
   the aangifte asks for stays in
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md`.
+  `../knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md`.
 - **Workflow:** annual
 - **Common naming patterns:** `woz*bedrijf*.pdf`, `woz*pand*.pdf`, `waardebeschikking*bedrijfspand*.pdf`
 
@@ -186,7 +186,7 @@ documents: `verliesbeschikking`,
   ondernemer's annual statement feeding the jaarruimte and `lijfrente_overzicht`
   for a privedeel premium overview. The premiegrondslag comes off a specific
   line of the profit chain, not off this statement; take that line from
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md`.
+  `../knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md`.
   Lijfrente premiums are never a business cost.
 - **Workflow:** annual
 - **Common naming patterns:** `lijfrente*jaaroverzicht*.pdf`, `jaaropgave*lijfrente*.pdf`, `banksparen*.pdf`
@@ -336,7 +336,7 @@ documents: `verliesbeschikking`,
   `voorlopige_aanslag_beschikking`: it is a different aanslag with its own
   bijdrage-inkomen. The bijdrage is never a business cost, in either direction.
   Percentages and the maximumbijdrage-inkomen stay in
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/zvw-2025.md`.
+  `../knowledge/years/2025/entrepreneur/zvw-2025.md`.
 - **Workflow:** annual
 - **Common naming patterns:** `zvw*.pdf`, `zorgverzekeringswet*.pdf`, `bijdrage*zvw*.pdf`
 
@@ -349,7 +349,7 @@ documents: `verliesbeschikking`,
   evidence it with the beschikking. Without it, record the gap as an open
   question; never carry a loss forward on recollection or on an earlier
   workpack. The carry-back and carry-forward windows stay in
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md`.
+  `../knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md`.
 - **Workflow:** annual
 - **Common naming patterns:** `verliesbeschikking*.pdf`, `verlies*.pdf`, `beschikking*verlies*.pdf`
 
@@ -361,7 +361,7 @@ documents: `verliesbeschikking`,
   the taxpayer enters it in a later aangifte. Record the beschikking as a source
   row and take the running balance from it; never reconstruct the balance from an earlier
   workpack. The set-off condition stays in
-  `../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md`.
+  `../knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md`.
 - **Workflow:** annual
 - **Common naming patterns:** `niet*gerealiseerde*zelfstandigenaftrek*.pdf`, `ngz*.pdf`, `beschikking*zelfstandigenaftrek*.pdf`
 
@@ -409,7 +409,7 @@ customer personal identifiers, VAT registration numbers, or payment references.
   rubric, amount, explanation and deduction treatment.
 - **Boundary:** record accepted treatment, period and calculation provenance.
   The VAT owner may obtain bounded supported arithmetic from
-  `../nl-tax-shared-resources/helpers/vat-adjustments.md`; unresolved classification/elections
+  `../helpers/vat-adjustments.md`; unresolved classification/elections
   remain named blockers. An adviser statement is not required for every
   complete car, property, mixed-use or capital-goods calculation.
 
