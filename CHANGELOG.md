@@ -14,13 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and does not talk about its own files or skills.
 - **People living abroad are no longer left without a route.** The voorlopige
   aanslag skill still does not prepare for part-year movers or nonresidents, but
-  points to the Belastingdienst's own form for people living abroad.
+  links the Belastingdienst's form for people living abroad for the right year, or
+  refers to the BelastingTelefoon Buitenland for a mid-year move or a stop.
 - **A saved voorlopige aanslag review can continue as a change**, request or stop
   without giving the same figures again.
 - **No figures from memory** in the annual return skill when the shared tax notes
   are missing, as in the other skills.
-- **Commands in the README.** Codex needs `$nl-tax-agent-skills:<name>` for a
-  plugin install. The install test now names Dutch income tax.
+- **Commands in the README.** The Codex command for a plugin install is
+  `$nl-tax-agent-skills:<name>`. The install test now names Dutch income tax.
 
 ### Changed
 

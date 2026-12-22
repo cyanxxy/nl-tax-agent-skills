@@ -20,9 +20,9 @@ preparation.
   heirs or executor to the Belastingdienst, an adviser or a notaris.
 - A [full-year resident](../nl-tax-annual-return/SKILL.md) stays on the resident route even with
   foreign income. A provisional assessment for migration or nonresidence is outside scope and an
-  M/C return cannot change or stop it. Point to the Belastingdienst's
-  [form for people living abroad](https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/hoe-vraag-ik-een-voorlopige-aanslag-aan-buiten-nederland),
-  or the BelastingTelefoon Buitenland after a mid-year move or to stop it. Handle
+  M/C return cannot change or stop it. For someone abroad all year, link that year's form for people
+  living abroad from the [year table](../nl-tax-shared-resources/reference/provisional-tax-years.md).
+  After a mid-year move, or to stop it, refer to the BelastingTelefoon Buitenland or an adviser. Handle
   [VAT](../nl-tax-vat/SKILL.md) separately.
 - **M** (`migration`) covers immigration or emigration during the year. **C** (`nonresident`) covers
   residence abroad all year with relevant Dutch income or assets. Confirm the basis before choosing. A

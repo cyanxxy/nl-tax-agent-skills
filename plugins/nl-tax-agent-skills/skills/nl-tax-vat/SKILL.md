@@ -33,13 +33,13 @@ If someone else reviews or files, check the authorization guidance in
 [return and rubrics](../nl-tax-shared-resources/knowledge/vat/return-and-rubrics.md)
 and include the reminder for the relevant business tax.
 
-Use the
-[evidence rules](../nl-tax-shared-resources/reference/evidence.md) for
+Use the [evidence rules](../nl-tax-shared-resources/reference/evidence.md) for
 statements, filed records, redaction, conflicts and note freshness.
 
 Consult only relevant notes from the [knowledge index](../nl-tax-shared-resources/knowledge-index.md).
 Cite the sources used for this year and case. A missing required note or
-`needs_review` is a **VAT source-content review** blocker. Name the note.
+`needs_review` is a **VAT source-content review** blocker. Tell
+the taxpayer which VAT topic it affects.
 Acceptance, arithmetic and live lookups cannot change its status.
 
 ## Btw-aangifte

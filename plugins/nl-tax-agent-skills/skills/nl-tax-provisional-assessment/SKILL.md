@@ -22,10 +22,10 @@ and give no tax figures from memory. For a representative, check
 Confirm Dutch residence for the entire assessment year before preparation. Make it visible before or at
 the top of any entry list. **Part-year migration or nonresidence ends provisional preparation, including
 stopzetten.** Give no calculation, workpack, file or stop instructions, but do not leave them without a
-route. The Belastingdienst has its own
-[request form for people living abroad](https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/hoe-vraag-ik-een-voorlopige-aanslag-aan-buiten-nederland),
-online or on paper, which also takes changes. That page does not cover moving mid-year or stopping, so
-refer those to the BelastingTelefoon Buitenland or an adviser. A move alone never justifies a stop, and
+route. For a request or change by someone living abroad all year, link the Belastingdienst's own form
+for that assessment year from the [year table](../nl-tax-shared-resources/reference/provisional-tax-years.md),
+online or on paper. It does not cover moving mid-year or stopping, so refer those to the
+BelastingTelefoon Buitenland or an adviser. A move alone never justifies a stop, and
 an issued payable amount stays due. Keep any supported
 [annual M/C return](../nl-tax-international-return/SKILL.md) separate. A deceased taxpayer, corporate
 return or complex treaty residence or foreign pension override also needs specialist help outside this
