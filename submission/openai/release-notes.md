@@ -1,4 +1,4 @@
-# OpenAI Plugin Directory release 0.9.2
+# OpenAI Plugin Directory release 0.9.3
 
 NL Tax Agent Skills is a skills-only plugin with five public skills
 (`nl-tax-knowledge`, `nl-tax-annual-return`, `nl-tax-provisional-assessment`,
@@ -9,13 +9,11 @@ entry, covering annual 2025 preparation, annual 2026 evidence checks and early
 estimates, provisional 2026 and 2027 requests, changes, reviews and eligible
 refund stops, and sourced rule questions.
 
-Version 0.9.2 makes first replies lead with something useful and ask fewer
-questions, points people living abroad to the Belastingdienst's own form for a
-voorlopige aanslag, splits the annual return guide so its workpack rules survive
-a long conversation, and lets a saved provisional review continue as a change.
-It adds sourced rule answers on toeslagen, paying a tax debt, payroll tax for
-employees, transfer tax, the return for someone who has died and the new Box 3
-system. Rates and thresholds already in 0.9.1 are unchanged.
+Version 0.9.3 adds draft totals for 2027 VAT periods, the one-stop-shop rules
+that change on 1 January 2027, and sourced 2026 and 2027 notes on business
+investments and company cars. It also completes the overview of 2027 changes
+and names all conditions for the research and development deduction. VAT
+preparation for 2025 and 2026 periods is unchanged.
 
 It also prepares VAT returns (`btw-aangifte`), corrections (`suppletie`),
 `opgaaf ICP`, `OSS`/`IOSS` returns, and the 2025 M- and C-biljet. The rules
@@ -43,9 +41,9 @@ or an authorized human performs every authenticated portal action.
 
 ## Draft-only previews in this package
 
-Two workflows stay draft until the Belastingdienst publishes their 2026 forms
-for the resident annual income-tax
-return 2026, and the 2026 M-biljet and C-biljet. They never claim to be
+Three workflows stay draft until the Belastingdienst publishes the form or
+explanation: the resident annual income-tax return 2026, the 2026 M-biljet and
+C-biljet, and VAT, ICP and OSS/IOSS for 2027 periods. They never claim to be
 complete or ready to file and produce no manual-entry checklist with amounts.
 
 Each workflow keeps its own workpack file per period, scheme, or form, saved

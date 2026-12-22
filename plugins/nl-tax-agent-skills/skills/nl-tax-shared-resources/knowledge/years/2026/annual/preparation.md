@@ -22,8 +22,10 @@ substitute for annual 2026 facts or schema.
 The statutory 2026 tables also apply to annual 2026 questions and early
 estimates: [Box 1 brackets and credits](../provisional/rates-and-credits.md),
 [own home](../provisional/own-home.md), [Box 2](../provisional/box2.md),
-[Zvw](../provisional/zvw-provisional-2026.md) and
-[personal deductions](../../../deductions/personal-deductions-2026-2027.md).
+[Zvw](../provisional/zvw-provisional-2026.md),
+[personal deductions](../../../deductions/personal-deductions-2026-2027.md),
+[investment deductions](../../../entrepreneur/investeringsaftrek-2026-2027.md)
+and [company car](../../../car/company-car-2026-2027.md).
 Provisional Box 3 is fictitious-only and does not replace the Box 3 rules below.
 
 ## Contents

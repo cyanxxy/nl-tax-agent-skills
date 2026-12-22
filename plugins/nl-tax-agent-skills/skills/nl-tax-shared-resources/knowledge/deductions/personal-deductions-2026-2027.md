@@ -1,6 +1,6 @@
 # Rule note: Personal deductions 2026 and 2027 (giften, zorgkosten, alimentatie, lijfrente, AOV)
 
-source_ids: bd_fisin_2027_giften, bd_fisin_2027_zorgkosten, bd_fisin_2027_partneralimentatie, bd_fisin_2027_inkomensvoorzieningen, bd_fisin_2027_studiekosten, bd_fisin_2026_giften, bd_fisin_2026_zorgkosten, bd_fisin_2026_inkomensvoorzieningen, bd_fisin_2026_studiekosten, bd_zorgkosten_kleding_beddengoed, bd_tariefsaanpassing_aftrekposten, bd_giften_hoeveel_aftrek
+source_ids: bd_fisin_2027_giften, bd_fisin_2027_zorgkosten, bd_fisin_2027_partneralimentatie, bd_fisin_2027_inkomensvoorzieningen, bd_fisin_2027_studiekosten, bd_fisin_2026_giften, bd_fisin_2026_zorgkosten, bd_fisin_2026_inkomensvoorzieningen, bd_fisin_2026_studiekosten, bd_zorgkosten_kleding_beddengoed, bd_tariefsaanpassing_aftrekposten, bd_giften_hoeveel_aftrek, rijk_2027_changes_list
 workflow: annual_return, provisional_assessment
 tax_year: 2026, 2027
 status: active
@@ -99,8 +99,31 @@ are not deductible. A written agreement helps as proof.
 
 | | 2027 | 2026 |
 |---|---:|---:|
+| Maximum jaarruimte | EUR 35,373 | EUR 35,589 |
+| Percentage of the premiegrondslag | 30% | 30% |
+| Franchise subtracted | EUR 19,892 | EUR 19,172 |
+| Maximum income counted | EUR 137,800 | EUR 137,800 |
 | Maximum reserveringsruimte | EUR 43,287 | EUR 42,753 |
 | Unused room counted from | 2017 to 2026 | 2016 to 2025 |
+| Small lijfrente: surrender without revisierente up to | EUR 5,599 | EUR 5,513 |
+
+The EUR 137,800 cap stays the same through 2032. **Source conflict:** the
+ministry's 2027 list gives EUR 43,418 as the 2027 maximum reserveringsruimte.
+Use EUR 43,287 from the Belastingdienst chapter and name both when the amount
+matters. The jaarruimte formula and the pension-accrual reduction are in
+[inkomensvoorzieningen 2025](../years/2025/entrepreneur/inkomensvoorzieningen-2025.md)
+(method only).
+
+**Extra room when a business stops** (converting stakingswinst into a
+lijfrente), maximum:
+
+| Situation at stopping | 2027 | 2026 |
+|---|---:|---:|
+| At most 5 years below AOW age; 45% or more incapacitated with payments starting within 6 months; or stopping through death | EUR 583,806 | EUR 574,867 |
+| 5 to 15 years below AOW age; or payments start immediately | EUR 291,915 | EUR 287,445 |
+| Other cases | EUR 145,967 | EUR 143,732 |
+
+Conditions apply; work out an actual stop under manual review.
 
 A payment is deductible in the year it is made, within jaarruimte and
 reserveringsruimte. Jaarruimte depends on the previous year's income and
@@ -146,3 +169,4 @@ saving. Include that credit effect when estimating a total refund (see
 - `bd_zorgkosten_kleding_beddengoed` — Extra kleding en beddengoed (prints "hoger dan € 660" for 2026; conflicts with FISIN "tenminste € 660" at exactly EUR 660): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/relatie_familie_en_gezondheid/gezondheid/aftrek_zorgkosten/overzicht_zorgkosten/extra_kleding_en_beddengoed (rolling page — checked 2026-12-21)
 - `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen (rolling page — checked 2026-12-20)
 - `bd_giften_hoeveel_aftrek` — Hoeveel aftrek krijgt u?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/aftrekposten/persoonsgebonden-aftrek/giften_aan_goede_doelen/hoeveel_aftrek_krijg_u/hoeveel_aftrek (rolling page — checked 2026-12-20)
+- `rijk_2027_changes_list` — Ministerie van Financiën, Overzicht belastingwijzigingen per 1 januari 2027 (tables 43 and 44, section 1.2.7; read 2026-12-22): https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171

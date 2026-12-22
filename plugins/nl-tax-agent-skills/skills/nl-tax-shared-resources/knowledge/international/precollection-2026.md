@@ -1,6 +1,6 @@
 # Rule note: 2026 international precollection
 
-source_ids: bd_intl_fisin_2026, bd_intl_partial_foreign_liability, bd_intl_m_notes_2026, bd_intl_m_return
+source_ids: bd_intl_fisin_2026, bd_intl_partial_foreign_liability, bd_intl_m_notes_2026, bd_intl_m_return, bd_odb_f_biljet_2026
 workflow: all
 tax_year: 2026
 status: preparation_only
@@ -16,8 +16,11 @@ taken place. Treat the 2026 M and C forms as not yet published. On
 (bd_intl_m_notes_2026) on the Belastingdienst download server, but neither
 the M-return page (bd_intl_m_return) nor the 2026 Fisin page
 (bd_intl_fisin_2026) links it, and the C 2026 explanation file names that
-follow the 2025 pattern returned "not found". When final versions of the
-2026 paper forms will be published is unconfirmed. Never use a question
+follow the 2025 pattern returned "not found". The Belastingdienst's 2026
+forms page (bd_odb_f_biljet_2026, v03 of 27 August 2026, read on 22 December
+2026) offers the M and C forms only as "90% versie" drafts and plans the
+final version for January 2027 ("volgens de huidige planning"). That is a
+planned date, not a publication. Never use a question
 number or label from a 2026 draft form. This note supports dated
 evidence collection and arithmetic reconciliation only, for a taxpayer whose
 2026 aangifte inkomstenbelasting will be a migration return (M-biljet, for
@@ -84,3 +87,4 @@ separate workflow with its own sources and consent.
 - bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel (rolling page — checked 2026-12-17)
 - bd_intl_m_notes_2026: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_m_biljet_ib3271t61fd.pdf
 - bd_intl_m_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/deels-niet-in-nederland-wonen-m-aangifte-doen (rolling page — checked 2026-12-17)
+- bd_odb_f_biljet_2026: https://odb.belastingdienst.nl/documentatie/ihz-aangifte-biljetten-2026-v03/ (2026 P, C, M and F forms; read 2026-12-22)

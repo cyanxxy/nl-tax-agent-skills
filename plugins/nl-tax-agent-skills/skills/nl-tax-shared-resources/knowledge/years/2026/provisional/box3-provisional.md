@@ -71,6 +71,12 @@ Three categories determine the belastbaar rendement for the provisional assessme
 - Includes only the non-exempt part of green investments. The 2026 green-investment exemption shown in the official box 3 example is EUR 26,715 per person / EUR 53,430 for fiscal partners.
 - Fictitious return percentage for 2026 provisional: **6.00%**
 
+**Funeral insurance (2026):** a capital insurance that pays only on death,
+such as an uitvaartverzekering, of the person, partner or a relative is not
+reported when the maximum insured capital is at most EUR 8,904 per insured. A
+policy above that counts, unless all such policies together are worth at most
+EUR 8,904.
+
 ### Categorie III -- Schulden (debts)
 
 - Include only debts that pass the official Box 3 debt screen. Examples may

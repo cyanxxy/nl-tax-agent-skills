@@ -1,6 +1,6 @@
 # Rule note: What changes in 2027
 
-source_ids: rijk_2027_changes_dec16, rijk_2027_changes_list, law_bp2027_37022, law_startups_37024, stb_2026_491_startups, bd_va2027_meewerkaftrek, bd_va2027_stakingsaftrek, bd_fisin_2027_belastingberekening, bd_fisin_2027_heffingskortingen, bd_provisional_rates_2027, bd_fisin2027_h8, bd_successie_tariefblad_2027, bd_loonheffingen_tarieven_2027, bd_nieuwsbrief_lh_2027_2, bd_fisin_2026_heffingskortingen
+source_ids: rijk_2027_changes_dec16, rijk_2027_changes_list, law_bp2027_37022, law_startups_37024, stb_2026_491_startups, bd_va2027_meewerkaftrek, bd_va2027_stakingsaftrek, bd_fisin_2027_belastingberekening, bd_fisin_2027_heffingskortingen, bd_provisional_rates_2027, bd_fisin2027_h8, bd_successie_tariefblad_2027, bd_loonheffingen_tarieven_2027, bd_nieuwsbrief_lh_2027_2, bd_fisin_2026_heffingskortingen, rijk_nieuws_rechtsvermoeden_2026, rijk_thema_rechtsvermoeden, bd_handhaving_arbeidsrelaties
 workflow: knowledge_only
 tax_year: 2026, 2027
 status: active
@@ -16,6 +16,7 @@ notes hold the conditions and the 2026 sources.
 
 - Work income, below AOW age
 - People with AOW
+- Car
 - Homeowners
 - Families
 - Self-employed
@@ -39,15 +40,21 @@ notes hold the conditions and the 2026 sources.
   raised to that amount during 2026.
 - Employers pay an extra 12% levy on a non-electric company car that is also
   used privately. Cars already provided before 1 January 2027 are exempt until
-  2031. The employer pays, not the employee.
-- The youngtimer threshold rises to **17 years** in 2027 (up from 16 years in
-  2026, when a one-year transitional decree applied to cars that reached 15 in
-  2025; `rijk_2027_changes_dec16`).
+  2031. The employer pays, not the employee. A zzp'er does not pay it; a
+  director-shareholder's BV does.
 - The targeted WKR exemption for staff discounts on products of the employer's
   own business (*branche-eigen producten*, up to 20% / EUR 500 per year through
   2026) ends on 1 January 2027; from 2027 such discounts are tax-free only if
   designated within the employer's *vrije ruimte* (`bd_nieuwsbrief_lh_2027_2`,
   `../../other-taxes/werkkostenregeling.md`).
+- Employee share options of a qualifying start-up or scale-up: from 2027 only
+  65% of the benefit built up while the employer qualifies is taxed, in
+  principle when the shares are sold rather than when they become tradable.
+- Volunteer allowance, tax-free maximum: EUR 2,200 a year and EUR 220 a month
+  in both years; per hour EUR 5.90 in 2027 (EUR 5.75 in 2026), under 21
+  EUR 3.50 (EUR 3.40).
+- Lijfrente, maximum jaarruimte: EUR 35,373 (2026: EUR 35,589); see
+  `../../deductions/personal-deductions-2026-2027.md`.
 
 Notes: `provisional/rates-and-credits.md`,
 `../../deductions/reisaftrek-openbaar-vervoer.md`.
@@ -70,6 +77,19 @@ For someone at AOW age all year:
 AOW age stays 67. Someone who reaches it during 2027 gets a first-bracket rate
 that depends on the month; see `provisional/rates-and-credits.md`.
 
+## Car
+
+| Private use of a company or business car | 2026 | 2027 |
+|---|---:|---:|
+| Car with CO2 emission | 22% | 22% |
+| New electric car, up to EUR 30,000 | 18% | 20% |
+| Youngtimer (35% of market value) when older than | 16 years | 17 years |
+
+A reduced rate already running stays for its 60 months. For entrepreneurs'
+vans the temporary 50% motorrijtuigenbelasting discount ends, and the oldtimer
+exemption is limited to vehicles first admitted before 1988. Note:
+`../../car/company-car-2026-2027.md`.
+
 ## Homeowners
 
 | | 2026 | 2027 |
@@ -78,10 +98,15 @@ that depends on the month; see `provisional/rates-and-credits.md`.
 | Top rate starts above a home value of | EUR 1,350,000 | EUR 1,370,000 |
 | Relief when there is little or no mortgage (Hillen) | 71.867% | 67.067% |
 | Maximum relief on mortgage interest | 37.56% | 38.02% |
+| Exempt payout, kapitaalverzekering eigen woning | EUR 207,500 | EUR 210,500 |
 
 Someone with a paid-off home pays a little more each year as Hillen is phased
 out. Example: forfait EUR 1,500 and no costs adds EUR 422 to income in 2026
 and EUR 494 in 2027. Note: `provisional/own-home.md`.
+
+Solar panels: the salderingsregeling ends on 1 January 2027, so power taken
+from the grid is taxed in full for energiebelasting, without offsetting what
+was fed back.
 
 Buying in 2027: overdrachtsbelasting on a home you will not live in falls from
 8% to 7%, and the startersvrijstelling limit rises from EUR 555,000 to
@@ -112,7 +137,28 @@ budget. Note: `../../other-taxes/toeslagen.md`.
 | Meewerkaftrek: 875–1,224 hours | 2% | 0.5% |
 | Meewerkaftrek: 1,225–1,749 hours | 3% | 0.75% |
 | Meewerkaftrek: 1,750 hours or more | 4% | 1% |
+| KIA: 28% up to | EUR 71,683 | EUR 72,797 |
+| KIA: maximum | EUR 20,072 | EUR 20,384 |
+| S&O-aftrek (starter addition) | EUR 15,979 (7,996) | EUR 16,228 (8,121) |
+| Threshold for food, drink and representation costs | EUR 5,700 | EUR 5,800 (Fiscale informatie 2027 prints EUR 5,700) |
 
+- **Zzp hourly rate, from 1 January 2027 (Wet rechtsvermoeden):** a
+  self-employed worker paid at a low hourly rate can invoke a legal presumption
+  of an employment contract; the client then has to show there is none. It is
+  an employment-law claim the worker makes. It is not automatic and does not
+  change the rules that decide whether someone is self-employed, for work above
+  or below the rate. The norm is EUR 39 gross per hour: the news item says
+  EUR 39 **or less**, the topic page **less than** EUR 39, so name both at
+  exactly EUR 39. The topic page's introduction says from 31 December 2026; the
+  news item and the page's own text say 1 January 2027. The presumption also
+  works with a fixed price, via the hours needed. How the Belastingdienst
+  enforces in 2027 is not stated officially on its enforcement page, which
+  covers up to 2026.
+
+- **VAT:** the rates (21% and 9%) and the KOR limit (EUR 20,000) stay the same.
+  For sales to consumers in other EU countries, what counts toward the
+  EUR 10,000 threshold and the one-stop shop (OSS) change from 1 January 2027.
+  Note: `../../vat-cross-border/oss.md`.
 - **EIA (45.5%):** adopted *Belastingplan 2027* (`law_bp2027_37022`, Art. I F),
   `bd_fisin2027_h8`, and `rijk_2027_changes_list` all specify **45.5%**. The 16
   December 2026 Rijksoverheid news summary (`rijk_2027_changes_dec16`) prints
@@ -131,7 +177,8 @@ budget. Note: `../../other-taxes/toeslagen.md`.
   change, so a provisional assessment based on earlier profit deserves a check.
 
 Notes: `provisional/winst-provisional-2027.md`,
-`provisional/zvw-provisional-2027.md`.
+`provisional/zvw-provisional-2027.md`,
+`../../entrepreneur/investeringsaftrek-2026-2027.md`.
 
 ## Savings and investments
 
@@ -143,6 +190,7 @@ Notes: `provisional/winst-provisional-2027.md`,
 | Debts | 2.70% | 2.85% (provisional) |
 | Debt threshold per person | EUR 3,800 | EUR 3,900 |
 | Exempt green investments per person | EUR 26,715 | EUR 200 |
+| Funeral insurance exempt, insured capital per insured | EUR 8,904 | EUR 9,043 |
 | Tax rate | 36% | 36% |
 
 Investors see the higher 6.38%, and holders of green funds lose nearly the
@@ -158,8 +206,10 @@ or 2028; the aim is 1 January 2029. Notes: `provisional/box3-provisional.md` and
 | Box 2 up to EUR 68,843 | 24.5% | 23.5% |
 | Box 2 above that | 31% | 29% |
 | Tax-free borrowing from the own BV | EUR 500,000 | EUR 420,000 |
+| Gebruikelijk loon, standard minimum | EUR 58,000 | EUR 60,000 |
 
-Note: `provisional/box2.md`.
+The borrowing threshold falls further, by EUR 80,000 a year to EUR 100,000 in
+2031. Note: `provisional/box2.md`.
 
 ## Gifts and inheritance
 
@@ -169,6 +219,7 @@ Note: `provisional/box2.md`.
 | Yearly gift to someone else | EUR 2,769 | EUR 2,841 |
 | Inheritance for a partner | EUR 828,035 | EUR 849,564 |
 | Inheritance for a child | EUR 26,230 | EUR 26,912 |
+| Business succession (BOR), 100% exempt up to | EUR 1,543,500 | EUR 1,583,631 |
 
 A new papieren schenking (a gift on paper, paid out at death) is no longer
 possible from 2027. Note: `../../other-taxes/erf-en-schenkbelasting.md`.
@@ -176,7 +227,7 @@ possible from 2027. Note: `../../other-taxes/erf-en-schenkbelasting.md`.
 ## Official sources
 
 - `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027
-- `rijk_2027_changes_list` — Ministerie van Financiën, Overzicht belastingwijzigingen per 1 januari 2027: https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171
+- `rijk_2027_changes_list` — Ministerie van Financiën, Overzicht belastingwijzigingen per 1 januari 2027 (read 2026-12-22): https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171
 - `law_bp2027_37022` — Belastingplan 2027 (37.022), gewijzigd voorstel van wet, Art. I F (EIA 45.5%): https://www.eerstekamer.nl/behandeling/20261112/gewijzigd_voorstel_van_wet_2
 - `stb_2026_491_startups` — Besluit inwerkingtreding Wet fiscale stimulering start-ups en scale-ups, Staatsblad 2026, 491: https://zoek.officielebekendmakingen.nl/stb-2026-491.html
 - `law_startups_37024` — Wet fiscale stimulering start-ups en scale-ups (37.024), gewijzigd voorstel van wet, Art. I B–C (aangenomen Eerste Kamer 15 December 2026): https://www.eerstekamer.nl/behandeling/20261112/gewijzigd_voorstel_van_wet_4
@@ -190,3 +241,6 @@ possible from 2027. Note: `../../other-taxes/erf-en-schenkbelasting.md`.
 - `bd_successie_tariefblad_2027` — Tariefblad 2027 erf- en schenkbelasting, definitief 15 december 2026: https://odb.belastingdienst.nl/wp-content/uploads/2026/12/Fiscale-jaargegevens-Erfbelasting-en-Schenkbelasting-2027.pdf
 - `bd_loonheffingen_tarieven_2027` — Tarieven, bedragen en percentages loonheffingen vanaf 1 januari 2027: https://download.belastingdienst.nl/belastingdienst/docs/bijlage-nieuwsbrief-loonheffingen-2027-lh2091b71fd.pdf
 - `bd_fisin_2026_heffingskortingen` — Fiscale informatie 2026 -- Heffingskortingen: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen
+- `rijk_nieuws_rechtsvermoeden_2026` — Wet rechtsvermoeden gaat vanaf 1 januari in, 18 December 2026 (read 2026-12-22): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/18/wet-rechtsvermoeden-gaat-vanaf-1-januari-in
+- `rijk_thema_rechtsvermoeden` — Rechtsvermoeden arbeidsovereenkomst op basis van uurtarief (read 2026-12-22): https://www.rijksoverheid.nl/themas/werk/zelfstandigen-zonder-personeel-zzp/rechtsvermoeden-arbeidsovereenkomst-op-basis-van-uurtarief
+- `bd_handhaving_arbeidsrelaties` — Arbeidsrelaties en handhaving door de Belastingdienst (read 2026-12-22): https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/handhaving

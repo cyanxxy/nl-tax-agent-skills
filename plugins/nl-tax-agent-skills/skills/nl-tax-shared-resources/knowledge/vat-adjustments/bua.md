@@ -2,7 +2,7 @@
 
 source_ids: bd_vat_bua_scope, bd_vat_bua_threshold, bd_vat_bua_exceptions, bd_vat_bua_contribution_policy, bd_vat_year_end_adjustments
 workflow: all
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-17"
 review_status: reviewed
@@ -33,8 +33,8 @@ no higher than EUR 227 excluding VAT, the BUA threshold does not exclude
 deduction; normal taxable-use requirements still apply. Above it, the affected
 deducted VAT is excluded, not merely VAT on the excess over the threshold.
 
-For 2025 and 2026, employee/relationship contributions do not reduce costs for
-the EUR 227 test. The removal of that reduction applies from 2024. VAT must be
+From 2024, employee/relationship contributions do not reduce costs for the
+EUR 227 test (bd_vat_bua_threshold, read 2026-12-22). VAT must be
 accounted for on contributions. Where the threshold is exceeded, VAT already
 paid on the related contribution reduces the VAT to repay on those benefits.
 Supported ordinary arithmetic is repayment = affected VAT actually deducted −

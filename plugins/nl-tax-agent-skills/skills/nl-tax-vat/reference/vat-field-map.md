@@ -1,4 +1,4 @@
-# Btw-aangifte and VAT corrections for 2025 and 2026
+# Btw-aangifte and VAT corrections for 2025 to 2027
 
 ## Contents
 
@@ -13,8 +13,8 @@ Use these references in the workpack's single table. For each applicable
 rubric, show the base excluding VAT and the VAT amount separately where
 both exist. A dash means there is no such column. Apply the
 [return explanation](../../nl-tax-shared-resources/knowledge/vat/return-and-rubrics.md)
-for this year. Actions below apply to ready returns and corrected full
-figures on a suppletie.
+for this year (2027: see *2027: draft only* in [SKILL.md](../SKILL.md)). Actions
+below apply to ready returns and corrected full figures on a suppletie.
 
 | Rubric | Meaning | Turnover / base | VAT | Action |
 |---|---|---|---|---|

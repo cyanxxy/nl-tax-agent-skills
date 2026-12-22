@@ -1,14 +1,15 @@
 ---
 name: nl-tax-vat
-description: "Btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS: prepares or checks Dutch VAT returns (omzetbelasting), VAT corrections, EU sales lists and VAT adjustments for 2025 and 2026. For sole traders (eenmanszaak, ZZP) established in the Netherlands; OSS/IOSS also for eligible non-EU suppliers using the Netherlands as identification state. Use to prepare, check or correct a filing for Mijn Belastingdienst Zakelijk; standalone VAT, KOR, rate or deadline questions go to nl-tax-knowledge."
+description: "Btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS: prepares or checks Dutch VAT returns (omzetbelasting), VAT corrections, EU sales lists and VAT adjustments for 2025 and 2026, and draft totals for 2027. For sole traders (eenmanszaak, ZZP) established in the Netherlands; OSS/IOSS also for eligible non-EU suppliers using the Netherlands as identification state. Use to prepare, check or correct a filing for Mijn Belastingdienst Zakelijk; standalone VAT, KOR, rate or deadline questions go to nl-tax-knowledge."
 compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
-argument-hint: "[2025|2026] [period] [btw|suppletie|icp|oss|ioss]"
+argument-hint: "[2025|2026|2027] [period] [btw|suppletie|icp|oss|ioss]"
 allowed-tools: Read Glob Grep
 ---
 
 # Dutch VAT filings
 
-Prepare one filing at a time for 2025 or 2026. Rules only → `nl-tax-knowledge`.
+Prepare one filing at a time for 2025, 2026 or 2027 (2027 as a draft only).
+Rules only → `nl-tax-knowledge`.
 
 - **Btw-aangifte, domestic VAT correction and opgaaf ICP** cover a
   Netherlands-established eenmanszaak/ZZP.
@@ -41,6 +42,24 @@ Cite the sources used for this year and case. A missing required note or
 `needs_review` is a **VAT source-content review** blocker. Tell
 the taxpayer which VAT topic it affects.
 Acceptance, arithmetic and live lookups cannot change its status.
+
+## 2027: draft only
+
+The Belastingdienst has not published the 2027 explanations, so a btw-aangifte,
+ICP, OSS/IOSS filing or correction **of a 2027 period** stays `draft` with the
+blocker **VAT 2027 explanation not published** (workflow registry, below).
+Still collect and total everything, show each rubric, row or country as a draft
+figure in the draft's evidence section and give the confirmed due date, which
+still applies. Give no manual-entry steps.
+
+This is not a second blocker: where a rule or note asks for the filing year's
+explanation or covers only 2025 and 2026, use the 2026 one and say it is the
+2026 basis. Apply the 2027 changes listed under *2027* in
+[return and rubrics](../nl-tax-shared-resources/knowledge/vat/return-and-rubrics.md).
+
+A correction belongs to the period corrected: 2025 and 2026 periods are
+unchanged even when filed in 2027. An amount they carry into a 2027 filing
+keeps its route and is shown in that filing's draft.
 
 ## Btw-aangifte
 
@@ -150,7 +169,7 @@ nonblocking **Warning**. Record the route and reason, checking exceptions first.
 ## Opgaaf ICP
 
 Use the [ICP note](../nl-tax-shared-resources/knowledge/vat-cross-border/icp.md)
-and only the matching year's explanation. Use the
+and only the matching year's explanation (2027: see above). Use the
 [cross-border fields and human steps](reference/cross-border-field-map.md)
 for both ICP and OSS/IOSS.
 
@@ -207,8 +226,8 @@ domestic, exempt and zero-rated sales. Resolve special cases before readiness.
 
 For IOSS check import route, intrinsic consignment value (at most €150),
 separate transport/insurance and excise exclusion. Exclude EU warehouse stock.
-Use payment acceptance for timing. For relevant 2026 sales check customs
-duty and handling fee charged at sale against the confirmed taxable base.
+Use payment acceptance for timing. For relevant 2026 and 2027 sales check
+customs duty and handling fee charged at sale against the confirmed taxable base.
 Keep uncertain fee applicability open. Never calculate customs liabilities
 or apply the 2026 addendum to 2025.
 
@@ -236,7 +255,8 @@ and the
 Keep unresolved treatment, form coverage, verification and control differences
 in draft. In all four drafts use `## Evidence and checks` with evidence,
 groupings and calculations preserved for resume. Withhold actionable entry
-values. When asked for manual steps in draft, list **only blockers**.
+values. When asked for manual steps in draft, list **only blockers** in place of
+the steps; totals labelled as draft may still be shown.
 
 For a confirmed, current `review_ready` filing, give the final workpack and
 manual steps in one turn when explicitly requested together. Reference its

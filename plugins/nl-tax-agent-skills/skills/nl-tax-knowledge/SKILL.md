@@ -18,7 +18,7 @@ You (the taxpayer) do every step in Mijn Belastingdienst yourself; the assistant
 
 - Income tax: the annual returns for 2025 and 2026 and the voorlopige aanslag
   for 2026 and 2027. Includes ZZP, Box 1–3, partners, credits and deductions.
-- VAT for 2025 and 2026: returns, corrections, KOR, VAT adjustments, ICP and
+- VAT for 2025 to 2027: returns, corrections, KOR, VAT adjustments, ICP and
   OSS/IOSS.
 - Migration (M-biljet) and nonresident (C-biljet) returns: 2025 rules and 2026
   evidence.

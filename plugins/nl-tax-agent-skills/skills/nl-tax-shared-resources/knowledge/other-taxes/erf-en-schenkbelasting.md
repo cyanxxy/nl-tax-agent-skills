@@ -1,6 +1,6 @@
 # Rule note: Erfbelasting and schenkbelasting (inheritance and gift tax), 2025 to 2027
 
-source_ids: bd_erfbelasting_tarieven_2026, bd_erfbelasting_tarieven_2025, bd_erfbelasting_vrijstelling_2026, bd_erfbelasting_vrijstelling_2025, bd_erfbelasting_pensioenimputatie, bd_erfbelasting_aangiftetermijn, bd_erfbelasting_belastingrente, bd_erfbelasting_aangifteplicht, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_vrijstelling_2025, bd_schenken_dure_studie, bd_schenkbelasting_aangiftetermijn, bd_belastingrente_percentages, bd_successie_tariefblad_2027, rijk_2027_changes_dec16
+source_ids: bd_erfbelasting_tarieven_2026, bd_erfbelasting_tarieven_2025, bd_erfbelasting_vrijstelling_2026, bd_erfbelasting_vrijstelling_2025, bd_erfbelasting_pensioenimputatie, bd_erfbelasting_aangiftetermijn, bd_erfbelasting_belastingrente, bd_erfbelasting_aangifteplicht, bd_schenkbelasting_vrijstelling_2026, bd_schenkbelasting_vrijstelling_2025, bd_schenken_dure_studie, bd_schenkbelasting_aangiftetermijn, bd_belastingrente_percentages, bd_successie_tariefblad_2027, rijk_2027_changes_dec16, rijk_2027_changes_list
 workflow: knowledge_only
 tax_year: 2025, 2026, 2027
 status: active
@@ -76,6 +76,12 @@ The value is the annual payment times an age factor, less 30% latent income
 tax. The page gives the age-factor table and an example (EUR 12,000 a year at
 age 64: factor 10, value EUR 84,000, reduction EUR 42,000). AOW and Anw have no
 effect. The 2025 minimum is not stated on the page read.
+
+### Business succession (BOR)
+
+The exemption covers 100% of the value of the business up to EUR 1,583,631 in
+2027 (EUR 1,543,500 in 2026); in 2027 75% applies above that. The conditions
+are not in these notes.
 
 ## Filing the aangifte erfbelasting
 
@@ -169,3 +175,4 @@ year. Do not treat each parent as a separate giver.
 - `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente (rolling page — checked 2026-12-17)
 - `bd_successie_tariefblad_2027` — Tariefblad 2027 erf- en schenkbelasting, definitief 15 december 2026: https://odb.belastingdienst.nl/wp-content/uploads/2026/12/Fiscale-jaargegevens-Erfbelasting-en-Schenkbelasting-2027.pdf
 - `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027
+- `rijk_2027_changes_list` — Ministerie van Financiën, Overzicht belastingwijzigingen per 1 januari 2027 (table 30; read 2026-12-22): https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171

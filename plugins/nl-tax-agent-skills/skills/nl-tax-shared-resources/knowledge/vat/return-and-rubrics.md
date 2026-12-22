@@ -1,8 +1,8 @@
 # Rule note: VAT return preparation and rubric mapping
 
-source_ids: bd_vat_return_walkthrough, bd_vat_rubric_structure, bd_vat_return_obligation, bd_vat_return_deadlines, bd_vat_rounding, bd_vat_domestic_reverse_charge, bd_vat_eu_acquisitions, bd_vat_non_eu_services, bd_vat_icp, bd_vat_eu_b2c_goods, bd_zakelijk_login_machtigen, bd_vat_return_explanation, bd_vat_private_only_use, law_awr
+source_ids: bd_vat_return_walkthrough, bd_vat_rubric_structure, bd_vat_return_obligation, bd_vat_return_deadlines, bd_vat_rounding, bd_vat_domestic_reverse_charge, bd_vat_eu_acquisitions, bd_vat_non_eu_services, bd_vat_icp, bd_vat_eu_b2c_goods, bd_zakelijk_login_machtigen, bd_vat_return_explanation, bd_vat_private_only_use, law_awr, rijk_2027_changes_list
 workflow: all
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-20"
 review_status: reviewed
@@ -16,6 +16,7 @@ These notes support bounded preparation of a btw-aangifte (VAT return for omzetb
 
 ## Contents
 
+- 2027
 - Period, obligation, and deadline
 - Supported entries
 - Rounding and handoff
@@ -23,11 +24,25 @@ These notes support bounded preparation of a btw-aangifte (VAT return for omzetb
 - Official sources
 - Extended preparation links
 
+## 2027
+
+- **No 2027 explanation yet:** the newest "Toelichting bij de btw-aangifte" is
+  the 2026 edition (`bd_vat_return_explanation`, read 2026-12-22). The rubrics
+  below are the 2026 basis for a 2027 period, not a confirmed 2027 form.
+- **Deadlines** for every 2027 period are published (next section).
+- **Unchanged figures:** `rijk_2027_changes_list` (tabel 34) gives for 2027 VAT
+  rates of 21% and 9%, a KOR turnover limit of EUR 20,000 and a registration
+  threshold for small businesses of EUR 2,200. It names no VAT rule change for
+  2027, but it lists main changes only, so that does not prove nothing changes.
+- **Changed from 1 January 2027:** the one-stop shop and the EUR 10,000
+  threshold for sales to EU consumers, see
+  [the OSS note](../vat-cross-border/oss.md).
+
 ## Period, obligation, and deadline
 
 Establish VAT registration, the actual assigned period, and any invitation or portal notice. A ready or received return must be submitted even where no tax is payable. A true nil return requires no reportable turnover, input VAT, reverse charge, acquisitions, or adjustments; a zero net result alone is insufficient. KOR and exclusively exempt activities need separate screening.
 
-For Dutch resident entrepreneurs, the public deadline table (bd_vat_return_deadlines, page version of 15 December 2026) gives these return and payment deadlines: Q4 2026, 31 January 2027; November 2026, 31 December 2026; December 2026, 31 January 2027; annual 2026, 31 March 2027. Its 2027 rows follow the same pattern: a monthly or quarterly deadline is the last day of the month after the period, and the annual 2027 deadline is 31 March 2028. Verify the user's assigned period and official deadline. Foreign-established entrepreneur deadlines are different.
+For Dutch resident entrepreneurs, the public deadline table (bd_vat_return_deadlines, page version of 15 December 2026) gives these return and payment deadlines: Q4 2026, 31 January 2027; November 2026, 31 December 2026; December 2026, 31 January 2027; annual 2026, 31 March 2027. Its 2027 rows follow the same pattern: a monthly or quarterly deadline is the last day of the month after the period (January 2027: 28 February 2027; Q1 2027: 30 April 2027; read 2026-12-22), and the annual 2027 deadline is 31 March 2028. Verify the user's assigned period and official deadline. Foreign-established entrepreneur deadlines are different.
 
 The public table lists only periods whose deadline has not yet passed: in that
 version it starts at November 2026, Q4 2026 and annual 2026. Earlier periods
@@ -61,7 +76,7 @@ The Belastingdienst explanation of the btw-aangifte for entrepreneurs in the Net
 
 Rubrics 1c, 3a and 3c are outside this table. The explanation describes 1c as only for a sports canteen that chooses the 13% flat rate, 3a as goods exported to countries outside the EU, and 3c as installation or assembly of goods in another EU country and EU distance sales taxed in the destination country and reported via direct foreign VAT registration (not via OSS).
 
-**EUR 10,000 threshold for EU consumer (B2C) distance sales and digital/TBE services (`bd_vat_eu_b2c_goods`, `bd_vat_return_explanation`):** For an entrepreneur established in **only one EU member state** (the Netherlands, with no fixed establishment in another EU member state), if total combined EU B2C distance sales of goods plus qualifying digital/TBE services (excluding VAT) did **not exceed EUR 10,000 in the previous calendar year and do not exceed EUR 10,000 in the current calendar year** — and the entrepreneur has not opted into destination-country VAT — Dutch VAT applies and the sales go in **rubriek 1 (1a/1b)** of the Dutch VAT return (they do **not** go in rubriek 3c and do **not** block return readiness). Once the EUR 10,000 threshold is exceeded (or the entrepreneur opts in, or has a fixed establishment in another EU country), destination-country VAT applies from the crossing supply onward and is reported either via OSS (not in rubriek 3c) or via direct foreign VAT registration (reported in rubriek 3c). Installation/assembly supplies in another EU country are never covered by the EUR 10,000 threshold and always stay separate. For an applicable 1c, 3a or 3c item, the plugin does not prepare the figure: it stays a named blocker unless the taxpayer or adviser supplies it with provenance.
+**EUR 10,000 threshold for EU consumer (B2C) distance sales and digital/TBE services (`bd_vat_eu_b2c_goods`, `bd_vat_return_explanation`):** For an entrepreneur established in **only one EU member state** (the Netherlands, with no fixed establishment in another EU member state), if total combined EU B2C distance sales of goods plus qualifying digital/TBE services (excluding VAT) did **not exceed EUR 10,000 in the previous calendar year and do not exceed EUR 10,000 in the current calendar year** — and the entrepreneur has not opted into destination-country VAT — Dutch VAT applies and the sales go in **rubriek 1 (1a/1b)** of the Dutch VAT return (they do **not** go in rubriek 3c and do **not** block return readiness). Once the EUR 10,000 threshold is exceeded (or the entrepreneur opts in, or has a fixed establishment in another EU country), destination-country VAT applies from the crossing supply onward and is reported either via OSS (not in rubriek 3c) or via direct foreign VAT registration (reported in rubriek 3c). For 2027 the OSS note changes what counts toward the threshold. Installation/assembly supplies in another EU country are never covered by the EUR 10,000 threshold and always stay separate. For an applicable 1c, 3a or 3c item, the plugin does not prepare the figure: it stays a named blocker unless the taxpayer or adviser supplies it with provenance.
 
 Keep the calculated payable/refundable result separate from entered fields: 5a minus 5b. The explanation says the return program calculates the amount to pay or reclaim automatically ("Totaal te betalen of terug te vragen"); neither it nor the current public resident walkthrough establishes a universal 5c or 5g identifier for that result. Match the actual form's displayed total label; do not fabricate a numbered total field or reuse a historical form layout.
 
@@ -100,6 +115,7 @@ A ZZP'er or eenmanszaak logs in to Mijn Belastingdienst Zakelijk with DigiD or e
 - bd_vat_return_explanation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting (rolling page — checked 2026-12-20)
 - bd_vat_private_only_use: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aftrekken/privegebruik/uitsluitend_privegebruik (rolling page — checked 2026-12-20)
 - law_awr: https://wetten.overheid.nl/BWBR0002320/2026-10-01
+- rijk_2027_changes_list: https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171
 
 ## Extended preparation links
 

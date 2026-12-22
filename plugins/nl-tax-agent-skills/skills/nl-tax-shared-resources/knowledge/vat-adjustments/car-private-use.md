@@ -2,7 +2,7 @@
 
 source_ids: bd_vat_car_private_use, bd_vat_car_commuting, bd_vat_car_policy, bd_vat_car_ib_2025, bd_vat_car_ib_2026, bd_vat_computer_private_use
 workflow: all
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-17"
 review_status: reviewed
@@ -13,7 +13,8 @@ on 16 and 17 December 2026. No human or tax-professional review has taken
 place. Where two official sources disagree, this note says so and the point
 is a manual review item.
 
-These are VAT rules for both years, separate from income-tax
+The cited VAT pages state these rules without a year limit (read 2026-12-22), so
+they cover 2025, 2026 and 2027. They are separate from income-tax
 bijtelling. An IB no-bijtelling conclusion is not proof of no VAT private use.
 VAT commuting includes travel between home and a fixed workplace; ordinary
 customer-site travel is not automatically commuting.

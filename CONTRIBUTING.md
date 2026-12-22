@@ -54,7 +54,7 @@ plugins/nl-tax-agent-skills/
     nl-tax-annual-return/           # resident annual return (2025; 2026 draft); owns its workpack
     nl-tax-provisional-assessment/  # voorlopige aanslag 2026 and 2027; owns its workpack
     nl-tax-international-return/    # M/C return (2025; 2026 draft); one workpack per year and form
-    nl-tax-vat/                     # btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS (2025 and 2026); one workpack per filing identity
+    nl-tax-vat/                     # btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS (2025 and 2026; 2027 draft); one workpack per filing identity
 evals/claude-plugin/                # Claude eval cases (cowork-*/prompt.md + graders), staged into a plugin copy for runs
 evals/nl-tax-agent-skills/fixtures/ # repository-only scenarios (OpenAI submission test cases)
 submission/openai/build_bundle.py   # builds the ChatGPT ZIP (CI)
@@ -342,7 +342,7 @@ Re-verify the sources of each active workflow before its filing season.
 **Annual 2026** and the **2026 M and C returns** stay `draft` until their
 official forms are published (`maximum_readiness` in `workflow-scopes.yaml`);
 all other active pairs (**annual return 2025**, **provisional assessment 2026
-and 2027**, **VAT return/correction, ICP and OSS/IOSS for 2025 and 2026**, and
+and 2027**, **VAT return/correction, ICP and OSS/IOSS for 2025 and 2026** (2027 draft), and
 **2025 M and C returns**) can reach `review_ready`. Each workflow's `tax_years`
 list in `workflow-scopes.yaml` says which years it prepares; the other
 workflows get 2027 once the official 2027 rules and forms are checked. Never

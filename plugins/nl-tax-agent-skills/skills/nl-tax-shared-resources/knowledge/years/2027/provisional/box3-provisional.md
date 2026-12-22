@@ -104,6 +104,12 @@ treated as aftrekbare schulden.
   exemption counts as a box 3 asset.
 - Fictitious return percentage for 2027 provisional: **6.38%** (already fixed).
 
+**Funeral insurance (2027):** a capital insurance that pays only on death,
+such as an uitvaartverzekering, of the person, partner or a relative is not
+reported when the maximum insured capital is at most EUR 9,043 per insured. A
+policy above that counts, unless all such policies together are worth at most
+EUR 9,043.
+
 ### Categorie III -- Schulden (debts)
 
 - Include only debts that pass the official Box 3 debt screen. Examples may

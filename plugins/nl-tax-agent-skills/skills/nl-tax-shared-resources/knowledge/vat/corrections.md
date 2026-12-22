@@ -2,7 +2,7 @@
 
 source_ids: bd_vat_corrections, bd_vat_suppletie_explanation, bd_vat_return_deadlines
 workflow: all
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-17"
 review_status: reviewed
@@ -45,6 +45,6 @@ These skills prepare the evidence, route, rubric reconciliation, and handoff. Th
 
 ## Official sources
 
-- bd_vat_corrections: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/aangifte_corrigeren/aangifte_corrigeren
-- bd_vat_suppletie_explanation: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_suppletie_btw_ob1431t21pl.pdf
+- bd_vat_corrections: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/aangifte_corrigeren/aangifte_corrigeren (read 2026-12-22)
+- bd_vat_suppletie_explanation: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_suppletie_btw_ob1431t21pl.pdf (January 2025 edition, read 2026-12-22)
 - bd_vat_return_deadlines: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/uiterste-aangifte-en-betaaldatums (rolling page — checked 2026-12-17)

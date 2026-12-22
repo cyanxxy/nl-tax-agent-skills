@@ -20,7 +20,7 @@ sections that apply to the taxpayer's case.
 | State | `generation_confirmed` | `readiness` | Primary table heading | Status line and entry guidance |
 |---|---|---|---|---|
 | **Unfinished checkpoint** (saved mid-collection) | `false` | `draft` | `## Evidence and checks` | `Draft — in progress — not for filing`. Keeps all sourced facts and calculations for resume; no `## Manual steps` and no actionable entry rows. |
-| **Confirmed draft** | `true` | `draft` | **Annual 2025 & provisional request/change:** `## What to enter and check`<br>**Draft VAT / correction / ICP / OSS / international 2025 & annual/international 2026:** `## Evidence and checks` | `Draft — <N> open item(s) — not for filing`. Annual 2025 and provisional request/change may show known manual steps alongside prominent **Blockers**. Draft VAT/ICP/OSS/international keep full evidence, groupings and calculations for resume, but withhold actionable entry amounts and list **only** blockers when asked for manual steps. Annual 2026 and international 2026 never produce manual steps. |
+| **Confirmed draft** | `true` | `draft` | **Annual 2025 & provisional request/change:** `## What to enter and check`<br>**Draft VAT / correction / ICP / OSS / international 2025 & annual/international 2026:** `## Evidence and checks` | `Draft — <N> open item(s) — not for filing`. Annual 2025 and provisional request/change may show known manual steps alongside prominent **Blockers**. Draft VAT/ICP/OSS/international keep full evidence, groupings and calculations for resume, but withhold actionable entry amounts and list **only** blockers in place of manual steps when asked for them; totals labelled as draft may still be shown. Annual 2026, international 2026 and VAT 2027 never produce manual steps. |
 | **Confirmed ready** | `true` | `review_ready` | **Entry workflows:** `## What to enter and check`<br>**Non-entry outcomes** (provisional `review` / `stopzetten`, VAT correction `letter` route): `## Review summary` or `## Outcome` | **Entry workflows:** `Ready for your check and manual entry` (manual steps allowed on request, including in the same turn if explicitly requested together).<br>**Non-entry outcomes:** `Ready for your review` (never claim portal entry when there is no entry table). |
 | **Stale after material change** | `false` (`stale:` set) | `draft` | Existing table frozen with top `STALE` line | `STALE — predates the change to <fact> (<YYYY-MM-DD>); regenerate before use.` Entry guidance suspended until fresh confirmation and regeneration (see `../runtime-workpack-files.md`). |
 
@@ -80,7 +80,7 @@ post-filing receipt reminders.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "3.0"
-plugin_version: "0.9.2"
+plugin_version: "0.9.3"
 workflow: annual_2025
 tax_year: 2025
 updated_at: "2026-12-22"
@@ -134,9 +134,9 @@ Every numeric or screening fact carries a traceable source:
   `Q#` remains, and no workflow ceiling or manual-review blocker forces `draft`.
 - **Blockers:** missing required facts (`?` / blocking `Q#`), unresolved tax
   treatment, classification or allocation, missing or `needs_review` notes,
-  unpublished 2026 forms (`Annual 2026 form and definitive figures pending`,
-  `International 2026 form not published`), stale outputs, or a passed
-  `stopzetten` cutoff.
+  unpublished forms or explanations (`Annual 2026 form and definitive figures
+  pending`, `International 2026 form not published`, `VAT 2027 explanation not
+  published`), stale outputs, or a passed `stopzetten` cutoff.
 - **Warnings:** confirmed items to double-check in the portal (confirmed
   business profit forecast, confirmed partner split, accepted assumption `A#`),
   nonmaterial payment-booking checks, material official-page discrepancies

@@ -1,6 +1,6 @@
 # Rule note: Own home for voorlopige aanslag 2026
 
-source_ids: bd_fisin_2026_eigen_woning, bd_eigenwoningforfait_2025_2026, bd_eigenwoningforfait_multiple_homes, bd_own_home_deduction_cap_2026, bd_tariefsaanpassing_aftrekposten, bd_woz_value_provisional_2026, bd_provisional_change_2026, bd_hypotheekrenteaftrek_conditions, bd_own_home_deductible_costs, bd_temporary_two_homes_interest
+source_ids: bd_fisin_2026_eigen_woning, bd_eigenwoningforfait_2025_2026, bd_eigenwoningforfait_multiple_homes, bd_own_home_deduction_cap_2026, bd_tariefsaanpassing_aftrekposten, bd_woz_value_provisional_2026, bd_provisional_change_2026, bd_hypotheekrenteaftrek_conditions, bd_own_home_deductible_costs, bd_temporary_two_homes_interest, rijk_2027_changes_list
 workflow: annual_return, provisional_assessment
 tax_year: 2026
 status: active
@@ -15,6 +15,7 @@ review_basis: agent_verified
 - Eigenwoningforfait 2026
 - Aftrek wegens geen of geringe eigenwoningschuld
 - Tariefsaanpassing eigen woning 2026
+- Kapitaalverzekering eigen woning
 - Mortgage interest estimates
 - Workpack handling
 - Official sources
@@ -82,6 +83,13 @@ If Box 1 taxable income before the listed deductions (`I + P`) exceeds EUR 78,42
 - The official form calculates the final correction; the workpack should flag likely applicability and show the source-backed parameters.
 - Keep the correction in a separate review table; it does not change `box1_own_home_balance`.
 
+## Kapitaalverzekering eigen woning
+
+The exemption for a payout of a kapitaalverzekering, spaarrekening or
+beleggingsrecht eigen woning is at most EUR 207,500 per person in 2026
+(`rijk_2027_changes_list`). Conditions apply and a payout is a manual-review
+item; the policy is not a Box 3 asset.
+
 ## Mortgage interest estimates
 
 For `provisional_assessment`, use current mortgage terms, expected 2026 payment schedules, and known interest-rate changes to estimate deductible mortgage interest. For `annual_return` 2026 early preparation, record actual 2026 statements as actuals where available and label only projected figures as estimates. For post-2013 mortgages, flag manual confirmation that the loan is repaid at least linearly or annuitair within 30 years.
@@ -112,3 +120,4 @@ Also inventory expected or paid qualifying financing costs and periodic erfpacht
 - `bd_hypotheekrenteaftrek_conditions` — Mag ik mijn hypotheekrente altijd aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hypotheekrente-aftrekken (rolling page — checked 2026-12-17)
 - `bd_own_home_deductible_costs` — Eigen woning - welke kosten mag ik aftrekken?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/eigen-woning-aftrekbare-kosten (rolling page — checked 2026-12-17)
 - `bd_temporary_two_homes_interest` — Ik heb tijdelijk 2 woningen - hoe zit het dan met de hypotheekrenteaftrek?: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tijdelijk-2-woningen-renteaftrek (rolling page — checked 2026-12-17)
+- `rijk_2027_changes_list` — Ministerie van Financiën, Overzicht belastingwijzigingen per 1 januari 2027 (table 20; read 2026-12-22): https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171

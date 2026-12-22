@@ -175,7 +175,7 @@ says to avoid offering many options.
   - `nl-tax-international-return`: M and C returns (2025; 2026 evidence only
     until the forms are published);
   - `nl-tax-vat`: btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS (2025 and
-    2026).
+    2026; 2027 draft).
 - There is no separate intake, field-mapping or checklist skill: each
   preparation skill owns its workflow from the first question to the
   manual-entry list.

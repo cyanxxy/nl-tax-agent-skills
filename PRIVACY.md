@@ -60,7 +60,7 @@ your working folder:
   aanslag, and `workspace/nl-tax-provisional-2027-workpack.md` for the 2027
   voorlopige aanslag;
 - `workspace/nl-tax-annual-2026-workpack.md` for the draft annual return 2026;
-- `workspace/nl-tax-vat-<year>-<period>-workpack.md` for a 2025/2026 VAT
+- `workspace/nl-tax-vat-<year>-<period>-workpack.md` for a 2025, 2026 or draft 2027 VAT
   return, and `workspace/nl-tax-vat-correction-<year>-<period>-workpack.md`
   for a VAT correction;
 - `workspace/nl-tax-icp-<year>-<period>-workpack.md` for an ICP

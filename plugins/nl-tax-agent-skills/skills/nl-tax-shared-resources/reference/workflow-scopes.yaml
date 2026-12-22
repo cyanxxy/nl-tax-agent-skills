@@ -59,45 +59,73 @@ workflows:
 
   vat_return:
     owner: nl-tax-vat
-    tax_years: [2025, 2026]
+    tax_years: [2025, 2026, 2027]
     identity_keys: [period]
-    identity_pattern: '^vat_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
+    identity_pattern: '^vat_(?P<tax_year>2025|2026|2027)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     path: workspace/nl-tax-vat-{year}-{period}-workpack.md
     title: VAT return (btw-aangifte)
-    maximum_readiness: review_ready
-    manual_steps: review_ready_only
+    maximum_readiness:
+      2025: review_ready
+      2026: review_ready
+      2027: draft
+    manual_steps:
+      2025: review_ready_only
+      2026: review_ready_only
+      2027: not_allowed
+    draft_blocker_2027: VAT 2027 explanation not published
 
   vat_correction:
     owner: nl-tax-vat
-    tax_years: [2025, 2026]
+    tax_years: [2025, 2026, 2027]
     identity_keys: [period]
     routes: [suppletie, next_return, letter, human_review]
-    identity_pattern: '^vat_correction_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
+    identity_pattern: '^vat_correction_(?P<tax_year>2025|2026|2027)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     path: workspace/nl-tax-vat-correction-{year}-{period}-workpack.md
     title: VAT correction (suppletie / next return)
-    maximum_readiness: review_ready
-    manual_steps: review_ready_only
+    maximum_readiness:
+      2025: review_ready
+      2026: review_ready
+      2027: draft
+    manual_steps:
+      2025: review_ready_only
+      2026: review_ready_only
+      2027: not_allowed
+    draft_blocker_2027: VAT 2027 explanation not published
 
   icp:
     owner: nl-tax-vat
-    tax_years: [2025, 2026]
+    tax_years: [2025, 2026, 2027]
     identity_keys: [period]
-    identity_pattern: '^icp_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
+    identity_pattern: '^icp_(?P<tax_year>2025|2026|2027)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     path: workspace/nl-tax-icp-{year}-{period}-workpack.md
     title: EU sales list (opgaaf ICP)
-    maximum_readiness: review_ready
-    manual_steps: review_ready_only
+    maximum_readiness:
+      2025: review_ready
+      2026: review_ready
+      2027: draft
+    manual_steps:
+      2025: review_ready_only
+      2026: review_ready_only
+      2027: not_allowed
+    draft_blocker_2027: VAT 2027 explanation not published
 
   oss:
     owner: nl-tax-vat
-    tax_years: [2025, 2026]
+    tax_years: [2025, 2026, 2027]
     identity_keys: [scheme, period]
     schemes: [union, non_union, ioss]
-    identity_pattern: '^(?=oss_(?:(?:union|non_union)_\d{4}_Q[1-4]|ioss_\d{4}_M(?:0[1-9]|1[0-2]))$)oss_(?P<scheme>union|non_union|ioss)_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2]))$'
+    identity_pattern: '^(?=oss_(?:(?:union|non_union)_\d{4}_Q[1-4]|ioss_\d{4}_M(?:0[1-9]|1[0-2]))$)oss_(?P<scheme>union|non_union|ioss)_(?P<tax_year>2025|2026|2027)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2]))$'
     path: workspace/nl-tax-oss-{scheme}-{year}-{period}-workpack.md
     title: OSS / IOSS return
-    maximum_readiness: review_ready
-    manual_steps: review_ready_only
+    maximum_readiness:
+      2025: review_ready
+      2026: review_ready
+      2027: draft
+    manual_steps:
+      2025: review_ready_only
+      2026: review_ready_only
+      2027: not_allowed
+    draft_blocker_2027: VAT 2027 explanation not published
 
   international:
     owner: nl-tax-international-return

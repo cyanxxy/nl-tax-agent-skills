@@ -1,6 +1,6 @@
 # Rule note: Winst uit onderneming in the voorlopige aanslag 2027
 
-source_ids: ola_va2027_schatting_winst, ola_va2027_winst_als_ondernemer, bd_fisin2027_h8, bd_fisin_2027_belastingberekening, bd_provisional_review_2027, bd_provisional_change_2027, bd_provisional_carryover_2027, bd_provisional_annual_renewal, bd_tariefsaanpassing_aftrekposten, bd_own_home_deduction_cap_2027, bd_fisin_2027_winst_verlies
+source_ids: ola_va2027_schatting_winst, ola_va2027_winst_als_ondernemer, bd_fisin2027_h8, bd_fisin_2027_belastingberekening, bd_provisional_review_2027, bd_provisional_change_2027, bd_provisional_carryover_2027, bd_provisional_annual_renewal, bd_tariefsaanpassing_aftrekposten, bd_own_home_deduction_cap_2027, bd_fisin_2027_winst_verlies, rijk_2027_changes_list
 workflow: provisional_assessment
 tax_year: 2027
 status: active
@@ -72,6 +72,8 @@ from `onderneming.geschatte_winst`.**
 | Mkb-winstvrijstelling | 12.7% of the winst after the ondernemersaftrek |
 | Income threshold above which the tariefsaanpassing applies | EUR 80,819 |
 | Tariefsaanpassing percentage (maximum relief rate in the highest bracket) | 11.48% (38.02%) |
+| Aftrek speur- en ontwikkelingswerk: urencriterium, S&O-verklaring and at least 500 own hours of recognised S&O work (starter test: `../../2025/entrepreneur/ondernemersaftrek.md`) | EUR 16,228, plus EUR 8,121 for starters |
+| Threshold for food, drink, representation and similar costs | EUR 5,800 (chapter 7 prints EUR 5,700); or deduct 80% of them |
 | Urencriterium | at least 1,225 hours |
 | Verlaagd urencriterium (startersaftrek bij arbeidsongeschiktheid) | at least 800 hours, but not more than 1,225 |
 
@@ -96,9 +98,13 @@ Notes on these rows:
   `bd_tariefsaanpassing_aftrekposten` and `bd_own_home_deduction_cap_2027`. Do
   not reuse the 2026 figures. The Belastingdienst calculates the reduction
   itself.
-- The chapter gives no 2027 table for the kleinschaligheidsinvesteringsaftrek
-  (only the EUR 450 minimum per asset). Investeringsaftrek stays an item the
-  taxpayer estimates inside the one profit figure.
+- Investeringsaftrek is part of the one profit figure. The 2027 KIA table, EIA
+  and MIA are in
+  [investeringsaftrek](../../../entrepreneur/investeringsaftrek-2026-2027.md).
+- So is private use of a car of the business: see
+  [company car](../../../car/company-car-2026-2027.md).
+- The two figures for the cost threshold come from the ministry's 2027 list
+  (EUR 5,800) and Fiscale informatie 2027 (EUR 5,700); name both.
 - **Lowered 2027 stakingsaftrek and meewerkaftrek:** adopted Bill 37.024 and
   live 2027 provisional form help reduce maximum stakingsaftrek to **EUR 908**
   and meewerkaftrek to **0.32% / 0.5% / 0.75% / 1%** (while `bd_fisin2027_h8`
@@ -195,3 +201,4 @@ stops. Stopping with stakingswinst is a manual-review item.
 - `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen (rolling page — checked 2026-12-17)
 - `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning (rolling page — checked 2026-12-17)
 - `bd_fisin_2027_winst_verlies` — Fiscale informatie 2027 -- Winst-en-verliesrekening en balans: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/winst_en_verliesrekening_en_balans
+- `rijk_2027_changes_list` — Ministerie van Financiën, Overzicht belastingwijzigingen per 1 januari 2027 (tables 22 and 23; read 2026-12-22): https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171
