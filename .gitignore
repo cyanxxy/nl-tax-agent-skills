@@ -9,6 +9,7 @@ evidence/
 *.jpeg
 *.png
 !plugins/**/assets/*.png
+!.github/assets/*.png
 *.heic
 *.tif
 *.tiff
