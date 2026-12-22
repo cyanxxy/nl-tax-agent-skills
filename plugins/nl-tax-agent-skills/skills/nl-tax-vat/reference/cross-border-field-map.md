@@ -14,7 +14,7 @@ discrepancy with both sources.
 ## ICP amounts and corrections
 
 Follow the [ICP explanation for the filing year](../../nl-tax-shared-resources/knowledge/vat-cross-border/icp.md)
-(2027: see *2027: draft only* in [SKILL.md](../SKILL.md)).
+(2027: see *2027 periods* in [SKILL.md](../SKILL.md)).
 Keep a stable customer alias (`customer_01`), official two-letter VAT country
 code (`EL` Greece, `XI` Northern Ireland goods only), kind, rubric, period,
 net amount excluding VAT and source. For corrections add original period

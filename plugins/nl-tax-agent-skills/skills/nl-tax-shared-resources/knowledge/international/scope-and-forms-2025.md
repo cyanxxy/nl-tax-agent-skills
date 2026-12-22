@@ -128,7 +128,7 @@ questions 46 and 47, M question 80) both explanations use the rate on the
 loan's start date and allow the average exchange rate of De Nederlandsche
 Bank (DNB). Record per item the
 original amount, currency, rate, rate date, rate source and EUR derivation.
-An unresolved conversion or period treatment remains a draft gap.
+An unresolved conversion or period treatment stays an open item.
 
 ## Partial foreign tax liability (30%-bewijsregel)
 

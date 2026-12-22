@@ -196,9 +196,8 @@ uncertainty or plan to file. Reconcile annually if filed.
 
 Use [workflow identities](../nl-tax-shared-resources/reference/workflow-scopes.yaml) and the
 [workpack contract](../nl-tax-shared-resources/reference/workpack.md) for confirmation, readiness and
-the single table. Confirmed draft requests and changes may show known steps on request beside prominent
-blockers. Review and stopzetten have no entry map. When ready, both use `Ready for your review`
-(stopzetten uses `## Outcome`). Use `## Evidence and checks` for their drafts. Give stop steps only for
+the single table. After confirmation, give known steps on request with open items first. Review and stopzetten have no entry map. When ready, both use `Ready for your review`
+(stopzetten uses `## Outcome`). Give stop steps only for
 an eligible confirmed refund outcome on request, using the field reference.
 Apply workpack file rules for consent, corrections, stale outputs and resume. Background, scheduled
 or delegated work is read-only on a user-named saved workpack and requires main-conversation

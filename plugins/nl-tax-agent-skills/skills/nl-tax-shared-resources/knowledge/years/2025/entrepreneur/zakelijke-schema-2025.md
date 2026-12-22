@@ -93,7 +93,7 @@ The division is load-bearing for the field map:
   taxpayer what the screen requests; once the taxpayer reports what the screen
   asks (recorded with `U:` provenance for that case), that clears the screen
   blocker locally without promoting it to universal schema. While unresolved,
-  keep the map `draft` with `business-section schema review`.
+  keep that row open with `business-section schema review`.
 - Therefore: do **not** create manual-entry field ids for computed form outputs
   (belastbare winst, zelfstandigenaftrek, startersaftrek, total
   ondernemersaftrek, MKB-winstvrijstelling, or the computed KIA deduction

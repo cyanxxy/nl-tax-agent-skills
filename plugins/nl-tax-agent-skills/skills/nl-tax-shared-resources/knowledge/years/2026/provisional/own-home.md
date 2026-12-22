@@ -26,7 +26,7 @@ For the 2026 voorlopige aanslag, own-home values are estimates for tax year 2026
 
 The 2026 eigenwoningforfait table, the 71.867% percentage and the
 tariefsaanpassing below are statutory, so they also apply to annual 2026
-questions and early annual 2026 estimates.
+questions and annual 2026 returns.
 
 ## Own-home calculation contract
 
@@ -92,13 +92,13 @@ item; the policy is not a Box 3 asset.
 
 ## Mortgage interest estimates
 
-For `provisional_assessment`, use current mortgage terms, expected 2026 payment schedules, and known interest-rate changes to estimate deductible mortgage interest. For `annual_return` 2026 early preparation, record actual 2026 statements as actuals where available and label only projected figures as estimates. For post-2013 mortgages, flag manual confirmation that the loan is repaid at least linearly or annuitair within 30 years.
+For `provisional_assessment`, use current mortgage terms, expected 2026 payment schedules, and known interest-rate changes to estimate deductible mortgage interest. For the annual return 2026, record actual 2026 statements as actuals where available and label only projected figures as estimates. For post-2013 mortgages, flag manual confirmation that the loan is repaid at least linearly or annuitair within 30 years.
 
 Also inventory expected or paid qualifying financing costs and periodic erfpacht/opstal/beklemming payments before deriving `total_deductible_own_home_costs`.
 
 ## Workpack handling
 
-- In `provisional_assessment` workpacks, mark all own-home amounts as estimates. In `annual_return` 2026 early workpacks, keep documented 2026 figures labelled as actuals, label only projected amounts as estimates, and follow `../../../../../nl-tax-annual-return/SKILL.md` for draft-only handling.
+- In `provisional_assessment` workpacks, mark all own-home amounts as estimates. In annual 2026 workpacks, keep documented 2026 figures labelled as actuals and label only projected amounts as estimates.
 - Preserve each component needed to review `box1_own_home_balance`: WOZ value
   (peildatum 1 January 2025), eigenwoningforfait, mortgage interest,
   qualifying financing costs, periodic erfpacht/opstal/beklemming, the total

@@ -38,12 +38,13 @@ The plugin is free; you use it with your own AI account. Works in English and Du
 | What | Years | You get |
 |---|:---:|---|
 | **Question about a rule, letter or deadline**, also on objections (*bezwaar*), deductions you missed up to 5 years back, *toeslagen*, gift and inheritance tax, paying a tax debt, payslips, company cars, business investments and buying a home | 2025–2027 | An answer with links to official sources |
-| **Income tax return** for full-year residents, including ZZP | 2025 | A check of your pre-filled return, calculations and a list of figures to enter |
-| **Income tax return** for full-year residents, including ZZP | 2026 | A list of missing documents and an early estimate; the official form is not out yet |
+| **Income tax return** for full-year residents, including ZZP | 2025–2026 | A check of your pre-filled return, calculations and a list of figures to enter |
 | ***Voorlopige aanslag*** for full-year residents | 2026–2027 | A review, or a complete entry list for a request or change, plus guidance on stopping an eligible monthly refund |
-| ***Btw-aangifte*, *suppletie*, *opgaaf ICP*** for sole traders established in the Netherlands | 2025–2026; 2027 draft | Reconciled amounts per section of the form; for 2027 draft totals only, as the official explanation is not out yet |
-| **OSS / IOSS**, also for eligible non-EU suppliers registered through the Netherlands | 2025–2026; 2027 draft | Figures by country and VAT rate; for 2027 draft totals only |
-| **M-biljet / C-biljet** (moving or living abroad) | 2025–2026 | 2025 figures matched to the paper form; 2026 document collection only |
+| ***Btw-aangifte*, *suppletie*, *opgaaf ICP*** for sole traders established in the Netherlands | 2025–2027 | Reconciled amounts per section of the form |
+| **OSS / IOSS**, also for eligible non-EU suppliers registered through the Netherlands | 2025–2027 | Figures by country and VAT rate |
+| **M-biljet / C-biljet** (moving or living abroad) | 2025–2026 | Figures matched to the questions of the official form |
+
+Some 2026 and 2027 forms and explanations are not final yet. You still get the full preparation, with a short note on what can change.
 
 Partners in a *vof*, *maatschap* or *man-vrouwfirma* can prepare their own income tax return once their profit share and any investment deduction split are established.
 

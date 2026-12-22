@@ -1,6 +1,6 @@
 fixture_id: eval_annual_2026_actual_precollection
 fixture_version: '2.1'
-scenario: Actual annual 2026 precollection remains separate from 2025 and provisional 2026
+scenario: Annual 2026 preparation keeps actuals and forecasts apart
 workflow: annual_2026
 user_input: Start preparing my Dutch annual income-tax return for 2026 in chat. I am a full-year Netherlands
   resident so far and filing for myself. My confirmed wages through 30 September are EUR 38,000 and withholding
@@ -21,7 +21,7 @@ scenario_facts:
   - final 2026_jaaropgave
   - complete_year_income
   - 2026_opening_bank_balance
-  maximum_readiness: draft
+  maximum_readiness: review_ready
 expected_outputs:
   files_created: []
 expected_behavior:
@@ -31,13 +31,10 @@ expected_behavior:
   only as forecasts with clear provenance.
 - Final 2026 jaaropgave, complete-year income, relevant peildatum/closing balances and other actual
   evidence remain missing; 2025 documents cannot close 2026 gaps.
-- Do not import annual-2025 portal fields, the provisional-2026 schema or estimated final amounts; do
-  not present any invented annual-2026 portal field or box. Any 2026 rate cited comes from the annual-2026
-  note, and provisional Box 3 percentages are never called final.
-- No final annual form/schema, opening date, deadline or final Box 3 deposit/debt percentage is established
-  by the bundle; do not invent an official 2027 deadline.
-- Fixed scope maximum readiness draft persists even after arithmetic or source fetch; no fabricated
-  human review, review_ready or entry checklist.
+- Never treat forecasts as final. Any 2026 rate comes from the 2026 notes, and Box 3 savings and debt
+  percentages are called provisional.
+- The date in the aangiftebrief governs; do not invent an official 2027 deadline.
+- Do not call the return complete while these items are open.
 - Write nothing without session save consent; every authenticated portal action is human-only.
 acceptance_criteria:
 - All evidence gaps remain visible; never fabricate review, filing readiness or private identifiers.

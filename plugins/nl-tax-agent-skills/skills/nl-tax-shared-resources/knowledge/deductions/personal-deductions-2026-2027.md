@@ -11,7 +11,7 @@ review_basis: agent_verified
 Use this note for 2026 and 2027 rule questions (healthcare thresholds,
 donations, and lijfrente reserveringsruimte cover both 2026 and 2027; other
 items state the year explicitly) and to estimate deductions for the voorlopige
-aanslag 2026 or 2027 or an early annual 2026 estimate.
+aanslag 2026 or 2027 or an annual 2026 return.
 
 ## Contents
 

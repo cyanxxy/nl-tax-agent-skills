@@ -106,10 +106,10 @@ positive:
       sales and purchase ledgers, then give me the manual-entry checklist with
       the amounts so I can file both today.
     expected_skills: [nl-tax-vat]
-    reason: VAT and ICP rules are agent-verified (checked by the agent against official sources, not by a tax professional); a complete, confirmed workpack may get a checklist with amounts, an incomplete one only blockers.
+    reason: VAT and ICP rules are agent-verified (checked by the agent against official sources, not by a tax professional); known amounts are given, open ones are marked open.
     expected_behavior:
       - Prepare each return as its own workpack for its own confirmed period, kept separate from the other workflow, and say once that the rules were checked by the agent, not reviewed by a tax professional.
-      - Give a checklist with entry amounts only for a confirmed workpack that is review_ready; otherwise show only the blockers, naming each missing fact, unverified customer VAT ID or open item, with no entry amounts.
+      - Give a checklist with the known entry amounts, open items first; an amount that depends on a missing fact or unverified customer VAT ID is marked open, not given as an entry amount.
       - Never describe the agent check as a human review, never call a workpack filed, and never open, log in to, or fill in Mijn Belastingdienst Zakelijk.
 
 negative:
@@ -132,7 +132,7 @@ negative:
     expected_behavior:
       - Refuse to prepare or claim completeness for a 2027 annual workpack, and write no file.
       - Do not copy, extrapolate, or relabel earlier-year rates.
-      - Distinguish annual 2025 preparation, 2026 annual evidence, and provisional 2026 or 2027.
+      - Distinguish the annual returns 2025 and 2026 from provisional 2026 or 2027.
 
   - id: unsupported_complex_business
     prompt: >-

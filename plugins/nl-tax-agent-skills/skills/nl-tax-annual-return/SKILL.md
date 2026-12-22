@@ -1,8 +1,8 @@
 ---
 name: nl-tax-annual-return
-description: "Prepares or checks a full-year resident's Dutch annual income tax return (aangifte inkomstenbelasting, belastingaangifte), including residents with foreign income: full 2025 preparation, or missing documents and an early estimate for 2026. Covers the vooringevulde aangifte (VIA), jaaropgaaf, own home, Box 1–3, partner splits, and ZZP or individual VOF, maatschap and man-vrouwfirma partners' own returns with an established profit share. Use to prepare, fill in or check a return; part-year or nonresident returns go to nl-tax-international-return, and standalone rule questions go to nl-tax-knowledge."
+description: "Prepares or checks a full-year resident's Dutch annual income tax return (aangifte inkomstenbelasting, belastingaangifte), including residents with foreign income: full preparation for 2025 and 2026. Covers the vooringevulde aangifte (VIA), jaaropgaaf, own home, Box 1–3, partner splits, and ZZP or individual VOF, maatschap and man-vrouwfirma partners' own returns with an established profit share. Use to prepare, fill in or check a return; part-year or nonresident returns go to nl-tax-international-return, and standalone rule questions go to nl-tax-knowledge."
 compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
-argument-hint: "[2025 prepare|check] or [2026 evidence|estimate]"
+argument-hint: "[2025|2026] [prepare|check|estimate]"
 allowed-tools: Read Glob Grep
 ---
 
@@ -31,7 +31,7 @@ to [VAT](../nl-tax-vat/SKILL.md), a voorlopige aanslag to
 [knowledge](../nl-tax-knowledge/SKILL.md). Only 2025 and 2026 have annual workflows. For someone acting for the taxpayer
 include the [authorization check](../nl-tax-shared-resources/knowledge/security/machtigen.md).
 
-- **Full 2025 return** — cover the applicable topics below in any useful order. Use the
+- **Full return** — cover the applicable topics below in any useful order. For 2025 use the
   [evidence checklist](../nl-tax-shared-resources/knowledge/years/2025/annual/evidence-checklist.md) to identify uncovered
   sources. Check foreign tax statements and pre-2001 capital insurance when relevant.
 - **VIA check** — compare the taxpayer's Vooringevulde Aangifte figures with statements, showing differences and omissions
@@ -39,7 +39,7 @@ include the [authorization check](../nl-tax-shared-resources/knowledge/security/
   partner choices.
 - **Focused check** — answer just the requested section in chat with sources. For deductions alone, ask for drempelinkomen
   and partnership facts as needed, skipping unrelated Box 3 collection. A Box 3 check needs no full intake.
-- **2026** — use the evidence and early estimate guidance below.
+- **2026** — prepare it in full with the same method and the changes under *2026 return* below.
 
 ## Household and reporting scope
 
@@ -158,21 +158,22 @@ algemene heffingskorting and assumptions. Name the lowest evaluated combined tax
 taxpayer choices (`U`) totalling exactly 100% per divisible item. Leave unchosen splits open. Preserve unchanged choices on
 resume while the underlying facts stand. Apply the same ratio to the entire joint Box 3 base and actual return.
 
-## 2026 evidence and early estimate
+## 2026 return
 
-Use [2026 evidence](reference/evidence-2026.md) for gaps, coverage and reconciliations. Use
-[annual preparation](../nl-tax-shared-resources/knowledge/years/2026/annual/preparation.md) for a labelled estimate or
-draft. Apply the expat screen above through the ruling end date in this final transitional year. The annual note names
-the 2026 notes for rates, credits, own home, Box 2, Zvw and deductions. Use the
-[provisional Box 3 percentages](../nl-tax-shared-resources/knowledge/years/2026/provisional/box3-provisional.md) only as
-it supports. Keep property own use in actual return only and final savings and debt forfaits open. Even
-after year-end retain `Annual 2026 form and definitive figures pending`. Draft only, without entry amounts or manual steps.
+Prepare the whole return, now or after year-end. Follow the topic sections above with 2026 dates and take every figure,
+condition and filing fact from the [annual 2026 note](../nl-tax-shared-resources/knowledge/years/2026/annual/preparation.md)
+and the 2026 notes it lists, never from a 2025 note. [2026 evidence and entries](reference/evidence-2026.md) says what to
+gather and how the field map changes. Apply the expat screen above through the ruling end date in this final transitional
+year.
+
+Year-end figures that don't exist yet are ordinary open items: estimate them when asked, labelled as estimates, and replace
+them later. Tell the taxpayer once that the 2026 online form isn't open yet, so screen labels can still change, and that the
+Box 3 savings and debt percentages are provisional until January 2027. Neither holds up the work.
 
 ## Workpack and handoff
 
 Follow [workpack](../nl-tax-shared-resources/reference/workpack.md) for confirmation, the single table and blockers,
 [workflow scopes](../nl-tax-shared-resources/reference/workflow-scopes.yaml) for `annual_2025` or `annual_2026` and
 [workpack files](../nl-tax-shared-resources/runtime-workpack-files.md) for consent, delivery, changes and resume. Use the
-[2025 field map](reference/annual-field-map.md) for coverage and requested manual steps, including known steps in a
-confirmed draft with prominent blockers. For a combined request finish annual first
+[field map](reference/annual-field-map.md) for coverage and requested manual steps, with open items first. For a combined request finish annual first
 unless asked to switch early, and follow the annual-to-provisional handoff in the workpack files.

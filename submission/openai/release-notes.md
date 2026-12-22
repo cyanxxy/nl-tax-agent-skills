@@ -5,18 +5,18 @@ NL Tax Agent Skills is a skills-only plugin with five public skills
 `nl-tax-international-return`, and `nl-tax-vat`) backed by an internal
 `nl-tax-shared-resources` bundle. It prepares source-traceable Dutch tax
 workpacks for manual Mijn Belastingdienst and Mijn Belastingdienst Zakelijk
-entry, covering annual 2025 preparation, annual 2026 evidence checks and early
-estimates, provisional 2026 and 2027 requests, changes, reviews and eligible
+entry, covering the annual returns 2025 and 2026, provisional 2026 and 2027 requests, changes, reviews and eligible
 refund stops, and sourced rule questions.
 
-Version 0.9.3 adds draft totals for 2027 VAT periods, the one-stop-shop rules
+Version 0.9.3 prepares the resident annual return 2026, the 2026 M- and
+C-biljet and 2027 VAT periods in full, with entry lists. It adds the one-stop-shop rules
 that change on 1 January 2027, and sourced 2026 and 2027 notes on business
 investments and company cars. It also completes the overview of 2027 changes
 and names all conditions for the research and development deduction. VAT
-preparation for 2025 and 2026 periods is unchanged.
+rules for 2025 and 2026 periods are unchanged.
 
 It also prepares VAT returns (`btw-aangifte`), corrections (`suppletie`),
-`opgaaf ICP`, `OSS`/`IOSS` returns, and the 2025 M- and C-biljet. The rules
+`opgaaf ICP`, `OSS`/`IOSS` returns, and the 2025 and 2026 M- and C-biljet. The rules
 come from official Belastingdienst pages checked mostly by AI, not by a tax
 professional, and each workflow and saved workpack says so once. Skills
 pre-approve only read tools; whether the host asks before a consented save
@@ -25,8 +25,7 @@ nothing is written by default, reading a saved workpack is kept separate from
 consent to keep updating it, and each owning skill keeps its own workpack,
 with manual steps added on request.
 
-Annual 2026 workpacks collect evidence and can show a labelled early estimate;
-2026 M/C workpacks collect evidence only. Provisional
+Provisional
 review and refund stopping produce their own outputs without an entry table.
 Submitted documents should be redacted. Typed amounts are also accepted.
 A changed fact invalidates earlier outputs until they are regenerated.
@@ -39,12 +38,12 @@ or submission capability. That boundary applies even when Chrome, computer
 use, connectors, credentials, or user permission are available: the taxpayer
 or an authorized human performs every authenticated portal action.
 
-## Draft-only previews in this package
+## Forms that are not final yet
 
-Three workflows stay draft until the Belastingdienst publishes the form or
-explanation: the resident annual income-tax return 2026, the 2026 M-biljet and
-C-biljet, and VAT, ICP and OSS/IOSS for 2027 periods. They never claim to be
-complete or ready to file and produce no manual-entry checklist with amounts.
+The online annual return 2026, the final 2026 M and C forms and the 2027 VAT
+explanations are not out yet, and the 2026 Box 3 percentages for savings and
+debts are provisional. The plugin prepares these on the latest official version
+and says once what can still change.
 
 Each workflow keeps its own workpack file per period, scheme, or form, saved
 only with the user's consent. VAT, ICP, and OSS filings are made by the

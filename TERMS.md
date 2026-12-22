@@ -16,11 +16,11 @@ reviewed by a human tax professional. The plugin tells you this when you use
 it, and flags material points where two official pages disagree so you can
 check them yourself.
 
-The annual income-tax return 2026 and the 2026 M and C returns are **draft
-previews**: the Belastingdienst has not published those forms yet, so the
-plugin prepares evidence and an early estimate for annual 2026 and collects
-evidence only for 2026 M and C, never presents them as complete or ready to
-file, and gives no manual-entry steps with amounts.
+Some 2026 and 2027 forms, explanations and percentages are not final yet: the
+online annual return 2026, the final 2026 M and C forms, the 2026 Box 3
+percentages for savings and debts, and the 2027 VAT explanations. The plugin
+prepares these filings on the latest official version and says what can still
+change. Check them against the final form before you file.
 
 Tax treaties, elections, valuations, and specialist calculations that the
 plugin does not support need a qualified tax professional.

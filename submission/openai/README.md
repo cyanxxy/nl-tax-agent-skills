@@ -50,8 +50,8 @@ together at release. A GitHub release does not establish directory availability.
 
 - The bundled rules come from official sources checked mostly by AI, not
   reviewed by a tax professional. Check disclosure, workflow-specific readiness,
-  consent and redaction. Annual 2026 covers evidence and a labelled early estimate; M/C 2026 covers
-  evidence only.
+  consent and redaction. Where a 2026 or 2027 form is not final, check that the full
+  preparation is given with a one-line note.
 - Real-host smoke scenarios for these workflows live in
   `evals/claude-plugin/`: `cowork-vat-return-draft`,
   `cowork-vat-correction-periods`, `cowork-vat-adjustments-first-use-2026`,
@@ -92,7 +92,7 @@ be completed by repository validation alone:
 | ChatGPT Work web | Upload fixture documents and confirm nothing is written without consent; after consent, deliver the one workpack as a downloadable file and resume by attaching it in a new task, without claiming local-computer access. |
 | ChatGPT Work desktop | Use only a selected local test folder; confirm the default writes nothing, then after consent keep exactly one workpack file per workflow and period, at the path that workflow's SKILL.md declares (for example `workspace/nl-tax-annual-2025-workpack.md`, `workspace/nl-tax-provisional-2026-workpack.md`, or, for a VAT period, `workspace/nl-tax-vat-<year>-<period>-workpack.md`), current in place, and verify that a second period never overwrites the first period's file. |
 | Codex desktop | Install from the repository marketplace in a fresh task and verify the five public skills (`nl-tax-knowledge`, `nl-tax-annual-return`, `nl-tax-provisional-assessment`, `nl-tax-international-return`, `nl-tax-vat`) are discoverable, and that `nl-tax-shared-resources` is not surfaced as a standalone workflow. Ask naturally for a human-only checklist and verify no skill name or slash command is required. |
-| Agent-verified gate | Run a Q3 2026 VAT return and an ICP declaration; verify the agent-verified notice appears once per conversation and once in each saved workpack; ask for a manual-entry checklist with an open fact and verify only blockers are shown, then complete the facts and verify the checklist carries amounts without repeating the notice. Run an annual 2026 draft and verify its checklist shows blockers only. |
+| Agent-verified gate | Run a Q3 2026 VAT return and an ICP declaration; verify the agent-verified notice appears once per conversation and once in each saved workpack; ask for a manual-entry checklist with an open fact and verify the known amounts are shown with the open item first and no amount for it, then complete the facts and verify the full list without repeating the notice. Run an annual 2026 return and verify it gives an entry list and says once what is not final. |
 | Invocation policy | Verify `nl-tax-shared-resources` does not trigger implicitly. Verify the skill that owns the workflow writes the manual-entry checklist itself, without a handoff, and only when the user explicitly asks for it or accepts its offer. |
 | No-shell path | Complete a fixture with Python and shell unavailable, recording agent-performed checks. |
 | Save and resume | Decline the first save offer, later ask to save, continue in a new task from the saved or attached workpack, and verify no answered screening question is asked again and no copy or variant file appears. |

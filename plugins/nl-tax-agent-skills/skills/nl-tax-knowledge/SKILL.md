@@ -65,9 +65,9 @@ conversation.
   deductions) answer both annual and provisional 2026 questions, although most
   sit in the `provisional/` folder. Box 3 differs: the voorlopige aanslag uses
   the fictitious method only; for the annual return use the annual 2026 note.
-- For a note marked `needs_review`, such as annual 2026, say once that it is a
-  draft and not a filing position. The 2026 annual, M and C forms are not
-  published yet, so a calculated 2026 annual result is an early estimate.
+- For annual 2026 Box 3, say once that the savings and debt percentages are
+  provisional until January 2027. For a note marked `needs_review`, say once
+  which point is unsettled.
 - Apply a note's "Developer instruction" and "Common failure" sections without
   quoting them.
 - Box 3, annual 2025: explain both methods. The official filing environment

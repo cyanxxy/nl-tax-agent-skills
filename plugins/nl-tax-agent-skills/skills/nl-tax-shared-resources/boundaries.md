@@ -22,8 +22,8 @@ unless the taxpayer asks.
   local adviser.
 - When official pages disagree, use the note's primary figure. Mention the
   difference in one sentence only if it changes the result by more than about
-  €50 (or changes a route or deadline); a source discrepancy does not keep a
-  workpack or checklist in draft. For amounts, this replaces stricter conflict
+  €50 (or changes a route or deadline); a source discrepancy is not an
+  open item. For amounts, this replaces stricter conflict
   wording in a note.
 
 ## 2. Human-only authenticated portal

@@ -1,6 +1,6 @@
 interface:
   display_name: "Dutch International Tax Return"
-  short_description: "Prepare a 2025 M- or C-biljet, or collect 2026 evidence."
+  short_description: "Prepare your 2025 or 2026 M- or C-biljet."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#21468B"

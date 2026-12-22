@@ -13,8 +13,8 @@ Use these references in the workpack's single table. For each applicable
 rubric, show the base excluding VAT and the VAT amount separately where
 both exist. A dash means there is no such column. Apply the
 [return explanation](../../nl-tax-shared-resources/knowledge/vat/return-and-rubrics.md)
-for this year (2027: see *2027: draft only* in [SKILL.md](../SKILL.md)). Actions
-below apply to ready returns and corrected full figures on a suppletie.
+for this year (2027: see *2027 periods* in [SKILL.md](../SKILL.md)). Actions
+below apply to returns and to corrected full figures on a suppletie.
 
 | Rubric | Meaning | Turnover / base | VAT | Action |
 |---|---|---|---|---|
@@ -73,7 +73,7 @@ unchanged applicable rubrics. Record one route for the original period.
 | `suppletie` | Enter corrected full columns above. Enter `vat.correction.previous_balance` only here under *Totaalbedrag eerdere btw-aangifte over dit tijdvak*, the confirmed net VAT already declared. |
 | `next_return` | Show signed carry components by original rubric and column with original and destination year/period. Only the destination return gives the combined entries. |
 | `letter` | Human follow-up under `## Outcome`. No portal entry amounts. |
-| `human_review` | Draft with the unsettled route or treatment named. |
+| `human_review` | Prepare the known figures and name the unsettled route or treatment as the open item. |
 
 On a suppletie, check `vat.total.balance` against *Eindtotaal* and
 `vat.correction.delta` against *Totaal te betalen* or the actual refund

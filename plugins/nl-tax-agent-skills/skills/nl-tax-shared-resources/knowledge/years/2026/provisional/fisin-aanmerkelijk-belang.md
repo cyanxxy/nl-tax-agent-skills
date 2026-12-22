@@ -10,7 +10,7 @@ review_basis: agent_verified
 
 ## Rule
 
-For 2026 provisional-assessment workpacks and early annual 2026 estimates, use
+For 2026 provisional-assessment workpacks and annual 2026 returns, use
 the FISIN substantial-interest
 doctrine as the year-specific reference for Box 2 review questions and
 allocation notes.
@@ -48,7 +48,7 @@ regular benefit amount in a provisional workpack.
 
 Do not treat this as portal automation support. Use it only to prepare manual
 questions, calculations, evidence prompts, and field-mapping notes for the
-2026 provisional assessment or an early annual 2026 estimate.
+2026 provisional assessment or an annual 2026 return.
 
 ## Official sources
 

@@ -1,11 +1,11 @@
-# What to gather for the 2026 resident return
+# 2026 resident return: evidence and entries
 
 For “what am I missing?” give the covered periods, gaps and where to find
 each missing figure. Separate actual coverage dates, interim figures and
 forecasts, even after year-end. Record whether the year has ended, which
 annual statements are final and any filing notice. Use the
 [annual 2026 note](../../nl-tax-shared-resources/knowledge/years/2026/annual/preparation.md)
-and exact topic sources for treatment. A general index cannot establish a rule.
+and exact topic sources for treatment.
 
 ## Evidence by situation
 
@@ -49,10 +49,20 @@ and exact topic sources for treatment. A general index cannot establish a rule.
   credits, withholding, prepayments and refunds to show the likely settlement.
   Show Zvw separately and identify which gaps could change the result.
 
-## Draft only
+## Entries: field map changes for 2026
 
-Label estimates and list remaining evidence and rule gaps. The final savings
-and debt forfaits are unconfirmed. Keep `Annual 2026 form and definitive figures pending`
-as a blocker after year-end too. Use `## Evidence and checks` with conceptual
-`annual2026.<fact>` reference keys (never published portal field IDs), no final
-liability and no manual steps.
+Use the [field map](annual-field-map.md) and its field IDs for 2026 too, with these changes:
+
+| Rows | 2026 |
+|---|---|
+| Own home | WOZ at valuation date 1 January 2025; loans at 31 December 2026 |
+| Box 3 | Balances at 1 January 2026 |
+| Actual return, bonds and loans | Include accrued interest (meegekochte of aangegroeide rente) at 1 January and 31 December in the value change |
+| Actual return, own use of property (new) | `box3.werkelijk_rendement_eigen_gebruik` — Bijtelling eigen gebruik. Enter. Days available for own use and the chosen method |
+| Business | Same rubrieken from the finalized 2026 jaarstukken; 2026 deductions |
+| Manual steps | Select **Aangifte inkomstenbelasting 2026** |
+
+The accrued-interest and own-use items come from the 2026 paper form. Ask for the
+live label when the online return opens. Give known amounts as entries; mark an
+estimate `(estimate)` in its row and keep the statement that will replace it as an
+open item.

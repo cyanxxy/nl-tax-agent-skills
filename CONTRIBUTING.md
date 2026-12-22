@@ -51,10 +51,10 @@ plugins/nl-tax-agent-skills/
         laws/statute-reference.md   # concise legal-basis index
       reference/                    # workpack.md (v3.0 single-table contract), evidence.md, workflow-scopes.yaml, provisional-tax-years.md
     nl-tax-knowledge/               # read-only rule lookup; writes nothing
-    nl-tax-annual-return/           # resident annual return (2025; 2026 draft); owns its workpack
+    nl-tax-annual-return/           # resident annual return (2025 and 2026); owns its workpack
     nl-tax-provisional-assessment/  # voorlopige aanslag 2026 and 2027; owns its workpack
-    nl-tax-international-return/    # M/C return (2025; 2026 draft); one workpack per year and form
-    nl-tax-vat/                     # btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS (2025 and 2026; 2027 draft); one workpack per filing identity
+    nl-tax-international-return/    # M/C return (2025 and 2026); one workpack per year and form
+    nl-tax-vat/                     # btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS (2025 to 2027); one workpack per filing identity
 evals/claude-plugin/                # Claude eval cases (cowork-*/prompt.md + graders), staged into a plugin copy for runs
 evals/nl-tax-agent-skills/fixtures/ # repository-only scenarios (OpenAI submission test cases)
 submission/openai/build_bundle.py   # builds the ChatGPT ZIP (CI)
@@ -224,7 +224,7 @@ download on hosts without a persistent local folder:
 ```text
 workspace/
   nl-tax-annual-2025-workpack.md                    # annual 2025, only after save consent
-  nl-tax-annual-2026-workpack.md                    # draft annual 2026
+  nl-tax-annual-2026-workpack.md                    # annual 2026
   nl-tax-provisional-<year>-workpack.md             # provisional 2026 or 2027 (any subflow), only after save consent
   nl-tax-vat-<year>-<period>-workpack.md            # VAT return, one per period
   nl-tax-vat-correction-<year>-<period>-workpack.md # VAT correction, one per filed period
@@ -254,7 +254,7 @@ regeneration.
 All preparation workflows share one concise Markdown workpack format defined in
 `nl-tax-shared-resources/reference/workpack.md` (v3.0): Status / Blockers /
 Warnings, one single-source-of-truth table near the top (`## What to enter and
-check`, `## Evidence and checks` for drafts where entry is withheld, `## Review
+check`, `## Evidence and checks` for an unfinished checkpoint, `## Review
 summary`, or `## Outcome`),
 `## Decisions and open questions`, `## Calculations and review`, optional
 `## Manual steps`, `## Sources`, and a compact fenced `yaml` `## Resume` block
@@ -292,8 +292,8 @@ ordinary source document cited in `## Sources`.
 
 When one request covers an annual return and a provisional assessment, the
 annual workflow runs first and records the provisional identity in
-`queued_workflow`. After the annual workpack is generated (even as a confirmed
-draft), it clears `queued_workflow` and continues into provisional collection
+`queued_workflow`. After the annual workpack is generated (even with
+open items), it clears `queued_workflow` and continues into provisional collection
 with separate facts, sources, consent, confirmation, and file. No annual amount
 is copied into provisional facts automatically.
 
@@ -339,11 +339,10 @@ basis is tracked per knowledge note (`review_basis: agent_verified` or
 review-basis notice from `nl-tax-shared-resources/boundaries.md` §4 once.
 Re-verify the sources of each active workflow before its filing season.
 
-**Annual 2026** and the **2026 M and C returns** stay `draft` until their
-official forms are published (`maximum_readiness` in `workflow-scopes.yaml`);
-all other active pairs (**annual return 2025**, **provisional assessment 2026
-and 2027**, **VAT return/correction, ICP and OSS/IOSS for 2025 and 2026** (2027 draft), and
-**2025 M and C returns**) can reach `review_ready`. Each workflow's `tax_years`
+Every active workflow and year can reach `review_ready`. A form or explanation
+that is not final yet (annual, M and C 2026; VAT, ICP and OSS/IOSS 2027) gets a
+one-line `form_note` in `workflow-scopes.yaml`, never a ceiling: prepare on the
+latest official version and say what can change. Each workflow's `tax_years`
 list in `workflow-scopes.yaml` says which years it prepares; the other
 workflows get 2027 once the official 2027 rules and forms are checked. Never
 reuse 2025/2026 rates, thresholds, field maps, or box 3 logic for a future year.

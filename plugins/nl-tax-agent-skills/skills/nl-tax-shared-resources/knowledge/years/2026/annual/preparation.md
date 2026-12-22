@@ -1,26 +1,20 @@
 # Rule note: annual income-tax 2026 preparation
 
-source_ids: bd_annual2026_fisin, bd_annual2026_calculation, bd_annual2026_box1_rates, bd_annual2026_business, bd_annual2026_deductions, bd_annual2026_actual_return, bd_annual2026_forfait_status, bd_annual2026_mkb, bd_annual2026_partial_foreign_liability
+source_ids: bd_annual2026_fisin, bd_annual2026_calculation, bd_annual2026_box1_rates, bd_annual2026_business, bd_annual2026_deductions, bd_annual2026_actual_return, bd_intl_m_notes_2026, bd_annual2026_mkb, bd_annual2026_partial_foreign_liability
 workflow: annual_return
 tax_year: 2026
-status: preparation_only
-last_checked: "2026-10-02"
-review_status: needs_review
+status: active
+last_checked: "2026-12-22"
+review_status: reviewed
 review_basis: agent_verified
-form_published: false
 
-This note supports preparing the resident annual income-tax return for 2026
-(aangifte inkomstenbelasting 2026). Public research on 2 October 2026 supports
-draft preparation only, because the annual 2026 form and definitive figures are
-not published. Collect actual coverage and pending year-end statements, such as
-the jaaropgaaf from each employer or benefit payer and year-end bank and debt
-statements. A final annual return needs actual full-year facts and the exact
-annual schema. No filing-season opening or personal deadline is established
-here. Provisional 2026 estimates and the reviewed resident 2025 schema cannot
-substitute for annual 2026 facts or schema.
+For the resident annual return 2026 (aangifte inkomstenbelasting 2026), in full.
+On 22 December 2026 the online return wasn't open, and no opening date or
+personal deadline was found; the date in the aangiftebrief governs. Year-end
+documents, such as the jaaropgaaf and the closing bank and debt statements,
+are open items until they arrive.
 
-The statutory 2026 tables also apply to annual 2026 questions and early
-estimates: [Box 1 brackets and credits](../provisional/rates-and-credits.md),
+These 2026 notes also apply to the annual return: [Box 1 brackets and credits](../provisional/rates-and-credits.md),
 [own home](../provisional/own-home.md), [Box 2](../provisional/box2.md),
 [Zvw](../provisional/zvw-provisional-2026.md),
 [personal deductions](../../../deductions/personal-deductions-2026-2027.md),
@@ -39,7 +33,7 @@ Provisional Box 3 is fictitious-only and does not replace the Box 3 rules below.
 
 Use the 2026 Fiscale informatie topics to collect wages, pension, benefits,
 other-work income, business profit-and-loss and balance sheet, own home, Box 2,
-Box 3, deductions, credits and withholding. Ordinary sole-trader draft profit
+Box 3, deductions, credits and withholding. Ordinary sole-trader profit
 must reconcile the profit-and-loss account, opening and closing capital,
 private movements, investments and tax adjustments. Keep entrepreneurship,
 hours and prior deduction decisions separate from VAT status. Treaties,
@@ -87,7 +81,7 @@ the official filing environment is binding. The belastingberekening table
 headed 'geboren op of na 1 januari 1946' under 'AOW-leeftijd al bereikt'
 prints 35.75% for the first band; that figure is the non-AOW rate and must
 never be used for a taxpayer who has reached AOW age. Withholding, credits,
-deductible-rate caps and Zvw remain separate from gross band tax. An early estimate is fine when labelled as one.
+deductible-rate caps and Zvw remain separate from gross band tax.
 
 ## Box 2 and Box 3: transitional partial foreign tax liability
 
@@ -134,20 +128,23 @@ ownership fractions and effective dates; foreign property or a special
 valuation requires its own source. This addition must not be imported into
 2025.
 
-The current final annual forfait table ends at 2025; another 2026 information
-page displays figures also used by provisional assessment. These do not prove
-the final 2026 savings and debt percentages. Preserve that distinction and
-block a final annual comparison until reviewed final values and schema exist.
-Do not copy 2025 values or call provisional 2026 rates final.
+Fictitious return percentages for 2026: savings 1.28%, debts 2.70%, other assets
+6.00%. The Belastingdienst calls the 2026 percentages provisional, sets the
+final ones in January 2027 and applies them in the assessment
+(bd_intl_m_notes_2026). Calculate and compare with these figures and say once
+that the result can shift. Per person the heffingsvrij vermogen is EUR 59,357
+(EUR 118,714 with a fiscal partner). The
+[2026 provisional Box 3 note](../provisional/box3-provisional.md) has the debt
+threshold, exemptions and method.
 
 ## Official sources
 
 - bd_annual2026_fisin: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/
 - bd_annual2026_calculation: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/belastingberekening
-- bd_annual2026_box1_rates: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1 (rolling page — checked 2026-10-02)
+- bd_annual2026_box1_rates: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1 (rolling page — checked 2026-12-22)
 - bd_annual2026_business: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/winst_uit_onderneming
 - bd_annual2026_deductions: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/ondernemersaftrek_en_investeringsaftrek
 - bd_annual2026_actual_return: https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/wat-is-mijn-werkelijk-rendement
-- bd_annual2026_forfait_status: https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/met-welke-percentages-is-het-fictief-rendement-berekend
-- bd_annual2026_mkb: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/mkb_winstvrijstelling (rolling page — checked 2026-10-02)
-- bd_annual2026_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel (rolling page — checked 2026-10-02)
+- bd_intl_m_notes_2026: https://download.belastingdienst.nl/belastingdienst/docs/toelichting_m_biljet_ib3271t61fd.pdf (explanation of the 2026 M return, Box 3 part)
+- bd_annual2026_mkb: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/mkb_winstvrijstelling (rolling page — checked 2026-12-22)
+- bd_annual2026_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel (rolling page — checked 2026-12-22)

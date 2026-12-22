@@ -51,10 +51,10 @@ Agents route automatically from natural-language prompts. To invoke one directly
 | Skill | Role |
 |---|---|
 | `nl-tax-knowledge` | Read-only answers on rules, rates, dates, 2027 changes, letters, *bezwaar*/*ambtshalve vermindering* and form locations; also company cars, business investments, *toeslagen*, tax debts, payroll tax for employees, gift, inheritance and transfer tax, and the return after a death |
-| `nl-tax-annual-return` | Resident annual return (2025 full/VIA/focused preparation; 2026 evidence and early estimate) |
+| `nl-tax-annual-return` | Resident annual return 2025 and 2026 (full, VIA or focused preparation) |
 | `nl-tax-provisional-assessment` | *Voorlopige aanslag* 2026 and 2027 (review, request, change or *stopzetten*) |
-| `nl-tax-international-return` | M-biljet and C-biljet returns (2025 paper-form mapping; 2026 evidence precollection) |
-| `nl-tax-vat` | 2025–2026 (2027 as draft totals) *btw-aangifte*, *suppletie*, *opgaaf ICP* (NL sole traders) and OSS/IOSS (incl. eligible non-EU suppliers using NL as identification state) |
+| `nl-tax-international-return` | M-biljet and C-biljet returns 2025 and 2026, mapped to the questions of the official form |
+| `nl-tax-vat` | 2025–2027 *btw-aangifte*, *suppletie*, *opgaaf ICP* (NL sole traders) and OSS/IOSS (incl. eligible non-EU suppliers using NL as identification state) |
 
 Each preparation skill owns its workflow end-to-end, including the single-table workpack and manual-entry list. `nl-tax-shared-resources` holds the shared boundaries, over 90 source-cited Markdown notes and calculation guides, and the v3.0 workpack contract.
 
@@ -62,11 +62,10 @@ Each preparation skill owns its workflow end-to-end, including the single-table 
 
 | Workflow | Years | Deliverable & filing target |
 |---|:---:|---|
-| Resident income tax return (employees, homeowners, savers, investors, sole traders, and individual VOF/maatschap/man-vrouwfirma partners with an established profit share) | 2025 | Sourced figures and entry table for **Mijn Belastingdienst** |
-| Getting ready for 2026 return (draft) | 2026 | Missing documents, evidence and early estimate; entry steps follow once official 2026 forms are out |
+| Resident income tax return (employees, homeowners, savers, investors, sole traders, and individual VOF/maatschap/man-vrouwfirma partners with an established profit share) | 2025, 2026 | Sourced figures and entry table for **Mijn Belastingdienst** |
 | *Voorlopige aanslag*: review, request, change or stop | 2026, 2027 | Review summary, stop outcome, or full re-entry table for **Mijn Belastingdienst** |
-| VAT returns, corrections, ICP (NL sole traders) and OSS/IOSS (incl. eligible non-EU suppliers using NL as identification state) | 2025, 2026; 2027 (draft) | Reconciled figures per rubric/country and entry table for **Mijn Belastingdienst Zakelijk** (or letter outcome where required); **2027 (draft):** totals and due date, no entry steps until the official explanation is out |
-| Moving or living abroad (M and C returns) | 2025 / 2026 | **2025:** figures mapped per question of the official paper form (M1–108, C1–72); **2026 (draft):** evidence only |
+| VAT returns, corrections, ICP (NL sole traders) and OSS/IOSS (incl. eligible non-EU suppliers using NL as identification state) | 2025–2027 | Reconciled figures per rubric/country and entry table for **Mijn Belastingdienst Zakelijk** (or letter outcome where required) |
+| Moving or living abroad (M and C returns) | 2025, 2026 | Figures mapped per question of the official form (2025: M1–108, C1–72; 2026: M1–106, C1–71, from the pre-final forms) |
 | Rule questions, letters and dates | 2025–2027 | Direct answers with official source URLs |
 
 **Out of scope:** company (BV) corporate tax, partnership profit-split accounting or VOF VAT returns, CV shares, closing down a business, returns for someone who has died (F-biljet), and foreign tax returns.
@@ -77,6 +76,6 @@ Each preparation skill owns its workflow end-to-end, including the single-table 
 - **Human-only portals.** Never logs in, enters values, signs or submits on Mijn Belastingdienst or Mijn Belastingdienst Zakelijk, even if browser or computer-use tools are available. Never asks for DigiD, BSN or IBAN.
 - **Reads:** its own bundled tax notes and the typed figures, redacted documents or saved workpacks you share. May look up public official Dutch tax pages (such as `belastingdienst.nl`) without sending any taxpayer data.
 - **Writes:** nothing by default. With explicit consent in the current session, keeps one resumable Markdown workpack per return, application or period under `workspace/` (or delivers a download / chat reply). Say `"stop saving"` at any time; never modifies or deletes your source documents.
-- **Honest review basis (not tax advice).** Rules come from official pages checked mostly by AI, not by a tax professional, and annual 2026 and VAT 2027 stay draft until the official form or explanation is out. Verify every figure and link before filing. Your AI host processes what you share under its own privacy terms; the plugin has no server, account or tracking.
+- **Honest review basis (not tax advice).** Rules come from official pages checked mostly by AI, not by a tax professional. Where a 2026 or 2027 form or explanation is not final yet, the plugin says so and still prepares the work. Verify every figure and link before filing. Your AI host processes what you share under its own privacy terms; the plugin has no server, account or tracking.
 
 [Source](https://github.com/cyanxxy/nl-tax-agent-skills) · [Privacy](https://github.com/cyanxxy/nl-tax-agent-skills/blob/main/PRIVACY.md) · [Terms](https://github.com/cyanxxy/nl-tax-agent-skills/blob/main/TERMS.md) · [Report a mistake](https://github.com/cyanxxy/nl-tax-agent-skills/issues/new/choose) · Apache-2.0 · Not affiliated with the Belastingdienst.

@@ -5,14 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.9.3] — 2026-12-22 — VAT 2027 drafts and the missing 2027 figures
+## [0.9.3] — 2026-12-22 — Annual 2026, M and C 2026 and VAT 2027 in full
 
 ### Added
 
-- **VAT 2027 as a draft.** The btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS
-  for 2027 periods now get draft totals and the due date. They stay draft, with no
-  entry steps, until the Belastingdienst publishes the 2027 explanation. Filings
-  for 2025 and 2026 periods are unchanged.
+- **Annual return 2026 in full** for full-year residents: calculations and an
+  entry list, including the new addition for own use of a second home in the
+  actual return.
+- **M-biljet and C-biljet 2026 in full**, mapped to the question numbers of the
+  Belastingdienst's pre-final 2026 forms, with a table of what moved since 2025.
+- **VAT 2027 in full:** btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS, with
+  amounts to enter and the due date.
 - **OSS and IOSS rules from 1 January 2027:** what counts toward the EUR 10,000
   threshold, energy supplies in the Union scheme, the wider non-Union scheme, and
   no IOSS for a business that uses the KOR or EU-KOR.
@@ -24,17 +27,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   room, employee share options, the volunteer allowance, funeral insurance in
   Box 3, the kapitaalverzekering eigen woning and the end of the
   salderingsregeling.
-- Two eval cases: 2027 investment, car and hourly rate, and a January 2027 VAT
-  draft. They have not been run yet.
+- Four eval cases: 2027 investment, car and hourly rate, a January 2027 VAT
+  return, an annual 2026 entry list and a 2026 M-biljet entry list. They have not
+  been run yet.
 
 ### Changed
 
 - **S&O-aftrek 2026 and 2027** now names the hours test and the 500 own hours of
   recognised S&O work, next to the S&O-verklaring.
-- **VAT drafts:** a request for entry steps on a draft gets the blockers in place
-  of the steps; totals labelled as draft may still be shown.
-- The 2026 M- and C-biljet note gives January 2027 as the planned date for the
-  final forms.
+- **Nothing is held back as a draft.** A form or explanation that is not final
+  gets one line saying what can change. An open item holds back only its own row;
+  the other amounts and steps are given.
+- The 2026 Box 3 percentages (savings 1.28%, debts 2.70%) are used for the annual
+  return and named as provisional until January 2027.
+- The 2026 M and C note names both official statements about the
+  inkomensverklaring and does not wait for one.
 - Where official 2027 pages disagree, the notes name both figures, for example
   the threshold for food, drink and representation costs.
 

@@ -15,8 +15,8 @@ is a manual review item.
 Use only the explanation for the declaration's year. The 2025 document
 currently linked by the Belastingdienst was revised in June 2026; an older
 search result is not its replacement. No 2027 edition is published yet
-(bd_icp_explanation_overview, read 2026-12-22), so a 2027 draft uses the 2026
-one and says so.
+(bd_icp_explanation_overview, read 2026-12-22), so 2027 uses the 2026 one;
+say so once.
 
 ## Contents
 
@@ -142,7 +142,7 @@ personal names/addresses or verification request identifiers. An alias-only
 workpack is never a self-contained filing dataset. Missing actual-ID
 verification blocks the affected row; even when verified, the human retrieves
 and enters the genuine ID from their administration separately. The plugin
-must state that limitation beside its draft banner and map.
+must state that limitation beside its map.
 
 ## Current supplies, credit notes and correction errors
 
