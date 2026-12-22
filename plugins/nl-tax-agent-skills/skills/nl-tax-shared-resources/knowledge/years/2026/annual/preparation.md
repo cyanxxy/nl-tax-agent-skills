@@ -20,11 +20,11 @@ here. Provisional 2026 estimates and the reviewed resident 2025 schema cannot
 substitute for annual 2026 facts or schema.
 
 The statutory 2026 tables also apply to annual 2026 questions and early
-estimates: Box 1 brackets and credits in `../provisional/rates-and-credits.md`,
-own home in `../provisional/own-home.md`, Box 2 in `../provisional/box2.md`, Zvw
-in `../provisional/zvw-provisional-2026.md` and personal deductions in
-`../../../deductions/personal-deductions-2026-2027.md`. Provisional Box 3 is
-fictitious-only and does not replace the Box 3 rules below.
+estimates: [Box 1 brackets and credits](../provisional/rates-and-credits.md),
+[own home](../provisional/own-home.md), [Box 2](../provisional/box2.md),
+[Zvw](../provisional/zvw-provisional-2026.md) and
+[personal deductions](../../../deductions/personal-deductions-2026-2027.md).
+Provisional Box 3 is fictitious-only and does not replace the Box 3 rules below.
 
 ## Contents
 

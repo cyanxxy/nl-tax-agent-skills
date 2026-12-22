@@ -22,8 +22,8 @@ submission of NL Tax Agent Skills.
 
 The repository plugin keeps Claude-specific invocation metadata. Build the
 OpenAI upload separately so Claude-only invocation frontmatter
-(`argument-hint`, `allowed-tools`, `user-invocable`, and
-`disable-model-invocation`) is removed without weakening Claude behavior:
+(`argument-hint`, `allowed-tools`, `user-invocable`,
+`disable-model-invocation` and `disable-slash-command`) is removed without weakening Claude behavior:
 
 ```bash
 python3 submission/openai/build_bundle.py

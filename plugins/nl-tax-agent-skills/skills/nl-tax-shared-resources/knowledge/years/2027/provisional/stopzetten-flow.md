@@ -36,7 +36,7 @@ voorlopige aanslag 2027.
 
 ## When stopzetten is appropriate
 
-Moving abroad requires a residency review and is **not a categorical stopzetten reason**. Route migration or international-residency facts to the unsupported residency/migration path; do not generate stopzetten guidance solely because the taxpayer is moving abroad.
+Moving abroad requires a residency review and is **not a categorical stopzetten reason**. After a move during the year, or to stop the assessment while living abroad, refer the taxpayer to the BelastingTelefoon Buitenland or an adviser; do not generate stopzetten guidance solely because the taxpayer is moving abroad.
 
 ### Current-date gates
 

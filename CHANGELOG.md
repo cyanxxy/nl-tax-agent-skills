@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **People living abroad are no longer left without a route.** The voorlopige
   aanslag skill still does not prepare for part-year movers or nonresidents, but
   links the Belastingdienst's form for people living abroad for the right year, or
-  refers to the BelastingTelefoon Buitenland for a mid-year move or a stop.
+  refers to the BelastingTelefoon Buitenland for a mid-year move or a stop. The
+  same answer is given to a general question.
 - **A saved voorlopige aanslag review can continue as a change**, request or stop
   without giving the same figures again.
 - **No figures from memory** in the annual return skill when the shared tax notes
@@ -39,7 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - README note that Claude Code may ask again to read the tax notes after the first
   message.
-- Antigravity install command, and `disable-slash-command` on the internal shared
+- Antigravity install and update command, and `disable-slash-command` on the internal shared
   notes so Antigravity does not offer them as a command.
 - Eval cases for a bare command, a 2026 prepare command, review to change, and a
   move abroad. They have not been run yet.

@@ -22,6 +22,12 @@ review_basis: human_reviewed
 
 A voorlopige aanslag (provisional assessment) for 2026 can be requested through a 4-step online process at Mijn Belastingdienst. The portal shows an estimated payment or refund and, after processing, the beschikking controls the actual amount and timing. All amounts entered are ESTIMATES for the year 2026.
 
+This process is for people living in the Netherlands. Someone living abroad all
+year requests or changes the assessment with the 2026 form for people living
+abroad, online or on paper, linked in the [year table](../../../../reference/provisional-tax-years.md)
+(agent check, 22 December 2026). For a move during the year, refer to the
+BelastingTelefoon Buitenland or an adviser.
+
 ## When a request may be useful to discuss
 
 A taxpayer may want to review a request when:

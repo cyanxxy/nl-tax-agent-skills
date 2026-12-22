@@ -64,7 +64,7 @@ The tables here (all but the draft annual note) also serve the voorlopige aansla
 ## 2026: voorlopige aanslag
 - `knowledge/years/2026/provisional/box3-provisional.md`: fictitious method only, heffingsvrij vermogen, peildatum
 - `knowledge/years/2026/provisional/winst-provisional-2026.md`: expected ZZP profit, rollover, belastingrente
-- `knowledge/years/2026/provisional/request-flow.md`: aanvragen
+- `knowledge/years/2026/provisional/request-flow.md`: aanvragen, wonen in het buitenland
 - `knowledge/years/2026/provisional/change-flow.md`: wijzigen
 - `knowledge/years/2026/provisional/stopzetten-flow.md`: stopzetten
 - `knowledge/years/2026/provisional/review-flow.md`: controleren, too high, too low
@@ -79,7 +79,7 @@ The tables here (all but the draft annual note) also serve the voorlopige aansla
 - `knowledge/years/2027/provisional/box3-provisional.md`: fictitious method only, heffingsvrij vermogen, peildatum
 - `knowledge/years/2027/provisional/winst-provisional-2027.md`: expected ZZP profit, zelfstandigenaftrek, startersaftrek
 - `knowledge/years/2027/provisional/zvw-provisional-2027.md`: bijdrage Zvw
-- `knowledge/years/2027/provisional/request-flow.md`: aanvragen, automatic renewal, non-renewal letter
+- `knowledge/years/2027/provisional/request-flow.md`: aanvragen, automatic renewal, non-renewal letter, wonen in het buitenland
 - `knowledge/years/2027/provisional/change-flow.md`: wijzigen, late 2026 change
 - `knowledge/years/2027/provisional/stopzetten-flow.md`: stopzetten
 - `knowledge/years/2027/provisional/review-flow.md`: controleren, unsolicited assessment

@@ -161,9 +161,9 @@ Open these when saving, resuming or preparing the workpack: the
 `international_<year>_<form>` with matching `return_form` and file, and
 [workpack files](../nl-tax-shared-resources/runtime-workpack-files.md) for consent, delivery, stale
 outputs and resume. Review period coverage,
-groups, reconciliations, treatments and proof with the taxpayer before asking them to confirm generation. Name a missing
-or unreviewed required note as an `International source-content review` blocker. Research or
-acceptance cannot change its status.
+groups, reconciliations, treatments and proof with the taxpayer before asking them to confirm generation. A missing or
+unreviewed required note is an `International source-content review` blocker. Tell the taxpayer which
+topic it affects. Research or acceptance cannot change its status.
 
 For **2026** separate dated actuals, estimates and pending statements. Limit arithmetic to evidence
 totals and reconciliation. Record pension, lijfrente, home capital insurance and substantial interests

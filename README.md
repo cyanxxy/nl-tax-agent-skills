@@ -106,6 +106,7 @@ Omit `-g` to install only in the current project.
 | Claude Code | `claude plugin update nl-tax-agent-skills@nl-tax-agent-skills-marketplace`, then restart Claude Code |
 | ChatGPT | Upload the newest ZIP |
 | Codex | `codex plugin marketplace upgrade nl-tax-agent-skills-local`, then run the `codex plugin add` command again |
+| Antigravity | Run `agy plugin install https://github.com/cyanxxy/nl-tax-agent-skills` again |
 | `skills` CLI | `npx skills update -g`, then start a new session |
 
 **Older Claude Code** without `--marketplace`:

@@ -52,6 +52,12 @@ amount and timing. All amounts entered are ESTIMATES for the year 2027.
   changes it with the online form `Verzoek of wijziging voorlopige aanslag
   2027`.
 
+This process is for people living in the Netherlands. Someone living abroad all
+year requests or changes the assessment with the 2027 form for people living
+abroad, online or on paper, linked in the [year table](../../../../reference/provisional-tax-years.md)
+(agent check, 22 December 2026). For a move during the year, refer to the
+BelastingTelefoon Buitenland or an adviser.
+
 ## When a request may be useful to discuss
 
 These are discussion prompts, not official criteria; the cited pages do not
