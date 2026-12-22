@@ -13,7 +13,7 @@ Match the year first, then the topic, and open only the one or two notes that fi
 - VAT 2025 and 2026
 - Migration and nonresident returns (M and C)
 - Deadlines and procedures
-- Other taxes, rule answers only
+- Other taxes and toeslagen, rule answers only
 - Legal reference
 
 ## Annual return 2025
@@ -93,6 +93,7 @@ The tables here (all but the draft annual note) also serve the voorlopige aansla
 - `knowledge/deductions/weekenduitgaven-gehandicapten.md`: care at home for a disabled relative, 2025 to 2027
 - `knowledge/deductions/reisaftrek-openbaar-vervoer.md`: commuting by public transport, 2025 to 2027
 - `knowledge/aow/aow-leeftijd.md`: AOW age
+- `knowledge/box3/box3-new-system.md`: nieuw stelsel box 3, Wet werkelijk rendement, start planned for 2029
 - `knowledge/provisional/vva-eva-baseline-delta.md`: VVA, EVA, algoritmeregister, weegmodule; voorlopige aanslag 2026 and 2027
 - `knowledge/security/machtigen.md`: authorizing someone, bewindvoerder, adviser
 
@@ -130,10 +131,15 @@ Step-by-step methods and worked examples; take the amounts from the year's note.
 - `knowledge/deadlines/tax-calendar-2027.md`: belastingkalender, btw and payment dates, Q4 2026
 - `knowledge/deadlines/year-end-2026.md`: eindejaar, before 31 December, 1 January, giften, lijfrente betalen, belastingrente
 - `knowledge/procedures/objection-and-reduction.md`: bezwaar, 6 weeks, too late to object, ambtshalve vermindering, vergeten aftrekpost, 5 years, voluntary return
+- `knowledge/procedures/paying-a-tax-debt.md`: betalingsregeling, uitstel van betaling, betaalpauze, invorderingsrente, aanmaning, dwangbevel, kwijtschelding
+- `knowledge/procedures/return-after-death.md`: aangifte voor overledene, F-biljet, nabestaandenmachtiging, erfgenamen
 
-## Other taxes, rule answers only
+## Other taxes and toeslagen, rule answers only
 - `knowledge/other-taxes/erf-en-schenkbelasting.md`: erfbelasting, schenkbelasting, erfenis, tarief, vrijstelling, aangifte, papieren schenking, 2025 to 2027
 - `knowledge/other-taxes/werkkostenregeling.md`: WKR, vrije ruimte, thuiswerkvergoeding, personeelskorting, expatregeling, 2025 to 2027
+- `knowledge/other-taxes/loonheffing-werknemers.md`: loonheffingskorting, two jobs, students, holiday pay, bonus, ontslagvergoeding, payslip, 2025 to 2027
+- `knowledge/other-taxes/overdrachtsbelasting.md`: buying a home, startersvrijstelling, second home, 2025 to 2027
+- `knowledge/other-taxes/toeslagen.md`: zorgtoeslag, huurtoeslag, kindgebonden budget, kinderopvangtoeslag, toetsingsinkomen, toeslagpartner, 2026 and 2027
 
 ## Legal reference
 - `knowledge/laws/statute-reference.md`: Wet IB 2001, AWR and implementing rules; articles and links, no amounts

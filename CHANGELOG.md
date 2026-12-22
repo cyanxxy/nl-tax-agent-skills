@@ -38,12 +38,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Rule answers on six more subjects**, each from official pages checked on
+  22 December 2026: toeslagen 2026 and 2027, paying a tax debt, loonheffing for
+  employees and students, overdrachtsbelasting, the return for someone who has
+  died, and the new Box 3 system (now planned for 2029). The plugin prepares no
+  return or application for these.
 - README note that Claude Code may ask again to read the tax notes after the first
   message.
 - Antigravity install and update command, and `disable-slash-command` on the internal shared
   notes so Antigravity does not offer them as a command.
 - Eval cases for a bare command, a 2026 prepare command, review to change, and a
-  move abroad. They have not been run yet.
+  move abroad, plus one for each new subject. They have not been run yet.
 
 ## [0.9.1] — 2026-12-22 — Agent-first README, sharper skill descriptions and stricter CI
 

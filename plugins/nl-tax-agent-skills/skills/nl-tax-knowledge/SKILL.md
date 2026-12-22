@@ -1,6 +1,6 @@
 ---
 name: nl-tax-knowledge
-description: "Answers Dutch tax rule questions from official sources in English or Dutch without preparing a return. Use for vragen over belastingregels, tarieven, vrijstellingen, aftrekposten, Box 1–3, fiscaal partner, KOR, deadlines, belastingkalender, 2027 changes, bezwaar, ambtshalve vermindering, erfbelasting, schenkbelasting, WKR, explaining a Belastingdienst letter, illustrative calculations and where an item goes in a form. To prepare, check or change an actual return, voorlopige aanslag or btw-aangifte, use the matching preparation skill."
+description: "Answers Dutch tax rule questions from official sources in English or Dutch without preparing a return. Use for vragen over belastingregels, tarieven, vrijstellingen, aftrekposten, Box 1–3, fiscaal partner, KOR, deadlines, belastingkalender, 2027 changes, bezwaar, ambtshalve vermindering, erfbelasting, schenkbelasting, overdrachtsbelasting, WKR, loonheffingskorting, toeslagen, betalingsregeling, aangifte voor een overledene, explaining a Belastingdienst letter, illustrative calculations and where an item goes in a form. To prepare, check or change an actual return, voorlopige aanslag or btw-aangifte, use the matching preparation skill."
 compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
 argument-hint: "[tax-rule question]"
 allowed-tools: Read Glob Grep
@@ -22,14 +22,16 @@ You (the taxpayer) do every step in Mijn Belastingdienst yourself; the assistant
   OSS/IOSS.
 - Migration (M-biljet) and nonresident (C-biljet) returns: 2025 rules and 2026
   evidence.
-- Rule answers only: erfbelasting, schenkbelasting, werkkostenregeling, what
-  changes in 2027, year-end rules and the 2027 tax calendar. An example
-  calculation is fine; the plugin prepares no return for these.
+- Rule answers only: erfbelasting, schenkbelasting, overdrachtsbelasting,
+  werkkostenregeling, loonheffing for employees, toeslagen, paying a tax debt,
+  the return for someone who has died, the new Box 3 system, what changes in
+  2027, year-end rules and the 2027 tax calendar. An example calculation is
+  fine; the plugin prepares no return or application for these.
 - Bezwaar, ambtshalve vermindering and voluntary filing up to 5 years back, also
   for earlier years: the procedure and time limits are in
   [`objection-and-reduction.md`](../nl-tax-shared-resources/knowledge/procedures/objection-and-reduction.md).
   An earlier year's own thresholds are not in the notes.
-- Not covered: corporate tax, other payroll tax and foreign tax law. OSS rates
+- Not covered: corporate tax, an employer's payroll returns and foreign tax law. OSS rates
   of other countries come only from evidence the user or an adviser supplies.
 
 For a Dutch tax question outside the notes, say so and use an official Dutch

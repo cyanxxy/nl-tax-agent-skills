@@ -13,7 +13,9 @@ Version 0.9.2 makes first replies lead with something useful and ask fewer
 questions, points people living abroad to the Belastingdienst's own form for a
 voorlopige aanslag, splits the annual return guide so its workpack rules survive
 a long conversation, and lets a saved provisional review continue as a change.
-No tax rates or thresholds changed from 0.9.1.
+It adds sourced rule answers on toeslagen, paying a tax debt, payroll tax for
+employees, transfer tax, the return for someone who has died and the new Box 3
+system. Rates and thresholds already in 0.9.1 are unchanged.
 
 It also prepares VAT returns (`btw-aangifte`), corrections (`suppletie`),
 `opgaaf ICP`, `OSS`/`IOSS` returns, and the 2025 M- and C-biljet. The rules

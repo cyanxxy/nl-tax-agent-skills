@@ -16,8 +16,9 @@ preparation.
 
 ## Choose the year and form
 
-- **Deceased taxpayer (F-biljet)** ends preparation. Give no calculation, workpack or file. Refer the
-  heirs or executor to the Belastingdienst, an adviser or a notaris.
+- **Deceased taxpayer (F-biljet)** ends preparation: no workpack or file. Answer the heirs' rule
+  questions from [return after a death](../nl-tax-shared-resources/knowledge/procedures/return-after-death.md)
+  and refer them to the Belastingdienst, an adviser or a notaris for the return.
 - A [full-year resident](../nl-tax-annual-return/SKILL.md) stays on the resident route even with
   foreign income. A provisional assessment for migration or nonresidence is outside scope and an
   M/C return cannot change or stop it. For someone abroad all year, link that year's form for people

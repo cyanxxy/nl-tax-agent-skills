@@ -37,7 +37,7 @@ Works in English and Dutch. *Je kunt alles gewoon in het Nederlands vragen.*
 
 | What | Years | You get |
 |---|:---:|---|
-| **Question about a rule, letter or deadline** | 2025–2027 | An answer with links to official sources |
+| **Question about a rule, letter or deadline**, also on *toeslagen*, paying a tax debt, payslips and buying a home | 2025–2027 | An answer with links to official sources |
 | **Income tax return** for full-year residents, including ZZP | 2025 | A check of your pre-filled return, calculations and a list of figures to enter |
 | **Income tax return** for full-year residents | 2026 | A list of missing documents and an early estimate; the official form is not out yet |
 | ***Voorlopige aanslag*** for full-year residents | 2026–2027 | A review, or a complete entry list for a request or change, plus guidance on stopping an eligible monthly refund |
@@ -47,7 +47,7 @@ Works in English and Dutch. *Je kunt alles gewoon in het Nederlands vragen.*
 
 Partners in a *vof*, *maatschap* or *man-vrouwfirma* can prepare their own income tax return once their profit share and any investment deduction split are established.
 
-**Not covered:** corporate tax for a BV, dividing partnership profit, VAT returns for a *vof*, *cv* shares, closing a business, returns for someone who has died, and foreign returns. Gift tax, inheritance tax and the *werkkostenregeling* are question-only.
+**Not covered:** corporate tax for a BV, dividing partnership profit, VAT returns for a *vof*, *cv* shares, closing a business, returns for someone who has died, and foreign returns. Gift tax, inheritance tax, transfer tax, *toeslagen*, payroll tax for employees, the *werkkostenregeling* and rules for a return after a death are question-only.
 
 ## Install
 

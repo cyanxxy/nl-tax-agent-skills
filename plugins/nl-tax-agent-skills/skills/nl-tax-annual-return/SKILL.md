@@ -17,7 +17,9 @@ decisions. Open only the notes needed for the question at hand.
 ## Choose the scope
 
 Establish the year, whose return this is and Dutch residence for that year. For a deceased taxpayer (F-biljet), stop in
-chat. Refer the heirs or executor to the Belastingdienst, an adviser or notaris. No calculation, workpack or file. For
+chat: no workpack or file. Answer the heirs' rule questions from
+[return after a death](../nl-tax-shared-resources/knowledge/procedures/return-after-death.md) and refer them to the
+Belastingdienst, an adviser or notaris for the return. For
 part-year residence (M) or nonresidence (C) in 2025 or 2026, continue in
 [international return](../nl-tax-international-return/SKILL.md) with its own forms and deadlines. For resident treaty
 disputes over nationality, residence tie-breakers, income allocation or foreign pension overrides, stop resident
