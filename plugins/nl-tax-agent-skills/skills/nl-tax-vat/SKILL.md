@@ -33,8 +33,7 @@ If someone else reviews or files, check the authorization guidance in
 [return and rubrics](../nl-tax-shared-resources/knowledge/vat/return-and-rubrics.md)
 and include the reminder for the relevant business tax.
 
-Keep each filing's facts, sources, consent and workpack separate even when
-comparing matching dates. Use the
+Use the
 [evidence rules](../nl-tax-shared-resources/reference/evidence.md) for
 statements, filed records, redaction, conflicts and note freshness.
 
@@ -57,7 +56,7 @@ any crossing supply, transitions, revisions and incidental return obligation.
 Distinguish EU-KOR, exempt activity, zero rate and reverse charge. Never
 elect a treatment. Confirm nil explicitly only if no reportable turnover,
 input VAT, reverse charge, acquisitions or adjustments, including carries,
-remain. A zero net balance alone proves nothing about activity.
+remain.
 
 Apply [invoices and deduction](../nl-tax-shared-resources/knowledge/vat/invoices-and-deduction.md).
 Establish invoice basis or entitlement to cash basis and actual receipts.
@@ -232,10 +231,8 @@ offset a negative country balance against another's tax or deduct input VAT.
 Open these when saving, resuming or preparing the workpack: the
 [single-table contract](../nl-tax-shared-resources/reference/workpack.md), the
 [workflow registry](../nl-tax-shared-resources/reference/workflow-scopes.yaml)
-for identity, period, scheme and path, and the
-[workpack file rules](../nl-tax-shared-resources/runtime-workpack-files.md)
-for delivery, saving, changes and resume.
-Review coverage, reconciliation, route and blockers before confirmation.
+and the
+[workpack file rules](../nl-tax-shared-resources/runtime-workpack-files.md).
 Keep unresolved treatment, form coverage, verification and control differences
 in draft. In all four drafts use `## Evidence and checks` with evidence,
 groupings and calculations preserved for resume. Withhold actionable entry

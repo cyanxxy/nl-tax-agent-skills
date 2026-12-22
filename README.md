@@ -177,6 +177,8 @@ Your agent picks one from your question. To choose one yourself:
 
 You can add details after the name, such as `/nl-tax-vat Q4 2026 icp`. With the `skills` CLI, the Codex name is just `$nl-tax-vat`.
 
+Claude Code may ask again to read the plugin's tax notes after your first message. You can approve this: the notes are plain text.
+
 | Skill | What it does |
 |---|---|
 | [`nl-tax-knowledge`](plugins/nl-tax-agent-skills/skills/nl-tax-knowledge/SKILL.md) | Answers questions about rules, rates, dates and letters |

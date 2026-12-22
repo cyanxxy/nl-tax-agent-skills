@@ -31,10 +31,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   OSS/IOSS, so the Dutch terms survive a shortened skill list.
 - **2026 annual command hint** shows what is possible now: missing documents and
   an early estimate.
-- VAT and international preparation open the file-saving rules only when needed.
+- VAT and international preparation open the file-saving rules only when needed,
+  and the VAT guide repeats less of the shared boundaries.
 
 ### Added
 
+- README note that Claude Code may ask again to read the tax notes after the first
+  message.
 - Antigravity install command, and `disable-slash-command` on the internal shared
   notes so Antigravity does not offer them as a command.
 - Eval cases for a bare command, a 2026 prepare command, review to change, and a
