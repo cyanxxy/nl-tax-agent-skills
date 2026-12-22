@@ -1,7 +1,7 @@
 ---
 name: nl-tax-knowledge
-description: "Answers Dutch tax questions from official sources without preparing a return. Use for vragen over belastingregels, tarieven, vrijstellingen, deadlines, belastingkalender, 2027 changes, fiscaal partner, aftrekposten verdelen, KOR, bezwaar, ambtshalve vermindering, erfbelasting, schenkbelasting, WKR, Belastingdienst letters, and form locations."
-compatibility: "Requires sibling nl-tax-shared-resources (full plugin)."
+description: "Answers Dutch tax rule questions from official sources in English or Dutch without preparing a return. Use for vragen over belastingregels, tarieven, vrijstellingen, aftrekposten, Box 1–3, fiscaal partner, KOR, deadlines, belastingkalender, 2027 changes, bezwaar, ambtshalve vermindering, erfbelasting, schenkbelasting, WKR, explaining a Belastingdienst letter, illustrative calculations and where an item goes in a form. To prepare, check or change an actual return, voorlopige aanslag or btw-aangifte, use the matching preparation skill."
+compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
 argument-hint: "[tax-rule question]"
 allowed-tools: Read Glob Grep
 ---

@@ -1,6 +1,6 @@
 interface:
   display_name: "Dutch Tax Shared Notes"
-  short_description: "Shared rule notes and sources for the Dutch tax skills"
+  short_description: "Internal reference bundle used by the five public tax skills."
 
 policy:
   allow_implicit_invocation: false

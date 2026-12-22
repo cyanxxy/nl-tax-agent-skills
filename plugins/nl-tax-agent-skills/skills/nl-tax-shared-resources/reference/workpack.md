@@ -80,10 +80,10 @@ post-filing receipt reminders.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "3.0"
-plugin_version: "0.9.0"
+plugin_version: "0.9.1"
 workflow: annual_2025
 tax_year: 2025
-updated_at: "2026-12-21"
+updated_at: "2026-12-22"
 readiness: draft
 generation_confirmed: true
 open: [Q1]

@@ -1,7 +1,7 @@
 ---
 name: nl-tax-shared-resources
-description: "Shared Dutch tax notes, boundaries and calculation guides that the other nl-tax skills read. Not a workflow of its own: use nl-tax-knowledge for a tax question or the matching preparation skill for a return."
-compatibility: "Plugin-only: part of the nl-tax-agent-skills plugin. Every other skill in the plugin reads these files through sibling paths, so this bundle is useful only inside the complete plugin."
+description: "Internal reference bundle read by the five public nl-tax skills (boundaries, sourced tax notes, calculation guides and workpack contract). Never select as a standalone workflow; use nl-tax-knowledge or the matching preparation skill."
+compatibility: "Required sibling resource bundle for the five public nl-tax skills."
 user-invocable: false
 disable-model-invocation: true
 ---

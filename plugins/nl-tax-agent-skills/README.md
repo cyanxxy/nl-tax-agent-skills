@@ -1,56 +1,29 @@
 # NL Tax Agent Skills
 
-Get your Dutch taxes done with your AI assistant. It tells you what to fill in, where each figure comes from and what you are still missing. You check it and file it yourself.
+Free, open-source Agent Skills plugin that helps your AI agent prepare Dutch tax paperwork (2025–2026 returns and the 2027 *voorlopige aanslag*) and answer rule questions from official sources. It shows what to enter, where each figure comes from and what is missing. You check the numbers and file yourself.
 
-## Start here
+## Quick start
 
-Ask in English or Dutch, for example:
+Prompt your agent in English or Dutch:
 
 - *"My 2027 voorlopige aanslag still uses my old salary. Is it still right?"*
 - *"Ik kreeg een brief dat ik voor 2027 geen voorlopige aanslag krijg. Moet ik iets doen?"*
 - *"Check my pre-filled 2025 return with me. Start with my home."*
 - *"What do I still need for my 2026 return?"*
-- *"Help me prepare my VAT return for Q4 2026."*
+- *"Help me prepare my Dutch VAT return for Q4 2026."*
 - *"Which tax dates matter to me until April?"*
-
-## What it can do
-
-| | Years | You end up with |
-|---|:---:|---|
-| Income tax return for employees, homeowners, savers, investors and sole traders | 2025 | All your figures, plus a list of what to enter |
-| Getting ready for your next return | 2026 | What you have, what is missing and an early estimate. The full return follows when the official forms are out |
-| Voorlopige aanslag: check, request, change or stop | 2026, 2027 | What is right or wrong, and what to enter if you change it |
-| VAT returns, corrections, EU sales lists (ICP) and One Stop Shop | 2025, 2026 | Your figures per box, plus a list of what to enter |
-| Moving or living abroad (M and C returns) | 2025 | Your figures per question of the official form |
-| Questions and dates | 2025 to 2027 | A direct answer with the official source |
-
-**Partnerships (VOF, maatschap, man-vrouwfirma):** it can help prepare each partner's own income-tax return once your personal profit share is established.
-
-**Not for:** company (BV) corporate tax, partnership profit-split accounting or VOF VAT returns, closing down a business, returns for someone who has died, and foreign tax returns.
-
-## Good to know
-
-- **This is help with preparing, not tax advice.** The rules come from official pages and were checked against them, mostly by AI and not by a tax professional. Check the figures before you file.
-- **It never logs in and never files.** It does not ask for your DigiD, BSN or IBAN. Cover those before you share a document, or type the amounts.
-- **Your AI app reads what you share**, under its own privacy terms. The plugin has no server, account or tracking, and its makers receive nothing.
-
-## What it reads and writes
-
-- **Runs:** nothing. The plugin is Markdown and YAML: no scripts, hooks or MCP servers.
-- **Reads:** its own tax notes, and the documents and saved files you share.
-- **Writes:** nothing by default. If you say yes, it keeps one readable Markdown file per return in `workspace/`, or gives you a download. Say "stop saving" at any time. It never changes or deletes your own documents.
-- **Looks up:** it may open public official pages such as belastingdienst.nl. No personal data is sent.
 
 ## Install
 
-- **Claude app or website:** [Plugins](https://claude.ai/customize/plugins) -> Add -> Add marketplace -> `cyanxxy/nl-tax-agent-skills`.
-- **ChatGPT website:** download the [ChatGPT ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-chatgpt.zip), then [Plugins](https://chatgpt.com/plugins) -> Add ZIP file, where your plan offers it.
+Install all skills together — every public skill reads shared tax notes from the sibling `nl-tax-shared-resources` bundle.
+
 - **Claude Code:**
 
   ```text
   /plugin install nl-tax-agent-skills --marketplace cyanxxy/nl-tax-agent-skills
   ```
 
+- **Claude (Cowork, Desktop, web and mobile):** [Plugins](https://claude.ai/customize/plugins) → Add → Add marketplace → `cyanxxy/nl-tax-agent-skills` (or upload the [Claude ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-claude.zip)). With a work account, you may need to ask your admin.
 - **Codex CLI:**
 
   ```bash
@@ -58,26 +31,46 @@ Ask in English or Dutch, for example:
   codex plugin add nl-tax-agent-skills@nl-tax-agent-skills-local
   ```
 
-- **Other tools** (Node.js 22.20 or newer):
+- **ChatGPT (web):** Download the [ChatGPT ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-chatgpt.zip) (do not unzip), then [Plugins](https://chatgpt.com/plugins) → Add ZIP file, where your plan offers it.
+- **Other agents via the `skills` CLI** (Node.js 22.20+, e.g. Cursor, Antigravity, OpenCode, GitHub Copilot):
 
   ```bash
   npx skills add cyanxxy/nl-tax-agent-skills --skill '*' -g
   ```
 
-Install all skills together, because they share the same tax notes.
+## Skills
 
-## The skills
+Agents route automatically from natural-language prompts. To invoke one directly, use `/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex or `@` in ChatGPT.
 
-You don't need to know these; just ask. To start one directly, use `/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex or `@` in ChatGPT.
-
-| Skill | What it does |
+| Skill | Role |
 |---|---|
-| `nl-tax-knowledge` | Answers questions about rules, amounts, dates and letters |
-| `nl-tax-annual-return` | Income tax return 2025, and getting ready for the 2026 return |
-| `nl-tax-provisional-assessment` | Voorlopige aanslag 2026 and 2027 |
-| `nl-tax-international-return` | M and C returns for moving or living abroad |
-| `nl-tax-vat` | VAT returns, corrections (suppletie), EU sales lists (opgaaf ICP) and OSS/IOSS |
+| `nl-tax-knowledge` | Read-only answers on rules, rates, dates, 2027 changes, letters, *bezwaar*/*ambtshalve vermindering* and form locations |
+| `nl-tax-annual-return` | Resident annual return (2025 full/VIA/focused preparation; 2026 evidence and early estimate) |
+| `nl-tax-provisional-assessment` | *Voorlopige aanslag* 2026 and 2027 (review, request, change or *stopzetten*) |
+| `nl-tax-international-return` | M-biljet and C-biljet returns (2025 paper-form mapping; 2026 evidence precollection) |
+| `nl-tax-vat` | 2025–2026 *btw-aangifte*, *suppletie*, *opgaaf ICP* (NL sole traders) and OSS/IOSS (incl. eligible non-EU suppliers using NL as identification state) |
 
-Each preparation skill also makes the list of what to enter. `nl-tax-shared-resources` holds the tax notes the other skills use.
+Each preparation skill owns its workflow end-to-end, including the single-table workpack and manual-entry list. `nl-tax-shared-resources` holds the shared boundaries, over 90 source-cited Markdown notes and calculation guides, and the v3.0 workpack contract.
 
-[Website and source](https://github.com/cyanxxy/nl-tax-agent-skills) · [Report a mistake](https://github.com/cyanxxy/nl-tax-agent-skills/issues/new/choose) · Apache-2.0 · Not affiliated with the Belastingdienst.
+## Coverage
+
+| Workflow | Years | Deliverable & filing target |
+|---|:---:|---|
+| Resident income tax return (employees, homeowners, savers, investors, sole traders, and individual VOF/maatschap/man-vrouwfirma partners with an established profit share) | 2025 | Sourced figures and entry table for **Mijn Belastingdienst** |
+| Getting ready for 2026 return (draft) | 2026 | Missing documents, evidence and early estimate; entry steps follow once official 2026 forms are out |
+| *Voorlopige aanslag*: review, request, change or stop | 2026, 2027 | Review summary, stop outcome, or full re-entry table for **Mijn Belastingdienst** |
+| VAT returns, corrections, ICP (NL sole traders) and OSS/IOSS (incl. eligible non-EU suppliers using NL as identification state) | 2025, 2026 | Reconciled figures per rubric/country and entry table for **Mijn Belastingdienst Zakelijk** (or letter outcome where required) |
+| Moving or living abroad (M and C returns) | 2025 / 2026 | **2025:** figures mapped per question of the official paper form (M1–108, C1–72); **2026 (draft):** evidence only |
+| Rule questions, letters and dates | 2025–2027 | Direct answers with official source URLs |
+
+**Out of scope:** company (BV) corporate tax, partnership profit-split accounting or VOF VAT returns, CV shares, closing down a business, returns for someone who has died (F-biljet), and foreign tax returns.
+
+## Boundaries, files and privacy
+
+- **Runs nothing.** Static files only (Markdown, YAML, manifests, icons): no scripts, hooks or MCP servers. Every public skill pre-approves only `Read Glob Grep` (subject to your host's permission settings).
+- **Human-only portals.** Never logs in, enters values, signs or submits on Mijn Belastingdienst or Mijn Belastingdienst Zakelijk, even if browser or computer-use tools are available. Never asks for DigiD, BSN or IBAN.
+- **Reads:** its own bundled tax notes and the typed figures, redacted documents or saved workpacks you share. May look up public official Dutch tax pages (such as `belastingdienst.nl`) without sending any taxpayer data.
+- **Writes:** nothing by default. With explicit consent in the current session, keeps one resumable Markdown workpack per workflow identity under `workspace/` (or delivers a download / chat reply). Say `"stop saving"` at any time; never modifies or deletes your source documents.
+- **Honest review basis (not tax advice).** Rules come from official pages checked mostly by AI, not by a tax professional, and the annual 2026 note is still a draft while the official form is pending. Verify every figure and link before filing. Your AI host processes what you share under its own privacy terms; the plugin has no server, account or tracking.
+
+[Source](https://github.com/cyanxxy/nl-tax-agent-skills) · [Privacy](https://github.com/cyanxxy/nl-tax-agent-skills/blob/main/PRIVACY.md) · [Terms](https://github.com/cyanxxy/nl-tax-agent-skills/blob/main/TERMS.md) · [Report a mistake](https://github.com/cyanxxy/nl-tax-agent-skills/issues/new/choose) · Apache-2.0 · Not affiliated with the Belastingdienst.

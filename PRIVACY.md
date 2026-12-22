@@ -71,7 +71,8 @@ your working folder:
   (migration) or C (nonresident) return (2026: draft evidence collection).
 
 Each confirmed monthly, quarterly, or annual period, each OSS scheme, and each
-M or C form stays in its own file. The VAT adjustment helper writes no file.
+M or C form stays in its own file. The read-only knowledge skill and
+calculation guides write no file.
 The VAT, ICP, and OSS workpacks use local evidence IDs and customer aliases
 instead of retaining VAT identification numbers, invoice numbers, or
 customers' and suppliers' personal data. The dates, countries, amounts, and
@@ -106,9 +107,9 @@ If your host offers no writable folder at all, the download is the only copy.
 The plugin sends your data to no one: not to the plugin authors, not to the
 Belastingdienst, and not to any other third party. It has no connectors, MCP
 servers, or scripts, and makes no network calls by default. When a workflow
-calls for a freshness check, the assistant or the optional Claude reviewer
-agent may read public official pages, such as belastingdienst.nl, to check that
-tax sources are current; this sends no taxpayer data.
+calls for a freshness check or rule lookup outside the bundled notes, the
+assistant may read public official Dutch tax pages, such as belastingdienst.nl;
+this sends no taxpayer data.
 
 Your AI host does process everything you share with it, under its own terms.
 This plugin is **not** a local-only or offline guarantee. See your host's

@@ -48,8 +48,8 @@ together at release. A GitHub release does not establish directory availability.
 
 ## Reviewer material
 
-- VAT, corrections, ICP, OSS/IOSS, 2025 M/C and provisional 2027 use
-  agent-verified rules. Check disclosure, workflow-specific readiness,
+- The bundled rules come from official sources checked mostly by AI, not
+  reviewed by a tax professional. Check disclosure, workflow-specific readiness,
   consent and redaction. Annual 2026 covers evidence and a labelled early estimate; M/C 2026 covers
   evidence only.
 - Real-host smoke scenarios for these workflows live in

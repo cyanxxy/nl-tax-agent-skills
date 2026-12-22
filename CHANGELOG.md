@@ -5,6 +5,42 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.1] — 2026-12-22 — Agent-first README, sharper skill descriptions and stricter CI
+
+### Changed — README, descriptions and discovery metadata
+
+- **Agent-first README.** Rewrote the repository README for Agent Skills hosts
+  (Claude Code, Claude Cowork/Desktop, Codex CLI, ChatGPT Plugins and the open
+  `skills` CLI), putting agent install paths, the five skills, v3.0 workpacks
+  and hard boundaries up front while keeping the shipped plugin README focused
+  on what taxpayers get.
+- **Sharper skill descriptions and manifests.** Replaced vague "supported
+  years" wording with concrete years (`2025`, `2026`, `2026 or 2027`), clarified
+  routing boundaries (letter explanations vs. non-renewal decisions, KOR rule
+  questions vs. VAT preparation, full-year residents with foreign income vs.
+  M/C returns), synchronized descriptions and keywords across both plugin
+  manifests and marketplaces, and updated `agents/openai.yaml` and
+  `skills.sh.json`.
+- **Consistent review-basis disclosure.** Aligned `.codex-plugin/plugin.json`,
+  `skills.sh.json`, `PRIVACY.md`, `TERMS.md` and `submission/openai/README.md`
+  with `boundaries.md` §4 (rules come from official pages checked mostly by AI,
+  not by a tax professional) and removed stale references to the retired Claude
+  reviewer agent and VAT adjustment helper.
+
+### Improved — CI, release and bundle safety
+
+- **Stricter structural checks in CI.** Added file-type allowlist, non-skill
+  YAML frontmatter rejection, full YAML parsing, `SKILL.md` / `openai.yaml`
+  parity, manifest/marketplace/`skills.sh.json` validation, bidirectional
+  `knowledge-index.md` sync, `source_ids` ↔ `## Official sources` URL-collision
+  checks, relative link/anchor checks, and exported OpenAI frontmatter checks.
+- **Safer release, eval and bundle scripts.** Hardened `release.yml` to fail
+  closed on `git ls-remote` errors and orphaned tags, isolated `publish`
+  concurrency per version, scoped `ANTHROPIC_API_KEY` solely to the eval step
+  with input validation in `plugin-eval.yml`, and updated
+  `submission/openai/build_bundle.py` to package only git-tracked files using
+  atomic staging and explicit generated-output markers.
+
 ## [0.9.0] — 2026-12-21 — Agent-led workflows and a single-table workpack
 
 ### Changed — how the preparation skills work

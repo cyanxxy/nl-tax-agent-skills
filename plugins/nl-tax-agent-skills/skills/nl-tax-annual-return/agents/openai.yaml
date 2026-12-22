@@ -1,10 +1,10 @@
 interface:
   display_name: "Dutch Annual Income Tax Return"
-  short_description: "Prepare or check your aangifte inkomstenbelasting."
+  short_description: "Prepare or check a 2025 return, or draft a 2026 return."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#21468B"
-  default_prompt: "Help me prepare or check my Dutch annual income tax return from the documents and facts I provide."
+  default_prompt: "Help me check my prefilled 2025 Dutch income tax return against my documents."
 
 policy:
   allow_implicit_invocation: true
