@@ -1,30 +1,63 @@
 <div align="center">
 
-<img src="plugins/nl-tax-agent-skills/assets/icon.png" alt="NL Tax Agent Skills" width="84" />
+<img src="plugins/nl-tax-agent-skills/assets/icon.png" alt="" width="96" />
 
 # NL Tax Agent Skills
 
-**Free, open-source Agent Skills plugin for Dutch tax preparation and sourced answers (2025–2026 returns and the 2027 *voorlopige aanslag*).**<br />
-Zero runtime code · Source-cited Markdown notes · Human-only filing.
+**Prepare your Dutch taxes with Claude, ChatGPT or Codex.**<br />
+Ask a tax question, or prepare your return, *voorlopige aanslag* or *btw-aangifte*.<br />
+Free, open source, and works with other agents too.
 
-**[Install](#install)** · **[Skills](#skills)** · **[Coverage](#coverage)** · **[How it works](#how-it-works)** · **[Boundaries & privacy](#boundaries-and-privacy)**
+[![Latest release](https://img.shields.io/github/v/release/cyanxxy/nl-tax-agent-skills?label=release&color=21468b)](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/cyanxxy/nl-tax-agent-skills/ci.yml?branch=main&label=CI)](https://github.com/cyanxxy/nl-tax-agent-skills/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-f68b1f)](LICENSE)
+
+[What it covers](#what-it-covers) · [Install](#install) · [Try it](#try-it) · [How it works](#how-it-works) · [Limits](#limits)
 
 </div>
 
-## Why this exists
+<br />
 
-Without grounded rules, AI agents can mix up 2025, 2026 and 2027 thresholds, fill a gap with a guess, or miss Dutch edge cases such as Box 3 *werkelijk rendement* vs. fictitious return, gross-cost *tariefsaanpassing* on mortgage interest, or separate Zvw assessments for sole traders.
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/claude-phone-dark.png" />
+    <source media="(max-width: 600px)" srcset=".github/assets/claude-phone-light.png" />
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/claude-dark.png" />
+    <img src=".github/assets/claude-light.png" alt="A conversation in Claude. The user asks it to check a pre-filled 2025 tax return. Claude answers that three of the four figures need correcting, with a table showing the pre-filled figure, the user's figure and what to do for wages, wage tax, WOZ value and mortgage interest." width="820" />
+  </picture>
+  <br />
+  <sub>A real answer from Claude using this plugin, with made-up figures, shown in a recreated app window.</sub>
+</p>
 
-`nl-tax-agent-skills` gives your AI agent **five task-focused skills** backed by **over 90 source-cited Markdown notes** (including six reusable calculation guides) referencing official Belastingdienst, `wetten.overheid.nl`, `rijksoverheid.nl`, `officielebekendmakingen.nl` and EU VAT/OSS guidance.
+You get sourced figures, step-by-step calculations and a list of what is still missing, backed by more than 90 notes linked to official sources. You check the figures and file yourself.
 
-- **Agent-native, zero runtime code.** The shipped plugin contains only static files (Markdown, YAML, plugin manifests, icons and `LICENSE`) — no MCP server, scripts, hooks or backend.
-- **Progressive disclosure.** Each skill loads [boundaries.md](plugins/nl-tax-agent-skills/skills/nl-tax-shared-resources/boundaries.md), looks up tax year and topic in [knowledge-index.md](plugins/nl-tax-agent-skills/skills/nl-tax-shared-resources/knowledge-index.md), and opens only the notes the question or return needs.
-- **Single-table workpacks (v3.0).** Work from typed figures or redacted local documents, trace every figure to its source, flag stale outputs after edits, and optionally persist one resumable Markdown workpack per workflow identity under `workspace/`.
-- **English and Dutch.** Ask and work in either language (*je kunt alles gewoon in het Nederlands vragen*).
+Works in English and Dutch. *Je kunt alles gewoon in het Nederlands vragen.*
+
+## What it covers
+
+| What | Years | You get |
+|---|:---:|---|
+| **Question about a rule, letter or deadline** | 2025–2027 | An answer with links to official sources |
+| **Income tax return** for full-year residents, including ZZP | 2025 | A check of your pre-filled return, calculations and a list of figures to enter |
+| **Income tax return** for full-year residents | 2026 | A list of missing documents and an early estimate; the official form is not out yet |
+| ***Voorlopige aanslag*** for full-year residents | 2026–2027 | A review, or a complete entry list for a request or change, plus guidance on stopping an eligible monthly refund |
+| ***Btw-aangifte*, *suppletie*, *opgaaf ICP*** for sole traders established in the Netherlands | 2025–2026 | Reconciled amounts per section of the form |
+| **OSS / IOSS**, also for eligible non-EU suppliers registered through the Netherlands | 2025–2026 | Figures by country and VAT rate |
+| **M-biljet / C-biljet** (moving or living abroad) | 2025–2026 | 2025 figures matched to the paper form; 2026 document collection only |
+
+Partners in a *vof*, *maatschap* or *man-vrouwfirma* can prepare their own income tax return once their profit share and any investment deduction split are established.
+
+**Not covered:** corporate tax for a BV, dividing partnership profit, VAT returns for a *vof*, *cv* shares, closing a business, returns for someone who has died, and foreign returns. Gift tax, inheritance tax and the *werkkostenregeling* are question-only.
 
 ## Install
 
-Install all skills together — every public skill reads shared tax notes from the sibling `nl-tax-shared-resources` bundle.
+### Claude app
+
+1. Open [Plugins](https://claude.ai/customize/plugins) and choose **Add**, then **Add marketplace**.
+2. Paste `cyanxxy/nl-tax-agent-skills` and confirm.
+3. Select **NL Tax Agent Skills** and choose **Add**.
+
+Marketplace blocked? Download the [Claude ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-claude.zip) and choose **Add**, then **Upload plugin**.
 
 ### Claude Code
 
@@ -32,150 +65,130 @@ Install all skills together — every public skill reads shared tax notes from t
 /plugin install nl-tax-agent-skills --marketplace cyanxxy/nl-tax-agent-skills
 ```
 
-On older Claude Code versions without `--marketplace`:
+### ChatGPT
 
-```text
-/plugin marketplace add cyanxxy/nl-tax-agent-skills
-/plugin install nl-tax-agent-skills@nl-tax-agent-skills-marketplace
-```
+1. Download the [ChatGPT ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-chatgpt.zip). Do not unzip it.
+2. Open [Plugins](https://chatgpt.com/plugins) on the web and choose **Add ZIP file**.
 
-Update from your terminal: `claude plugin update nl-tax-agent-skills@nl-tax-agent-skills-marketplace`.
+Availability depends on your plan and workspace.
 
-*Permissions:* Skills pre-approve only `Read`, `Glob` and `Grep`, and only for the turn in which a skill is invoked; later turns may prompt before reading additional plugin reference files unless you approve reads for the session or add a read allow rule. Pre-approval is not an isolation sandbox — your host's own permission rules still govern file writes and other tools.
-
-### Claude (Cowork, Desktop, web and mobile)
-
-1. Open **[Plugins](https://claude.ai/customize/plugins)** in Claude.
-2. Choose **Add**, then **Add marketplace**.
-3. Paste `cyanxxy/nl-tax-agent-skills` and confirm.
-4. Select **NL Tax Agent Skills** and choose **Add**.
-
-Turn on **Sync automatically** for the marketplace (or choose **Check for updates**) to stay current. If adding a marketplace is blocked, download the [Claude ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-claude.zip) and choose **Add** → **Upload plugin**. With a work account, you may need to ask your admin.
-
-### Codex CLI
+### Codex
 
 ```bash
 codex plugin marketplace add cyanxxy/nl-tax-agent-skills
 codex plugin add nl-tax-agent-skills@nl-tax-agent-skills-local
 ```
 
-Update: `codex plugin marketplace upgrade`, then run the second command again.
+### Cursor, GitHub Copilot, OpenCode and others
 
-### ChatGPT (web Plugins)
-
-1. **[Download the ChatGPT ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-chatgpt.zip)** (do not unzip).
-2. Open **[Plugins](https://chatgpt.com/plugins)** in ChatGPT on the web and choose **Add ZIP file**.
-3. Select the downloaded file.
-
-Availability depends on your plan and workspace; with a work account, ask your admin. To update later, upload the newest release ZIP.
-
-### Other agents via the `skills` CLI
-
-Install through the open `skills` CLI (requires Node.js 22.20 or newer) for compatible Agent Skills hosts such as Cursor, Antigravity, OpenCode and GitHub Copilot:
+Needs Node.js 22.20+. Install all skills together, as they share the tax notes.
 
 ```bash
 npx skills add cyanxxy/nl-tax-agent-skills --skill '*' -g
 ```
 
-Omit `-g` to install only in the current project. Update with `npx skills update -g`, then start a new session.
+Omit `-g` to install only in the current project.
 
 <details>
-<summary><b>Organization deployment (Claude Team/Enterprise &amp; ChatGPT workspace)</b></summary>
+<summary><b>Updating, older versions and organizations</b></summary>
 
-- **Claude Team or Enterprise:** Mirror this repository to a private repo, then sync under **Organization settings → Plugins & skills → Marketplaces**.
-- **ChatGPT workspace:** An admin can upload the release ZIP or import this repository under **Admin console → Plugins**.
+<br />
+
+| Where | How to update |
+|---|---|
+| Claude app | Turn on **Sync automatically** for the marketplace, or choose **Check for updates** |
+| Claude Code | `claude plugin update nl-tax-agent-skills@nl-tax-agent-skills-marketplace`, then restart Claude Code |
+| ChatGPT | Upload the newest ZIP |
+| Codex | `codex plugin marketplace upgrade nl-tax-agent-skills-local`, then run the `codex plugin add` command again |
+| `skills` CLI | `npx skills update -g`, then start a new session |
+
+**Older Claude Code** without `--marketplace`:
+
+```text
+/plugin marketplace add cyanxxy/nl-tax-agent-skills
+/plugin install nl-tax-agent-skills@nl-tax-agent-skills-marketplace
+```
+
+**Work accounts** may need an admin to add the plugin.
+
+- Claude Team or Enterprise: mirror this repository to a private one, then sync under **Organization settings → Plugins & skills → Marketplaces**.
+- ChatGPT workspace: an admin uploads the ZIP or imports this repository under **Admin console → Plugins**.
 
 </details>
 
-### Smoke test
+## Try it
 
-Start a new session and prompt:
+Start a new conversation and test your install:
 
-```text
-What changes for me in 2027? I have a job and I own my home.
-```
+> What changes for me in 2027? I have a job and I own my home.
 
-You should get a 2026 vs. 2027 comparison with cited official source URLs.
+A working install returns a 2026 and 2027 comparison with links to official sources.
 
-## Skills
+More prompts to ask in your own words:
 
-Agents route automatically from natural-language prompts, or you can invoke a skill directly (`/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex, `@` in ChatGPT).
+> My 2027 voorlopige aanslag still uses my old salary. Is it still right?
 
-| Skill | Role | Writes files? |
-|---|---|---|
-| `nl-tax-knowledge` | Read-only rule lookups, rates, dates, letters, procedures (*bezwaar*, *ambtshalve vermindering*) and form locations | Never |
-| `nl-tax-annual-return` | Resident annual income tax return (full, VIA check, focused section, 2026 draft prep) | Only with consent |
-| `nl-tax-provisional-assessment` | *Voorlopige aanslag* review, request, change and *stopzetten* | Only with consent |
-| `nl-tax-international-return` | Migration (M-biljet) and nonresident / cross-border (C-biljet) returns | Only with consent |
-| `nl-tax-vat` | Domestic VAT, corrections (*suppletie*), EU sales lists (*opgaaf ICP*) and OSS/IOSS | Only with consent |
+> Check my pre-filled 2025 return with me. Start with my home.
 
-All five skills read from the internal **`nl-tax-shared-resources`** bundle (boundaries, knowledge index, sourced tax notes, calculation guides and the v3.0 workpack contract). It is not meant to be invoked directly.
+> Help me prepare my Dutch VAT return for Q4 2026.
 
-## Coverage
+> I moved to Rotterdam in September 2025. Which return do I need?
 
-| Workflow | Years | Deliverable & filing target |
-|---|:---:|---|
-| **Resident income tax return** (employees, homeowners, savers, investors, ZZP/sole traders, and individual VOF/maatschap/man-vrouwfirma partners with an established profit share) | 2025 | Sourced figures, calculations and manual-entry table for **Mijn Belastingdienst** |
-| **2026 resident return prep (draft)** | 2026 | Missing documents, reconciliations and early estimate; manual-entry steps follow once official 2026 forms are out |
-| ***Voorlopige aanslag*** (review, request, change or stop) | 2026, 2027 | Review summary, stop outcome, or full re-entry table for **Mijn Belastingdienst** |
-| **VAT** (*btw-aangifte*, *suppletie* and *opgaaf ICP* for NL sole traders; OSS/IOSS including eligible non-EU suppliers using NL as identification state) | 2025, 2026 | Reconciled figures per rubric/country and manual-entry table for **Mijn Belastingdienst Zakelijk** (or letter outcome where required) |
-| **Moving or living abroad** (M-biljet and C-biljet, incl. cross-border workers) | 2025 / 2026 | **2025:** figures mapped per question of the official paper form (M1–108, C1–72)<br>**2026 (draft):** evidence precollection only |
-| **Rule questions, letters and tax calendar** (incl. gift/inheritance tax and WKR rule answers) | 2025–2027 | Direct sourced answers with official links (no returns prepared for gift/inheritance tax or WKR) |
+> Ik kreeg een brief dat ik voor 2027 geen voorlopige aanslag krijg. Moet ik iets doen?
 
-**Partnerships (VOF, maatschap, man-vrouwfirma):** once your personal profit share and any investment-deduction split are confirmed through partnership accounts or a tax adviser, `nl-tax-annual-return` can prepare each partner's own separate income tax return.
+### An example in Codex
 
-**Out of scope:** company (BV) corporate tax, partnership profit-split accounting or VOF VAT returns, CV shares, closing down a business (*staking*), returns for a deceased taxpayer (F-biljet), and foreign tax returns.
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset=".github/assets/codex-phone.png" />
+    <img src=".github/assets/codex.png" alt="Codex answers a box 3 question about €150,000 in savings and €900 interest in 2025. Box 3 tax is €324 on the actual return, compared with €455 under the standard method, a saving of €131." width="720" />
+  </picture>
+  <br />
+  <sub>A real Codex session with this plugin's skills and made-up figures. Official sources: <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-2025">box 3 calculation 2025</a> and <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/werkelijk-rendement-belastingaangifte">actual return</a>.</sub>
+</p>
 
 ## How it works
 
-1. **Conversation-first, optional persistence.** Nothing is written by default. With explicit consent in the current session, the agent maintains one readable Markdown workpack per workflow identity under `workspace/` (for example `workspace/nl-tax-annual-2025-workpack.md`, `workspace/nl-tax-provisional-2027-workpack.md`, or `workspace/nl-tax-vat-2026-Q4-workpack.md`). On hosts without a persistent local folder, it delivers a consented download or full chat reply.
-2. **One table as single source of truth.** Confirmed workpacks place a single Markdown table near the top (`## What to enter and check`, `## Evidence and checks`, `## Review summary` or `## Outcome`) with explicit provenance on every row: document (`F#`), user statement (`U`), calculated (`C`), baseline (`B`), accepted assumption (`A#`), or blocking question (`?` / `Q#`).
-3. **Resumable and stale-aware.** Saved workpacks end with a compact `## Resume` YAML block (legacy v2.x files also resume cleanly). If you change a material figure after generation, the agent freezes the table and any `## Manual steps` under a `STALE` banner until you confirm regeneration.
-4. **Transparent math.** Multi-step calculations print intermediate lines using the note's rounding or truncation rule and cite the official source.
+1. **Ask or share.** Type your amounts or add documents, with personal identifiers such as your BSN removed. The agent picks the right skill and opens only the notes it needs.
+2. **Work it out together.** It asks for what is missing, shows its calculations and compares options, such as splitting deductions with your partner.
+3. **Check and file.** You get one table to work from, and you enter the figures yourself. The agent never logs in or submits for you.
 
-### Example
+Want to continue later? Ask for a *workpack*, one Markdown file with figures, sources and open questions. With your permission, the agent saves it or offers a download; if the app supports neither, you get the result in chat.
 
-> **Prompt:** I had €150,000 in savings on 1 January 2025 and got €900 interest that year. No partner, no debts. What do I pay in box 3?
->
-> **Agent:** About **€324** if you report your actual return (*werkelijk rendement*). Under the standard fictitious calculation, it is about **€455**.
->
-> | | Fictitious method | Actual return |
-> |---|---:|---:|
-> | Taxable return | €1,264 | €900 |
-> | Tax at 36% | €455 | **€324** |
->
-> Under the 2025 fictitious rules, savings use 1.37% above the €57,684 tax-free allowance (`aandeel` truncated to 61.54% → €1,264). Because your actual interest was lower, reporting it saves about **€131**; the Belastingdienst compares both and applies the lower amount. You will need your bank's 2025 annual overview.
+<details>
+<summary><b>The five skills</b></summary>
 
-*Shortened illustration based on the bundled 2025 Box 3 notes.*
+<br />
 
-### Example prompts
+Your agent picks one from your question. To choose one yourself, type `/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex or `@` in ChatGPT.
 
-| Scenario | Prompt |
+| Skill | What it does |
 |---|---|
-| **Check a 2027 provisional assessment** | *My 2027 voorlopige aanslag still uses my old salary. Is it still right?* |
-| **Non-renewal letter** | *Ik kreeg een brief dat ik voor 2027 geen voorlopige aanslag krijg. Moet ik iets doen?* |
-| **Prepare a 2025 return from local files** | *Help me prepare my 2025 Dutch income tax return using the redacted statements in `./uploads/`.* |
-| **Verify a pre-filled return (VIA)** | *Check my pre-filled 2025 return with me. Start with my home.* |
-| **2026 prep & missing docs** | *I changed jobs and sold some shares. What do I still need for my 2026 return?* |
-| **Quarterly VAT** | *Help me prepare my Dutch VAT return for Q4 2026.* |
-| **Migration / cross-border** | *I moved to Rotterdam in September 2025. Which return do I need?* |
-| **Deadlines** | *Which tax dates matter to me until April? I file VAT every quarter.* |
-| **Quick rule question** | *How much can I give my daughter tax-free in 2027?* |
+| [`nl-tax-knowledge`](plugins/nl-tax-agent-skills/skills/nl-tax-knowledge/SKILL.md) | Answers questions about rules, rates, dates and letters |
+| [`nl-tax-annual-return`](plugins/nl-tax-agent-skills/skills/nl-tax-annual-return/SKILL.md) | Resident income tax return |
+| [`nl-tax-provisional-assessment`](plugins/nl-tax-agent-skills/skills/nl-tax-provisional-assessment/SKILL.md) | *Voorlopige aanslag* |
+| [`nl-tax-international-return`](plugins/nl-tax-agent-skills/skills/nl-tax-international-return/SKILL.md) | M-biljet and C-biljet |
+| [`nl-tax-vat`](plugins/nl-tax-agent-skills/skills/nl-tax-vat/SKILL.md) | Btw, corrections, ICP and OSS/IOSS |
 
-## Boundaries and privacy
+The skills and tax notes are plain text, and the plugin runs no code of its own. Browse the [tax notes](plugins/nl-tax-agent-skills/skills/nl-tax-shared-resources/knowledge-index.md) to see what your agent reads.
 
-Every skill loads [boundaries.md](plugins/nl-tax-agent-skills/skills/nl-tax-shared-resources/boundaries.md) first:
+</details>
 
-- **Sourced Dutch tax facts only.** Every rate, threshold, date and form rule comes from a bundled note or an official Dutch tax page opened and cited in the session — never from model memory. (Other EU countries' OSS VAT rates come only from evidence you or an adviser supply.) Material official-page discrepancies (>~€50 or route/deadline) are flagged explicitly.
-- **Human-only authenticated portals.** Even if your agent has browser, computer-use or connector tools, the skills forbid logging in, entering values, clicking controls, signing, submitting or retrieving private data on Mijn Belastingdienst or Mijn Belastingdienst Zakelijk, and forbid requesting or handling DigiD or credentials.
-- **No executable code, no backend, no tracking.** The plugin ships static files only and pre-approves only `Read Glob Grep` (subject to your host's permission settings). The plugin authors receive none of your data.
-- **Data minimization & web-research privacy.** Type amounts or redact BSN, IBAN, policy/assessment numbers and customer VAT IDs before pointing an agent at local files; none are written into workpacks, and taxpayer facts are never put into web searches. Your AI host still processes what you share under its own privacy terms — this plugin is not an offline or local-only guarantee.
-- **Explicit, session-scoped consent.** Permission to read a saved workpack is separate from permission to update it. Say `"stop saving"` at any time; the agent never modifies or deletes your source documents.
-- **Year and workflow isolation.** Annual, provisional, international and VAT work stay separate. Provisional assessments never use Box 3 *werkelijk rendement*.
-- **Honest review basis (not tax advice).** The rules come from official pages checked mostly by AI, not by a tax professional, and the annual 2026 note is still a draft while the official form is pending. AI can make mistakes; verify every figure and official link before filing, and consult a *belastingadviseur* for complex or high-stakes cases.
+## Limits
 
-## Links
+This is not tax advice. The rules come from official pages and were checked mostly by AI, not by a tax professional. Check every figure before you file, and ask a *belastingadviseur* when the case is complex or a lot of money is involved.
 
-[Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Report an error](https://github.com/cyanxxy/nl-tax-agent-skills/issues/new/choose) · [Apache 2.0 License](LICENSE)
+Your AI provider processes what you share under its own terms; see [PRIVACY.md](PRIVACY.md).
 
-Not affiliated with the Belastingdienst.
+## Help improve it
+
+Found a wrong figure or a confusing answer? [Report it](https://github.com/cyanxxy/nl-tax-agent-skills/issues/new/choose), without personal details. To contribute, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<div align="center">
+<br />
+
+[Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Security](SECURITY.md) · [License](LICENSE)
+
+<sub>Not affiliated with the Belastingdienst.</sub>
+
+</div>
