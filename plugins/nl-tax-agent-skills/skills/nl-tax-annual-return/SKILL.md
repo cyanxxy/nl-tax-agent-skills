@@ -2,22 +2,24 @@
 name: nl-tax-annual-return
 description: "Prepares or checks a full-year resident's Dutch annual income tax return (aangifte inkomstenbelasting, belastingaangifte), including residents with foreign income: full 2025 preparation, or missing documents and an early estimate for 2026. Covers the vooringevulde aangifte (VIA), jaaropgaaf, own home, Box 1–3, partner splits, and ZZP or individual VOF, maatschap and man-vrouwfirma partners' own returns with an established profit share. Use to prepare, fill in or check a return; part-year or nonresident returns go to nl-tax-international-return, and standalone rule questions go to nl-tax-knowledge."
 compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
-argument-hint: "[2025|2026] [prepare|check]"
+argument-hint: "[2025 prepare|check] or [2026 evidence|estimate]"
 allowed-tools: Read Glob Grep
 ---
 
 # Resident annual income tax return
 
 Read [boundaries](../nl-tax-shared-resources/boundaries.md) first. Only the taxpayer or an authorized human operates
-Mijn Belastingdienst. If shared notes are missing, recommend installing the complete plugin. Use the
-[knowledge index](../nl-tax-shared-resources/knowledge-index.md) for the active year's topics and
+Mijn Belastingdienst. If shared notes are missing, recommend installing the complete plugin and give no tax
+figures from memory. Use the [knowledge index](../nl-tax-shared-resources/knowledge-index.md) for the active year's topics and
 [evidence rules](../nl-tax-shared-resources/reference/evidence.md) for typed figures, documents, discrepancies and required
 decisions. Open only the notes needed for the question at hand.
 
 ## Choose the scope
 
 Establish the year, whose return this is and Dutch residence for that year. For a deceased taxpayer (F-biljet), stop in
-chat. Refer the heirs or executor to the Belastingdienst, an adviser or notaris. No calculation, workpack or file. For
+chat: no workpack or file. Answer the heirs' rule questions from
+[return after a death](../nl-tax-shared-resources/knowledge/procedures/return-after-death.md) and refer them to the
+Belastingdienst, an adviser or notaris for the return. For
 part-year residence (M) or nonresidence (C) in 2025 or 2026, continue in
 [international return](../nl-tax-international-return/SKILL.md) with its own forms and deadlines. For resident treaty
 disputes over nationality, residence tie-breakers, income allocation or foreign pension overrides, stop resident
@@ -103,43 +105,10 @@ Use [Box 1 rates](../nl-tax-shared-resources/knowledge/years/2025/annual/box1-ra
 
 ### Freelance work and business
 
-Apply the [bron van inkomen screen](../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/row-en-dba-2025.md) first.
-Have the taxpayer confirm the outcome. Without a source exclude receipts and costs. Then distinguish loon,
-[IB entrepreneurship](../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/ondernemer-criteria.md) and resultaat
-uit overige werkzaamheden (ROW) per activity. KvK or VAT status alone is insufficient. Leave borderline classifications to
-review. Explain Wet DBA without deciding employment or assessing or drafting contracts.
-
-For ordinary ROW show receipts less permitted costs including applicable depreciation and limited-cost rules. Include the
-net result **once** in private Box 1, outside other income subtotals. No business schedules, hours test, ondernemersaftrek,
-MKB-winstvrijstelling, investeringsaftrek, fiscal reserves or allocation. Refer the note's special categories and
-terbeschikkingstelling (TBS) for manual review.
-
-Use [winst](../nl-tax-shared-resources/knowledge/calculations/winst.md) and the
-[business schema](../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/zakelijke-schema-2025.md) for an eenmanszaak
-or an individual VOF, maatschap or man-vrouwfirma partner's own separate IB return and consented workpack. Use established
-personal profit and investment shares (including KIA apportionment) from accounts or adviser confirmation. Never derive
-partnership splits or participant amounts.
-
-- Require finalized 2025 P&L and balance sheet, separate opening and closing capital, withdrawals and deposits. Reconcile
-  Winstberekening per the field map. Check startup costs, asset classification, cost basis and multi-year use separately,
-  depreciation schedules, private use and the limited-cost election. Check hours, starter history, partner work and pay,
-  RVO decisions, investments, disposals and prior deduction decisions. Distinguish partner remuneration, meewerkaftrek,
-  co-entrepreneurship and payroll (review actual employment).
-- Show corrected fiscal profit − investeringsaftrek (KIA/EIA/MIA) **+ desinvesteringsbijtelling** = profit before
-  ondernemersaftrek. Use this for arbeidsinkomen excluding medegerechtigde and profit-sharing lender income. Subtract
-  ondernemersaftrek (test profit cap and starter exception), then MKB-winstvrijstelling, which also shrinks losses. Include
-  belastbare winst once in Box 1. Stop dependent lines at the first missing input.
-- Track unused zelfstandigenaftrek by beschikking. Check opening FOR and any voluntary or mandatory release for Zvw. Offset
-  losses first against own positive 2025 Box 1 income, then check
-  [loss decisions and windows](../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/verlies-en-verrekening-2025.md).
-  A loss year still requires filing.
-- Show the [separate Zvw assessment](../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/zvw-2025.md) for ROW and
-  entrepreneurs from the same return, using net ROW and taxable profit with wage interaction and cap. Keep it outside costs
-  and entry rows.
-- Leave unestablished splits, any CV share, medegerechtigde or profit-sharing lender loss caps, DGA/BV profit, agrarisch,
-  zeevarenden, staking, doorschuiving, stakingslijfrente, HIR/KER movements, FOR wind-down and TBS to specialist review.
-  Name each blocked figure and continue unaffected sections. Resolve S&O and staking screen questions from the taxpayer's
-  report per the field map.
+For any freelance, side or business income open [business 2025](reference/business-2025.md) before collecting figures. Settle
+per activity whether it is a source of income and whether it is loon, IB entrepreneurship or resultaat uit overige
+werkzaamheden (ROW). KvK or VAT status alone is insufficient. The net result enters Box 1 once and Zvw stays a separate
+assessment.
 
 ### Own home and Box 2
 
@@ -177,47 +146,15 @@ comparison open.
 
 ## Deductions, credits and partners for 2025
 
-Use [deductions](../nl-tax-shared-resources/knowledge/years/2025/annual/deductions.md) and
-[income provisions](../nl-tax-shared-resources/knowledge/years/2025/entrepreneur/inkomensvoorzieningen-2025.md). Personal,
-non-divisible *uitgaven voor inkomensvoorzieningen* include qualifying lijfrente and AOV premiums. Check AOV parties,
-payout type, payment dates and insurer statement outside business costs. For lijfrente verify payments and use the official
-Hulpmiddel Lijfrentepremie for jaarruimte and reserveringsruimte with 2024 income (including profit before
-ondernemersaftrek), UPO/factor A and 2015–2024 unused room and payment history. Check personal
-[public transport travel deductions](../nl-tax-shared-resources/knowledge/deductions/reisaftrek-openbaar-vervoer.md).
-
-Divisible *persoonsgebonden aftrek* applies in Box 1 → 3 → 2 order. Use income across boxes before this deduction for
-drempelinkomen, combined only for full-year partners including a valid election.
-
-- Verify enforceable paid partner maintenance. Exclude child maintenance.
-- Screen unreimbursed care totals by category, excluding premiums, statutory excess, wheelchairs, scooters and home
-  modifications. Check AOW on 1 January, multiplier and threshold. Check independent walking beyond 100 metres, supporting
-  evidence and received or available reimbursements for mobility.
-- Verify ANBI status, cultural increase, ordinary threshold and cap versus periodic gifts with agreement type, date,
-  duration, cap and transition rules. Keep uncertain eligibility open.
-- Check prior-year remainder and the narrow pre-July 2015 prestatiebeurs exception with final DUO non-conversion notice,
-  periods, level, grant cap and separate thresholds. Ordinary study costs are excluded.
-- Screen [weekend or holiday care](../nl-tax-shared-resources/knowledge/deductions/weekenduitgaven-gehandicapten.md) for an
-  institutionalized disabled child, sibling or ward aged 21+. Keep weekend care for manual review outside totals and portal
-  rows.
-
-Use the credits note above to check algemene heffingskorting (AHK) on verzamelinkomen and arbeidskorting on arbeidsinkomen.
-Show each candidate, exclusion or open condition with its basis. Verify transition-year credit amounts and old levensloop
-cases manually.
-
-- IACK — check under 12 on 1 January, six-month household/registration, child-death exception, work income threshold,
-  actual partner duration and both work incomes (older partner if equal). For co-parenting record day counts per parent
-  and both official tests from the credits note. Compare at least 78 days in six months in a repeating rhythm with at least
-  156 days per calendar year prorated for part years of six months or more. Flag co-parenting and death exceptions for review.
-- Check ouderenkorting by 31 December, single-person AOW entitlement for alleenstaande-ouderenkorting and Wajong without
-  ouderenkorting for jonggehandicaptenkorting.
-- For unused AHK check own residual, birth before 1963, same partner for more than six actual months or partner-death
-  exception and partner liability after credits. Leave payout to portal review.
+Use [deductions and credits](reference/deductions-credits-2025.md) for lijfrente and AOV premiums, partner maintenance, care
+costs, gifts, study remainders, weekend care, travel and every heffingskorting. Show each candidate, exclusion or open
+condition with its basis.
 
 Follow [partner allocation](../nl-tax-shared-resources/knowledge/calculations/partner-deductions.md). Check status and
 full-year eligibility, reviewing separation, part-year elections and multiple partners. Ask about joint online or separate
 filing independently of the allocation choice. Only the partners choose their split.
-Compare at least two relevant splits with individual and combined tax, gross-cost adjustment, AHK phase-out and
-assumptions. Name the lowest evaluated combined tax and split. Other splits or the portal may differ. Require explicit
+Compare at least two relevant splits with individual and combined tax, gross-cost adjustment, phase-out of the
+algemene heffingskorting and assumptions. Name the lowest evaluated combined tax and split. Other splits or the portal may differ. Require explicit
 taxpayer choices (`U`) totalling exactly 100% per divisible item. Leave unchosen splits open. Preserve unchanged choices on
 resume while the underlying facts stand. Apply the same ratio to the entire joint Box 3 base and actual return.
 
@@ -225,13 +162,10 @@ resume while the underlying facts stand. Apply the same ratio to the entire join
 
 Use [2026 evidence](reference/evidence-2026.md) for gaps, coverage and reconciliations. Use
 [annual preparation](../nl-tax-shared-resources/knowledge/years/2026/annual/preparation.md) for a labelled estimate or
-draft. Apply the expat screen above through the ruling end date in this final transitional year. Use the 2026
-[rates and credits](../nl-tax-shared-resources/knowledge/years/2026/provisional/rates-and-credits.md),
-[own home](../nl-tax-shared-resources/knowledge/years/2026/provisional/own-home.md),
-[Box 2](../nl-tax-shared-resources/knowledge/years/2026/provisional/box2.md),
-[Zvw](../nl-tax-shared-resources/knowledge/years/2026/provisional/zvw-provisional-2026.md) and
+draft. Apply the expat screen above through the ruling end date in this final transitional year. The annual note names
+the 2026 notes for rates, credits, own home, Box 2, Zvw and deductions. Use the
 [provisional Box 3 percentages](../nl-tax-shared-resources/knowledge/years/2026/provisional/box3-provisional.md) only as
-supported by the annual note. Keep property own use in actual return only and final savings and debt forfaits open. Even
+it supports. Keep property own use in actual return only and final savings and debt forfaits open. Even
 after year-end retain `Annual 2026 form and definitive figures pending`. Draft only, without entry amounts or manual steps.
 
 ## Workpack and handoff
@@ -240,6 +174,5 @@ Follow [workpack](../nl-tax-shared-resources/reference/workpack.md) for confirma
 [workflow scopes](../nl-tax-shared-resources/reference/workflow-scopes.yaml) for `annual_2025` or `annual_2026` and
 [workpack files](../nl-tax-shared-resources/runtime-workpack-files.md) for consent, delivery, changes and resume. Use the
 [2025 field map](reference/annual-field-map.md) for coverage and requested manual steps, including known steps in a
-confirmed draft with prominent blockers. For combined requests record the provisional identity as `queued_workflow` in
-saved `## Resume`. Finish annual first unless asked to switch early. Clear the queue on handoff and keep facts, sources,
-consent, confirmation and files separate. On resuming a finished annual workpack, ask once before starting any queued workflow.
+confirmed draft with prominent blockers. For a combined request finish annual first
+unless asked to switch early, and follow the annual-to-provisional handoff in the workpack files.

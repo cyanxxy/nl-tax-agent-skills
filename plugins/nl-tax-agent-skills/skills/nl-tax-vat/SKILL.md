@@ -1,6 +1,6 @@
 ---
 name: nl-tax-vat
-description: "Prepares or checks Dutch VAT filings for 2025 and 2026: btw-aangifte (omzetbelasting), VAT corrections (suppletie), EU sales lists (opgaaf ICP) and VAT adjustments for sole traders (eenmanszaak, ZZP) established in the Netherlands, plus OSS/IOSS returns including eligible non-EU suppliers using the Netherlands as identification state. Use to prepare, check or correct a filing for Mijn Belastingdienst Zakelijk; standalone VAT, KOR, rate or deadline questions go to nl-tax-knowledge."
+description: "Btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS: prepares or checks Dutch VAT returns (omzetbelasting), VAT corrections, EU sales lists and VAT adjustments for 2025 and 2026. For sole traders (eenmanszaak, ZZP) established in the Netherlands; OSS/IOSS also for eligible non-EU suppliers using the Netherlands as identification state. Use to prepare, check or correct a filing for Mijn Belastingdienst Zakelijk; standalone VAT, KOR, rate or deadline questions go to nl-tax-knowledge."
 compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
 argument-hint: "[2025|2026] [period] [btw|suppletie|icp|oss|ioss]"
 allowed-tools: Read Glob Grep
@@ -33,17 +33,13 @@ If someone else reviews or files, check the authorization guidance in
 [return and rubrics](../nl-tax-shared-resources/knowledge/vat/return-and-rubrics.md)
 and include the reminder for the relevant business tax.
 
-Use the [workflow registry](../nl-tax-shared-resources/reference/workflow-scopes.yaml)
-for identity, period, scheme and path. Keep each filing's facts, sources,
-consent and workpack separate even when comparing matching dates. Apply
-[workpack file rules](../nl-tax-shared-resources/runtime-workpack-files.md)
-for delivery, saving, changes and resume. Use the
-[evidence rules](../nl-tax-shared-resources/reference/evidence.md) for
+Use the [evidence rules](../nl-tax-shared-resources/reference/evidence.md) for
 statements, filed records, redaction, conflicts and note freshness.
 
 Consult only relevant notes from the [knowledge index](../nl-tax-shared-resources/knowledge-index.md).
 Cite the sources used for this year and case. A missing required note or
-`needs_review` is a **VAT source-content review** blocker. Name the note.
+`needs_review` is a **VAT source-content review** blocker. Tell
+the taxpayer which VAT topic it affects.
 Acceptance, arithmetic and live lookups cannot change its status.
 
 ## Btw-aangifte
@@ -60,7 +56,7 @@ any crossing supply, transitions, revisions and incidental return obligation.
 Distinguish EU-KOR, exempt activity, zero rate and reverse charge. Never
 elect a treatment. Confirm nil explicitly only if no reportable turnover,
 input VAT, reverse charge, acquisitions or adjustments, including carries,
-remain. A zero net balance alone proves nothing about activity.
+remain.
 
 Apply [invoices and deduction](../nl-tax-shared-resources/knowledge/vat/invoices-and-deduction.md).
 Establish invoice basis or entitlement to cash basis and actual receipts.
@@ -232,8 +228,11 @@ offset a negative country balance against another's tax or deduct input VAT.
 
 ## Review and delivery
 
-Apply the [single-table workpack](../nl-tax-shared-resources/reference/workpack.md).
-Review coverage, reconciliation, route and blockers before confirmation.
+Open these when saving, resuming or preparing the workpack: the
+[single-table contract](../nl-tax-shared-resources/reference/workpack.md), the
+[workflow registry](../nl-tax-shared-resources/reference/workflow-scopes.yaml)
+and the
+[workpack file rules](../nl-tax-shared-resources/runtime-workpack-files.md).
 Keep unresolved treatment, form coverage, verification and control differences
 in draft. In all four drafts use `## Evidence and checks` with evidence,
 groupings and calculations preserved for resume. Withhold actionable entry

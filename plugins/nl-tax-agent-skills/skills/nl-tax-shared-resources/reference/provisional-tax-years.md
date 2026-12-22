@@ -22,8 +22,9 @@ and a complete workflow identity in `## Resume`.
 | Knowledge directory | `../knowledge/years/2026/provisional/` | `../knowledge/years/2027/provisional/` |
 | Maturity label (internal) | `reviewed` | `agent_verified`: checked on 11 December 2026, rechecked on 17 December 2026 |
 | Maximum readiness | `review_ready` | `review_ready` |
-| Manual-entry checklist | allowed | allowed |
+| Manual steps | request, change, and a refund stop before the cutoff; none for a review | same |
 | Online form | `Verzoek of wijziging voorlopige aanslag 2026` | `Verzoek of wijziging voorlopige aanslag 2027`, available from 1 December 2026 |
+| Form for people living abroad (request or change; referral only) | [2026 form](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/formulier-aanvraag-of-wijziging-voorlopige-aanslag-2026-voor-buitenlandse-belastingplichtigen) | [2027 form](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/formulier-aanvraag-of-wijziging-voorlopige-aanslag-2027-voor-buitenlandse-belastingplichtigen) |
 | Box 3 peildatum | 1 January 2026 | 1 January 2027 |
 | Own-home WOZ peildatum | 1 January 2025 | 1 January 2026 |
 | Return the portal offers to pre-fill from | 2024 for changes per the 2026 change note | the return over 2025 |

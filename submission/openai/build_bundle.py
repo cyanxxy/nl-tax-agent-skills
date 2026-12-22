@@ -41,6 +41,7 @@ CLAUDE_ONLY_KEYS = {
     "argument-hint",
     "disable-model-invocation",
     "disable_model_invocation",
+    "disable-slash-command",
     "user-invocable",
 }
 # Keys the Claude Code plugin reads but the Agent Skills specification does not

@@ -365,6 +365,7 @@ jobs:
               "argument-hint",
               "disable-model-invocation",
               "disable_model_invocation",
+              "disable-slash-command",
               "user-invocable",
           }
           for skill_md in sorted(root.glob("skills/*/SKILL.md")):

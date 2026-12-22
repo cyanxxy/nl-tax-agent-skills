@@ -11,21 +11,20 @@ form_published: false
 
 This note supports preparing the resident annual income-tax return for 2026
 (aangifte inkomstenbelasting 2026). Public research on 2 October 2026 supports
-draft preparation only; no human content review or final annual screen review
-is recorded. The year is still open. Collect actual coverage and pending
-year-end statements, such as the jaaropgaaf from each employer or benefit
-payer and year-end bank and debt statements. A final annual return needs
-actual full-year facts and the exact annual schema. No filing-season opening
-or personal deadline is established here. Provisional 2026 estimates and the
-reviewed resident 2025 schema cannot substitute for annual 2026 facts or
-schema.
+draft preparation only, because the annual 2026 form and definitive figures are
+not published. Collect actual coverage and pending year-end statements, such as
+the jaaropgaaf from each employer or benefit payer and year-end bank and debt
+statements. A final annual return needs actual full-year facts and the exact
+annual schema. No filing-season opening or personal deadline is established
+here. Provisional 2026 estimates and the reviewed resident 2025 schema cannot
+substitute for annual 2026 facts or schema.
 
 The statutory 2026 tables also apply to annual 2026 questions and early
-estimates: Box 1 brackets and credits in `../provisional/rates-and-credits.md`,
-own home in `../provisional/own-home.md`, Box 2 in `../provisional/box2.md`, Zvw
-in `../provisional/zvw-provisional-2026.md` and personal deductions in
-`../../../deductions/personal-deductions-2026-2027.md`. Provisional Box 3 is
-fictitious-only and does not replace the Box 3 rules below.
+estimates: [Box 1 brackets and credits](../provisional/rates-and-credits.md),
+[own home](../provisional/own-home.md), [Box 2](../provisional/box2.md),
+[Zvw](../provisional/zvw-provisional-2026.md) and
+[personal deductions](../../../deductions/personal-deductions-2026-2027.md).
+Provisional Box 3 is fictitious-only and does not replace the Box 3 rules below.
 
 ## Contents
 

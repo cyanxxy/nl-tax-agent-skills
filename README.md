@@ -5,7 +5,7 @@
 # NL Tax Agent Skills
 
 **Prepare your Dutch taxes with Claude, ChatGPT or Codex.**<br />
-Ask a tax question, or prepare your return, *voorlopige aanslag* or *btw-aangifte*.<br />
+Ask a tax question, or prepare your tax return, *voorlopige aanslag* (your monthly refund or payment) or VAT return.<br />
 Free, open source, and works with other agents too.
 
 [![Latest release](https://img.shields.io/github/v/release/cyanxxy/nl-tax-agent-skills?label=release&color=21468b)](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest)
@@ -31,15 +31,15 @@ Free, open source, and works with other agents too.
 
 You get sourced figures, step-by-step calculations and a list of what is still missing, backed by more than 90 notes linked to official sources. You check the figures and file yourself.
 
-Works in English and Dutch. *Je kunt alles gewoon in het Nederlands vragen.*
+The plugin is free; you use it with your own AI account. Works in English and Dutch. *Je kunt alles gewoon in het Nederlands vragen.*
 
 ## What it covers
 
 | What | Years | You get |
 |---|:---:|---|
-| **Question about a rule, letter or deadline** | 2025–2027 | An answer with links to official sources |
+| **Question about a rule, letter or deadline**, also on objections (*bezwaar*), deductions you missed up to 5 years back, *toeslagen*, gift and inheritance tax, paying a tax debt, payslips and buying a home | 2025–2027 | An answer with links to official sources |
 | **Income tax return** for full-year residents, including ZZP | 2025 | A check of your pre-filled return, calculations and a list of figures to enter |
-| **Income tax return** for full-year residents | 2026 | A list of missing documents and an early estimate; the official form is not out yet |
+| **Income tax return** for full-year residents, including ZZP | 2026 | A list of missing documents and an early estimate; the official form is not out yet |
 | ***Voorlopige aanslag*** for full-year residents | 2026–2027 | A review, or a complete entry list for a request or change, plus guidance on stopping an eligible monthly refund |
 | ***Btw-aangifte*, *suppletie*, *opgaaf ICP*** for sole traders established in the Netherlands | 2025–2026 | Reconciled amounts per section of the form |
 | **OSS / IOSS**, also for eligible non-EU suppliers registered through the Netherlands | 2025–2026 | Figures by country and VAT rate |
@@ -47,11 +47,15 @@ Works in English and Dutch. *Je kunt alles gewoon in het Nederlands vragen.*
 
 Partners in a *vof*, *maatschap* or *man-vrouwfirma* can prepare their own income tax return once their profit share and any investment deduction split are established.
 
-**Not covered:** corporate tax for a BV, dividing partnership profit, VAT returns for a *vof*, *cv* shares, closing a business, returns for someone who has died, and foreign returns. Gift tax, inheritance tax and the *werkkostenregeling* are question-only.
+**Questions only** (no return or application is prepared): gift, inheritance and transfer tax, *toeslagen*, payroll tax for employees, the *werkkostenregeling*, and the return for someone who has died.
+
+**Not covered:** corporate tax for a BV, dividing partnership profit, VAT returns for a *vof*, *cv* shares, closing a business, and tax returns for other countries.
 
 ## Install
 
 ### Claude app
+
+Works on claude.ai, in the desktop app (including Cowork) and on your phone.
 
 1. Open [Plugins](https://claude.ai/customize/plugins) and choose **Add**, then **Add marketplace**.
 2. Paste `cyanxxy/nl-tax-agent-skills` and confirm.
@@ -61,9 +65,13 @@ Marketplace blocked? Download the [Claude ZIP](https://github.com/cyanxxy/nl-tax
 
 ### Claude Code
 
+Already added it in the Claude app with the same account? Then you have it here too. Otherwise, type this in a Claude Code session:
+
 ```text
 /plugin install nl-tax-agent-skills --marketplace cyanxxy/nl-tax-agent-skills
 ```
+
+Claude Code may ask to read the plugin's tax notes, also after your first message. You can approve this: the notes are plain text.
 
 ### ChatGPT
 
@@ -74,9 +82,19 @@ Availability depends on your plan and workspace.
 
 ### Codex
 
+Run this in a terminal:
+
 ```bash
 codex plugin marketplace add cyanxxy/nl-tax-agent-skills
 codex plugin add nl-tax-agent-skills@nl-tax-agent-skills-local
+```
+
+### Antigravity
+
+Run this in a terminal:
+
+```bash
+agy plugin install https://github.com/cyanxxy/nl-tax-agent-skills
 ```
 
 ### Cursor, GitHub Copilot, OpenCode and others
@@ -96,10 +114,11 @@ Omit `-g` to install only in the current project.
 
 | Where | How to update |
 |---|---|
-| Claude app | Turn on **Sync automatically** for the marketplace, or choose **Check for updates** |
+| Claude app | Turn on **Sync automatically** for the marketplace, or choose **Check for updates**. Uploaded the ZIP? Upload the newest one |
 | Claude Code | `claude plugin update nl-tax-agent-skills@nl-tax-agent-skills-marketplace`, then restart Claude Code |
-| ChatGPT | Upload the newest ZIP |
+| ChatGPT | Open the plugin's details, choose **Upload new version** and select the newest ZIP |
 | Codex | `codex plugin marketplace upgrade nl-tax-agent-skills-local`, then run the `codex plugin add` command again |
+| Antigravity | Run `agy plugin install https://github.com/cyanxxy/nl-tax-agent-skills` again |
 | `skills` CLI | `npx skills update -g`, then start a new session |
 
 **Older Claude Code** without `--marketplace`:
@@ -120,9 +139,9 @@ Omit `-g` to install only in the current project.
 
 Start a new conversation and test your install:
 
-> What changes for me in 2027? I have a job and I own my home.
+> What changes for my Dutch income tax in 2027? I have a job and I own my home.
 
-A working install returns a 2026 and 2027 comparison with links to official sources.
+A working install returns a 2026 and 2027 comparison with links to official sources. If yours does not, [choose the skill yourself](#how-it-works) under *The five skills*.
 
 More prompts to ask in your own words:
 
@@ -135,6 +154,8 @@ More prompts to ask in your own words:
 > I moved to Rotterdam in September 2025. Which return do I need?
 
 > Ik kreeg een brief dat ik voor 2027 geen voorlopige aanslag krijg. Moet ik iets doen?
+
+Before you share a document, cover your BSN, account and reference numbers, and any customer details.
 
 ### An example in Codex
 
@@ -149,18 +170,28 @@ More prompts to ask in your own words:
 
 ## How it works
 
-1. **Ask or share.** Type your amounts or add documents, with personal identifiers such as your BSN removed. The agent picks the right skill and opens only the notes it needs.
+1. **Ask or share.** Type your amounts or add documents. The agent picks the right skill and opens only the notes it needs.
 2. **Work it out together.** It asks for what is missing, shows its calculations and compares options, such as splitting deductions with your partner.
 3. **Check and file.** You get one table to work from, and you enter the figures yourself. The agent never logs in or submits for you.
 
-Want to continue later? Ask for a *workpack*, one Markdown file with figures, sources and open questions. With your permission, the agent saves it or offers a download; if the app supports neither, you get the result in chat.
+Want to continue later? Ask for a *workpack*, one Markdown file with figures, sources and open questions. With your permission, the agent saves it or offers a download; if the app supports neither, you get the result in chat. To pick up again, attach that file or open the same folder.
 
 <details>
 <summary><b>The five skills</b></summary>
 
 <br />
 
-Your agent picks one from your question. To choose one yourself, type `/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex or `@` in ChatGPT.
+Your agent picks one from your question. To choose one yourself:
+
+| Where | Type |
+|---|---|
+| Claude app | `/`, then `nl-tax`, and pick it from the list |
+| Claude Code | `/nl-tax-vat`, or `/nl-tax-agent-skills:nl-tax-vat` if another command has that name |
+| Codex | `$` or `/skills` and pick it from the list, or `$nl-tax-agent-skills:nl-tax-vat` in full |
+| ChatGPT | `@` and pick it from the list |
+| Antigravity | `/nl-tax-vat` |
+
+You can add details after the name, such as `/nl-tax-vat Q4 2026 icp`. With the `skills` CLI, the Codex name is just `$nl-tax-vat`.
 
 | Skill | What it does |
 |---|---|
@@ -178,7 +209,7 @@ The skills and tax notes are plain text, and the plugin runs no code of its own.
 
 This is not tax advice. The rules come from official pages and were checked mostly by AI, not by a tax professional. Check every figure before you file, and ask a *belastingadviseur* when the case is complex or a lot of money is involved.
 
-Your AI provider processes what you share under its own terms; see [PRIVACY.md](PRIVACY.md).
+The plugin has no server, account or tracking, saves nothing unless you agree, and never asks for your DigiD, BSN or IBAN. Your AI provider does process what you share, under its own terms; see [PRIVACY.md](PRIVACY.md).
 
 ## Help improve it
 

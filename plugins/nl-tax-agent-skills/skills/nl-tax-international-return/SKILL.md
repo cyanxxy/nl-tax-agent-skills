@@ -2,7 +2,7 @@
 name: nl-tax-international-return
 description: "Helps identify and prepare a Dutch migration return (moved to or from the Netherlands during the year; immigratie, emigratie, M-biljet, M-aangifte) or nonresident return (lived abroad all year with Dutch income or assets; buitenlandse belastingplicht, grensarbeider, C-biljet). Maps 2025 figures to official paper-form questions; collects evidence only for 2026. Full-year Dutch residents with foreign income use nl-tax-annual-return; standalone cross-border rule questions go to nl-tax-knowledge."
 compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
-argument-hint: "[M|C] [2025|2026]"
+argument-hint: "[M|C] [2025|2026 evidence]"
 allowed-tools: Read Glob Grep
 ---
 
@@ -16,11 +16,15 @@ preparation.
 
 ## Choose the year and form
 
-- **Deceased taxpayer (F-biljet)** ends preparation. Give no calculation, workpack or file. Refer the
-  heirs or executor to the Belastingdienst, an adviser or a notaris.
+- **Deceased taxpayer (F-biljet)** ends preparation: no workpack or file. Answer the heirs' rule
+  questions from [return after a death](../nl-tax-shared-resources/knowledge/procedures/return-after-death.md)
+  and refer them to the Belastingdienst, an adviser or a notaris for the return.
 - A [full-year resident](../nl-tax-annual-return/SKILL.md) stays on the resident route even with
-  foreign income. A provisional assessment for migration or nonresidence is outside scope. An M/C
-  return cannot change or stop it. Handle [VAT](../nl-tax-vat/SKILL.md) separately.
+  foreign income. A provisional assessment for migration or nonresidence is outside scope and an
+  M/C return cannot change or stop it. For someone abroad all year, link that year's form for people
+  living abroad from the [year table](../nl-tax-shared-resources/reference/provisional-tax-years.md).
+  After a mid-year move, or to stop it, refer to the BelastingTelefoon Buitenland or an adviser. Handle
+  [VAT](../nl-tax-vat/SKILL.md) separately.
 - **M** (`migration`) covers immigration or emigration during the year. **C** (`nonresident`) covers
   residence abroad all year with relevant Dutch income or assets. Confirm the basis before choosing. A
   visit, nationality, BRP entry, foreign employer or Dutch account alone cannot establish it.
@@ -32,10 +36,7 @@ preparation.
   only. Keep the blocker `International 2026 form not published` even after year-end. Other years have
   no M/C preparation here.
 
-Use [workflow scopes](../nl-tax-shared-resources/reference/workflow-scopes.yaml) for
-`international_<year>_<form>` with matching `return_form` and file. Follow
-[workpack files](../nl-tax-shared-resources/runtime-workpack-files.md) for consent, delivery, stale
-outputs and resume, and [evidence](../nl-tax-shared-resources/reference/evidence.md) for all sources.
+Apply the [evidence rules](../nl-tax-shared-resources/reference/evidence.md) to all sources.
 For a representative, include the
 [authorization check](../nl-tax-shared-resources/knowledge/security/machtigen.md) before they act and
 in any manual steps.
@@ -155,10 +156,15 @@ credit foreign withholding automatically.
 
 ## Deliver the workpack
 
-Use [the workpack contract](../nl-tax-shared-resources/reference/workpack.md). Review period coverage,
-groups, reconciliations, treatments and proof with the taxpayer before asking them to confirm generation. Name a missing
-or unreviewed required note as an `International source-content review` blocker. Research or
-acceptance cannot change its status.
+Open these when saving, resuming or preparing the workpack: the
+[workpack contract](../nl-tax-shared-resources/reference/workpack.md),
+[workflow scopes](../nl-tax-shared-resources/reference/workflow-scopes.yaml) for
+`international_<year>_<form>` with matching `return_form` and file, and
+[workpack files](../nl-tax-shared-resources/runtime-workpack-files.md) for consent, delivery, stale
+outputs and resume. Review period coverage,
+groups, reconciliations, treatments and proof with the taxpayer before asking them to confirm generation. A missing or
+unreviewed required note is an `International source-content review` blocker. Tell the taxpayer which
+topic it affects. Research or acceptance cannot change its status.
 
 For **2026** separate dated actuals, estimates and pending statements. Limit arithmetic to evidence
 totals and reconciliation. Record pension, lijfrente, home capital insurance and substantial interests

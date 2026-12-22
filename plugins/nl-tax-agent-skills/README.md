@@ -1,6 +1,6 @@
 # NL Tax Agent Skills
 
-Free, open-source Agent Skills plugin that helps your AI agent prepare Dutch tax paperwork (2025–2026 returns and the 2027 *voorlopige aanslag*) and answer rule questions from official sources. It shows what to enter, where each figure comes from and what is missing. You check the numbers and file yourself.
+Free, open-source Agent Skills plugin that helps your AI agent prepare Dutch tax paperwork (2025–2026 returns and the 2026–2027 *voorlopige aanslag*) and answer rule questions from official sources. It shows what to enter, where each figure comes from and what is missing. You check the numbers and file yourself.
 
 ## Quick start
 
@@ -15,7 +15,7 @@ Prompt your agent in English or Dutch:
 
 ## Install
 
-Install all skills together — every public skill reads shared tax notes from the sibling `nl-tax-shared-resources` bundle.
+Install all skills together — they share the tax notes in `nl-tax-shared-resources`.
 
 - **Claude Code:**
 
@@ -23,7 +23,7 @@ Install all skills together — every public skill reads shared tax notes from t
   /plugin install nl-tax-agent-skills --marketplace cyanxxy/nl-tax-agent-skills
   ```
 
-- **Claude (Cowork, Desktop, web and mobile):** [Plugins](https://claude.ai/customize/plugins) → Add → Add marketplace → `cyanxxy/nl-tax-agent-skills` (or upload the [Claude ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-claude.zip)). With a work account, you may need to ask your admin.
+- **Claude (Cowork, Desktop, web and mobile):** [Plugins](https://claude.ai/customize/plugins) → Add → Add marketplace → `cyanxxy/nl-tax-agent-skills`, then select **NL Tax Agent Skills** → **Add** (or upload the [Claude ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-claude.zip)). With a work account, you may need to ask your admin.
 - **Codex CLI:**
 
   ```bash
@@ -32,7 +32,13 @@ Install all skills together — every public skill reads shared tax notes from t
   ```
 
 - **ChatGPT (web):** Download the [ChatGPT ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-chatgpt.zip) (do not unzip), then [Plugins](https://chatgpt.com/plugins) → Add ZIP file, where your plan offers it.
-- **Other agents via the `skills` CLI** (Node.js 22.20+, e.g. Cursor, Antigravity, OpenCode, GitHub Copilot):
+- **Antigravity:**
+
+  ```bash
+  agy plugin install https://github.com/cyanxxy/nl-tax-agent-skills
+  ```
+
+- **Other agents via the `skills` CLI** (Node.js 22.20+, e.g. Cursor, OpenCode, GitHub Copilot):
 
   ```bash
   npx skills add cyanxxy/nl-tax-agent-skills --skill '*' -g
@@ -40,11 +46,11 @@ Install all skills together — every public skill reads shared tax notes from t
 
 ## Skills
 
-Agents route automatically from natural-language prompts. To invoke one directly, use `/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex or `@` in ChatGPT.
+Agents route automatically from natural-language prompts. To invoke one directly, type `/` in the Claude app and pick it from the list, `/<name>` in Claude Code (or `/nl-tax-agent-skills:<name>` if another command has that name) and Antigravity, `$nl-tax-agent-skills:<name>` in Codex, or `@` in ChatGPT.
 
 | Skill | Role |
 |---|---|
-| `nl-tax-knowledge` | Read-only answers on rules, rates, dates, 2027 changes, letters, *bezwaar*/*ambtshalve vermindering* and form locations |
+| `nl-tax-knowledge` | Read-only answers on rules, rates, dates, 2027 changes, letters, *bezwaar*/*ambtshalve vermindering* and form locations; also *toeslagen*, tax debts, payroll tax for employees, gift, inheritance and transfer tax, and the return after a death |
 | `nl-tax-annual-return` | Resident annual return (2025 full/VIA/focused preparation; 2026 evidence and early estimate) |
 | `nl-tax-provisional-assessment` | *Voorlopige aanslag* 2026 and 2027 (review, request, change or *stopzetten*) |
 | `nl-tax-international-return` | M-biljet and C-biljet returns (2025 paper-form mapping; 2026 evidence precollection) |
@@ -70,7 +76,7 @@ Each preparation skill owns its workflow end-to-end, including the single-table 
 - **Runs nothing.** Static files only (Markdown, YAML, manifests, icons): no scripts, hooks or MCP servers. Every public skill pre-approves only `Read Glob Grep` (subject to your host's permission settings).
 - **Human-only portals.** Never logs in, enters values, signs or submits on Mijn Belastingdienst or Mijn Belastingdienst Zakelijk, even if browser or computer-use tools are available. Never asks for DigiD, BSN or IBAN.
 - **Reads:** its own bundled tax notes and the typed figures, redacted documents or saved workpacks you share. May look up public official Dutch tax pages (such as `belastingdienst.nl`) without sending any taxpayer data.
-- **Writes:** nothing by default. With explicit consent in the current session, keeps one resumable Markdown workpack per workflow identity under `workspace/` (or delivers a download / chat reply). Say `"stop saving"` at any time; never modifies or deletes your source documents.
+- **Writes:** nothing by default. With explicit consent in the current session, keeps one resumable Markdown workpack per return, application or period under `workspace/` (or delivers a download / chat reply). Say `"stop saving"` at any time; never modifies or deletes your source documents.
 - **Honest review basis (not tax advice).** Rules come from official pages checked mostly by AI, not by a tax professional, and the annual 2026 note is still a draft while the official form is pending. Verify every figure and link before filing. Your AI host processes what you share under its own privacy terms; the plugin has no server, account or tracking.
 
 [Source](https://github.com/cyanxxy/nl-tax-agent-skills) · [Privacy](https://github.com/cyanxxy/nl-tax-agent-skills/blob/main/PRIVACY.md) · [Terms](https://github.com/cyanxxy/nl-tax-agent-skills/blob/main/TERMS.md) · [Report a mistake](https://github.com/cyanxxy/nl-tax-agent-skills/issues/new/choose) · Apache-2.0 · Not affiliated with the Belastingdienst.

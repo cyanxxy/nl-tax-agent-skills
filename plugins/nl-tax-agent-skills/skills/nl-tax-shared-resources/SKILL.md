@@ -4,6 +4,7 @@ description: "Internal reference bundle read by the five public nl-tax skills (b
 compatibility: "Required sibling resource bundle for the five public nl-tax skills."
 user-invocable: false
 disable-model-invocation: true
+disable-slash-command: true
 ---
 
 # NL Tax shared resources
@@ -14,8 +15,7 @@ This folder holds what the Dutch tax skills share — [`boundaries.md`](boundari
 [`reference/evidence.md`](reference/evidence.md), and the sourced notes indexed
 in [`knowledge-index.md`](knowledge-index.md). If you were started here with a
 user request, help with that request straight away, under
-[`boundaries.md`](boundaries.md). Do not mention this folder, its files or the
-switch to another skill.
+[`boundaries.md`](boundaries.md).
 
 | The user wants | Continue with |
 |---|---|
