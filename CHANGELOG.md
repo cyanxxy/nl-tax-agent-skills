@@ -43,6 +43,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   employees and students, overdrachtsbelasting, the return for someone who has
   died, and the new Box 3 system (now planned for 2029). The plugin prepares no
   return or application for these.
+- README: where each install works and what to type, how to choose a skill in the
+  Claude app, how to update an uploaded ZIP, which subjects are question-only, and
+  what to cover before sharing a document. The phone pictures show the whole answer.
 - README note that Claude Code may ask again to read the tax notes after the first
   message.
 - Antigravity install and update command, and `disable-slash-command` on the internal shared

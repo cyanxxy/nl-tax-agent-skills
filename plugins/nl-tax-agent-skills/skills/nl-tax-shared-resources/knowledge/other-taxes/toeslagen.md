@@ -1,6 +1,6 @@
 # Rule note: Toeslagen (zorg-, huur- and kinderopvangtoeslag, kindgebonden budget), 2026 and 2027
 
-source_ids: dt_wijzigingen_2027, dt_zorgtoeslag_voorwaarden, dt_zorgtoeslag_inkomen, dt_zorgtoeslag_vermogen, dt_zorgtoeslag_bedragen, dt_zorgtoeslag_18_jaar, dt_huurtoeslag_voorwaarden, dt_huurtoeslag_woningen, dt_huurtoeslag_2026, dt_huurtoeslag_vermogen, dt_huurtoeslag_kind_inkomen, dt_huurtoeslag_medebewoner, dt_kgb_voorwaarden, dt_kgb_vermogen, dt_kgb_inkomen, dt_kgb_kind_inkomen, dt_kgb_stoppen, dt_kot_voorwaarden, dt_infoblad_kot_2027, dt_kot_uurtarief, dt_kot_werkloos, dt_kot_zzp, dt_toetsingsinkomen, dt_toetsingsinkomen_wijziging, dt_wisselend_inkomen, dt_vermogen, dt_bijzonder_vermogen, dt_vermogen_verdelen, dt_10_procent_regeling, dt_deel_jaar_partner, dt_toeslagpartner, dt_toeslagpartner_hulpmiddel, bd_fiscal_partnership, dt_aanvraagtermijn, dt_voorschotbeschikking, dt_infoblad_zorgtoeslag_2027, dt_infoblad_huurtoeslag_2027, dt_infoblad_kgb_2027, dt_proefberekening, dt_wijzigingen_doorgeven, dt_wijziging_ingang, dt_verhuizing, dt_definitieve_berekening, dt_definitieve_berekening_uitleg, dt_betalingsregeling, dt_klein_bedrag, dt_bezwaar, dt_bezwaar_definitief, dt_herziening, bd_box1_rates_2027, bd_opgaaf_werkelijk_rendement_vraag, rijk_huurtoeslag_werking, stcrt_2026_39507_huurtoeslag, stcrt_2026_43045_kgb, stcrt_2025_43553_kgb, stb_2026_391_kot, stb_2025_233_kot, kst_37020_szw_begroting, kst_36923_9, kst_36932_3, rijk_szw_2027, rijk_szw_2026, rijk_kinderopvang_2029, wet_kindgebonden_budget, wet_huurtoeslag
+source_ids: dt_wijzigingen_2027, dt_zorgtoeslag_voorwaarden, dt_zorgtoeslag_inkomen, dt_zorgtoeslag_vermogen, dt_zorgtoeslag_bedragen, dt_zorgtoeslag_18_jaar, dt_huurtoeslag_voorwaarden, dt_huurtoeslag_woningen, dt_huurtoeslag_2026, dt_huurtoeslag_vermogen, dt_huurtoeslag_kind_inkomen, dt_huurtoeslag_medebewoner, dt_huurtoeslag_bijzonder_inkomen, dt_kgb_voorwaarden, dt_kgb_vermogen, dt_kgb_inkomen, dt_kgb_kind_inkomen, dt_kgb_stoppen, dt_kot_voorwaarden, dt_infoblad_kot_2027, dt_kot_uurtarief, dt_kot_werkloos, dt_kot_zzp, dt_toetsingsinkomen, dt_toetsingsinkomen_wijziging, dt_wisselend_inkomen, dt_vermogen, dt_bijzonder_vermogen, dt_vermogen_verdelen, dt_10_procent_regeling, dt_deel_jaar_partner, dt_toeslagpartner, dt_toeslagpartner_hulpmiddel, bd_fiscal_partnership, dt_aanvraagtermijn, dt_voorschotbeschikking, dt_infoblad_zorgtoeslag_2027, dt_infoblad_huurtoeslag_2027, dt_infoblad_kgb_2027, dt_proefberekening, dt_wijzigingen_doorgeven, dt_wijziging_ingang, dt_verhuizing, dt_definitieve_berekening, dt_definitieve_berekening_uitleg, dt_betalingsregeling, dt_klein_bedrag, dt_bezwaar, dt_bezwaar_definitief, dt_herziening, bd_box1_rates_2027, bd_opgaaf_werkelijk_rendement_vraag, rijk_huurtoeslag_werking, stcrt_2026_39507_huurtoeslag, stcrt_2026_43045_kgb, stcrt_2025_43553_kgb, stb_2026_391_kot, stb_2025_233_kot, kst_37020_szw_begroting, kst_36923_9, kst_36932_3, rijk_szw_2027, rijk_szw_2026, rijk_kinderopvang_2029, wet_kindgebonden_budget, wet_huurtoeslag
 workflow: knowledge_only
 tax_year: 2025, 2026, 2027
 status: active
@@ -57,6 +57,10 @@ special huurtoeslag situations.
 - Also counts: ontslagvergoeding, partneralimentatie received, foreign and
   internationally exempt income. Does not count: toeslagen, kinderbijslag,
   studiefinanciering, child alimony and an income tax refund.
+- **Huurtoeslag only:** bijzonder inkomen can be left out on request, such as
+  back pay over earlier years or the commutation of a small pension (in 2026
+  under EUR 632.63 gross a year per pension). Form *Verzoek bijzondere situatie
+  huurtoeslag*, up to 5 years after the year.
 - During the year the person estimates it; a voorlopige aanslag shows the
   verzamelinkomen to use. Estimating slightly high limits repayment.
 - 10%-regeling: if an ex-partner or former medebewoner earned more after
@@ -105,7 +109,8 @@ partners without being toeslagpartners.
 ## Zorgtoeslag
 
 For people of 18 or older with a Dutch zorgverzekering and income and assets
-below the limits. Living or working abroad has its own rules.
+below the limits. Living or working abroad, or not having Dutch nationality,
+has its own rules.
 
 | | 2027 | 2026 | 2025 |
 |---|---:|---:|---:|
@@ -122,7 +127,8 @@ not count, also when they pay the premium.
 For tenants of 18 or older (exceptions exist) of a zelfstandige woonruimte (own
 front door, kitchen, toilet, shower or bath) in the Netherlands, with a rental
 contract, all residents registered there, provable rent payments, and income
-and assets not too high. Rooms usually do not qualify, a woonboot never.
+and assets not too high. The tenant, toeslagpartner and medebewoners of 18 or
+older must have Dutch nationality or be legally resident. Rooms usually do not qualify, a woonboot never.
 
 Since 2026 the rent is no longer a condition: rent above the maximum is only
 left out of the calculation. The youth limit covers households where everyone is
@@ -279,6 +285,7 @@ blocks huurtoeslag from 2026. Do not assume fiscale partners are toeslagpartners
 - `dt_huurtoeslag_vermogen` — Uw vermogen mag voor de huurtoeslag niet te hoog zijn: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/huurtoeslag/uw-vermogen-is-niet-te-hoog-voor-de-huurtoeslag/vermogen-huurtoeslag (rolling page — checked 2026-12-22)
 - `dt_huurtoeslag_kind_inkomen` — Mijn kind woont thuis en verdient geld. Heeft dat gevolgen voor mijn huurtoeslag?: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/huurtoeslag/uw-inkomen-is-niet-te-hoog-voor-de-huurtoeslag/ik-heb-thuiswonende-kinderen-met-inkomen (rolling page — checked 2026-12-22)
 - `dt_huurtoeslag_medebewoner` — Wanneer is iemand mijn medebewoner voor de huurtoeslag?: https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/wie-telt-als-medebewoner (rolling page — checked 2026-12-22)
+- `dt_huurtoeslag_bijzonder_inkomen` — Bijzonder inkomen en huurtoeslag: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/huurtoeslag/uw-inkomen-is-niet-te-hoog-voor-de-huurtoeslag/bijzonder-inkomen-huurtoeslag (rolling page — checked 2026-12-22)
 - `dt_kgb_voorwaarden` — Kan ik kindgebonden budget krijgen?: https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/kan-ik-kindgebonden-budget-krijgen (rolling page — checked 2026-12-22)
 - `dt_kgb_vermogen` — Uw vermogen voor kindgebonden budget mag niet te hoog zijn: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/kindgebonden-budget/voorwaarden/vermogen (rolling page — checked 2026-12-22)
 - `dt_kgb_inkomen` — Hoe hoog mag mijn inkomen zijn voor kindgebonden budget?: https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/maximaal-inkomen-kindgebonden-budget (rolling page — checked 2026-12-22)

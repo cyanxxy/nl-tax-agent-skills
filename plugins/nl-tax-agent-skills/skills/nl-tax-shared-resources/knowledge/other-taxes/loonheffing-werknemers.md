@@ -175,7 +175,9 @@ with wages. Net pay can then be lower than in 2026.
   such as name, address or BSN. Supply them; the return settles the rest.
 - **Wage repaid in a later year (negatief loon):** enter a negative amount in
   the return for the year of repayment. When the employer set it off against
-  the salary, nothing is needed.
+  the salary, nothing is needed. Alternative for wage received by mistake: leave
+  it out of the return for the year of receipt, if it was not received in bad
+  faith, is provably repaid in full and is not also deducted.
 - **No jaaropgaaf:** the employer must give one, even without a request; the
   last payslip of the year may serve as one. No page read says what to do when
   the employer refuses. Compare the payslips with the prefilled return.

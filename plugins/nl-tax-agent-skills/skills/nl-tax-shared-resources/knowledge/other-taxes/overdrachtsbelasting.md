@@ -46,6 +46,10 @@ rules: refer those to the notary.
   to 7% from 1 January 2027.
 - A garden, garage or shed that belongs to the home and is bought at the same
   time follows the home's rate. Bought later, it is taxed at 10.4%.
+- A shop or office with a home the buyer will live in is split: the home part at
+  2% (or the startersvrijstelling), the rest at 10.4%.
+- A home that is demolished after the purchase may get the rate for a home you
+  will not live in; ask the notary.
 
 ## Which moment counts
 
@@ -110,12 +114,16 @@ and at least the purchase price plus charges paid to the seller.
 **Resale within 6 months** after the seller became owner lowers the tax for the
 new buyer; the seller gets nothing back:
 
-- normally the tax the seller paid at 2% or the home rate is deducted from the
+- normally the tax the seller paid at 2%, or at the rate for homes not lived in,
+  is deducted from the
   new buyer's tax (2027 example: 7% of EUR 360,000 = EUR 25,200, minus EUR 7,000
   paid by the seller = EUR 18,200);
 - when the new buyer's rate is lower than the seller's (7% then 2%), the value is
   reduced instead: 2% of EUR 360,000 minus EUR 350,000 = EUR 200;
-- after a purchase at 10.4%, the value is reduced by the amount already taxed.
+- after a purchase at 10.4%, the value is reduced by the amount already taxed;
+- the value is also reduced when the seller paid VAT on the purchase that could
+  not be deducted, as a private person or an entrepreneur without VAT-taxed
+  supplies.
 
 ## When no overdrachtsbelasting is due
 

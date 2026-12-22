@@ -54,7 +54,8 @@ to a notary or belastingadviseur.
   assessment with tax to pay follows after that date; see
   [late-filing.md](../years/2025/annual/late-filing.md).
 - **Assessment:** within 6 months for a form sent in the year of death; before
-  1 July for a return sent before 1 April; usually within 3 months for one sent
+  1 July for a return sent before 1 April, and if possible for one sent before
+  1 May; usually within 3 months for one sent
   on or after 1 May.
 
 ## Who files, and the nabestaandenmachtiging
@@ -129,10 +130,11 @@ and affects both returns.
   **whole** year. There is no time proportion for a death, unlike emigration.
 - **Heffingsvrij vermogen:** 2025 EUR 57,684, or EUR 115,368 when partners for the
   whole year; 2026 EUR 59,357, or EUR 118,714.
-- **Actual return (werkelijk rendement)** of the deceased counts only from
-  1 January up to and including the date of death, with the value on that date
-  as the end value. When the whole-year partnership is chosen, the F explanation
-  uses the value on 31 December instead.
+- **Actual return (werkelijk rendement)** without a whole-year partnership
+  covers the deceased and minor children from 1 January up to and including the
+  date of death, with the value on that date as the end value. With the
+  whole-year choice, the F explanation allows the partner's amounts to be
+  included too, with the value on 31 December.
 - **Heirs** report their share of the estate from the next 1 January, also when
   it is not divided yet. Inherited real estate is entered in the year of
   inheritance, usually without tax. Unpaid erfbelasting on 1 January is a debt
@@ -150,13 +152,16 @@ and affects both returns.
   the heirs are can be asked.
 - **Debts:** heirs have 3 months to decide; the Belastingdienst does not collect
   from the estate in that time. *Zuiver* accepting makes an heir liable with
-  their own money, *beneficiair* accepting does not, and rejecting gives neither
-  estate nor debts. After zuiver accepting, naheffings- and
+  their own money, *beneficiair* accepting in principle does not, and rejecting
+  gives neither estate nor debts. Exception after beneficiair accepting: someone
+  who got a gift from the deceased in the 180 days before the death is liable up
+  to that gift for naheffings- and navorderingsaanslagen set after the death. After zuiver accepting, naheffings- and
   navorderingsaanslagen set after the death are limited to what the heir
   received, including gifts in the 180 days before.
 - Payment, plans and remission: [paying-a-tax-debt.md](paying-a-tax-debt.md). Each
-  heir asks for their own share. For the surviving partner their own finances
-  count; for other heirs mainly whether the estate can pay.
+  heir asks for their own share. For a surviving spouse or registered partner who
+  is an heir, their own finances count; for other heirs, including an unmarried
+  partner, mainly whether the estate can pay.
 
 ## Other returns
 

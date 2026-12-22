@@ -2,9 +2,9 @@
 
 This policy covers the `nl-tax-agent-skills` plugin. The plugin is a set of
 skills (Markdown and YAML instructions) that runs inside the AI host you choose:
-Claude (the Claude apps or Claude Code), ChatGPT Work, or Codex. It has
-no backend, no server, and no account. The plugin authors receive none of your
-data.
+Claude (the Claude apps or Claude Code), ChatGPT, Codex, Antigravity, or another
+agent that supports Agent Skills. It has no backend, no server, and no account.
+The plugin authors receive none of your data.
 
 ## In short
 

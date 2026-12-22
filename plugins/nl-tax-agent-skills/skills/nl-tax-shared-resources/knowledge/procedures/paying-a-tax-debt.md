@@ -40,7 +40,8 @@ motorrijtuigenbelasting have their own payment rules.
 |---|---|
 | Income-tax assessment, final or for a past year | 6 weeks after its date (dated 1 October: before 13 November) |
 | Voorlopige aanslag for the running year | In one go within 1 month after its date, or in equal monthly instalments: the first within 1 month, all paid by 31 December, at most 11. With fewer than 2 whole months left: 6 weeks |
-| VAT on a return | The return deadline, see [tax-calendar-2027.md](../deadlines/tax-calendar-2027.md), also for assessments dated in January 2027 |
+| Assessment dated January 2027 | Pay after 11 January 2027; see [tax-calendar-2027.md](../deadlines/tax-calendar-2027.md). The letter gives the final date |
+| VAT on a return | The return deadline, in the same calendar |
 | VAT naheffingsaanslag; income-tax navorderingsaanslag | 14 days; one month (collection instruction of January 2024). Follow the date on the letter |
 
 - What counts is the date the money is on the Belastingdienst's account.
@@ -79,14 +80,17 @@ A plan can also be requested after the last payment date.
   betalingsregeling voor particulieren*, online or pdf.
 - Private people get longer than 12 months only for special circumstances, such
   as health problems, job loss or eviction. With only illiquid assets (own home,
-  shares in the own bv) a plan of at most 72 months is possible.
+  shares in the own bv) a plan of at most 72 months is possible. A longer plan
+  refused because the person can pay too little is assessed as a request for
+  remission (kwijtschelding), on income and assets.
 - No private plan for a voorlopige aanslag of the running year (change it if it
   is too high), nor for an estimated (ambtshalve) one until the return is in.
 - **Entrepreneurs and ZZP:** at most 12 months, with the form *Verzoek
   betalingsregeling en uitstel van betaling van belasting en/of premie voor
   ondernemingen*; someone who already has a plan phones instead. Longer needs
   real but temporary payment problems, solved by a set date, in a viable
-  business. Below a tax debt of EUR 20,000 (from 1 January 2027: EUR 50,000) the
+  business, caused by special circumstances outside normal business risk and
+  mainly outside the entrepreneur's control. Below a tax debt of EUR 20,000 (from 1 January 2027: EUR 50,000) the
   entrepreneur's own statement is enough; otherwise an outside expert, for
   example the accountant, confirms it.
 - **Have ready:** the assessments, income, housing and care costs, assets, other
@@ -113,7 +117,7 @@ A plan can also be requested after the last payment date.
   reasoned objection counts as the request; a court appeal needs a separate one.
 - Interest can still be due over the postponed part. Paying on time prevents it.
   The pages disagree on what happens when the objection then succeeds: one says
-  invorderingsrente is always reimbursed, the other only after postponement was
+  the invorderingsrente paid is reimbursed, the other only after postponement was
   refused.
 
 ## Invorderingsrente
