@@ -1,6 +1,6 @@
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Prepare Dutch income tax, voorlopige aanslag and VAT filings with sourced figures, or ask a tax rule question (2025–2026 returns and 2027 voorlopige aanslag). You check and file yourself.",
   "author": {
     "name": "Mansour Damanpak",
@@ -66,7 +66,7 @@
         "countries": [
           "NL"
         ],
-        "release_notes": "Agent-first README and sharper discovery metadata across all five public skills, manifests and OpenAI skill interfaces, with concrete supported years, clearer routing boundaries and consistent AI-check disclosure. Filing remains manual."
+        "release_notes": "Shorter first replies with fewer questions, a route for people abroad who need a voorlopige aanslag, a lighter annual return guide, and saved reviews that continue as a change. No tax rates or thresholds changed. Filing remains manual."
       }
     }
   }

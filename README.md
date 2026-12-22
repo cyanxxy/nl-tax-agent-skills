@@ -79,6 +79,12 @@ codex plugin marketplace add cyanxxy/nl-tax-agent-skills
 codex plugin add nl-tax-agent-skills@nl-tax-agent-skills-local
 ```
 
+### Antigravity
+
+```bash
+agy plugin install https://github.com/cyanxxy/nl-tax-agent-skills
+```
+
 ### Cursor, GitHub Copilot, OpenCode and others
 
 Needs Node.js 22.20+. Install all skills together, as they share the tax notes.
@@ -120,9 +126,9 @@ Omit `-g` to install only in the current project.
 
 Start a new conversation and test your install:
 
-> What changes for me in 2027? I have a job and I own my home.
+> What changes for my Dutch income tax in 2027? I have a job and I own my home.
 
-A working install returns a 2026 and 2027 comparison with links to official sources.
+A working install returns a 2026 and 2027 comparison with links to official sources. If yours does not, [choose the skill yourself](#how-it-works) under *The five skills*.
 
 More prompts to ask in your own words:
 
@@ -160,7 +166,16 @@ Want to continue later? Ask for a *workpack*, one Markdown file with figures, so
 
 <br />
 
-Your agent picks one from your question. To choose one yourself, type `/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex or `@` in ChatGPT.
+Your agent picks one from your question. To choose one yourself:
+
+| Where | Type |
+|---|---|
+| Claude Code | `/nl-tax-vat`, or `/nl-tax-agent-skills:nl-tax-vat` if another command has that name |
+| Codex | `$` or `/skills` and pick it from the list, or `$nl-tax-agent-skills:nl-tax-vat` in full |
+| ChatGPT | `@` and pick it from the list |
+| Antigravity | `/nl-tax-vat` |
+
+You can add details after the name, such as `/nl-tax-vat Q4 2026 icp`. With the `skills` CLI, the Codex name is just `$nl-tax-vat`.
 
 | Skill | What it does |
 |---|---|

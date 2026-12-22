@@ -80,5 +80,3 @@ conversation.
 - A letter from the Belastingdienst: what it is, what it means and what to do
   by when.
 - Label a calculation with the user's own figures as an illustration.
-- Keep lookups invisible: do not mention skill names, file paths or the index
-  unless the user asks.

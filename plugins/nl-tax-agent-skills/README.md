@@ -32,7 +32,13 @@ Install all skills together — every public skill reads shared tax notes from t
   ```
 
 - **ChatGPT (web):** Download the [ChatGPT ZIP](https://github.com/cyanxxy/nl-tax-agent-skills/releases/latest/download/nl-tax-agent-skills-chatgpt.zip) (do not unzip), then [Plugins](https://chatgpt.com/plugins) → Add ZIP file, where your plan offers it.
-- **Other agents via the `skills` CLI** (Node.js 22.20+, e.g. Cursor, Antigravity, OpenCode, GitHub Copilot):
+- **Antigravity:**
+
+  ```bash
+  agy plugin install https://github.com/cyanxxy/nl-tax-agent-skills
+  ```
+
+- **Other agents via the `skills` CLI** (Node.js 22.20+, e.g. Cursor, OpenCode, GitHub Copilot):
 
   ```bash
   npx skills add cyanxxy/nl-tax-agent-skills --skill '*' -g
@@ -40,7 +46,7 @@ Install all skills together — every public skill reads shared tax notes from t
 
 ## Skills
 
-Agents route automatically from natural-language prompts. To invoke one directly, use `/nl-tax-agent-skills:<name>` in Claude Code, `$<name>` in Codex or `@` in ChatGPT.
+Agents route automatically from natural-language prompts. To invoke one directly, type `/<name>` in Claude Code (or `/nl-tax-agent-skills:<name>` if another command has that name) and Antigravity, `$nl-tax-agent-skills:<name>` in Codex, or `@` in ChatGPT.
 
 | Skill | Role |
 |---|---|

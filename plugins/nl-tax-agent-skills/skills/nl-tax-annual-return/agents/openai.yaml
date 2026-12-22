@@ -1,6 +1,6 @@
 interface:
   display_name: "Dutch Annual Income Tax Return"
-  short_description: "Prepare or check a 2025 return, or draft a 2026 return."
+  short_description: "Prepare or check a 2025 return, or get ready for 2026."
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
   brand_color: "#21468B"

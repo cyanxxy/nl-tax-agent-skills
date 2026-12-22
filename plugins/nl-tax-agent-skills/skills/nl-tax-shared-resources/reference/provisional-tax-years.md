@@ -22,7 +22,7 @@ and a complete workflow identity in `## Resume`.
 | Knowledge directory | `../knowledge/years/2026/provisional/` | `../knowledge/years/2027/provisional/` |
 | Maturity label (internal) | `reviewed` | `agent_verified`: checked on 11 December 2026, rechecked on 17 December 2026 |
 | Maximum readiness | `review_ready` | `review_ready` |
-| Manual-entry checklist | allowed | allowed |
+| Manual steps | request, change, and a refund stop before the cutoff; none for a review | same |
 | Online form | `Verzoek of wijziging voorlopige aanslag 2026` | `Verzoek of wijziging voorlopige aanslag 2027`, available from 1 December 2026 |
 | Box 3 peildatum | 1 January 2026 | 1 January 2027 |
 | Own-home WOZ peildatum | 1 January 2025 | 1 January 2026 |

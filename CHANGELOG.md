@@ -5,6 +5,41 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.2] — 2026-12-22 — Shorter openings, a lighter annual guide and correct commands
+
+### Fixed
+
+- **Fewer opening questions.** Every skill now starts with something useful from
+  what you already gave, asks only the few questions that change the next step,
+  and does not talk about its own files or skills.
+- **People living abroad are no longer left without a route.** The voorlopige
+  aanslag skill still does not prepare for part-year movers or nonresidents, but
+  points to the Belastingdienst's own form for people living abroad.
+- **A saved voorlopige aanslag review can continue as a change**, request or stop
+  without giving the same figures again.
+- **No figures from memory** in the annual return skill when the shared tax notes
+  are missing, as in the other skills.
+- **Commands in the README.** Codex needs `$nl-tax-agent-skills:<name>` for a
+  plugin install. The install test now names Dutch income tax.
+
+### Changed
+
+- **Lighter annual return guide.** The 2025 business and deductions checklists
+  moved to their own reference files, so the workpack rules and 2026 guidance are
+  less likely to drop out of a long conversation.
+- **VAT description** starts with btw-aangifte, suppletie, opgaaf ICP and
+  OSS/IOSS, so the Dutch terms survive a shortened skill list.
+- **2026 annual command hint** shows what is possible now: missing documents and
+  an early estimate.
+- VAT and international preparation open the file-saving rules only when needed.
+
+### Added
+
+- Antigravity install command, and `disable-slash-command` on the internal shared
+  notes so Antigravity does not offer them as a command.
+- Eval cases for a bare command, a 2026 prepare command, review to change, and a
+  move abroad. They have not been run yet.
+
 ## [0.9.1] — 2026-12-22 — Agent-first README, sharper skill descriptions and stricter CI
 
 ### Changed — README, descriptions and discovery metadata
