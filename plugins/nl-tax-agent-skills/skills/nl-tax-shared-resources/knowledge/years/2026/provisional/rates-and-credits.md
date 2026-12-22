@@ -24,10 +24,10 @@ review_basis: agent_verified
 The voorlopige aanslag 2026 is calculated using the tax rates and credits published by the Belastingdienst for provisional-assessment calculations.
 
 The Box 1 brackets and tax credits below are the statutory 2026 amounts, so they
-also apply to annual 2026 questions and early annual 2026 estimates. Box 3
+also apply to the annual return 2026. Box 3
 differs: the voorlopige aanslag uses the fictitious method only, and the savings
-and debt percentages below are not shown to be final for the annual return (see
-`../annual/preparation.md`). The 2026 annual form is not published yet.
+and debt percentages below become final in January 2027 (see
+`../annual/preparation.md`).
 
 ## Box 1 rates 2026 (provisional)
 
@@ -220,7 +220,7 @@ When using these rates for provisional assessment calculations:
    transition year use the published month-specific first-bracket rate and the
    official portal result for affected credits rather than selecting a
    whole-year table
-4. Label the output as a provisional-assessment calculation or as an early annual 2026 estimate
+4. Label the output as a provisional-assessment calculation or as an annual 2026 return
 5. For annual 2026, use the Box 1 and credit tables here and take the Box 3 rules from `../annual/preparation.md`
 6. Do not mix 2025 and 2026 rates in a single calculation
 

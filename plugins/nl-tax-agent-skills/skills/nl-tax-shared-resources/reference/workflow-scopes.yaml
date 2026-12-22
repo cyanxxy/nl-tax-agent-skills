@@ -2,6 +2,7 @@
 # readiness ceilings, checklist eligibility, and canonical save paths.
 # Records scope and identity rules only; never chooses questions or tax
 # treatment. Save paths are relative to the user's working folder.
+# A form_note is a one-line warning for the taxpayer, never a blocker.
 # Review-basis disclosure is identical for all workflows: ../boundaries.md §4.
 version: 3
 
@@ -20,10 +21,10 @@ workflows:
     tax_years: [2026]
     identity_pattern: '^annual_(?P<tax_year>2026)$'
     path: workspace/nl-tax-annual-2026-workpack.md
-    title: Annual return 2026 (draft)
-    maximum_readiness: draft
-    manual_steps: not_allowed
-    draft_blocker: Annual 2026 form and definitive figures pending
+    title: Annual return 2026
+    maximum_readiness: review_ready
+    manual_steps: allowed_with_blockers
+    form_note: online 2026 return not open yet; Box 3 savings and debt percentages provisional until January 2027
 
   provisional_2026:
     owner: nl-tax-provisional-assessment
@@ -59,45 +60,49 @@ workflows:
 
   vat_return:
     owner: nl-tax-vat
-    tax_years: [2025, 2026]
+    tax_years: [2025, 2026, 2027]
     identity_keys: [period]
-    identity_pattern: '^vat_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
+    identity_pattern: '^vat_(?P<tax_year>2025|2026|2027)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     path: workspace/nl-tax-vat-{year}-{period}-workpack.md
     title: VAT return (btw-aangifte)
     maximum_readiness: review_ready
-    manual_steps: review_ready_only
+    manual_steps: allowed_with_blockers
+    form_note_2027: prepared on the 2026 explanation; 2027 edition not published yet
 
   vat_correction:
     owner: nl-tax-vat
-    tax_years: [2025, 2026]
+    tax_years: [2025, 2026, 2027]
     identity_keys: [period]
     routes: [suppletie, next_return, letter, human_review]
-    identity_pattern: '^vat_correction_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
+    identity_pattern: '^vat_correction_(?P<tax_year>2025|2026|2027)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     path: workspace/nl-tax-vat-correction-{year}-{period}-workpack.md
     title: VAT correction (suppletie / next return)
     maximum_readiness: review_ready
-    manual_steps: review_ready_only
+    manual_steps: allowed_with_blockers
+    form_note_2027: prepared on the 2026 explanation; 2027 edition not published yet
 
   icp:
     owner: nl-tax-vat
-    tax_years: [2025, 2026]
+    tax_years: [2025, 2026, 2027]
     identity_keys: [period]
-    identity_pattern: '^icp_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
+    identity_pattern: '^icp_(?P<tax_year>2025|2026|2027)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2])|Y)$'
     path: workspace/nl-tax-icp-{year}-{period}-workpack.md
     title: EU sales list (opgaaf ICP)
     maximum_readiness: review_ready
-    manual_steps: review_ready_only
+    manual_steps: allowed_with_blockers
+    form_note_2027: prepared on the 2026 explanation; 2027 edition not published yet
 
   oss:
     owner: nl-tax-vat
-    tax_years: [2025, 2026]
+    tax_years: [2025, 2026, 2027]
     identity_keys: [scheme, period]
     schemes: [union, non_union, ioss]
-    identity_pattern: '^(?=oss_(?:(?:union|non_union)_\d{4}_Q[1-4]|ioss_\d{4}_M(?:0[1-9]|1[0-2]))$)oss_(?P<scheme>union|non_union|ioss)_(?P<tax_year>2025|2026)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2]))$'
+    identity_pattern: '^(?=oss_(?:(?:union|non_union)_\d{4}_Q[1-4]|ioss_\d{4}_M(?:0[1-9]|1[0-2]))$)oss_(?P<scheme>union|non_union|ioss)_(?P<tax_year>2025|2026|2027)_(?P<period>Q[1-4]|M(?:0[1-9]|1[0-2]))$'
     path: workspace/nl-tax-oss-{scheme}-{year}-{period}-workpack.md
     title: OSS / IOSS return
     maximum_readiness: review_ready
-    manual_steps: review_ready_only
+    manual_steps: allowed_with_blockers
+    form_note_2027: prepared on the 2026 explanation; 2027 edition not published yet
 
   international:
     owner: nl-tax-international-return
@@ -107,13 +112,9 @@ workflows:
     identity_pattern: '^international_(?P<tax_year>2025|2026)_(?P<return_form>migration|nonresident)$'
     path: workspace/nl-tax-international-{year}-{return_form}-workpack.md
     title: International income tax return (M / C)
-    maximum_readiness:
-      2025: review_ready
-      2026: draft
-    manual_steps:
-      2025: review_ready_only
-      2026: not_allowed
-    draft_blocker_2026: International 2026 form not published
+    maximum_readiness: review_ready
+    manual_steps: allowed_with_blockers
+    form_note_2026: question numbers from the 2026 pre-final (90%) form; final form planned for January 2027
 
 # Any year not listed under a workflow's tax_years is not prepared yet.
 # Rule questions for 2027 (and earlier years) are answered by nl-tax-knowledge.

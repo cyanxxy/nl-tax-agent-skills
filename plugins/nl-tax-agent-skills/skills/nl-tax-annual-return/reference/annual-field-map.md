@@ -1,11 +1,12 @@
-# Aangifte inkomstenbelasting 2025 — resident field map
+# Aangifte inkomstenbelasting — resident field map
 
 ## Contents
 
 Personal data and Box 1 · Winst uit onderneming · Eigen woning and Box 2 · Box 3 and dividendbelasting · Deductions and
 fiscal partners · Manual steps
 
-Use these IDs in the [workpack](../../nl-tax-shared-resources/reference/workpack.md). Repeat by safe alias. Confirm changed
+Dates and labels below are for 2025. For 2026 apply the changes in
+[2026 evidence and entries](evidence-2026.md). Use these IDs in the [workpack](../../nl-tax-shared-resources/reference/workpack.md). Repeat by safe alias. Confirm changed
 labels. The taxpayer checks any VIA amounts against sources and corrects or adds only where needed. A blank never means
 zero. Use `Resolve Q#` for gaps.
 
@@ -141,7 +142,7 @@ Show both destinations once per value.
   screen help. Report mismatches for review without forcing agreement, imposing balance equality or a tolerance.
 - For `review_ready` account for all relevant P&L lines, both balance columns, private movements, prior-year set-off and
   entrepreneur questions, including sourced exclusions. Unknown applicability, missing answers or unresolved calculations
-  keep the workpack draft. Flag `business-section schema review` for unsupported rubrieken or unresolved screens.
+  stay open items. Flag `business-section schema review` for unsupported rubrieken or unresolved screens.
 
 ## Eigen woning and Box 2
 
@@ -237,7 +238,7 @@ On request after confirmation, refer to the table, flag blockers and give any ap
 
 1. You or your authorized representative verify authorization and sign in to
    [Mijn Belastingdienst](https://mijn.belastingdienst.nl/), then select Inkomstenbelasting >
-   **Aangifte inkomstenbelasting 2025**, including the zakelijk deel for IB.
+   **Aangifte inkomstenbelasting 2025** (or 2026), including the zakelijk deel for IB.
 2. You compare VIA with your sources, correct discrepancies and add missing items. You check both paths for double entries,
    the 1 January balances, actual-return choice, home, deductions, business calculations and credits.
 3. You resolve blockers and verify assumptions, allocations and the entire calculated result against your evidence before

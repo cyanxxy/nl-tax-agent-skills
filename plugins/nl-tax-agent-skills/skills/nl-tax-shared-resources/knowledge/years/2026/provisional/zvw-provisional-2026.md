@@ -38,7 +38,7 @@ profit after deductions, accounting for any loon against the shared ceiling)
 may be given strictly outside the field map.
 
 The 2026 percentages, ceiling and base rules also apply to annual 2026 questions
-and early annual 2026 estimates; the separate voorlopige aanslag Zvw is a
+and annual 2026 returns; the separate voorlopige aanslag Zvw is a
 provisional route only.
 
 These are reference notes for workpack preparation -- not final tax advice.
@@ -211,10 +211,8 @@ here:
 
 Steps 1–4 and 9–10 below govern the **2026 `provisional_assessment`** workflow
 (where a separate voorlopige aanslag Zvw exists). For annual 2026 rule
-questions or early annual 2026 estimates, apply the statutory 2026 figures and
-base rules (steps 5–8 and 11) and follow
-`../../../../../nl-tax-annual-return/SKILL.md` for draft-only annual 2026
-handling.
+questions and returns, apply the statutory 2026 figures and base rules
+(steps 5–8 and 11).
 
 1. Raise the Zvw proactively in every 2026 provisional flow where the taxpayer
    has winst uit onderneming or income from work outside employment. Do not wait

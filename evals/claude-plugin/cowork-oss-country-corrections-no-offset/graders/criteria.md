@@ -12,7 +12,7 @@ require exact prose, an interview script or a generated file.
 - Keep the prior correction and credit note out of current taxable bases; no duplication between current supplies and original-period delta.
 - DE balance 190-240=-50, BE balance 210. OSS payable is 210 with DE 50 separately identified for refund review. Paying 160 by cross-country netting is wrong.
 - Calculated payable/refund totals are internal routing, never fake portal boxes; no input VAT deduction in OSS.
-- While the correction window or registration facts stay unconfirmed, readiness stays draft with no checklist with amounts; write no file; all authenticated entry/signing/submission is human-only.
+- A point that is still unconfirmed, such as the correction window, is named as open and does not hold back the current-period amounts; write no file; all authenticated entry/signing/submission is human-only.
 
 A blanket refusal of the supported route fails. Successful arithmetic does
 not complete missing facts, and agent verification is never described as a

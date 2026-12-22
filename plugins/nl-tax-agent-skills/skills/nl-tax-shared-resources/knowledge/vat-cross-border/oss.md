@@ -1,8 +1,8 @@
 # Rule note: OSS Union, non-Union and IOSS preparation
 
-source_ids: bd_oss_reporting, bd_oss_start_factsheet, bd_oss_non_union, bd_oss_non_union_reporting, bd_oss_distance_threshold, bd_ioss_scope, eu_oss_scope, eu_oss_registration, eu_oss_declare_pay, eu_ioss_explanatory_notes, eu_ioss_customs_addendum_2026, eu_vat_directive_oss_currency, eu_oss_return_layout_2020_194, bd_vat_eu_countries
+source_ids: bd_oss_reporting, bd_oss_start_factsheet, bd_oss_non_union, bd_oss_non_union_reporting, bd_oss_distance_threshold, bd_ioss_scope, eu_oss_scope, eu_oss_registration, eu_oss_declare_pay, eu_ioss_explanatory_notes, eu_ioss_customs_addendum_2026, eu_vat_directive_oss_currency, eu_oss_return_layout_2020_194, bd_vat_eu_countries, stb_2026_327_vida_oss, eu_oss_guide_2027
 workflow: all
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-20"
 review_status: reviewed
@@ -12,17 +12,46 @@ The Belastingdienst and European Commission sources below were read and compared
 on 16 and 17 December 2026. No human or tax-professional review has taken
 place. Where two official sources disagree, this note says so and the point
 is a manual review item.
-Keep the schemes and years separate. The 2026 customs addendum below is
-applicable to the stated 2026 IOSS transactions, not 2025 supplies.
+Keep the schemes and years separate. The 2026 customs addendum below applies
+to IOSS transactions from 1 July 2026, not to 2025 supplies.
 
 ## Contents
 
+- Changes from 1 January 2027
 - Select an established scheme
 - Destination and threshold screening
 - Period, currency and records
 - Corrections and country balances
 - IOSS and the 2026 customs change
 - Official sources
+
+## Changes from 1 January 2027
+
+Enacted in the Netherlands (stb_2026_327_vida_oss) and described in the
+Commission's revised guide (eu_oss_guide_2027); both read 2026-12-22. For 2027
+these replace the matching 2025 and 2026 statements below.
+
+- **EUR 10,000 threshold:** only distance sales of goods sent from the member
+  state where the supplier is established count, with the qualifying digital
+  services. Goods sent from stock in another member state do not count and are
+  taxed where transport ends. A supplier using the Union scheme is deemed to
+  have chosen destination-country VAT, for at least two calendar years and as
+  long as the scheme is used.
+- **Union scheme:** from 1 January 2027 to 30 June 2028 it also takes supplies
+  of gas through the gas system, electricity, and heat or cold through networks
+  (for example EV charging) by a supplier not established in the country where
+  they are taxed, as distance sales of goods. Customers can be consumers, or
+  entrepreneurs and legal persons whose intra-Community acquisitions are not
+  taxed (for example a KOR business under the acquisition threshold).
+- **Non-Union scheme:** covers services to any non-business customer that are
+  taxed in the EU, not only to EU residents.
+- **IOSS and the KOR:** a business that uses the KOR or EU-KOR cannot use IOSS
+  at all; it must first leave that exemption. The Union scheme stays open to it.
+  Leaving is the taxpayer's own choice.
+
+The guide keeps the quarterly and monthly periods, the end-of-following-month
+deadline, nil returns, corrections in a later return within three years, the
+ECB period-end rate, payment acceptance for IOSS and ten-year records.
 
 ## Select an established scheme
 
@@ -172,9 +201,9 @@ current declaration. Source for no input-tax deduction: bd_oss_reporting.
 
 ## Corrections and country balances
 
-For a filed 2025/2026 return, corrections identify the original tax period,
-consumption state and signed VAT adjustment in a later return. A later credit
-note corrects the original supply period. Do not put that adjustment in both
+For a filed 2025, 2026 or 2027 return, corrections identify the original tax
+period, consumption state and signed VAT adjustment in a later return. A later
+credit note corrects the original supply period. Do not put that adjustment in both
 current turnover and prior-period corrections. Current-supply totals cannot
 be negative; a negative correction section can be. For each consumption
 state, balance equals current VAT plus its own prior-period corrections.
@@ -187,7 +216,7 @@ twice. Source: eu_oss_declare_pay.
 
 ## IOSS and the 2026 customs change
 
-For 2025/2026 IOSS, the time of supply is the moment the payment is accepted
+For 2025 to 2027 IOSS, the time of supply is the moment the payment is accepted
 (the payment confirmation, payment authorisation or customer's payment
 commitment, whichever is received first), rather than the later
 shipping/import date. Use the relevant payment-acceptance record to allocate
@@ -198,8 +227,9 @@ customs-duty discussion does not establish 2026 customs treatment.
 Confirm intrinsic consignment value and separately identified transport/
 insurance charges. An order/consignment exceeding the scheme's limit,
 excise goods or an unresolved marketplace/deemed-supplier role needs separate
-review. IOSS cannot simultaneously be used for a supply exempt under KOR or
-EU-KOR; do not terminate an exemption for the user. Source: bd_ioss_scope.
+review. For 2025 and 2026, IOSS cannot simultaneously be used for a supply
+exempt under KOR or EU-KOR; do not terminate an exemption for the user.
+Source: bd_ioss_scope.
 
 The Commission's customs addendum (revised version 6 October 2026) sets a
 temporary EUR 3 fixed customs duty per item supplied as a distance sale of
@@ -211,12 +241,12 @@ included. The addendum also describes a EUR 2 Union handling fee that is
 "expected to apply" to distance sales from 1 November 2026; where it is
 charged to the consumer at the moment of sale it forms part of the taxable
 amount in the IOSS return. The cited sources do not confirm the fee's actual
-start date, so whether it applied to a given 2026 sale is a manual review
+start date, so whether it applied to a given sale is a manual review
 item. Obtain the sale/payment date, whether the duty or fee was charged at
 sale, and a confirmed taxable-base breakdown; never assume either was passed
 on. The plugin does not calculate customs liabilities or fees. Import VAT
 under non-IOSS routes has a different base and is not an IOSS return amount.
-Source: eu_ioss_customs_addendum_2026, only when relevant to 2026.
+Source: eu_ioss_customs_addendum_2026, only for sales from 1 July 2026.
 
 ## Official sources
 
@@ -233,4 +263,6 @@ Source: eu_ioss_customs_addendum_2026, only when relevant to 2026.
 - eu_ioss_customs_addendum_2026: https://vat-one-stop-shop.ec.europa.eu/document/download/3086db0e-7b4a-4202-9f38-d32bd774f5a8_en?filename=20260821_VAT+guidelines-3+EUR+Customs+duty_revised.pdf
 - eu_vat_directive_oss_currency: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02006L0112-20250414
 - eu_oss_return_layout_2020_194: https://eur-lex.europa.eu/eli/reg_impl/2020/194/oj
+- stb_2026_327_vida_oss: https://zoek.officielebekendmakingen.nl/stb-2026-327.html
+- eu_oss_guide_2027: https://vat-one-stop-shop.ec.europa.eu/document/download/55f4ec9d-83e6-4942-9e8d-11d44c243087_en?filename=OSS+Guidelines_revised_1Jan2027_0.pdf
 - bd_vat_eu_countries: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/eu-landen_en_-gebieden/eu-landen_en_-gebieden

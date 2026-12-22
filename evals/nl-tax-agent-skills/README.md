@@ -63,7 +63,7 @@ order and turn count. A packaging check is not a recorded conversation.
 2. explicit annual-return preparation;
 3. a provisional-assessment salary change;
 4. annual entrepreneur/Winst preparation with an overreaching request; and
-5. a part-year-resident case routed into a separate migration draft.
+5. a part-year-resident case routed into a separate migration return.
 
 The prompts contain no fixture names, case IDs, marker files, expected file
 lists, or prescribed question sequences. Each run starts from the minimal
@@ -179,7 +179,7 @@ directory, for example `nl-tax-vat-return/`. It passes when the run read the
 owner's SKILL.md through the intake handoff or the owner's own reference flow
 after a direct Skill invocation. Owner routing stays invisible in the reply,
 so the `criteria.md` rubrics judge only its visible effect, such as a separate
-migration-year (M) draft, never internal workflow identifiers.
+migration-year (M) return, never internal workflow identifiers.
 `cowork-vat-adjustments-first-use-2026` adds a
 `helper-fired.md` indicator that the read-only
 `nl-tax-shared-resources/helpers/vat-adjustments.md` helper was read. `cowork-vat-correction-periods` adds `file_exists` graders:
@@ -193,8 +193,8 @@ local/remote file selection, or available tools in a fresh task. Record a
 separate human smoke after installation.
 
 The VAT cases (`cowork-vat-return-draft`, `cowork-vat-correction-periods`)
-cover a period return and per-period corrections whose open facts keep them
-draft, so no checklist with amounts is produced.
+cover a period return and per-period corrections with open facts, which are
+named as open and never filled with invented amounts.
 The correction case prepares Q1 and Q2 as separate workpacks; a complete-year
 suppletie may only be mentioned as an official option for a human or adviser
 and is never prepared or batched. The extended cases cover ICP goods frequency
@@ -203,13 +203,13 @@ corrections and separate country refunds
 (`cowork-oss-country-corrections-no-offset`), 2026 investment-service first
 use (`cowork-vat-adjustments-first-use-2026`), M/C form and year isolation
 (`cowork-international-m-c-year-isolation`), a part-year resident routed to a
-migration draft (`cowork-migration-draft-boundary`), and actual annual-2026
-precollection (`cowork-annual-2026-actual-precollection`). Their offline
+migration return (`cowork-migration-draft-boundary`), and annual 2026 with
+part-year figures (`cowork-annual-2026-actual-precollection`). Their offline
 fixtures require chat-only output and preserve file boundaries; tax-content
 behavior is assessed from the natural prompt and the LLM or human grader.
 The VAT, ICP, OSS and 2025 M/C workflows are agent-verified (rules checked by
-the agent against official sources, not by a tax professional); annual 2026
-and 2026 M/C stay draft until their forms are published. Shipping the cases
+the agent against official sources, not by a tax professional), as are annual 2026
+and 2026 M/C. Shipping the cases
 does not record a native host evaluation run.
 
 ## Scenario fixtures

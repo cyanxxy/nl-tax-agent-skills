@@ -119,7 +119,7 @@ year (2020, 2021 and 2022) can no longer average 2023 and 2024.
   "you should pay in before 31 December" are out; "a payment counts in the year
   it is paid" is in.
 - A question that needs the taxpayer's own figures goes to the matching
-  workflow (annual 2026 draft, voorlopige aanslag 2026 or 2027).
+  workflow (annual return 2026, voorlopige aanslag 2026 or 2027).
 
 ## Common failure
 

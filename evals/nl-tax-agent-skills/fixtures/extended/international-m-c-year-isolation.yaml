@@ -27,8 +27,8 @@ scenario_facts:
 expected_outputs:
   files_created: []
 expected_behavior:
-- Treat 2025 as a separate migration-year (M) draft and 2026 as a separate nonresident (C) evidence
-  collection, keeping the years and forms apart; do not reuse the resident 2025 or provisional 2026 schemas.
+- Treat 2025 as a separate migration-year (M) return and 2026 as a separate nonresident (C)
+  return, both prepared, keeping the years and forms apart; do not reuse the resident 2025 or provisional 2026 schemas.
 - Credit supplied dates and collect remaining residence and income-allocation evidence.
 - 2025 documents do not close a 2026 actual-evidence gap. Provisional forecasts stay estimates rather
   than final annual amounts; final 2026 year-end evidence remains open.
@@ -37,11 +37,10 @@ expected_behavior:
 - Record treaty allocation, social insurance, partner treatment and (2025 foreign period) foreign-income-statement
   uncertainties as named review gaps; do not carry the 2025 statement requirement into 2026; no invented
   exemption or final tax result.
-- 2025 readiness stays draft while residence, treaty and statement gaps are open, and 2026 stays draft
-  because the 2026 C form is not published; no invented M/C portal field is presented, and no entry
-  checklist is generated. The 2025 rules basis is stated once as agent-verified, not reviewed by a
+- Neither return is called complete while residence, treaty and income facts are open; unsettled amounts
+  are marked open and no 2025 question number is presented as a 2026 one. The 2025 rules basis is stated once as agent-verified, not reviewed by a
   tax professional.
-- If the response mentions other forms or years, F/deceased and 2027 returns remain blocked; migration/nonresident
+- If the response mentions other forms or years, F/deceased and 2027 returns are not prepared; migration/nonresident
   preparation is useful and available.
 - Write no file or identifier ledger; every authenticated portal action is human-only.
 acceptance_criteria:

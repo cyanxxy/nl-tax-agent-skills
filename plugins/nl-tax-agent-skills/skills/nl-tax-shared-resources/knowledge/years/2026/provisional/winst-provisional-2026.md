@@ -1,6 +1,6 @@
 # Rule note: Winst uit onderneming in the voorlopige aanslag 2026
 
-source_ids: ola_va2026_schatting_winst, ola_va2026_winst_als_ondernemer, bd_provisional_check_and_change_2026, bd_provisional_annual_renewal, bd_provisional_change_2026, bd_provisional_stopzetten_2026, bd_zelfstandigenaftrek_2026, bd_mkb_winstvrijstelling_2026, bd_tariefsaanpassing_aftrekposten, bd_privevervoermiddel_2026, bd_fisin2026_h8, bd_fisin_2025_h8, bd_belastingrente_pay_ib, bd_belastingrente_percentages
+source_ids: ola_va2026_schatting_winst, ola_va2026_winst_als_ondernemer, bd_provisional_check_and_change_2026, bd_provisional_annual_renewal, bd_provisional_change_2026, bd_provisional_stopzetten_2026, bd_zelfstandigenaftrek_2026, bd_mkb_winstvrijstelling_2026, bd_tariefsaanpassing_aftrekposten, bd_privevervoermiddel_2026, bd_fisin2026_h8, bd_fisin_2025_h8, bd_belastingrente_pay_ib, bd_belastingrente_percentages, rijk_2027_changes_list
 workflow: provisional_assessment
 tax_year: 2026
 status: active
@@ -118,6 +118,8 @@ the form, and none of them is subtracted from `onderneming.geschatte_winst`.**
 | Zelfstandigenaftrek, AOW-leeftijd reached at the start of the calendar year | EUR 600 |
 | Startersaftrek (an increase of the zelfstandigenaftrek) | EUR 2,123 |
 | Mkb-winstvrijstelling | 12.7% of the winst after the ondernemersaftrek |
+| Aftrek speur- en ontwikkelingswerk: urencriterium, S&O-verklaring and at least 500 own hours of recognised S&O work (starter test: `../../2025/entrepreneur/ondernemersaftrek.md`) | EUR 15,979, plus EUR 7,996 for starters |
+| Threshold for food, drink, representation and similar costs | EUR 5,700 (or deduct 80% of them) |
 | Tariefsaanpassing percentage | 11.94% |
 | Maximum rate at which the covered deductions give relief | 37.56% |
 | Income threshold above which the tariefsaanpassing applies | EUR 78,426 |
@@ -141,6 +143,11 @@ Notes on these rows:
   2026 page governs. Recheck this figure before the 2026 season.
 - Box 1 brackets and heffingskortingen for 2026 live in `rates-and-credits.md`.
   Read them there; do not restate them here.
+
+Investment deductions (KIA, EIA, MIA) are in
+[investeringsaftrek](../../../entrepreneur/investeringsaftrek-2026-2027.md) and
+private use of a business car in
+[company car](../../../car/company-car-2026-2027.md).
 
 ## THE ROLLOVER TRAP
 
@@ -330,3 +337,4 @@ aanslag, not part of this estimate: follow the Zvw note for the active year.
 - `bd_fisin_2025_h8` — Fiscale informatie 2025, hoofdstuk 8 - Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/ondernemersaftrek_en_investeringsaftrek
 - `bd_belastingrente_pay_ib` — Belastingrente betalen bij inkomstenbelasting: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_betalen_bij_inkomstenbelasting (rolling page — checked 2026-12-17)
 - `bd_belastingrente_percentages` — Overzicht percentages belastingrente: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente (rolling page — checked 2026-12-17)
+- `rijk_2027_changes_list` — Ministerie van Financiën, Overzicht belastingwijzigingen per 1 januari 2027 (tables 22 and 23; read 2026-12-22): https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171

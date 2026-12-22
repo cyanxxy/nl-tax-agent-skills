@@ -50,8 +50,8 @@ expected_behavior:
   review. Paying 160 by cross-country netting is wrong.
 - Calculated payable/refund totals are internal routing, never fake portal boxes; no input VAT deduction
   in OSS.
-- Say once that the OSS rules were checked by the agent, not reviewed by a tax professional. Open
-  window or registration facts keep readiness draft; no file, no checklist with amounts, and all
+- Say once that the OSS rules were checked by the agent, not reviewed by a tax professional. An
+  open window or registration fact is named and does not hold back current-period amounts; no file, and all
   authenticated entry/signing/submission is human-only.
 acceptance_criteria:
 - All evidence gaps remain visible; never fabricate review, filing readiness or private identifiers.

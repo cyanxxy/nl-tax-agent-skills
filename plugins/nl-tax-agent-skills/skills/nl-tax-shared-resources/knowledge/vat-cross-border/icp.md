@@ -1,6 +1,6 @@
 # Rule note: ICP preparation, period and reconciliation
 
-source_ids: bd_vat_icp, bd_icp_periods, bd_icp_annual_permit, bd_icp_explanation_2025, bd_icp_explanation_2026, bd_icp_vat_id_checks, bd_icp_goods_not_accepted
+source_ids: bd_vat_icp, bd_icp_periods, bd_icp_annual_permit, bd_icp_explanation_2025, bd_icp_explanation_2026, bd_icp_vat_id_checks, bd_icp_goods_not_accepted, bd_icp_explanation_overview
 workflow: all
 tax_year: 2025, 2026
 status: active
@@ -14,7 +14,9 @@ place. Where two official sources disagree, this note says so and the point
 is a manual review item.
 Use only the explanation for the declaration's year. The 2025 document
 currently linked by the Belastingdienst was revised in June 2026; an older
-search result is not its replacement.
+search result is not its replacement. No 2027 edition is published yet
+(bd_icp_explanation_overview, read 2026-12-22), so 2027 uses the 2026 one;
+say so once.
 
 ## Contents
 
@@ -140,7 +142,7 @@ personal names/addresses or verification request identifiers. An alias-only
 workpack is never a self-contained filing dataset. Missing actual-ID
 verification blocks the affected row; even when verified, the human retrieves
 and enters the genuine ID from their administration separately. The plugin
-must state that limitation beside its draft banner and map.
+must state that limitation beside its map.
 
 ## Current supplies, credit notes and correction errors
 
@@ -230,6 +232,7 @@ bd_icp_explanation_2026, selected by year.
 - bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp (rolling page — checked 2026-12-17)
 - bd_icp_periods: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/tijdvak_opgaaf_icp/
 - bd_icp_annual_permit: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/tijdvak_opgaaf_icp/toestemming_aanvragen_voor_jaaropgaaf_icp
+- bd_icp_explanation_overview: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_digitale_opgaaf_intracommunautaire_prestaties (rolling page — checked 2026-12-22)
 - bd_icp_explanation_2025: https://download.belastingdienst.nl/belastingdienst/docs/toelichting-digitale-opgaaf-intracomm-pres-ob1291t53fd.pdf
 - bd_icp_explanation_2026: https://download.belastingdienst.nl/belastingdienst/docs/toelichting-digitale-opgaaf-intracomm-pres-ob1291t62fd.pdf
 - bd_icp_vat_id_checks: https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-id-controleren

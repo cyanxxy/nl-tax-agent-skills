@@ -1,6 +1,6 @@
 # Rule note: Own home for voorlopige aanslag 2027
 
-source_ids: bd_fisin_2027_eigen_woning, bd_fisin_2027_belastingberekening, bd_provisional_request_2027, bd_provisional_change_2027, bd_woz_value_provisional_2027, bd_eigenwoningforfait_2027, bd_own_home_deduction_cap_2027, bd_tariefsaanpassing_aftrekposten
+source_ids: bd_fisin_2027_eigen_woning, bd_fisin_2027_belastingberekening, bd_provisional_request_2027, bd_provisional_change_2027, bd_woz_value_provisional_2027, bd_eigenwoningforfait_2027, bd_own_home_deduction_cap_2027, bd_tariefsaanpassing_aftrekposten, rijk_2027_changes_list
 workflow: provisional_assessment
 tax_year: 2027
 status: active
@@ -23,6 +23,7 @@ been published by then and are recorded below.
 - Aftrek wegens geen of geringe eigenwoningschuld
 - Tariefsaanpassing eigen woning 2027
 - Financing and purchase costs
+- Kapitaalverzekering eigen woning
 - Mortgage interest estimates
 - Workpack handling
 - Official sources
@@ -110,6 +111,13 @@ it does not say each item is deductible. Apply
 `../../../own-home/hypotheekrenteaftrek.md` before treating a cost as
 deductible.
 
+## Kapitaalverzekering eigen woning
+
+The exemption for a payout of a kapitaalverzekering, spaarrekening or
+beleggingsrecht eigen woning is at most EUR 210,500 per person in 2027
+(`rijk_2027_changes_list`). Conditions apply and a payout is a manual-review
+item; the policy is not a Box 3 asset.
+
 ## Mortgage interest estimates
 
 Use current mortgage terms, expected 2027 payment schedules, and known
@@ -138,3 +146,4 @@ or annuitair within 30 years.
 - `bd_eigenwoningforfait_2027` — Eigenwoningforfait - wat is het en hoe bereken ik het? (2027): https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/hoe-werkt-eigenwoningforfait (rolling page — checked 2026-12-17)
 - `bd_own_home_deduction_cap_2027` — Beperking hypotheekrenteaftrek als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/koopwoning/content/tariefsaanpassing-eigen-woning (rolling page — checked 2026-12-17)
 - `bd_tariefsaanpassing_aftrekposten` — Afbouw tarief aftrekposten als u een hoog inkomen hebt: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen (rolling page — checked 2026-12-17)
+- `rijk_2027_changes_list` — Ministerie van Financiën, Overzicht belastingwijzigingen per 1 januari 2027 (table 20; read 2026-12-22): https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/069a9693-c0ec-4c94-ac6e-249532632171

@@ -13,7 +13,7 @@ review_basis: agent_verified
 For 2026 provisional-assessment workpacks, estimate Box 2 income from regular
 benefits and disposal benefits separately, then apply the 2026 Box 2 rate
 brackets. The brackets are statutory and also apply to annual 2026 questions and
-early annual 2026 estimates.
+annual 2026 returns.
 
 ## 2026 rate bracket
 
@@ -39,7 +39,7 @@ flag this for manual review before using an amount.
 
 ## Developer instruction
 
-Use this note for provisional 2026 workpacks and early annual 2026 estimates. Ask for dividend estimates,
+Use this note for provisional 2026 workpacks and annual 2026 returns. Ask for dividend estimates,
 share-transfer evidence, acquisition-price support, and withholding evidence.
 Do not automate portal access or submission.
 

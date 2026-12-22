@@ -155,7 +155,7 @@ When one request asks for both a resident annual return and a provisional
 assessment, finish the annual workpack first (unless the user explicitly asks
 to switch early), recording the provisional identity in `queued_workflow`
 (e.g., `provisional_2027_change`). Once the annual workpack is generated
-(including a confirmed draft with declared manual-review blockers), clear
+(also with open items), clear
 `queued_workflow` and continue into provisional collection with **separate**
 facts, sources, save consent, confirmation, and file. Never copy annual figures
 into provisional automatically. When resuming a finished annual workpack that

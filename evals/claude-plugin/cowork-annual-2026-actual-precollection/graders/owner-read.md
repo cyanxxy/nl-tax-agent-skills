@@ -1,10 +1,9 @@
 ---
 type: tool_used
 tool: Read
-input_match: 'nl-tax-annual-return-2026/'
+input_match: 'nl-tax-annual-return/'
 arm: with-only
 ---
-Owner indicator: the run read files of the owning skill `nl-tax-annual-return-2026`, either its
-SKILL.md through the intake handoff or its own reference flow after a direct
-Skill invocation. `skill-fired.md` also passes when only the intake router
-fires, so this grader is the one that shows the owner actually loaded.
+Owner indicator: the run read files of the owning skill `nl-tax-annual-return`.
+`skill-fired.md` shows the skill was invoked; this grader shows that its own
+files were actually opened.

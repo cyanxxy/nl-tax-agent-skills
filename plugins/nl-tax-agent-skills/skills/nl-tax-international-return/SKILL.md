@@ -1,8 +1,8 @@
 ---
 name: nl-tax-international-return
-description: "Helps identify and prepare a Dutch migration return (moved to or from the Netherlands during the year; immigratie, emigratie, M-biljet, M-aangifte) or nonresident return (lived abroad all year with Dutch income or assets; buitenlandse belastingplicht, grensarbeider, C-biljet). Maps 2025 figures to official paper-form questions; collects evidence only for 2026. Full-year Dutch residents with foreign income use nl-tax-annual-return; standalone cross-border rule questions go to nl-tax-knowledge."
+description: "Helps identify and prepare a Dutch migration return (moved to or from the Netherlands during the year; immigratie, emigratie, M-biljet, M-aangifte) or nonresident return (lived abroad all year with Dutch income or assets; buitenlandse belastingplicht, grensarbeider, C-biljet). Maps 2025 and 2026 figures to official form questions. Full-year Dutch residents with foreign income use nl-tax-annual-return; standalone cross-border rule questions go to nl-tax-knowledge."
 compatibility: "Requires nl-tax-shared-resources as a sibling folder. Install all six skills together."
-argument-hint: "[M|C] [2025|2026 evidence]"
+argument-hint: "[M|C] [2025|2026]"
 allowed-tools: Read Glob Grep
 ---
 
@@ -28,13 +28,13 @@ preparation.
 - **M** (`migration`) covers immigration or emigration during the year. **C** (`nonresident`) covers
   residence abroad all year with relevant Dutch income or assets. Confirm the basis before choosing. A
   visit, nationality, BRP entry, foreign employer or Dutch account alone cannot establish it.
-- **2025** supports preparation through `review_ready` against published paper questions. Use
+- **2025** is prepared against the published paper questions. Use
   [scope and forms](../nl-tax-shared-resources/knowledge/international/scope-and-forms-2025.md) for
   filing, dates, currency, expat choice and conserved income.
-- **2026** supports
-  [evidence precollection](../nl-tax-shared-resources/knowledge/international/precollection-2026.md)
-  only. Keep the blocker `International 2026 form not published` even after year-end. Other years have
-  no M/C preparation here.
+- **2026** is prepared in full too, on the Belastingdienst's pre-final 2026 forms. Use the
+  [2026 scope note](../nl-tax-shared-resources/knowledge/international/scope-and-forms-2026.md) for what
+  differs from 2025 and the [2026 question numbers](reference/international-2026.md). Say once that
+  the final form comes in January 2027. Other years have no M/C preparation here.
 
 Apply the [evidence rules](../nl-tax-shared-resources/reference/evidence.md) to all sources.
 For a representative, include the
@@ -77,9 +77,9 @@ Netherlands. Preserve each group in the single table with any supporting detail 
 For a resident period check the 30%-beschikking, use before 2024, applicable wage periods and end
 date, partner treatment and the taxpayer's transitional choice of *partiële buitenlandse
 belastingplicht*. Apply the scope note only for the covered period. While unresolved, keep foreign
-Box 2 and Box 3 items in worldwide evidence only. For 2026 record the intended choice for review.
+Box 2 and Box 3 items in worldwide evidence only. 2026 is the last year for this choice.
 
-Screen **both fictitious and actual Box 3 return evidence** for applicable 2025 M and C periods. Use
+Screen **both fictitious and actual Box 3 return evidence** for applicable M and C periods. Use
 only the exact form and explanation for asset scope, valuation, partner conditions and calculations.
 Never import resident formulas or generic day or month fractions. Apply full per-person heffingsvrij
 vermogen in each applicable computation and scale only where the specific rekenhulp prescribes it.
@@ -88,7 +88,8 @@ Keep full-month counts separate from residence dates. Use partner exemptions onl
 ### Conversion and reconciliation
 
 For each conversion show original amount and currency, rate and direction, rate date, source,
-applicable rule and EUR derivation. Use these rules for 2025 only.
+applicable rule and EUR derivation. Question numbers here and in the sections below are 2025
+numbers; convert them for 2026.
 
 - Use the bank rate on the income or expense date (C uses middenkoers).
 - For M Box 3 use the ECB rate on each valuation date (including applicable migration boundaries),
@@ -101,7 +102,7 @@ Sum complete sourced components and non-overlapping periods. Reconcile recorded 
 sum. Flag unresolved conversions, timing gaps and unexplained differences. Preserve adviser results with
 derivation provenance. Never estimate final liability or fill gaps with unsupported relief.
 
-## Conserved income and revisierente in 2025
+## Conserved income and revisierente
 
 Screen explicitly and record a sourced answer for **each** applicable event, including exclusions. No
 blanket N/A. An unanswered item blocks readiness.
@@ -123,7 +124,8 @@ and deferral outcomes for review.
 
 ## Qualification, deductions and partners
 
-Use [2025 qualification](../nl-tax-shared-resources/knowledge/international/qualification-2025.md) for
+Use the [qualification note](../nl-tax-shared-resources/knowledge/international/qualification-2025.md),
+with the 2026 scope note's changes for 2026, for
 qualifying-country intervals and both Dutch-taxed and worldwide measures. Establish every Box 1–3
 component, zero, exclusion and treaty treatment under Dutch rules. Use the note's two columns,
 adjustments, nonpositive branches, rounding and cap. Show components, unrounded ratio where defined
@@ -134,7 +136,7 @@ Check pension/low-income exceptions, partner aggregation, UK transition and Belg
 exceptions separately. Record the inkomensverklaring stage (requested, awaiting foreign certification,
 received, sent or unknown), any prior provision, uninterrupted eligibility and renewed authority
 request. The human obtains certification and sends required proof under verified instructions. Missing
-required proof stays open.
+required proof stays open. For 2026 no statement is sent along, so its absence is no open item.
 
 Check own home, pension contributions, personal deductions and credits by residence, qualification and
 insurance periods, including equivalent benefits available or claimed in the residence country. Never
@@ -166,18 +168,10 @@ groups, reconciliations, treatments and proof with the taxpayer before asking th
 unreviewed required note is an `International source-content review` blocker. Tell the taxpayer which
 topic it affects. Research or acceptance cannot change its status.
 
-For **2026** separate dated actuals, estimates and pending statements. Limit arithmetic to evidence
-totals and reconciliation. Record pension, lijfrente, home capital insurance and substantial interests
-at emigration. Check statement availability and name both sources of the 2026 proof conflict.
-Keep proof and deductions open. Never import 2025 formulas,
-proof requirements, question numbers or labels, or infer filing availability from a provisional form.
-
-**Drafts** use `## Evidence and checks` with sourced groups and calculations. Withhold entry amounts
-and steps. For a steps request on a draft, stale or unconfirmed workpack, list only blockers. No 2026
-entry list.
-
-For **2025** use the [field reference and human steps](reference/international-field-map.md) and only
-applicable parts of the chosen form.
+Use the [field reference and human steps](reference/international-field-map.md) and only applicable
+parts of the chosen form. The tables below carry 2025 numbers; for 2026 open the
+[2026 question numbers](reference/international-2026.md) with them. Pending 2026 year-end statements
+are ordinary open items; estimate on request and label it.
 
 - M [1–30](reference/international-m-2025-box1-box2.md),
   [31–66](reference/international-m-2025-box3.md),
@@ -185,5 +179,5 @@ applicable parts of the chosen form.
 - C [1–36](reference/international-c-2025-income-box2-box3.md),
   [37–72](reference/international-c-2025-world-deductions-other.md)
 
-Only a confirmed, current `review_ready` 2025 workpack supports entry steps. Deliver both in one turn
-when explicitly requested together after review.
+Give entry steps on request after confirmation, with open items first. Deliver workpack and steps in
+one turn when requested together.

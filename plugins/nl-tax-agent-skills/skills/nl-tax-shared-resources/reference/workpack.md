@@ -19,21 +19,21 @@ sections that apply to the taxpayer's case.
 
 | State | `generation_confirmed` | `readiness` | Primary table heading | Status line and entry guidance |
 |---|---|---|---|---|
-| **Unfinished checkpoint** (saved mid-collection) | `false` | `draft` | `## Evidence and checks` | `Draft — in progress — not for filing`. Keeps all sourced facts and calculations for resume; no `## Manual steps` and no actionable entry rows. |
-| **Confirmed draft** | `true` | `draft` | **Annual 2025 & provisional request/change:** `## What to enter and check`<br>**Draft VAT / correction / ICP / OSS / international 2025 & annual/international 2026:** `## Evidence and checks` | `Draft — <N> open item(s) — not for filing`. Annual 2025 and provisional request/change may show known manual steps alongside prominent **Blockers**. Draft VAT/ICP/OSS/international keep full evidence, groupings and calculations for resume, but withhold actionable entry amounts and list **only** blockers when asked for manual steps. Annual 2026 and international 2026 never produce manual steps. |
+| **Unfinished checkpoint** (saved mid-collection) | `false` | `draft` | `## Evidence and checks` | `In progress`. Keeps all sourced facts and calculations for resume. |
+| **Confirmed, with open items** | `true` | `draft` | `## What to enter and check` (non-entry outcomes as below) | `<N> open item(s) — finish before filing`. Known rows show their amounts; an open row shows `?` and `Resolve Q#`. On request give the manual steps for the known rows, with the open items first. Same for every workflow and year. |
 | **Confirmed ready** | `true` | `review_ready` | **Entry workflows:** `## What to enter and check`<br>**Non-entry outcomes** (provisional `review` / `stopzetten`, VAT correction `letter` route): `## Review summary` or `## Outcome` | **Entry workflows:** `Ready for your check and manual entry` (manual steps allowed on request, including in the same turn if explicitly requested together).<br>**Non-entry outcomes:** `Ready for your review` (never claim portal entry when there is no entry table). |
 | **Stale after material change** | `false` (`stale:` set) | `draft` | Existing table frozen with top `STALE` line | `STALE — predates the change to <fact> (<YYYY-MM-DD>); regenerate before use.` Entry guidance suspended until fresh confirmation and regeneration (see `../runtime-workpack-files.md`). |
 
 ## Single-table Markdown layout
 
-Illustrative **confirmed draft** example (in chat, omit `## Resume` and any
+Illustrative example **with one open item** (in chat, omit `## Resume` and any
 empty sections; place the primary table near the top so entry items appear
 immediately):
 
 ````markdown
 # Dutch tax workpack — Annual return 2025
 
-**Status:** Draft — 1 open item — not for filing
+**Status:** 1 open item — finish before filing
 **Blockers:** Q1 — qualifying 2025 mortgage interest still missing.
 **Warnings:** Verify the employer statement against the prefilled return.
 
@@ -80,7 +80,7 @@ post-filing receipt reminders.
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "3.0"
-plugin_version: "0.9.2"
+plugin_version: "0.9.3"
 workflow: annual_2025
 tax_year: 2025
 updated_at: "2026-12-22"
@@ -105,8 +105,8 @@ open: [Q1]
   Show a double-entry fact once with both screen destinations named.
 - **Omissions:** Omit portal-prefilled identity rows (BSN, full name, address,
   raw date of birth) completely — never list them as missing. Annual and
-  provisional IB never carry a Zvw entry row (`M108` and `C72` on the 2025 M/C
-  paper forms are explicit exceptions).
+  provisional IB never carry a Zvw entry row (the M/C forms are the exception:
+  `M108` and `C72` for 2025, `M106` and `C71` for 2026).
 
 ## Provenance codes
 
@@ -131,13 +131,14 @@ Every numeric or screening fact carries a traceable source:
 
 - **`readiness: review_ready`** only when all applicable facts and treatments
   are settled, every consulted note has `review_status: reviewed`, no blocking
-  `Q#` remains, and no workflow ceiling or manual-review blocker forces `draft`.
+  `Q#` remains, and no manual-review blocker is open. Otherwise `readiness: draft`,
+  which only means that items are open.
 - **Blockers:** missing required facts (`?` / blocking `Q#`), unresolved tax
   treatment, classification or allocation, missing or `needs_review` notes,
-  unpublished 2026 forms (`Annual 2026 form and definitive figures pending`,
-  `International 2026 form not published`), stale outputs, or a passed
-  `stopzetten` cutoff.
-- **Warnings:** confirmed items to double-check in the portal (confirmed
+  stale outputs, or a passed `stopzetten` cutoff. A blocker holds back only the
+  rows it affects.
+- **Warnings:** a form or explanation that is not final yet (the registry's
+  `form_note`, said once), confirmed items to double-check in the portal (confirmed
   business profit forecast, confirmed partner split, accepted assumption `A#`),
   nonmaterial payment-booking checks, material official-page discrepancies
   (>~€50 or route/deadline per `../boundaries.md` §1), and >12-month-old
@@ -151,11 +152,11 @@ Every numeric or screening fact carries a traceable source:
 - **Final confirmation:** Before producing a final workpack (`generation_confirmed:
   true`), summarize what is ready and what remains open, and get clear
   contextual confirmation (a direct request after review or an unambiguous yes
-  to that scoped question — never an opening preparation request). Confirming a
-  draft is valid when gaps remain clearly flagged.
+  to that scoped question — never an opening preparation request). Confirming
+  with open items is fine when they are clearly flagged.
 - **Manual steps:** Deliver `## Manual steps` when the taxpayer asks what to
   enter (including in the same turn when explicitly requested together with the
-  final workpack and permitted by readiness). Every portal step uses an
+  final workpack). Every portal step uses an
   explicit human subject (`You (the taxpayer): ...`).
 - **Resume block:** Included as one fenced `yaml` block at the bottom of saved
   or downloaded workpacks; omitted in chat replies. Use the exact workflow

@@ -159,8 +159,9 @@ says to avoid offering many options.
   claims (the host model reads the files);
 - a human-review gate: rules are promoted on a recorded agent check against
   the official sources (`review_basis: agent_verified`), stated honestly to
-  the taxpayer. A workflow stays draft only when its official form or figure
-  is not published yet.
+  the taxpayer;
+- a draft ceiling for a form or figure that is not final yet: do the full job on
+  the latest official version and say in one line what can change.
 
 ## Current layout (verify before relying on it)
 
@@ -169,13 +170,11 @@ says to avoid offering many options.
 - Public skills:
   - `nl-tax-knowledge`: read-only rule questions, dates, letters and form
     locations;
-  - `nl-tax-annual-return`: resident annual return (2025; 2026 stays draft
-    until the form is published);
+  - `nl-tax-annual-return`: resident annual return (2025 and 2026);
   - `nl-tax-provisional-assessment`: voorlopige aanslag 2026 and 2027;
-  - `nl-tax-international-return`: M and C returns (2025; 2026 evidence only
-    until the forms are published);
-  - `nl-tax-vat`: btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS (2025 and
-    2026).
+  - `nl-tax-international-return`: M and C returns (2025 and 2026);
+  - `nl-tax-vat`: btw-aangifte, suppletie, opgaaf ICP and OSS/IOSS (2025 to
+    2027).
 - There is no separate intake, field-mapping or checklist skill: each
   preparation skill owns its workflow from the first question to the
   manual-entry list.
@@ -201,7 +200,7 @@ says to avoid offering many options.
 - Each knowledge note names its sources in a `source_ids:` header and an
   `## Official sources` section with URLs; one source id always means one URL.
   The header has a single date, `last_checked: "YYYY-MM-DD"`, with
-  `review_status: reviewed` or `needs_review` (a draft note) and
+  `review_status: reviewed` or `needs_review` (an unsettled point) and
   `review_basis: agent_verified` or `human_reviewed`. A note over 100 lines
   starts with a `## Contents` list. Add a new note to `knowledge-index.md`.
 - One consented workpack file per workflow identity under `workspace/` in the

@@ -10,7 +10,7 @@
     },
     {
       "title": "Income tax",
-      "description": "Prepare a 2025 resident or M/C return and review or prepare a 2026–2027 voorlopige aanslag for manual entry. For 2026 annual returns, residents get missing-document checks and an early estimate, and M/C taxpayers get evidence collection only.",
+      "description": "Prepare a 2025 or 2026 resident or M/C return and review or prepare a 2026–2027 voorlopige aanslag for manual entry.",
       "skills": [
         "nl-tax-annual-return",
         "nl-tax-provisional-assessment",
@@ -19,7 +19,7 @@
     },
     {
       "title": "VAT",
-      "description": "Prepare 2025–2026 btw-aangifte, suppletie and opgaaf ICP for sole traders established in the Netherlands, plus OSS/IOSS returns including eligible non-EU suppliers using the Netherlands as identification state.",
+      "description": "Prepare 2025–2027 btw-aangifte, suppletie and opgaaf ICP for sole traders established in the Netherlands, plus OSS/IOSS returns including eligible non-EU suppliers using the Netherlands as identification state.",
       "skills": ["nl-tax-vat"]
     },
     {

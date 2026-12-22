@@ -10,7 +10,7 @@ Match the year first, then the topic, and open only the one or two notes that fi
 - 2027
 - Income-tax topics across years
 - Calculations
-- VAT 2025 and 2026
+- VAT 2025 to 2027
 - Migration and nonresident returns (M and C)
 - Deadlines and procedures
 - Other taxes and toeslagen, rule answers only
@@ -52,8 +52,8 @@ Match the year first, then the topic, and open only the one or two notes that fi
 - `knowledge/years/2025/entrepreneur/entrepreneur-aangifte.md`: winstaangifte, evidence, deadlines
 
 ## 2026: annual return and statutory tables
-The tables here (all but the draft annual note) also serve the voorlopige aanslag 2026.
-- `knowledge/years/2026/annual/preparation.md`: draft, form not published; ZZP deductions, MKB, Box 3 werkelijk rendement, second home, 30%-regeling
+The tables here (all but the annual note) also serve the voorlopige aanslag 2026.
+- `knowledge/years/2026/annual/preparation.md`: aangifte 2026, ZZP deductions, MKB, Box 3 werkelijk rendement, second home, 30%-regeling
 - `knowledge/years/2026/provisional/rates-and-credits.md`: box 1 schijven, AOW month table, heffingskortingen, payout to partner
 - `knowledge/years/2026/provisional/own-home.md`: eigenwoningforfait, WOZ, Hillen, tariefsaanpassing
 - `knowledge/years/2026/provisional/box2.md`: Box 2 rates, dividend, sale of shares
@@ -71,11 +71,11 @@ The tables here (all but the draft annual note) also serve the voorlopige aansla
 - `knowledge/years/2026/provisional/refund-payment-timing.md`: monthly refund dates
 
 ## 2027
-- `knowledge/years/2027/changes-2027.md`: wat verandert er in 2027, compared with 2026, for employees, AOW, homeowners, families, zzp, savings, BV
+- `knowledge/years/2027/changes-2027.md`: wat verandert er in 2027, compared with 2026, for employees, AOW, car, homeowners, families, zzp, zzp uurtarief rechtsvermoeden, aandelenopties, salderen, vrijwilligersvergoeding, savings, BV
 - `knowledge/deductions/personal-deductions-2026-2027.md`: giften, zorgkosten, drempel, alimentatie, lijfrente, AOV, studiekosten
 - `knowledge/years/2027/provisional/rates-and-credits.md`: box 1 schijven, AOW month table, heffingskortingen, payout to partner
 - `knowledge/years/2027/provisional/own-home.md`: eigenwoningforfait, WOZ, Hillen, tariefsaanpassing
-- `knowledge/years/2027/provisional/box2.md`: Box 2 rates, excessief lenen
+- `knowledge/years/2027/provisional/box2.md`: Box 2 rates, excessief lenen, gebruikelijk loon 2026 and 2027
 - `knowledge/years/2027/provisional/box3-provisional.md`: fictitious method only, heffingsvrij vermogen, peildatum
 - `knowledge/years/2027/provisional/winst-provisional-2027.md`: expected ZZP profit, zelfstandigenaftrek, startersaftrek
 - `knowledge/years/2027/provisional/zvw-provisional-2027.md`: bijdrage Zvw
@@ -92,6 +92,8 @@ The tables here (all but the draft annual note) also serve the voorlopige aansla
 - `knowledge/own-home/kamerverhuurvrijstelling.md`: room or home letting, Airbnb, 70%, 2025 to 2027
 - `knowledge/deductions/weekenduitgaven-gehandicapten.md`: care at home for a disabled relative, 2025 to 2027
 - `knowledge/deductions/reisaftrek-openbaar-vervoer.md`: commuting by public transport, 2025 to 2027
+- `knowledge/entrepreneur/investeringsaftrek-2026-2027.md`: KIA tables, desinvestering, EIA, MIA, 2026 and 2027
+- `knowledge/car/company-car-2026-2027.md`: bijtelling, electric car, youngtimer, mrb bestelauto and oldtimer, 2026 and 2027
 - `knowledge/aow/aow-leeftijd.md`: AOW age
 - `knowledge/box3/box3-new-system.md`: nieuw stelsel box 3, Wet werkelijk rendement, start planned for 2029
 - `knowledge/provisional/vva-eva-baseline-delta.md`: VVA, EVA, algoritmeregister, weegmodule; voorlopige aanslag 2026 and 2027
@@ -106,7 +108,7 @@ Step-by-step methods and worked examples; take the amounts from the year's note.
 - `knowledge/calculations/winst.md`: ZZP profit chain, expected profit, Zvw
 - `knowledge/calculations/vat-adjustments.md`: car, private use, pro-rata, herziening, BUA, margin
 
-## VAT 2025 and 2026
+## VAT 2025 to 2027
 - `knowledge/vat/return-and-rubrics.md`: btw-aangifte, rubrieken, deadline, verlegd, rounding, eHerkenning
 - `knowledge/vat/invoices-and-deduction.md`: invoices, voorbelasting, factuurstelsel, kasstelsel, foreign VAT
 - `knowledge/vat/kor-and-special-cases.md`: KOR, kleineondernemersregeling, afmelden, logies
@@ -124,7 +126,7 @@ Step-by-step methods and worked examples; take the amounts from the year's note.
 ## Migration and nonresident returns (M and C)
 - `knowledge/international/scope-and-forms-2025.md`: M-biljet, C-biljet, deadlines, 30%-regeling, te conserveren inkomen
 - `knowledge/international/qualification-2025.md`: kwalificerend buitenlands belastingplichtige, 90%, inkomensverklaring
-- `knowledge/international/precollection-2026.md`: evidence for 2026; forms not published
+- `knowledge/international/scope-and-forms-2026.md`: 2026 M-biljet, C-biljet, Box 3, inkomensverklaring, 30%-regeling
 - `knowledge/international/insurance-and-treaty-review.md`: treaty, tie-breaker, social insurance, SVB
 
 ## Deadlines and procedures

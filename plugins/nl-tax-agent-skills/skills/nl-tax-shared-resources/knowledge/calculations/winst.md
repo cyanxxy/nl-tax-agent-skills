@@ -1,6 +1,6 @@
 # Calculation guide: business profit (winst uit onderneming)
 
-source_ids: bd_ondernemer_cijfers_aangifte_2025, bd_ola_ih2025_winstberekening, bd_bron_van_inkomen, bd_zvw_inkomensafhankelijke_bijdrage, bd_arbeidsinkomen_definition_2025, ola_va2026_schatting_winst, ola_va2027_schatting_winst, stcrt_2026_6596_youngtimer, rijk_2027_changes_dec16, law_wet_inkomstenbelasting_2001
+source_ids: bd_ondernemer_cijfers_aangifte_2025, bd_ola_ih2025_winstberekening, bd_bron_van_inkomen, bd_zvw_inkomensafhankelijke_bijdrage, bd_arbeidsinkomen_definition_2025, ola_va2026_schatting_winst, ola_va2027_schatting_winst, law_wet_inkomstenbelasting_2001
 workflow: annual_return, provisional_assessment, knowledge_only
 tax_year: 2025, 2026, 2027
 status: active
@@ -51,6 +51,10 @@ return over 2026, see
 
 ## Which income category
 
+From 2027 an hourly-rate presumption exists in employment law; it does not
+decide the tax category (see
+[what changes in 2027](../years/2027/changes-2027.md)).
+
 Decide this per activity, on facts the person confirms, before collecting
 figures ([row-en-dba-2025.md](../years/2025/entrepreneur/row-en-dba-2025.md)):
 
@@ -87,6 +91,10 @@ what each outcome costs in reliefs, and leave the decision to manual review.
 | Lijfrente, AOV, oudedagsreserve | [inkomensvoorzieningen-2025.md](../years/2025/entrepreneur/inkomensvoorzieningen-2025.md) |
 | Stopping the business | [staking-2025.md](../years/2025/entrepreneur/staking-2025.md) |
 | Channel, deadlines, evidence list | [entrepreneur-aangifte.md](../years/2025/entrepreneur/entrepreneur-aangifte.md) |
+
+For 2026 and 2027 take investment deductions from
+[investeringsaftrek 2026-2027](../entrepreneur/investeringsaftrek-2026-2027.md)
+and the car from [company car 2026-2027](../car/company-car-2026-2027.md).
 
 Open a note when the person's facts touch its topic.
 
@@ -302,12 +310,9 @@ legal form is close to stopping: use
   emissions and fuel, catalogue value and private-use evidence.
 - **Youngtimer.** 35% of the waarde in het economisch verkeer when the date of
   first use and value are supported (otherwise manual review): in **2025** for
-  cars more than **15 years** past first use; in **2026** the statutory age is
-  **16 years**, with a one-year transitional decree
-  (`stcrt_2026_6596_youngtimer`) for qualifying cars that already reached 15 in
-  2025 (flag cars aged 15–16 in 2026 for manual review); in **2027** the age
-  rises to **17 years** (`rijk_2027_changes_dec16`). A claimed zonnecelauto is
-  always manual review.
+  cars more than **15 years** past first use; the 2026 and 2027 ages are in the
+  [company car note](../car/company-car-2026-2027.md). A claimed zonnecelauto
+  is always manual review.
 
 ## Evidence
 
@@ -397,7 +402,5 @@ Record the facts and do not calculate:
 - `bd_arbeidsinkomen_definition_2025` — Arbeidsinkomen (inkomen uit werk voor arbeidskorting): https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/inkomen_uit_werk
 - `ola_va2026_schatting_winst` — Voorlopige aanslag 2026 online - invulhulp 'Winst als ondernemer' (schatting): https://www.belastingdienst.nl/data/online_aangifte/va2026/contextafhankelijkehelp/nlw/invulhulp/inkwinstondbdrg.htm
 - `ola_va2027_schatting_winst` — Voorlopige aanslag 2027 online - invulhulp 'Winst als ondernemer' (schatting): https://www.belastingdienst.nl/data/online_aangifte/va2027/contextafhankelijkehelp/nlw/invulhulp/inkwinstondbdrg.htm
-- `stcrt_2026_6596_youngtimer` — Besluit van 12 februari 2026, nr. 2026-2493 (overgangstermijn versobering youngtimerregeling 2026): https://zoek.officielebekendmakingen.nl/stcrt-2026-6596.html
-- `rijk_2027_changes_dec16` — Rijksoverheid, Belangrijkste belastingwijzigingen 2027 (16 December 2026): https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027
 - `law_wet_inkomstenbelasting_2001` — Wet inkomstenbelasting 2001 (art. 2.10, 3.2, 3.40, 3.74, 3.76, 3.79a, 3.127): https://wetten.overheid.nl/BWBR0011353/
 - The sources for each rule and figure are in the notes linked above.
