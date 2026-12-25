@@ -1,7 +1,7 @@
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.9.3",
-  "description": "Prepare Dutch income tax, voorlopige aanslag and VAT filings with sourced figures, or ask a tax rule question (2025–2026 returns and 2027 voorlopige aanslag). You check and file yourself.",
+  "version": "0.9.4",
+  "description": "Prepare Dutch income tax (2025–2026), voorlopige aanslag (2026–2027) and VAT (2025–2027), or ask a tax rule question. You check and file yourself.",
   "author": {
     "name": "Mansour Damanpak",
     "url": "https://github.com/cyanxxy/nl-tax-agent-skills"
@@ -66,7 +66,7 @@
         "countries": [
           "NL"
         ],
-        "release_notes": "Shorter first replies with fewer questions, a route for people abroad who need a voorlopige aanslag, a lighter annual return guide, and saved reviews that continue as a change. No tax rates or thresholds changed. Filing remains manual."
+        "release_notes": "Explains what to do with private purchases on a business name or btw-id, extends the VAT notes to 2027, corrects the 2025 small-pension limit and gives one answer where official pages differ slightly. Filing remains manual."
       }
     }
   }

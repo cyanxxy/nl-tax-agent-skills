@@ -34,8 +34,9 @@ jobs:
         run: |
           claude_version=$(jq -er .version plugins/nl-tax-agent-skills/.claude-plugin/plugin.json)
           codex_version=$(jq -er .version plugins/nl-tax-agent-skills/.codex-plugin/plugin.json)
-          if [ "$claude_version" != "$codex_version" ]; then
-            echo "::error::Manifest versions differ: Claude $claude_version, Codex $codex_version"
+          antigravity_version=$(jq -er .version plugins/nl-tax-agent-skills/.antigravity-plugin/plugin.json)
+          if [ "$claude_version" != "$codex_version" ] || [ "$claude_version" != "$antigravity_version" ]; then
+            echo "::error::Manifest versions differ: Claude $claude_version, Codex $codex_version, Antigravity $antigravity_version"
             exit 1
           fi
           if [[ ! "$claude_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then

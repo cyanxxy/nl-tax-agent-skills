@@ -2,7 +2,7 @@
 
 source_ids: bd_vat_year_end_adjustments, bd_vat_return_explanation, bd_vat_deduction_policy
 workflow: vat_return, vat_correction, knowledge_only
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-21"
 review_status: reviewed

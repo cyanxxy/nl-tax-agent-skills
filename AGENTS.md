@@ -13,8 +13,9 @@ manual entry in Mijn Belastingdienst: `SKILL.md` files, reference files and
 sourced knowledge notes, in Markdown and YAML.
 
 The same package runs on Claude (Cowork tasks in the Claude desktop app, which
-is the primary host; Claude Code; claude.ai) and on OpenAI hosts (Codex,
-ChatGPT). Anthropic and OpenAI use the same skill format: a folder with a
+is the primary host; Claude Code; claude.ai), on OpenAI hosts (Codex, ChatGPT)
+and on Google Antigravity. All three are fully supported; when their guidance
+differs, Claude's comes first. They use the same skill format: a folder with a
 `SKILL.md` (name and description in frontmatter, instructions in the body)
 plus optional files the model opens only when needed. Skills are the authoring
 format; the plugin is the installable package around them.
@@ -52,8 +53,8 @@ Match how prescriptive an instruction is to how fragile the task is
 **Low freedom (exact rules) only for the narrow bridges:**
 
 - tax facts come from the knowledge notes and their cited official pages,
-  never from model memory; conflicts between official pages are named, not
-  resolved silently;
+  never from model memory; when official pages disagree, `boundaries.md` §1
+  decides what the taxpayer is told;
 - the human-only portal boundary: the plugin never logs in, enters values,
   signs, submits or retrieves private portal data, and never handles
   credentials;
@@ -211,10 +212,11 @@ says to avoid offering many options.
   workpacks end with a compact `## Resume` fenced YAML block (no YAML
   frontmatter on shipped non-skill Markdown files, and no separate Appendix B
   YAML).
-- Manifests: `plugins/nl-tax-agent-skills/.claude-plugin/plugin.json` and
-  `.codex-plugin/plugin.json` (versions must match; the release workflow
-  publishes when a new version reaches `main`); marketplace files in
-  `.claude-plugin/` and `.agents/plugins/`.
+- Manifests in `plugins/nl-tax-agent-skills/`: `.claude-plugin/plugin.json`,
+  `.codex-plugin/plugin.json` and `.antigravity-plugin/plugin.json` (name,
+  version and description must match; the release workflow publishes when a new
+  version reaches `main`); marketplace files in `.claude-plugin/` and
+  `.agents/plugins/`. Never add a `plugin.json` at the plugin root.
 
 ## Commands
 
@@ -222,11 +224,13 @@ says to avoid offering many options.
 claude plugin validate --strict plugins/nl-tax-agent-skills
 claude plugin validate --strict .
 claude --plugin-dir ./plugins/nl-tax-agent-skills
+agy plugin validate plugins/nl-tax-agent-skills
 ```
 
 The CI checks are in `.github/workflows/ci.yml` (package rules, read-only
 `allowed-tools`, matching versions, a CHANGELOG section for the version). A second
-job builds and checks the Claude and ChatGPT ZIPs and tests the install commands.
+job builds and checks the Claude and ChatGPT ZIPs and tests the install commands;
+a third validates and installs the plugin in Antigravity.
 `.github/workflows/plugin-eval.yml` runs the billed eval cases on request.
 
 ## Privacy

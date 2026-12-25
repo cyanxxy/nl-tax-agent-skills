@@ -1,0 +1,46 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "nl-tax-agent-skills",
+  "version": "0.9.4",
+  "displayName": "NL Tax Agent Skills",
+  "logo": "assets/icon.png",
+  "description": "Prepare Dutch income tax (2025–2026), voorlopige aanslag (2026–2027) and VAT (2025–2027), or ask a tax rule question. You check and file yourself.",
+  "homepage": "https://github.com/cyanxxy/nl-tax-agent-skills",
+  "repository": "https://github.com/cyanxxy/nl-tax-agent-skills",
+  "author": {
+    "name": "Mansour Damanpak",
+    "url": "https://github.com/cyanxxy/nl-tax-agent-skills"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "dutch-tax",
+    "netherlands",
+    "belastingdienst",
+    "belastingaangifte",
+    "inkomstenbelasting",
+    "income-tax",
+    "voorlopige-aanslag",
+    "voorlopige-aanslag-2027",
+    "box-3",
+    "zzp",
+    "vof",
+    "winst-uit-onderneming",
+    "btw",
+    "btw-aangifte",
+    "vat-return",
+    "suppletie",
+    "icp",
+    "oss",
+    "ioss",
+    "m-biljet",
+    "c-biljet",
+    "migration",
+    "nonresident",
+    "agent-skills"
+  ],
+  "suggestedPrompts": [
+    "Klopt mijn voorlopige aanslag 2027 nog na mijn salariswijziging?",
+    "Help me check my prefilled 2025 Dutch income tax return.",
+    "Help me prepare my Dutch VAT return for Q4 2026."
+  ]
+}

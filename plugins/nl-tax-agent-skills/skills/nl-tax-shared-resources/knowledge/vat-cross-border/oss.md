@@ -10,8 +10,7 @@ review_basis: agent_verified
 
 The Belastingdienst and European Commission sources below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
-place. Where two official sources disagree, this note says so and the point
-is a manual review item.
+place. Where two official sources disagree, this note says so.
 Keep the schemes and years separate. The 2026 customs addendum below applies
 to IOSS transactions from 1 July 2026, not to 2025 supplies.
 

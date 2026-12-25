@@ -10,8 +10,7 @@ review_basis: agent_verified
 
 The official sources below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
-place. Where two official sources disagree, this note says so and the point
-is a manual review item.
+place. Where two official sources disagree, this note says so.
 
 The cited VAT pages state these rules without a year limit (read 2026-12-22), so
 they cover 2025, 2026 and 2027. They are separate from income-tax

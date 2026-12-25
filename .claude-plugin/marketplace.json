@@ -4,12 +4,12 @@
     "name": "Mansour Damanpak",
     "url": "https://github.com/cyanxxy/nl-tax-agent-skills"
   },
-  "description": "Prepare Dutch income tax, voorlopige aanslag and VAT filings with sourced figures, or ask a tax rule question (2025–2026 returns and 2027 voorlopige aanslag). You check and file yourself.",
+  "description": "Prepare Dutch income tax (2025–2026), voorlopige aanslag (2026–2027) and VAT (2025–2027), or ask a tax rule question. You check and file yourself.",
   "plugins": [
     {
       "name": "nl-tax-agent-skills",
       "source": "./plugins/nl-tax-agent-skills",
-      "description": "Prepare Dutch income tax, voorlopige aanslag and VAT filings with sourced figures, or ask a tax rule question (2025–2026 returns and 2027 voorlopige aanslag). You check and file yourself.",
+      "description": "Prepare Dutch income tax (2025–2026), voorlopige aanslag (2026–2027) and VAT (2025–2027), or ask a tax rule question. You check and file yourself.",
       "author": {
         "name": "Mansour Damanpak",
         "url": "https://github.com/cyanxxy/nl-tax-agent-skills"

@@ -1,6 +1,6 @@
 # Rule note: 2025 migration and nonresident return scope
 
-source_ids: bd_intl_m_return, bd_intl_c_return, bd_intl_m_notes_2025, bd_intl_c_notes_2025, bd_intl_m_window_2025, bd_intl_uitstel_buitenland, bd_intl_partial_foreign_liability, bd_intl_refund_interest, bd_intl_fisin_2025_revisierente, bd_odb_ihz_biljetten_2025
+source_ids: bd_intl_m_return, bd_intl_c_return, bd_intl_m_notes_2025, bd_intl_c_notes_2025, bd_intl_m_window_2025, bd_intl_uitstel_buitenland, bd_intl_partial_foreign_liability, bd_intl_refund_interest, bd_intl_fisin_2025_revisierente, bd_odb_ihz_biljetten_2025, stcrt_2024_42409
 workflow: all
 tax_year: 2025
 status: active
@@ -12,8 +12,7 @@ This note covers the 2025 aangifte inkomstenbelasting for a migration year
 (aangifte M) and for a nonresident (aangifte C). The official sources
 below were read and compared with this note by the agent on 16 and 17
 December 2026. No human or tax-professional review has taken place. Where two
-official sources disagree, this note says so and the point is a manual review
-item. The note supports preparation of the 2025 M or C return; it never
+official sources disagree, this note says so. The note supports preparation of the 2025 M or C return; it never
 computes the final liability, which the Belastingdienst sets.
 
 ## Contents
@@ -211,13 +210,12 @@ it. For an immigration-year M return and
 for every C return, ask each of these items; an item is not applicable only
 with a sourced answer for that item.
 
-Manual review item (2025 small-pension buy-out limit): the official 2025
-sources disagree on the yearly pension amount below which a pension buy-out
-carries no revisierente. The M explanation (bd_intl_m_notes_2025, question
-94) prints EUR 613.52; the C explanation (bd_intl_c_notes_2025, question 59)
-and the 2025 Fisin chapter on revisierente (bd_intl_fisin_2025_revisierente)
-print EUR 592.51. Name both figures and their sources and leave the choice to
-the Belastingdienst or an adviser.
+2025 small-pension buy-out limit (yearly pension up to which a buy-out carries no
+revisierente): use EUR 613.52. It is the limit from 1 January 2025
+(stcrt_2024_42409) and the figure in the M explanation (bd_intl_m_notes_2025,
+question 94). The C explanation (bd_intl_c_notes_2025, question 59) and the 2025
+Fisin chapter (bd_intl_fisin_2025_revisierente) print EUR 592.51, the 2024 limit;
+mention that only for a pension between the two.
 
 ## Runtime instruction
 
@@ -238,5 +236,6 @@ certification, paper-return and payment actions belong to a human.
 - bd_intl_uitstel_buitenland: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/uitstel-aanvragen-belastingaangifte-buitenland-hoe-doe-ik-dat
 - bd_intl_partial_foreign_liability: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_is_uw_vermogen/partiele_buitenlandse_belastingplicht_30_bewijsregel (rolling page — checked 2026-12-20)
 - bd_intl_refund_interest: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/belastingrente_ontvangen_bij_inkomstenbelasting
+- stcrt_2024_42409: https://zoek.officielebekendmakingen.nl/stcrt-2024-42409.html
 - bd_intl_fisin_2025_revisierente: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2025/revisierente
 - bd_odb_ihz_biljetten_2025: https://odb.belastingdienst.nl/wp-content/uploads/2026/05/IHZ-VPB-Biljetten-2025-v07.zip

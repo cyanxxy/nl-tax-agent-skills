@@ -1,6 +1,6 @@
 # NL Tax Agent Skills
 
-Free, open-source Agent Skills plugin that helps your AI agent prepare Dutch tax paperwork (2025–2026 returns and the 2026–2027 *voorlopige aanslag*) and answer rule questions from official sources. It shows what to enter, where each figure comes from and what is missing. You check the numbers and file yourself.
+Free, open-source Agent Skills plugin that helps your AI agent prepare Dutch tax paperwork (income tax returns 2025–2026, *voorlopige aanslag* 2026–2027 and VAT 2025–2027) and answer rule questions from official sources. It shows what to enter, where each figure comes from and what is missing. You check the numbers and file yourself.
 
 ## Quick start
 

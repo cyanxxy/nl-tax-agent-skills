@@ -21,7 +21,7 @@ or shell:
 
 | Host capability | Behavior |
 |---|---|
-| **Persistent local folder** (Claude Code, Codex, Cowork with selected folder) | With save consent, write and update the single fixed `workspace/...` file in place after turns that add/change facts, open questions, or outputs. |
+| **Persistent local folder** (Cowork with selected folder, Claude Code, Codex, Antigravity) | With save consent, write and update the single fixed `workspace/...` file in place after turns that add/change facts, open questions, or outputs. |
 | **Ephemeral / cloud task folder** | With save consent, write there **and** deliver a portable download at pauses and completion, telling the user to keep it to resume. |
 | **Attachment / download-only** (Claude or ChatGPT with file downloads, no persistent workspace) | Produce a downloadable Markdown workpack only after explicit consent; tell the user to re-attach it to resume, and ask consent before generating updated downloads. |
 | **Chat-only** | Deliver the full Markdown workpack directly in the reply (omitting `## Resume` and empty sections). Never claim a file was saved or persists across sessions. |

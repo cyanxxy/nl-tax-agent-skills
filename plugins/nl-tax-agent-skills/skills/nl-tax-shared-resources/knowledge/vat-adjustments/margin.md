@@ -2,7 +2,7 @@
 
 source_ids: bd_vat_margin_goods, bd_vat_margin_calculation, bd_vat_margin_return, bd_vat_margin_method, bd_vat_margin_losses, bd_vat_margin_year_balance, bd_vat_margin_next_year, bd_vat_margin_exclusions, bd_vat_margin_repair
 workflow: all
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-17"
 review_status: reviewed
@@ -10,8 +10,7 @@ review_basis: agent_verified
 
 The official sources below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
-place. Where two official sources disagree, this note says so and the point
-is a manual review item.
+place. Where two official sources disagree, this note says so.
 
 ## Contents
 

@@ -110,7 +110,7 @@ Step-by-step methods and worked examples; take the amounts from the year's note.
 
 ## VAT 2025 to 2027
 - `knowledge/vat/return-and-rubrics.md`: btw-aangifte, rubrieken, deadline, verlegd, rounding, eHerkenning
-- `knowledge/vat/invoices-and-deduction.md`: invoices, voorbelasting, factuurstelsel, kasstelsel, foreign VAT
+- `knowledge/vat/invoices-and-deduction.md`: invoices, voorbelasting, factuurstelsel, kasstelsel, foreign VAT, private purchase on btw-id (privéaankoop)
 - `knowledge/vat/kor-and-special-cases.md`: KOR, kleineondernemersregeling, afmelden, logies
 - `knowledge/vat/corrections.md`: suppletie, naheffing, eight weeks
 - `knowledge/vat-adjustments/bua.md`: BUA, relatiegeschenk, staff facilities

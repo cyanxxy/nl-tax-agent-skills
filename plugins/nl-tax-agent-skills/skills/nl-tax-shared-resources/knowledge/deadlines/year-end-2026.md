@@ -11,8 +11,7 @@ review_basis: agent_verified
 Targeted agent check, 19 December 2026 — Non-renewal letter only. The page text covers 2027. Check the year on the taxpayer's letter.
 
 The original sources were checked on 11 and 17 December 2026. No human or tax-professional
-review has taken place. Where two official pages disagree, this note says so
-and the point is a manual review item.
+review has taken place. Where two official pages disagree, this note says so.
 
 ## Contents
 
