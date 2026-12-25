@@ -38,6 +38,7 @@ test, so runs stage a copy of the plugin with the cases in its `evals/` folder
 plugins/nl-tax-agent-skills/
   .claude-plugin/plugin.json
   .codex-plugin/plugin.json
+  .antigravity-plugin/plugin.json
   README.md
   assets/                           # icon.png (the plugin icon; public skills copy it to skills/<name>/assets/)
   skills/
@@ -63,8 +64,8 @@ submission/openai/build_bundle.py   # builds the ChatGPT ZIP (CI)
 There are no standalone `.claude/skills` or `.agents/skills` trees — portable
 skills are bundled inside the plugin and are the workflow discovery surface.
 The plugin ships no custom `agents/` directory so the exact same skill set runs
-across Claude (claude.ai web/mobile, Claude Desktop, Cowork, Claude Code) and
-OpenAI (ChatGPT, Codex). The only tracked root `.agents/` file is
+across Claude (claude.ai web/mobile, Claude Desktop, Cowork, Claude Code),
+OpenAI (ChatGPT, Codex) and Google Antigravity. The only tracked root `.agents/` file is
 `.agents/plugins/marketplace.json`; local assistant state and dev-only design
 docs under `.agents/`, `.claude/`, `.codex/`, `docs/`, plus `CLAUDE.md`,
 `claude.md`, `*.local.md`, and `*.session.log`, are git-ignored and are not
@@ -76,7 +77,7 @@ plugin package content.
 Do not add a portable Agent Plugins `plugin.json` at the plugin root: the Claude
 directory portal then reads no manifest, README, or skills from the folder and
 greys out Cowork and the Claude apps. Codex still reads `.codex-plugin/plugin.json`.
-CI enforces this:
+CI enforces this. The Codex manifest in short:
 
 ```json
 {
@@ -92,9 +93,11 @@ CI enforces this:
 }
 ```
 
-`.claude-plugin/plugin.json` is the Anthropic schema-conformant manifest. Both
-plugin manifests are versioned and must match; both root marketplaces remain
-unversioned.
+`.claude-plugin/plugin.json` is the Anthropic schema-conformant manifest.
+`.antigravity-plugin/plugin.json` is the Antigravity one, in the folder its docs
+give for repositories that serve several hosts; it holds the icon, display name
+and starter prompts. All three manifests carry the same name, version and
+description; both root marketplaces remain unversioned.
 
 ### Single-owner workflow authority
 
@@ -357,6 +360,7 @@ CI (`.github/workflows/ci.yml`) runs on every push and pull request:
 claude plugin validate --strict plugins/nl-tax-agent-skills
 claude plugin validate --strict .
 jq empty plugins/nl-tax-agent-skills/.codex-plugin/plugin.json .agents/plugins/marketplace.json
+agy plugin validate plugins/nl-tax-agent-skills
 # Package rules: no root plugin.json, no evals/ folder, no executable code in the plugin
 test ! -e plugins/nl-tax-agent-skills/plugin.json
 test ! -e plugins/nl-tax-agent-skills/evals
@@ -365,7 +369,7 @@ test -z "$(find plugins/nl-tax-agent-skills -type f \( -name '*.py' -o -name '*.
 
 Two more steps fail the build: when any `SKILL.md` lists an `allowed-tools`
 entry other than Read, Grep, Glob or LS, or uses the YAML-list form; and when
-the two manifests disagree on the version, a `plugin_version` anywhere under
+the three manifests disagree on the name, version or description, a `plugin_version` anywhere under
 `skills/` differs from it, or `CHANGELOG.md` has no section for it. CI runs on
 pull requests and on `main`; the release workflow reruns it and publishes only
 from `main` after it passes.
@@ -373,7 +377,9 @@ from `main` after it passes.
 A second job builds the Claude and ChatGPT ZIPs, checks both (Anthropic's
 directory profile; OpenAI's listing limits, file types and relative links), and
 runs the README's install commands for Claude Code, Codex and `npx skills`
-against the checkout. Download the ZIPs from the run's `packages` artifact to try
+against the checkout. A third job validates the plugin with the Antigravity CLI
+and installs it from the checkout. It is separate so that no Antigravity
+download touches the job that builds the release ZIPs. Download the ZIPs from the run's `packages` artifact to try
 a pull request in Claude or ChatGPT; a release publishes the files its own run
 built.
 
@@ -405,18 +411,19 @@ python3 ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py \
 
 ## Release process
 
-Both plugin manifests pin the same release version (for example `0.9.0`):
+The three plugin manifests pin the same release version (for example `0.9.0`):
 
 ```text
 plugins/nl-tax-agent-skills/.claude-plugin/plugin.json   # "version": "0.9.0"
 plugins/nl-tax-agent-skills/.codex-plugin/plugin.json    # "version": "0.9.0"
+plugins/nl-tax-agent-skills/.antigravity-plugin/plugin.json  # "version": "0.9.0"
 ```
 
 The shared workpack contract (`skills/nl-tax-shared-resources/reference/workpack.md`)
 records the same value as `plugin_version` in its `## Resume` example; bump it
 with the manifests.
 
-Each release bumps **both** manifests **and** adds a [`CHANGELOG.md`](CHANGELOG.md) entry in
+Each release bumps **all three** manifests **and** adds a [`CHANGELOG.md`](CHANGELOG.md) entry in
 the same commit. Claude Code and Codex cache installs by version, so an unchanged
 version leaves them on the old package. Plugins added to a claude.ai account (the Claude
 apps) and organization sync do not read the manifest version: they follow the
@@ -427,7 +434,7 @@ omit a version.
 ### Release checklist
 
 - The release artifact contains only the plugin package, its README and
-  license, and the Claude/Codex plugin manifests. It never contains eval cases.
+  license, and the Claude, Codex and Antigravity plugin manifests. It never contains eval cases.
 - Keep the plugin folder within the Claude directory review limits: every file
   that is not an image or font stays under 256 KiB, and the folder holds at most
   512 files. CI enforces both limits in the `Package rules` step.
@@ -488,12 +495,12 @@ omit a version.
      install or answering from memory without a source ID. Record the surface,
      app version, and result in the release notes, and do not list a surface as
      supported until it passes.
-- Verify invocation-policy metadata in the target Claude Code and Codex builds.
+- Verify invocation-policy metadata in the target Claude Code, Codex and Antigravity builds.
 
 ### Publish the GitHub release
 
 Releases are automatic. `.github/workflows/release.yml` runs on every push to
-`main`. When both plugin manifests carry a version that has no `vX.Y.Z` tag
+`main`. When the plugin manifests carry a version that has no `vX.Y.Z` tag
 yet, it validates the plugin, creates the tag and the GitHub release on that
 commit, attaches `nl-tax-agent-skills-claude.zip` (the tracked plugin files)
 and `nl-tax-agent-skills-chatgpt.zip` (the OpenAI bundle; keep both names, the
@@ -501,9 +508,9 @@ README links to them under `releases/latest/download/`), and
 uses the `## [X.Y.Z]` section of `CHANGELOG.md` as the notes. The release is
 named after the heading's title part: `## [0.5.5] — 2026-12-01 — Short title`
 becomes "v0.5.5 — Short title"; a heading without one gives "v0.5.5". It
-fails if the two manifests disagree or the changelog section is missing.
+fails if the three manifests disagree or the changelog section is missing.
 
-So a release is: bump both manifests and `plugin_version` in
+So a release is: bump the three manifests and `plugin_version` in
 `skills/nl-tax-shared-resources/reference/workpack.md`, add
 the dated, titled `## [X.Y.Z] — date — title` changelog section, and merge to `main`. A merge without
 a version bump publishes nothing. To retry a failed release, run the workflow

@@ -2,7 +2,7 @@
 
 source_ids: bd_vat_icp, bd_icp_periods, bd_icp_annual_permit, bd_icp_explanation_2025, bd_icp_explanation_2026, bd_icp_vat_id_checks, bd_icp_goods_not_accepted, bd_icp_explanation_overview
 workflow: all
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-17"
 review_status: reviewed
@@ -10,8 +10,7 @@ review_basis: agent_verified
 
 The official pages and year-specific explanations below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
-place. Where two official sources disagree, this note says so and the point
-is a manual review item.
+place. Where two official sources disagree, this note says so.
 Use only the explanation for the declaration's year. The 2025 document
 currently linked by the Belastingdienst was revised in June 2026; an older
 search result is not its replacement. No 2027 edition is published yet

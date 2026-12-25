@@ -1,8 +1,8 @@
 # Rule note: VAT evidence, accounting basis, and deduction
 
-source_ids: bd_vat_invoice_basis, bd_vat_cash_basis, bd_vat_cash_basis_eligibility, bd_vat_input_conditions, bd_vat_invoice_requirements, bd_vat_non_deductible, bd_vat_eu_supply_timing, bd_vat_icp, bd_vat_return_explanation, law_wet_ob_1968
+source_ids: bd_vat_invoice_basis, bd_vat_cash_basis, bd_vat_cash_basis_eligibility, bd_vat_input_conditions, bd_vat_invoice_requirements, bd_vat_non_deductible, bd_vat_eu_supply_timing, bd_vat_icp, bd_vat_return_explanation, law_wet_ob_1968, eu_vat_regulation_282_2011
 workflow: all
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-17"
 review_status: reviewed
@@ -10,8 +10,7 @@ review_basis: agent_verified
 
 The official pages below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
-place. Where two official sources disagree, this note says so and the point
-is a manual review item.
+place. Where two official sources disagree, this note says so.
 
 ## Evidence and period
 
@@ -37,6 +36,32 @@ Restaurant food/drink VAT for final consumption is generally not deductible, inc
 
 Never reconstruct VAT by dividing every business expense by 1.21. Confirm the actual invoice/rate, supplier treatment, and entitlement. VAT deductibility and income-tax cost deductibility are separate judgments.
 
+## Private purchase on the business name or btw-id
+
+For a purchase used only privately. No Belastingdienst page was found for this case
+(2026-12-25); the points below follow the law text, so say that once.
+
+- **No deduction**, whatever the invoice says (bd_vat_non_deductible). If the
+  invoice charges VAT, nothing goes in the return.
+- **Invoice without VAT ("btw verlegd" or 0%):** the purchase is really a consumer
+  sale. A service used only privately counts as bought by a non-entrepreneur
+  (eu_vat_regulation_282_2011, article 19), and an EU goods acquisition is taxed
+  only for an entrepreneur acting as such (Wet OB article 1(b)). First step: the
+  taxpayer asks the seller to correct the invoice to a private sale with the VAT
+  due. Then nothing goes in rubric 4.
+- **Online service or subscription, not corrected:** Dutch VAT is normally due where
+  the customer lives (article 6h), except from an EU seller under the EUR 10,000
+  threshold (article 6k). Article 12, paragraph 3 levies it from a recipient who is
+  an entrepreneur in the Netherlands: base and VAT in 4b (EU seller) or 4a (non-EU
+  seller), nothing in 5b. Example: EUR 100 at 21% is EUR 21 to pay.
+- **Goods from another EU country, not corrected:** no source read here makes the
+  buyer owe Dutch VAT. Do not present 4b as due; if the seller refuses, the taxpayer
+  asks the Belastingdienst.
+- **Already filed:** VAT deducted in 5b, or VAT due but not reported, is corrected
+  through [VAT corrections](corrections.md).
+- Partly business use: [private use](../vat-adjustments/private-use.md). In the KOR,
+  VAT that is due goes through the one-off return in [KOR](kor-and-special-cases.md).
+
 ## Official sources
 
 - bd_vat_invoice_basis: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/bereken_het_bedrag/hoe_berekent_u_het_btw_bedrag/factuurstelsel
@@ -49,3 +74,4 @@ Never reconstruct VAT by dividing every business expense by 1.21. Confirm the ac
 - bd_vat_icp: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_naar_andere_eu_landen/opgaaf_icp/opgaaf_icp (rolling page — checked 2026-12-17)
 - bd_vat_return_explanation: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toelichting_bij_de_digitale_aangifte_omzetbelasting (rolling page — checked 2026-12-17)
 - law_wet_ob_1968: https://wetten.overheid.nl/BWBR0002629/2026-01-01
+- eu_vat_regulation_282_2011: https://eur-lex.europa.eu/eli/reg_impl/2011/282/oj/eng

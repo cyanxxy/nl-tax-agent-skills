@@ -10,8 +10,7 @@ review_basis: agent_verified
 
 The official pages below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
-place. Where two official sources disagree, this note says so and the point
-is a manual review item.
+place. Where two official sources disagree, this note says so.
 These notes support bounded preparation of a btw-aangifte (VAT return for omzetbelasting) for an entrepreneur established in the Netherlands; they do not establish final tax liability or authorize filing.
 
 ## Contents
@@ -34,6 +33,9 @@ These notes support bounded preparation of a btw-aangifte (VAT return for omzetb
   rates of 21% and 9%, a KOR turnover limit of EUR 20,000 and a registration
   threshold for small businesses of EUR 2,200. It names no VAT rule change for
   2027, but it lists main changes only, so that does not prove nothing changes.
+- **Other VAT notes** (deduction, KOR, ICP, private use and other adjustments)
+  apply to 2027 as they stand: the official Wet OB 1968 file had no version later
+  than 1 January 2026 when checked on 2026-12-25.
 - **Changed from 1 January 2027:** the one-stop shop and the EUR 10,000
   threshold for sales to EU consumers, see
   [the OSS note](../vat-cross-border/oss.md).

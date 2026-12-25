@@ -4,7 +4,7 @@
 
 # NL Tax Agent Skills
 
-**Prepare your Dutch taxes with Claude, ChatGPT or Codex.**<br />
+**Prepare your Dutch taxes with Claude, ChatGPT, Codex or Antigravity.**<br />
 Ask a tax question, or prepare your tax return, *voorlopige aanslag* (your monthly refund or payment) or VAT return.<br />
 Free, open source, and works with other agents too.
 
@@ -97,6 +97,8 @@ Run this in a terminal:
 ```bash
 agy plugin install https://github.com/cyanxxy/nl-tax-agent-skills
 ```
+
+The Antigravity app on the same computer uses the same plugin folder.
 
 ### Cursor, GitHub Copilot, OpenCode and others
 

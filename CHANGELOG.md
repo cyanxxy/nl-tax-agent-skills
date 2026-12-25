@@ -5,6 +5,31 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.4] — 2026-12-25 — Private purchases on a btw-id, VAT notes for 2027 and Antigravity support
+
+### Added
+
+- **Antigravity as a fully supported host:** its own manifest with icon, name and
+  starter prompts, and a CI check that validates and installs the plugin.
+- **Private purchases on the business name or btw-id:** no deduction, when to
+  ask the seller for a corrected invoice and when Dutch VAT is still due, with an
+  eval case that has not been run yet.
+
+### Fixed
+
+- **VAT 2027:** the notes on deduction, KOR, ICP, private use and the other
+  adjustments now cover 2027, as the VAT skill already assumed.
+- **Review basis:** 16 notes said `human_reviewed` without a recorded human
+  review. They now say `agent_verified`, like the rest.
+- **Disagreeing official pages:** one rule, in `boundaries.md` §1. The VAT,
+  international and year-end notes no longer turn every difference into a manual
+  review item. If a note gives no primary reading, only that row stays open.
+- **Small-pension buy-out 2025:** the limit is EUR 613.52. Two official pages print
+  the 2024 amount.
+- **M and C returns 2026 on paper:** the 2025 line limits no longer block a 2026
+  form.
+- **Plugin description:** now names the years per filing, including VAT 2027.
+
 ## [0.9.3] — 2026-12-22 — Annual 2026, M and C 2026 and VAT 2027 in full
 
 ### Added

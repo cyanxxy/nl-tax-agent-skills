@@ -22,9 +22,9 @@ unless the taxpayer asks.
   local adviser.
 - When official pages disagree, use the note's primary figure. Mention the
   difference in one sentence only if it changes the result by more than about
-  €50 (or changes a route or deadline); a source discrepancy is not an
-  open item. For amounts, this replaces stricter conflict
-  wording in a note.
+  €50 (or changes a route or deadline); it is not an open item, even where a
+  note is stricter. If the note gives two readings and no primary one, show both
+  outcomes and leave only that row open.
 
 ## 2. Human-only authenticated portal
 

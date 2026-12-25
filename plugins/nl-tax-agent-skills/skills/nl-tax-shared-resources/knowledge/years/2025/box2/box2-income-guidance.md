@@ -6,7 +6,7 @@ tax_year: 2025, 2026
 status: active
 last_checked: "2026-05-20"
 review_status: reviewed
-review_basis: human_reviewed
+review_basis: agent_verified
 
 ## Rule
 

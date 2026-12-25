@@ -43,7 +43,7 @@ skill resources and excluded files against that revision. Record the revision,
 SHA-256, review scope and host results for that exact candidate. Keep experiments
 separate with `--output-dir`. October review records and old local archives are
 historical and establish no approval or publication for a new build.
-Update both manifests, the workpack example version, changelog and submission notes
+Update the three manifests, the workpack example version, changelog and submission notes
 together at release. A GitHub release does not establish directory availability.
 
 ## Reviewer material

@@ -1,10 +1,12 @@
 name: CI
 
-# Two jobs, no API key and no model calls:
+# Three jobs, no API key and no model calls:
 # - validate: Anthropic's plugin validator and this repository's structural checks;
 # - packages: builds the Claude and ChatGPT ZIPs, checks them, tries the install
 #   commands from the README, and keeps the ZIPs as a downloadable artifact.
-#   release.yml publishes those same files.
+#   release.yml publishes those same files;
+# - antigravity: validates and installs the plugin with the Antigravity CLI, apart
+#   from the job that builds the release ZIPs.
 # Model behaviour is tested by plugin-eval.yml (manual, billed).
 
 on:
@@ -72,6 +74,7 @@ jobs:
           allowed_json = {
               (plugin / ".claude-plugin" / "plugin.json").resolve(),
               (plugin / ".codex-plugin" / "plugin.json").resolve(),
+              (plugin / ".antigravity-plugin" / "plugin.json").resolve(),
           }
           file_count = 0
           for path in sorted(plugin.rglob("*")):
@@ -176,17 +179,19 @@ jobs:
           # 4. Manifests, marketplaces, version parity, plugin_version, CHANGELOG, and skills.sh.json
           claude_manifest = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
           codex_manifest = json.loads((plugin / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
+          agy_manifest = json.loads((plugin / ".antigravity-plugin" / "plugin.json").read_text(encoding="utf-8"))
           claude_mkt = json.loads((repo / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
           codex_mkt = json.loads((repo / ".agents" / "plugins" / "marketplace.json").read_text(encoding="utf-8"))
           skills_sh = json.loads((repo / "skills.sh.json").read_text(encoding="utf-8"))
 
-          if claude_manifest.get("name") != codex_manifest.get("name"):
-              errors.append(f"manifest names differ: Claude {claude_manifest.get('name')!r}, Codex {codex_manifest.get('name')!r}")
+          for host, manifest in (("Codex", codex_manifest), ("Antigravity", agy_manifest)):
+              for field in ("name", "version", "description"):
+                  if manifest.get(field) != claude_manifest.get(field):
+                      errors.append(f"manifest {field} differs: Claude {claude_manifest.get(field)!r}, {host} {manifest.get(field)!r}")
+          if not (plugin / agy_manifest.get("logo", "missing")).is_file():
+              errors.append("Antigravity manifest logo points to a missing file")
           c_ver = claude_manifest.get("version")
-          x_ver = codex_manifest.get("version")
-          if c_ver != x_ver:
-              errors.append(f"manifest versions differ: Claude {c_ver!r}, Codex {x_ver!r}")
-          elif not isinstance(c_ver, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", c_ver):
+          if not isinstance(c_ver, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", c_ver):
               errors.append(f"manifest version must be semver X.Y.Z (got {c_ver!r})")
           else:
               changelog = (repo / "CHANGELOG.md").read_text(encoding="utf-8")
@@ -424,3 +429,28 @@ jobs:
           path: packages/*.zip
           compression-level: 0
           if-no-files-found: error
+
+  antigravity:
+    name: Check in Antigravity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Version, URL and checksum come from the installer's release manifest:
+      # https://antigravity.google/cli/install.sh
+      AGY_URL: https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.4-4620199824064512/linux-x64/cli_linux_x64.tar.gz
+      AGY_SHA512: ec5844c3130cd78b9ccdb10ec9bf6f6ec960933b4cc3efe7c23c6a80b4635591d2a4b3cc9d8e25c5afe0b60adddca3452cbea67112bade42f09240ad5e1d3272
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Validate and install
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/agy.tar.gz" "$AGY_URL"
+          echo "$AGY_SHA512  $RUNNER_TEMP/agy.tar.gz" | sha512sum -c -
+          tar -xzf "$RUNNER_TEMP/agy.tar.gz" -C "$RUNNER_TEMP" antigravity
+          agy="$RUNNER_TEMP/antigravity"
+          "$agy" plugin validate --strict "$PLUGIN"
+          "$agy" plugin install "$PWD/$PLUGIN"
+          "$agy" plugin list --json | jq -e --arg v "$(jq -er .version "$PLUGIN/.antigravity-plugin/plugin.json")" \
+            'any(.[]; .name == "nl-tax-agent-skills" and .version == $v and .enabled and (.skills | length) == 6)'

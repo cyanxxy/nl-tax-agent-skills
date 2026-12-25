@@ -53,8 +53,9 @@ wording as a Warning. For material official discrepancies, have the taxpayer
 compare the form with both sources. A discrepancy alone does not block entry.
 
 **Capacity.** Check the paper-form limits at the end of each relevant part,
-including employer lines, loans, homes and properties. Name any overflow as
-a blocker and refer the taxpayer to the online return. Never drop, combine
+including employer lines, loans, homes and properties. They are the 2025 limits:
+for 2026, have the taxpayer count the lines on the printed form. Name a confirmed
+overflow as a blocker and refer the taxpayer to the online return. Never drop, combine
 or invent lines to make the data fit.
 
 ## Human steps

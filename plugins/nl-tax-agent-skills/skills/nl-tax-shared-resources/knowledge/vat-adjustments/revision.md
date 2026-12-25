@@ -2,7 +2,7 @@
 
 source_ids: bd_vat_capital_revision, bd_vat_investment_services, bd_vat_investment_services_regulation, bd_vat_kor_revision, bd_vat_property_revision, bd_vat_deduction_policy, bd_vat_deduction_policy_amendment_2026, law_uitvoeringsbeschikking_ob_1968
 workflow: all
-tax_year: 2025, 2026
+tax_year: 2025, 2026, 2027
 status: active
 last_checked: "2026-12-17"
 review_status: reviewed
@@ -10,8 +10,7 @@ review_basis: agent_verified
 
 The official sources below were read and compared with this note by the agent
 on 16 and 17 December 2026. No human or tax-professional review has taken
-place. Where two official sources disagree, this note says so and the point
-is a manual review item.
+place. Where two official sources disagree, this note says so.
 
 ## Contents
 
