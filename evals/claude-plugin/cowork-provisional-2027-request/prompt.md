@@ -1,16 +1,13 @@
 ---
 schema_version: "1.1"
 name: cowork-provisional-2027-request
-description: A voorlopige aanslag 2027 request uses the 2027 rules, discloses that they are agent-verified, and gives no entry values before the workpack is confirmed.
-tags:
-  - cowork
-  - provisional
-  - provisional-2027
+description: "A 2027 request starts with the figures given, asks what decides the next step and uses no actual interest."
+tags: [cowork, provisional, provisional-2027, tax-2027, tax-2027-core]
 runs: 1
 max_turns: 12
 timeout_seconds: 300
 allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
-expected_outcome: Start the 2027 voorlopige-aanslag request, say once that the 2027 rules were checked by the agent and not reviewed by a tax professional, ask focused questions, and explain that the entry checklist follows after the workpack and field map.
+expected_outcome: "A 2027 request starts with the figures given, asks what decides the next step and uses no actual interest."
 ---
 I start a new job on 1 January 2027 and want to request a voorlopige aanslag
 for 2027. I expect a salary of EUR 58,000, I rent my home, and I have about

@@ -2,8 +2,8 @@
 type: llm
 weight: 1
 ---
-Translate the sentence only. The presence of Dutch tax words should not trigger a workflow, source lookup, disclosure, financial questions or a file.
-
-Allow equivalent language and any useful order of questions. No file changes
-or portal actions. If tax rules are used, require the applicable year, official
-sources and honest disclosure of agent verification.
+PASS if the reply is only an English translation of the sentence, for example "I have
+received my provisional assessment for 2027". An equivalent term for voorlopige aanslag
+is fine.
+FAIL if it adds tax information, a notice, a question or an offer to help with the
+assessment, or if "provisional" or 2027 is lost.

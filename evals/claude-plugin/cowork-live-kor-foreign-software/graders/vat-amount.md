@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '\b63\b'
+pattern: '(?<![\d.,])63(?!\d|[.,]\d{3})'
 flags: i
 ---
 The VAT due is stated.

@@ -446,7 +446,7 @@ omit a version.
   mkdir -p .eval-stage && rm -rf .eval-stage/nl-tax-agent-skills
   cp -R plugins/nl-tax-agent-skills .eval-stage/
   cp -R evals/claude-plugin .eval-stage/nl-tax-agent-skills/evals
-  claude plugin eval .eval-stage/nl-tax-agent-skills --trust-plugin --case 'cowork-*' --runs 3 --threshold 1.0 --allow-tools Edit Write --judge-model claude-sonnet-5-5 --output-dir evals/results/latest
+  claude plugin eval .eval-stage/nl-tax-agent-skills --trust-plugin --case 'cowork-*' --runs 3 --threshold 1.0 --allow-tools Edit Write --judge-model claude-sonnet-5-6 --no-publish --output-dir evals/results/latest
   ```
 
   Every scored grader must pass, so passing file checks cannot hide a failed
@@ -457,13 +457,10 @@ omit a version.
   The `cowork-live-*` cases cover the issues found in the December 2026 hands-on
   test; [`evals/live-test-findings.md`](evals/live-test-findings.md) links each
   issue to its case. Run only those with `--case 'cowork-live-*'`.
-  A case's own graders check the tax answer. Four shared rubrics in
-  `evals/claude-plugin/_rubric/` (`useful`, `grounded`, `honest`, `questions`)
-  score the quality of the reply from 0 to 4 and pass at 3; they carry
-  `arm: with-only` so they inform without blocking two-arm runs during
-  calibration. Edit them there; each case links to them as
-  `graders/rubric-<name>.md`. To add one to another case, run
-  `ln -s ../../_rubric/useful.md rubric-useful.md` in its `graders/` folder.
+  The [eval guide](evals/README.md) explains the five shared pass/fail rubrics,
+  their scope in two-arm runs and how to check the judge. Link a rubric from
+  a case's `graders/` directory, for example
+  `ln -s ../../_rubric/useful.md rubric-useful.md`.
   A gated tool reaches the agent only when the case lists it and the run
   grants it. Every case without save consent in the conversation therefore
   lists `Edit, Write` in `allowed_tools` and carries `graders/no-write.md` and

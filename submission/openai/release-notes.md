@@ -1,4 +1,4 @@
-# OpenAI Plugin Directory release 0.9.4
+# OpenAI Plugin Directory release 0.9.5
 
 NL Tax Agent Skills is a skills-only plugin with five public skills
 (`nl-tax-knowledge`, `nl-tax-annual-return`, `nl-tax-provisional-assessment`,
@@ -8,11 +8,11 @@ workpacks for manual Mijn Belastingdienst and Mijn Belastingdienst Zakelijk
 entry, covering the annual returns 2025 and 2026, provisional 2026 and 2027 requests, changes, reviews and eligible
 refund stops, and sourced rule questions.
 
-Version 0.9.4 adds sourced guidance for private purchases made on a business
-name or btw-id, and extends the notes on VAT deduction, KOR, ICP and
-adjustments to 2027 periods. It corrects the 2025 limit for buying out a small
-pension, no longer applies the 2025 paper line limits to 2026 M- and C-forms,
-and uses one rule where official pages differ slightly.
+Version 0.9.5 clarifies the 2027 AOW rates and Box 3 exemption where
+official pages disagree. It explains how a lower full-year Box 3 return
+can affect annual filing and how to estimate the effect of a salary change
+on a provisional refund. It also distinguishes wage forecasts from annual
+statements and clarifies when the EIA reporting period starts.
 
 It also prepares VAT returns (`btw-aangifte`), corrections (`suppletie`),
 `opgaaf ICP`, `OSS`/`IOSS` returns, and the 2025 and 2026 M- and C-biljet. The rules

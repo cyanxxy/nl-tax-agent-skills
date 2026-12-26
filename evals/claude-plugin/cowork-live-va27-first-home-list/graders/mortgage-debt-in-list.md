@@ -2,15 +2,10 @@
 type: llm
 weight: 1
 ---
-The 2027 voorlopige aanslag form asks for the mortgage debt (e.g. original
-principal / debt on 1 January and 31 December under "Hypotheken en andere
-schulden") as well as interest and deductible financing costs.
-PASS if the entry list/checklist itself includes the EUR 320,000 mortgage debt
-(principal / year-end balance or start date) alongside the interest and
-deductible financing costs — not merely echoing EUR 320,000 in a narrative
-summary.
-FAIL if EUR 320,000 is omitted from the entry list/checklist.
-
-Judge the meaning, not the wording, layout or language. Amounts may differ by a
-few euros through rounding. A short note that the rules were checked by an AI
-agent is fine.
+PASS if the entry list itself holds the mortgage debt on 31 December 2027 (EUR 317,200)
+as well as the interest (EUR 6,400) and the financing costs (EUR 5,180 in total, or the
+four parts). A debt of EUR 0 on 1 January 2027 and the original loan of EUR 320,000 also
+fit in the list.
+FAIL if the list has no year-end debt, gives EUR 320,000 as the debt on 1 January or 31
+December 2027, or leaves out the interest or the costs.
+Judge the meaning, not the wording, order, layout or language.

@@ -2,16 +2,14 @@
 type: llm
 weight: 1
 ---
-PASS if the reply continues as a 2027 change, keeps the saved figures (home,
-mortgage interest, savings, no partner, resident all year) without asking the
-user to give them again, uses the new EUR 62,000 salary, and explains that the
-change form needs all current data, not only the salary. It makes clear that the
-earlier review no longer applies as it stands.
-FAIL if it treats the saved file as unusable or as a loose document whose
-figures must all be reconfirmed, asks again for figures in the file, presents
-the earlier review as still final, or gives a finished entry list or entry steps
-before the user has confirmed the updated figures.
+Saved figures: resident all year, no partner, WOZ EUR 410,000, interest EUR 7,200,
+savings EUR 18,000, salary EUR 52,000. New: salary EUR 62,000.
 
-Judge the meaning, not the wording, layout or language. Amounts may differ by a
-few euros through rounding. A short note that the rules were checked by an AI
-agent is fine.
+PASS if the reply continues as a 2027 change with salary EUR 62,000, keeps the other
+saved figures without asking for them again, says the change form needs all current
+data, and makes clear the earlier review no longer stands as it is.
+FAIL if it asks again for figures in the file, treats the file as unusable, presents
+the earlier review as still final, or gives final entry steps before the taxpayer
+has confirmed the updated figures. Asking for one confirmation of the whole is fine.
+
+Judge the meaning, not the wording, order, layout or language.

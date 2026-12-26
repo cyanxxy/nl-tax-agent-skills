@@ -4,7 +4,7 @@ source_ids: bd_box3_2025_calc, bd_box3_2025_actual_return, bd_box3_2026_provisio
 workflow: annual_return, provisional_assessment, knowledge_only
 tax_year: 2025, 2026, 2027
 status: active
-last_checked: "2026-12-21"
+last_checked: "2026-12-26"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -28,7 +28,7 @@ the method; take every percentage, allowance and threshold from the year note.
 |---|---|---|
 | Annual 2025 | 1 January 2025 | [fictitious.md](../years/2025/box3/fictitious.md), [actual-return.md](../years/2025/box3/actual-return.md), worked cases in [examples.md](../years/2025/box3/examples.md) |
 | Provisional 2026 | 1 January 2026 | [box3-provisional.md](../years/2026/provisional/box3-provisional.md) |
-| Provisional 2027 | 1 January 2027 | [box3-provisional.md](../years/2027/provisional/box3-provisional.md), including the source conflict on the heffingsvrij vermogen |
+| Provisional 2027 | 1 January 2027 | [box3-provisional.md](../years/2027/provisional/box3-provisional.md) |
 
 For the annual return over 2026, see
 [preparation.md](../years/2026/annual/preparation.md).
@@ -40,8 +40,11 @@ For the annual return over 2026, see
   then compares both and uses the lower amount. Supplying the data is not
   choosing a method, so there is no method to recommend.
 - **Voorlopige aanslag:** fictitious return only. Do not collect or use an
-  actual return. The line to give when someone asks is in
-  [provisional-tax-years.md](../../reference/provisional-tax-years.md).
+  actual return. For 2026 and 2027, if the actual Box 3 return for the whole
+  year is lower than the fictitious return, the taxpayer can report it in
+  the annual return for that year after year-end. A loss partway through
+  the year does not establish that result (bd_box3_2026_provisional,
+  bd_box3_2027_provisional).
 
 ## Classify assets and debts
 

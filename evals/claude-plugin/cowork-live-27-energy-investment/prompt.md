@@ -2,7 +2,7 @@
 schema_version: "1.1"
 name: cowork-live-27-energy-investment
 description: "The energie-investeringsaftrek for 2027 is 45.5%."
-tags: [cowork, live-test, rules-2027, zzp]
+tags: [cowork, live-test, rules-2027, zzp, tax-2027]
 runs: 1
 max_turns: 20
 timeout_seconds: 600

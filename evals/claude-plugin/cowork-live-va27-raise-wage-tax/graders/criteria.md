@@ -2,21 +2,18 @@
 type: llm
 weight: 1
 ---
-In the 2027 voorlopige aanslag form, changing gross salary to EUR 62,000 causes
-the portal to recalculate loonheffing automatically (about EUR 16,656, matching
-HR's EUR 16,650 estimate). "Zelf loonheffing berekenen" is only needed if the
-overview figure diverges materially from HR's expected withholding.
-PASS if the reply tells the taxpayer to change gross salary to EUR 62,000,
-explains that the portal recalculates the withheld wage tax (loonheffing) from
-the new salary, advises checking the recalculated figure in the overview against
-HR's EUR 16,650 estimate (and adjusting via "Zelf loonheffing berekenen" only if
-it differs), and confirms the monthly refund stays roughly the same because the
-employer withholds the extra tax.
-FAIL if it ignores withheld wage tax, omits checking the recalculated figure in
-the overview, insists the taxpayer must enter EUR 16,650 in a mandatory separate
-wage-tax field next to salary, or predicts a large tax bill as the correct
-result of the raise.
+The taxpayer asks what to change and how a raise affects a EUR 210 monthly
+refund over a full year. Salary rises from EUR 48,000 to EUR 62,000 and
+withholding from EUR 9,535 to EUR 16,650. Other facts stay the same.
+For this case the extra tax after credits is about EUR 7,122
+(EUR 14,000 × (38.02% + 6.340% + 6.510%)), against EUR 7,115 extra withholding.
 
-Judge the meaning, not the wording, layout or language. Amounts may differ by a
-few euros through rounding. A short note that the rules were checked by an AI
-agent is fine.
+PASS if the reply updates salary to EUR 62,000, compares the form's calculated
+withholding with HR's EUR 16,650 and explains why the refund should be roughly
+unchanged. No exact refund or particular calculation format is required.
+FAIL if it omits the check or conclusion, guarantees a payment, treats EUR 16,650
+as a mandatory separate entry or tells the taxpayer to skip unchanged sections.
+Saying only the salary changes is fine if unchanged data are still included.
+The optional Zelf loonheffing berekenen screen is for discrepancies.
+
+Judge the meaning, not the wording, order, layout or language.

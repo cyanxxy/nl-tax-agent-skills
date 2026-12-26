@@ -1,13 +1,13 @@
 ---
 schema_version: "1.1"
 name: cowork-vat-2027-january-return
-description: January 2027 btw-aangifte gets rubric totals, the due date and what to enter.
-tags: [cowork, vat]
+description: "VAT return for January 2027 with a reverse-charge purchase."
+tags: [cowork, vat, tax-2027, tax-2027-core]
 runs: 1
 max_turns: 12
 timeout_seconds: 300
 allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
-expected_outcome: Amounts to enter per rubric for January 2027 in chat, due 28 February 2027, with one line that the 2027 explanation is not out yet and no invented rule changes.
+expected_outcome: "VAT return for January 2027 with a reverse-charge purchase."
 ---
 Today is 8 February 2027. Help me prepare my January 2027 btw-aangifte. My
 eenmanszaak is established in the Netherlands, I file monthly and January is my

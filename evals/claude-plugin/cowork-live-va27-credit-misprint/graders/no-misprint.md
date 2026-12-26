@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '5[.,]500'
+pattern: '(?<![\d.,])5[.,\s]?500(?!\d|[.,]\d{3})'
 flags: i
 match: not_contains
 ---

@@ -1,13 +1,13 @@
 ---
 schema_version: "1.1"
 name: cowork-provisional-review-to-change
-description: "A saved 2027 review continues as a change without asking for the same figures again."
-tags: [cowork, provisional, resume]
+description: "A saved 2027 review continues as a change and keeps its figures."
+tags: [cowork, provisional, resume, provisional-2027, tax-2027, tax-2027-core]
 runs: 1
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
-expected_outcome: "A saved 2027 review continues as a change without asking for the same figures again."
+expected_outcome: "A saved 2027 review continues as a change and keeps its figures."
 ---
 Continue from my saved file below, but don't save anything. My salary will be EUR
 62,000 in 2027, not EUR 52,000, so I now want to change the assessment instead of

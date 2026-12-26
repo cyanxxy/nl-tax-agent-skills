@@ -59,8 +59,8 @@ conversation.
   only when a missing fact changes the answer, such as annual or provisional
   for a 2026 income tax question. If a voorlopige-aanslag question names no
   year and 2026 and 2027 differ, give both.
-- Give the tax year with every figure and link the official source from the
-  note's `## Official sources`. Never answer one year from another year's note.
+- Give the tax year with every figure. Never answer one year from another
+  year's note.
 - The statutory 2026 tables (brackets, credits, own home, Box 2, Zvw and personal
   deductions) answer both annual and provisional 2026 questions, although most
   sit in the `provisional/` folder. Box 3 differs: the voorlopige aanslag uses

@@ -6,13 +6,8 @@ named `cowork-live-<case>`. Paths are relative to
 `plugins/nl-tax-agent-skills/skills/`; `shared` stands for
 `nl-tax-shared-resources`.
 
-Most of these cases should fail on 0.8.5 and pass once the issue is fixed. Until
-then a full `cowork-*` run does not reach the 1.0 threshold. None of the new
-cases has been run yet.
-
-Each case has two kinds of checks: its own graders for the tax answer, and the
-four shared rubrics in `evals/claude-plugin/_rubric/` for the quality of the
-reply. Sonnet judges both the criteria and the rubrics.
+This is the original issue list. See the [eval guide](README.md) for the
+current cases, shared rubrics and run results.
 
 ## Can lead to a wrong return or wrong advice
 

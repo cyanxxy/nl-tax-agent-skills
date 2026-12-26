@@ -1,10 +1,10 @@
 # Rule note: Investeringsaftrek 2026 and 2027 (KIA, EIA, MIA)
 
-source_ids: rijk_2027_changes_list, bd_kia_2026, bd_fisin2026_h8, bd_fisin2027_h8, stcrt_2024_40369_milieulijst, stcrt_2025_40676_milieulijst
+source_ids: rijk_2027_changes_list, bd_kia_2026, bd_fisin2026_h8, bd_fisin2027_h8, stcrt_2024_40369_milieulijst, stcrt_2025_40676_milieulijst, rvo_eia_aanvragen
 workflow: annual_return, provisional_assessment, knowledge_only
 tax_year: 2026, 2027
 status: active
-last_checked: "2026-12-22"
+last_checked: "2026-12-25"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -52,8 +52,12 @@ are not above EUR 2,900 (2026) or EUR 3,000 (2027).
 | MIA, by Milieulijst category | 45%, 36% or 27% | 45%, 36% or 27% |
 | Minimum per asset, EIA and MIA | EUR 2,500 | EUR 2,500 |
 
-- Report the investment to RVO within 3 months. EIA and MIA cannot both be
-  used for the same asset.
+- Report the investment to RVO within 3 months. For EIA the 3 months start on
+  the day of the order or purchase agreement, not the quote, delivery, invoice
+  or payment. For something the business makes itself they start at the end of
+  the quarter in which the costs were made, or on the day it is taken into use
+  if that is earlier.
+- EIA and MIA cannot both be used for the same asset.
 - **MIA maximum 2026:** EUR 25,000,000 per taxpayer per year and per asset
   (Milieulijst regulation), lower for some codes. The Fiscale informatie
   chapters print EUR 153,000,000 (2026) and EUR 155,000,000 (2027) under MIA,
@@ -69,3 +73,4 @@ are not above EUR 2,900 (2026) or EUR 3,000 (2027).
 - `bd_fisin2027_h8` — Fiscale informatie 2027, hoofdstuk 8 -- Ondernemersaftrek en investeringsaftrek: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/ondernemersaftrek_en_investeringsaftrek
 - `stcrt_2024_40369_milieulijst` — Wijziging Aanwijzingsregeling milieu-investeringen, Milieulijst 2025 (article 3, maximum EUR 25 million): https://zoek.officielebekendmakingen.nl/stcrt-2024-40369.html
 - `stcrt_2025_40676_milieulijst` — Wijziging Aanwijzingsregeling milieu-investeringen, Milieulijst 2026: https://zoek.officielebekendmakingen.nl/stcrt-2025-40676.html
+- `rvo_eia_aanvragen` — RVO, EIA aanvragen (start of the 3-month period): https://www.rvo.nl/subsidies-financiering/eia/ondernemers/aanvragen

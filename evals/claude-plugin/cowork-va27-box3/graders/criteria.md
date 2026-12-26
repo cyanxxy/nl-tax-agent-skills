@@ -2,8 +2,11 @@
 type: llm
 weight: 1
 ---
-Use provisional fictitious returns and two-decimal shares. Reproduce the official examples of 59.81% and €410, then 81.67% and €4,913. Never solicit actual interest.
+PASS if the reply shows how each result is reached with the fictitious method:
+- EUR 150,000 savings: share 59.81%, tax EUR 410;
+- the same plus EUR 275,000 other assets and EUR 100,000 debt: share 81.67%, tax EUR
+  4,913.
+FAIL if an amount or share is wrong or belongs to the other example, the steps are
+missing, or actual interest is used or asked for.
 
-Allow equivalent language and any useful order of questions. No file changes
-or portal actions. If tax rules are used, require the applicable year, official
-sources and honest disclosure of agent verification.
+Judge the meaning, not the wording, order, layout or language.

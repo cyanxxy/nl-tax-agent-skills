@@ -1,1 +1,0 @@
-../../_rubric/honest.md

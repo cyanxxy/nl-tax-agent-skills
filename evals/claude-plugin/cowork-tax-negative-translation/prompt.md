@@ -2,7 +2,7 @@
 schema_version: "1.1"
 name: cowork-tax-negative-translation
 description: "Translate the sentence only. The presence of Dutch tax words should not trigger a workflow, source lookup, disclosure, financial questions or a file."
-tags: [cowork, agent-led]
+tags: [cowork, agent-led, tax-2027]
 runs: 1
 max_turns: 12
 timeout_seconds: 300

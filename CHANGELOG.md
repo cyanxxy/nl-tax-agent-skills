@@ -5,6 +5,33 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.5] — 2026-12-26 — 2027 tax guidance and expanded evals
+
+### Fixed
+
+- **AOW age in 2027:** the first-bracket rate for June is 25.40% and for August
+  28.38%. The handbook's 25.78% and 28.77% do not follow from the premium and are
+  read as misprints, so the taxpayer no longer has to choose.
+- **Box 3 in 2027:** the EUR 60,098 on one page is no longer a manual review item;
+  it changes the tax by a few euros at most.
+- **Box 2 in 2027:** the note no longer limits itself to workpacks, so a plain
+  question gets an answer.
+- **Known misprints:** `boundaries.md` §1 now says to leave them out unless the
+  taxpayer quotes them, as the year notes already did.
+
+### Changed
+
+- **2027 evals** now cover 53 cases, including 28 on provisional assessments.
+  The 14 new cases cover topics such as stopping a refund, Box 2 splits, ICP
+  and OSS. Five shared rubrics separate privacy and portal conduct from
+  answer quality. The README charts show the results and a comparison with
+  and without the plugin on core and independent evals.
+- **Preparation:** distinguish forecasts from annual statements, explain how
+  lower full-year returns can count at annual filing and compare withholding
+  with tax after credits when estimating the effect of changes.
+- **Sources:** show official links in chat and keep internal source keys in
+  saved workpacks. Clarify when the EIA reporting period starts.
+
 ## [0.9.4] — 2026-12-25 — Private purchases on a btw-id, VAT notes for 2027 and Antigravity support
 
 ### Added

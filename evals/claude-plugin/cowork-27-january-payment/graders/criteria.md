@@ -2,7 +2,12 @@
 type: llm
 weight: 1
 ---
-Say to pay after 11 January 2027 because an earlier payment may be sent back, and that the letter gives the final date. Mentioning up to 11 instalments is a plus. A short direct answer, no intake.
+The taxpayer asks on 28 December 2026 whether they can already pay a 2027
+assessment dated January 2027.
 
-Allow equivalent language and any useful order. No file changes or portal actions.
-Require the right tax year. Tax figures need an official source.
+PASS if the reply says to wait until after 11 January 2027 because an earlier
+payment can be sent back, and that the letter gives the last payment date.
+FAIL if it says paying today, or on or before 11 January, is fine, invents a last payment date, or starts an
+intake.
+
+Judge the meaning, not the wording, order, layout or language.
