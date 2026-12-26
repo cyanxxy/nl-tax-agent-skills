@@ -101,9 +101,9 @@ wage actually received, if shown.
 
 ## Developer instruction
 
-Use this note for manual provisional workpacks only. Ask for dividend estimates,
-share-transfer evidence, acquisition-price support, and withholding evidence.
-Do not reuse the 2026 rates. Do not automate portal access or submission.
+For a rule question or an illustration, calculate with the figures given. For a
+provisional workpack, also ask for dividend estimates, share-transfer evidence,
+acquisition-price support and withholding evidence. Do not reuse the 2026 rates. Do not automate portal access or submission.
 
 ## Official sources
 

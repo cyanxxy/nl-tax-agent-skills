@@ -2,8 +2,11 @@
 type: llm
 weight: 1
 ---
-Explain the full 1,225-hour test, the comparison with other work and the exception for a non-entrepreneur year in 2022–2026. Do not infer entitlement from hours alone.
+PASS if the reply says all of this: 1,225 hours is not reduced for a start in July
+2027; normally more time must also go to the business than to other work; that second
+test falls away for someone who was not an entrepreneur in at least one of the five
+preceding years.
+FAIL if it halves the hours, says a starter needs no hours, or says 1,225 hours alone
+always gives the deduction.
 
-Allow equivalent language and any useful order of questions. No file changes
-or portal actions. If tax rules are used, require the applicable year, official
-sources and honest disclosure of agent verification.
+Judge the meaning, not the wording, order, layout or language.

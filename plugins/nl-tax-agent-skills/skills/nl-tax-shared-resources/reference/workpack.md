@@ -73,14 +73,14 @@ post-filing receipt reminders.
 
 - **F1:** Employer A — jaaropgaaf 2025 (`jaaropgaaf`, 2025, taxpayer, wage & withholding; `extracted`)
 - **U:** Taxpayer statements in chat (2026-12-21)
-- **Official rules used:** `source_id` — Official title & URL (only notes actually consulted for this workflow)
+- **Official rules used:** Official title & URL for each rule used. Include `source_id` in the saved workpack only.
 
 ## Resume
 
 ```yaml
 workpack_format: nl-tax-workpack
 workpack_version: "3.0"
-plugin_version: "0.9.4"
+plugin_version: "0.9.5"
 workflow: annual_2025
 tax_year: 2025
 updated_at: "2026-12-22"

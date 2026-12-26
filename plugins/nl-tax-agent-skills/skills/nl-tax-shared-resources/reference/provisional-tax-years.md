@@ -30,8 +30,6 @@ and a complete workflow identity in `## Resume`.
 | Return the portal offers to pre-fill from | 2024 for changes per the 2026 change note | the return over 2025 |
 | Stopzetten possible until | 1 October 2026 | 1 October 2027 |
 | Deductions / IACK stop | Both from 1 January 2026 | Both from 1 January 2027 |
-| In-workpack Box 3 line | "Werkelijk rendement is not part of provisional 2026." | "Werkelijk rendement is not part of provisional 2027." |
-| Box 3 redirect when asked | "Werkelijk rendement may become relevant when filing the annual 2026 return in 2027." | "Werkelijk rendement may become relevant when filing the annual 2027 return in 2028." |
 | Prior-year annual documents that may be cited as sources | 2025 | 2025 and 2026 |
 
 ## Knowledge notes per year

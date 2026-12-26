@@ -125,8 +125,8 @@ informal capital, non-arm's-length transfers, restructuring, death, treaty issue
 DGA cases for specialist review of the affected figure. The residence boundary still applies.
 
 Use [Box 3](../nl-tax-shared-resources/knowledge/calculations/box3.md) and the year's provisional note
-for the fictitious method only. Include the year table's explanatory note. Never request, calculate or
-offer werkelijk rendement here. Redirect questions to the relevant annual return.
+for the fictitious method only. For a loss or actual-return question, explain the annual route
+in the guide without collecting or calculating werkelijk rendement here.
 
 - Establish 1 January balances including relevant partner and minor-child assets. Separate bank deposits
   (I), investments, crypto, other real estate, receivables and other assets (II). Identify green
@@ -155,9 +155,10 @@ fields unknown and omit those deltas. This alone is nonblocking with complete cu
 needs no assumption or Q#.
 
 The delta is for review only. Only current data go to the form. Never infer cash flow from one row.
-Weigh withholding, credits, allocations and earlier provisional amounts with all estimates before
-suggesting a nonbinding direction, or say uncertain. The portal previews the result. The replacement
-beschikking controls amounts and timing.
+When asked about the effect on payments or refunds, compare the change in tax after credits
+and allocations with the change in withholding. Account for earlier provisional amounts and
+remaining instalments. Give a labelled estimate where supported, otherwise identify the missing
+input and what it could change. The replacement beschikking controls amounts and timing.
 
 ## Review
 

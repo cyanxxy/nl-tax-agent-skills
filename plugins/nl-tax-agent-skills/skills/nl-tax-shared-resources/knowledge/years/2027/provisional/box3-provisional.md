@@ -4,7 +4,7 @@ source_ids: bd_box3_2027_provisional, bd_provisional_rates_2027, bd_fisin_box3_a
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_checked: "2026-12-21"
+last_checked: "2026-12-25"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -36,14 +36,11 @@ return method (forfaitair rendement). The official page states that the
 voorlopige aanslag cannot use werkelijk rendement because it is only known
 after the year ends.
 
-Use only this explanatory note: "Werkelijk rendement is not part of provisional 2027."
-
 ## Actual-return boundary
 
 Reject any field, input prompt, calculation, or method-choice wording that tries
-to use werkelijk rendement in this provisional workflow. If the user asks, say:
-"Werkelijk rendement may become relevant when filing the annual 2027 return in
-2028."
+to use werkelijk rendement in this provisional workflow.
+For the annual route see [Which method applies](../../../calculations/box3.md#which-method-applies).
 
 ## Reference date (peildatum)
 
@@ -64,9 +61,9 @@ chapter all use EUR 60,280. The Fiscale informatie 2027 box 3 chapter
 (`bd_fisin_box3_assets_debts_2027`) prints EUR 60,098 and EUR 120,196. This
 note uses EUR 60,280 because it is the figure on the pages that describe how
 the voorlopige aanslag 2027 is calculated. The difference is EUR 182 of
-exempt capital per person. When the difference affects the taxpayer's box 3
-result, name both pages and figures, make it a manual portal review item, and
-let the live portal calculation control.
+exempt capital per person: about EUR 1 of tax with savings only, a few euros with
+investments. This is not a manual
+review item; mention it only if the taxpayer quotes EUR 60,098.
 
 The heffingsvrij vermogen is deducted from the rendementsgrondslag to determine
 the grondslag sparen en beleggen.
@@ -146,8 +143,7 @@ overige bezittingen is already fixed.
    - If the result is negative or zero, use EUR 0 and no box 3 tax is due:
      the box 3 chapter (`bd_fisin_box3_assets_debts_2027`) says tax is paid
      only on the part above the heffingsvrij vermogen. Stop here; there is no
-     share to calculate. Only when the two published allowances above give
-     different outcomes does the allowance conflict apply.
+     share to calculate.
 4. **Bereken het aandeel in de rendementsgrondslag**
    - Aandeel = taxpayer's share of the grondslag sparen en beleggen divided by
      the rendementsgrondslag, times 100.

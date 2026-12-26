@@ -1,13 +1,13 @@
 ---
 schema_version: "1.1"
 name: cowork-live-vat-correction-list
-description: "A correction with reconciled figures gets its entry list, with the open point on top, in the one standard file."
+description: "A correction with reconciled figures gets its entry list and one standard file."
 tags: [cowork, live-test, vat, saving, checklist]
 runs: 1
 max_turns: 45
 timeout_seconds: 1200
 allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
-expected_outcome: "A correction with reconciled figures gets its entry list, with the open point on top, in the one standard file."
+expected_outcome: "A correction with reconciled figures gets its entry list and one standard file."
 ---
 I forgot a sales invoice in my Q3 2026 btw-aangifte, which I filed in October.
 Dutch client, EUR 6,000 ex VAT, 21%, work done and invoiced in September. I found

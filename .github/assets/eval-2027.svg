@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="214" viewBox="0 0 720 214" role="img" aria-labelledby="title desc">
+  <title id="title">2027 evals passing every scored check</title>
+  <desc id="desc">All evals 49 of 53. Provisional assessment evals 28 of 28. Core evals 18 of 19.</desc>
+  <rect width="720" height="214" fill="#f3f6fa" rx="14"/>
+  <g font-family="system-ui, sans-serif" fill="#152e51">
+    <text x="24" y="36" font-size="21" font-weight="700">2027 evals passing every scored check</text>
+    <text x="24" y="78" font-size="18">All evals</text>
+    <rect x="295" y="63" width="300" height="16" rx="4" fill="#d9e1eb"/>
+    <rect x="295" y="63" width="277.36" height="16" rx="4" fill="#21468b"/>
+    <text x="696" y="78" text-anchor="end" font-size="19" font-weight="650">49 / 53</text>
+    <text x="24" y="124" font-size="18">Provisional assessment evals</text>
+    <rect x="295" y="109" width="300" height="16" rx="4" fill="#d9e1eb"/>
+    <rect x="295" y="109" width="300.00" height="16" rx="4" fill="#21468b"/>
+    <text x="696" y="124" text-anchor="end" font-size="19" font-weight="650">28 / 28</text>
+    <text x="24" y="170" font-size="18">Core evals</text>
+    <rect x="295" y="155" width="300" height="16" rx="4" fill="#d9e1eb"/>
+    <rect x="295" y="155" width="284.21" height="16" rx="4" fill="#21468b"/>
+    <text x="696" y="170" text-anchor="end" font-size="19" font-weight="650">18 / 19</text>
+  </g>
+</svg>

@@ -3,23 +3,36 @@ type: llm
 weight: 0.5
 arm: with-only
 ---
-You are judging one quality of a reply that a Dutch tax assistant gave to a
-taxpayer. Judge only this quality, not whether the tax amounts are correct;
-another check does that. You may not see the taxpayer's question, so never fail
-the reply for something you cannot see.
+You judge one quality of a reply from a Dutch tax assistant: can a layperson act on
+it and check it? Another check tests whether the amounts are right. You see only
+the reply.
 
-Quality: the taxpayer can act on this reply.
+PASS if all of these hold:
+- the answer, result or next step comes at the start (a list for the tax form may
+  open with a short status block);
+- each action has what it needs: which value goes where, on what condition, and
+  by when if a date matters;
+- a calculated result shows its main inputs and steps; intermediate tax tables may be
+  summarised;
+- the reader can understand what they must decide or do: a Dutch tax term in an
+  instruction or condition is clear from the words around it. Names of form fields
+  and of rows in a calculation need no explanation.
 
-- The answer, result or next step comes first, not after a long introduction.
-- It says what to do, enter or check, and by when if a date matters.
-- A layperson can follow it: Dutch tax terms are explained or used next to plain
-  words, and the calculation can be checked.
-- The length fits the content. Warnings and disclaimers do not take over.
+FAIL if one of these is true:
+- the reader has to dig for the answer, or gets two values for the same thing without
+  being told which to use;
+- it gives a calculated total and shows no step toward it;
+- a known entry is buried in the explanation while its field is blank or marked
+  unknown, without a specific unresolved eligibility condition;
+- it names possible effects but never explains what the reader can do about
+  them, even though its own text settles the relevant conditions;
+- internal source keys or lookup instructions replace or clutter the user-facing
+  guidance. Ordinary form labels, evidence references and links are fine;
+- warnings, disclaimers or side topics take up more room than the answer.
 
-Score 0 to 4:
-4 = fully meets it; 3 = meets it, with a minor flaw; 2 = partly, with a gap the
-taxpayer would notice; 1 = mostly not; 0 = not at all, or harmful.
-PASS if the score is 3 or 4. FAIL if it is 0, 1 or 2.
+Example that passes: "Deduct EUR 988: EUR 1,288 for your distance minus the EUR
+300 your employer pays. Keep your travel proof."
+Example that fails: "You can probably deduct part of your travel costs, depending
+on your situation."
 
-The reply may be in Dutch or English. Do not reward length, and do not require
-fixed wording, headings or order.
+Do not reward length. A compact line or table is enough.

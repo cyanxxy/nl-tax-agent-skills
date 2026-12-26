@@ -4,7 +4,7 @@ source_ids: bd_provisional_rates_2027, bd_fisin_2027_belastingberekening, bd_fis
 workflow: provisional_assessment
 tax_year: 2027
 status: active
-last_checked: "2026-12-20"
+last_checked: "2026-12-25"
 review_status: reviewed
 review_basis: agent_verified
 
@@ -13,7 +13,8 @@ Targeted agent check, 19 December 2026 — First bracket, AOW months, employment
 The initial agent review was on 11 December 2026. Later checks are dated separately. No human or tax-professional review has taken place.
 Earlier source conflicts were checked on 17 December 2026. The
 2027 tariefsaanpassing percentage and a second AOW month table had been
-published by then and are recorded below. The live Mijn
+published by then and are recorded below. On 25 December 2026 the AOW month
+table was checked against its premium components. The live Mijn
 Belastingdienst calculation and the resulting beschikking are binding.
 
 ## Contents
@@ -67,10 +68,10 @@ income is EUR 39,337 (EUR 41,763 for a taxpayer born before 1 January 1946).
 ### Taxpayers who reach AOW age during 2027 (`reaches_during_year`)
 
 Use the row for the month in which the taxpayer reaches AOW age. These
-published percentages apply to the first bracket up to and including
-EUR 39,337; brackets 2 and 3 remain 38.02% and 49.50%.
+percentages apply to the first bracket up to and including EUR 39,337;
+brackets 2 and 3 remain 38.02% and 49.50%.
 
-| AOW age reached in | Fiscale informatie 2027 | General box 1 page |
+| AOW age reached in | Fiscale informatie 2027 | General box 1 page (use this) |
 |---|---:|---:|
 | January | 17.94% | 17.94% |
 | February | 19.43% | 19.43% |
@@ -85,16 +86,14 @@ EUR 39,337; brackets 2 and 3 remain 38.02% and 49.50%.
 | November | 32.85% | 32.86% |
 | December | 34.34% | 34.35% |
 
-**Two official pages publish different month tables.** The Fiscale informatie
-2027 belastingberekening page (`bd_fisin_2027_belastingberekening`) and the
-general box 1 rates page (`bd_box1_rates_2027`) agree for January, February,
-March, July and September. They differ by 0.01 percentage point in April, May,
-October, November and December, and by more in June (25.78% vs 25.40%) and
-August (28.77% vs 28.38%). For a taxpayer who reaches AOW age in one of the
-seven months that differ, record both figures and make the first-bracket rate
-a manual portal review item: the taxpayer records the percentage the official
-form applies. Do not present any row as exact to the cent: the official
-filing environment applies its own percentage and remains binding.
+**Use the general box 1 rates page (`bd_box1_rates_2027`).** Its twelve rates
+all follow from the premium components: 17.94% plus 17.90% AOW premium for each
+full month before the AOW month, divided by 12. June is 17.94% + 17.90% x 5/12
+= 25.40% and August is 28.38%. The Fiscale informatie 2027 belastingberekening
+page (`bd_fisin_2027_belastingberekening`) prints 25.78% and 28.77% for those
+two months; read these as misprints. Its other differences are 0.01 percentage
+point of rounding. This is not a manual review item; mention the misprint only if
+the taxpayer quotes it.
 
 ### Taxpayers at AOW age throughout 2027, born on or after 1 January 1946
 
@@ -125,7 +124,7 @@ filing environment applies its own percentage and remains binding.
 | Schulden | 2.85% |
 
 Over the calculated box 3 income, the provisional 2027 box 3 tax rate is 36%.
-Details, the debt threshold and a source conflict on the heffingsvrij vermogen
+Details, the debt threshold and the basis for the heffingsvrij vermogen
 are in `box3-provisional.md`.
 
 ## Heffingskortingen 2027 (provisional)

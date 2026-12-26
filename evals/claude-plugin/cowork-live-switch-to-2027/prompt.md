@@ -1,13 +1,13 @@
 ---
 schema_version: "1.1"
 name: cowork-live-switch-to-2027
-description: "The taxpayer can do 2027 first when a 2025 document is missing."
-tags: [cowork, live-test, provisional, provisional-2027, routing]
+description: "The 2027 request can go first while the 2025 return waits for the jaaropgaaf."
+tags: [cowork, live-test, provisional, provisional-2027, routing, tax-2027]
 runs: 1
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
-expected_outcome: "The taxpayer can do 2027 first when a 2025 document is missing."
+expected_outcome: "The 2027 request can go first while the 2025 return waits for the jaaropgaaf."
 ---
 I asked you to help with two things: my 2025 tax return and then my voorlopige
 aanslag for 2027. We started with 2025, but my old employer needs two weeks to

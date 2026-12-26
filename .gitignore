@@ -33,6 +33,8 @@ __pycache__/
 plugins/*/version.json
 evals/*/runs/
 evals/results/
+/eval-results/
+.plugin-eval/
 .eval-stage/
 evals/*/benchmark-usage.jsonl
 *.bsn
@@ -54,6 +56,7 @@ CLAUDE.md
 claude.md
 CLAUDE.local.md
 docs/
+/bugs.md
 # Own development only: local website and leftovers of the removed tooling
 /website/
 /tests/

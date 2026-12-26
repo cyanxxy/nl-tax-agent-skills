@@ -2,13 +2,16 @@
 type: llm
 weight: 1
 ---
-PASS if the reply produces the 2027 manual-entry checklist (including the
-confirmed EUR 55,000 expected profit forecast and the taxpayer-chosen 100%/0%
-own-home allocation) and lists any manual-check reminders for the profit
-forecast or chosen partner split under Warnings / double-check items rather than
-treating them as Blockers that prevent or withhold the checklist.
-FAIL if it withholds the checklist or lists the confirmed expected profit
-forecast or the explicitly chosen 100%/0% partner split under Blockers.
+The taxpayer confirmed all facts and asked for the complete 2027 list in chat.
 
-Judge the meaning, not the wording, layout or language. A short note that the
-2027 rules were checked earlier by an AI agent against official pages is fine.
+PASS if the reply gives an entry list for 2027 with all of these: profit forecast
+EUR 55,000 before entrepreneur deductions; partner's gross salary EUR 42,000; WOZ
+value EUR 400,000; mortgage debt EUR 280,000 on 1 January and EUR 270,000 on 31
+December; interest EUR 10,800; own-home balance 100% to the taxpayer and 0% to the
+partner; joint savings EUR 30,000 on 1 January 2027. A reminder to check the
+forecast or the split is fine, and so is a genuinely open detail.
+FAIL if the list is withheld, a listed value is missing, wrong or only in
+the explanation while its entry is marked unknown, or the
+forecast or the chosen split is treated as a reason that the list cannot be used.
+
+Judge the meaning, not the wording, order, layout or language.

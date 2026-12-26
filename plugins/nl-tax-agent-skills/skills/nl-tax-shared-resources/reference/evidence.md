@@ -90,5 +90,5 @@ Format each `## Sources` row concisely:
 
 The first time a knowledge note is opened in a session for an active topic,
 check its `last_checked` header date. If it is more than 12 months old, add a
-nonblocking **Warning** naming the stale `source_id`(s). Never check or warn
+nonblocking **Warning** naming the stale sources by title. Never check or warn
 about notes that do not apply to the taxpayer's case.

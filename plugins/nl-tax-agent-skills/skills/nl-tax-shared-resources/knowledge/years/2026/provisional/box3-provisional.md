@@ -27,8 +27,6 @@ review_basis: agent_verified
 
 For the 2026 voorlopige aanslag, box 3 is calculated using ONLY the fictitious return method (forfaitair rendement).
 
-Use only this explanatory note: "Werkelijk rendement is not part of provisional 2026."
-
 ## Actual-return boundary
 
 Reject any field, input prompt, calculation, or method-choice wording that tries
@@ -152,7 +150,7 @@ When building the workpack for box 3 in the voorlopige aanslag 2026:
    official inclusion/exclusion screen, and keep unresolved debts under manual
    review
 2. Use ONLY the fictitious return method
-3. If the user asks about actual return (werkelijk rendement), respond with the canonical redirect: "Werkelijk rendement is not part of the 2026 voorlopige aanslag. It may become relevant when filing the annual 2026 return in 2027." (The shorter in-workpack note — "Werkelijk rendement is not part of provisional 2026." — stays as the explanatory line written into the workpack; see line 14 above.)
+3. For the annual route see [Which method applies](../../../calculations/box3.md#which-method-applies).
 4. Separately identify green investments/savings and cash amounts because exemptions can change what is included in banktegoeden or overige bezittingen
 5. Calculate aftrekbare schulden after the debt threshold using accepted
    qualifying Box 3 debts only

@@ -22,7 +22,7 @@ on:
         default: "15"
       judge_model:
         description: "Model that scores the criteria graders"
-        default: "claude-sonnet-5-5"
+        default: "claude-sonnet-5-6"
 
 permissions:
   contents: read

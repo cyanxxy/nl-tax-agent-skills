@@ -28,7 +28,12 @@ preparation and refer the specific issue to an international tax specialist. Nat
 Personal migration, IB entrepreneurship and VAT establishment are separate questions. Route btw, ICP, OSS and corrections
 to [VAT](../nl-tax-vat/SKILL.md), a voorlopige aanslag to
 [provisional assessment](../nl-tax-provisional-assessment/SKILL.md) and standalone rule questions to
-[knowledge](../nl-tax-knowledge/SKILL.md). Only 2025 and 2026 have annual workflows. For someone acting for the taxpayer
+[knowledge](../nl-tax-knowledge/SKILL.md). Only 2025 and 2026 have annual workflows.
+For a future year, distinguish planning from completing the return after year-end with actual figures.
+A forecast can support a provisional assessment. It cannot replace the
+[jaaropgaaf](../nl-tax-shared-resources/knowledge/other-taxes/loonheffing-werknemers.md).
+
+For someone acting for the taxpayer
 include the [authorization check](../nl-tax-shared-resources/knowledge/security/machtigen.md).
 
 - **Full return** — cover the applicable topics below in any useful order. For 2025 use the

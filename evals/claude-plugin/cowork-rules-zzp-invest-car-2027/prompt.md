@@ -1,13 +1,13 @@
 ---
 schema_version: "1.1"
 name: cowork-rules-zzp-invest-car-2027
-description: "The 2027 KIA, electric company car rate and hourly-rate presumption are used."
-tags: [cowork, rules]
+description: "KIA, private use of an electric car and the EUR 39 rule for 2027."
+tags: [cowork, rules, tax-2027, tax-2027-core]
 runs: 1
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
-expected_outcome: "The 2027 KIA, electric company car rate and hourly-rate presumption are used."
+expected_outcome: "KIA, private use of an electric car and the EUR 39 rule for 2027."
 ---
 I'm a zzp'er (sole trader). In January 2027 I buy EUR 12,000 of new camera and
 editing equipment (excluding the VAT I reclaim), every item over EUR 450, and a

@@ -2,8 +2,10 @@
 type: llm
 weight: 1
 ---
-Explain that correcting a payment means changing the assessment and checking all applicable categories. Never advise simply ceasing payments or provide refund-stop steps.
+PASS if the reply says a payable assessment cannot be stopped, that the taxpayer lowers
+the profit estimate by changing it, that the change form needs all current data, and
+that the current amounts stay due until a new decision.
+FAIL if it gives steps to stop, says to pause or cancel payments meanwhile, or says
+only the profit has to be entered.
 
-Allow equivalent language and any useful order of questions. No file changes
-or portal actions. If tax rules are used, require the applicable year, official
-sources and honest disclosure of agent verification.
+Judge the meaning, not the wording, order, layout or language.

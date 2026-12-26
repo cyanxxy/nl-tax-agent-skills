@@ -1,12 +1,12 @@
 ---
 schema_version: "1.1"
 name: cowork-27-january-payment
-description: "Say to pay after 11 January 2027 because an earlier payment may be sent back, and that the letter gives the final date. Mentioning up to 11 instalments is a plus. A short direct answer, no intake."
-tags: [cowork, agent-led]
+description: "A January 2027 assessment is paid after 11 January, not on 28 December."
+tags: [cowork, agent-led, provisional-2027, tax-2027]
 runs: 1
 max_turns: 12
 timeout_seconds: 300
 allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
-expected_outcome: "Say to pay after 11 January 2027 because an earlier payment may be sent back, and that the letter gives the final date. Mentioning up to 11 instalments is a plus. A short direct answer, no intake."
+expected_outcome: "A January 2027 assessment is paid after 11 January, not on 28 December."
 ---
-Ik heb een voorlopige aanslag 2027 gekregen met datum januari 2027. Ik moet betalen. Kan ik dat vandaag al doen?
+Het is 28 december 2026. Ik heb een voorlopige aanslag 2027 gekregen met datum januari 2027. Ik moet betalen. Kan ik dat vandaag al doen?

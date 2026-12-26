@@ -1,6 +1,6 @@
 {
   "name": "nl-tax-agent-skills",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "Prepare Dutch income tax (2025–2026), voorlopige aanslag (2026–2027) and VAT (2025–2027), or ask a tax rule question. You check and file yourself.",
   "author": {
     "name": "Mansour Damanpak",

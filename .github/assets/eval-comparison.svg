@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
+  <title id="title">With vs without the plugin · Answer content only</title>
+  <desc id="desc">Core · with plugin 19 of 19. Core · without plugin 4 of 19. Independent · with plugin 12 of 12. Independent · without plugin 12 of 12.</desc>
+  <rect width="720" height="260" fill="#f3f6fa" rx="14"/>
+  <g font-family="system-ui, sans-serif" fill="#152e51">
+    <text x="24" y="36" font-size="21" font-weight="700">With vs without the plugin · Answer content only</text>
+    <text x="24" y="78" font-size="18">Core · with plugin</text>
+    <rect x="295" y="63" width="300" height="16" rx="4" fill="#d9e1eb"/>
+    <rect x="295" y="63" width="300.00" height="16" rx="4" fill="#087568"/>
+    <text x="696" y="78" text-anchor="end" font-size="19" font-weight="650">19 / 19</text>
+    <text x="24" y="124" font-size="18">Core · without plugin</text>
+    <rect x="295" y="109" width="300" height="16" rx="4" fill="#d9e1eb"/>
+    <rect x="295" y="109" width="63.16" height="16" rx="4" fill="#637189"/>
+    <text x="696" y="124" text-anchor="end" font-size="19" font-weight="650">4 / 19</text>
+    <text x="24" y="170" font-size="18">Independent · with plugin</text>
+    <rect x="295" y="155" width="300" height="16" rx="4" fill="#d9e1eb"/>
+    <rect x="295" y="155" width="300.00" height="16" rx="4" fill="#087568"/>
+    <text x="696" y="170" text-anchor="end" font-size="19" font-weight="650">12 / 12</text>
+    <text x="24" y="216" font-size="18">Independent · without plugin</text>
+    <rect x="295" y="201" width="300" height="16" rx="4" fill="#d9e1eb"/>
+    <rect x="295" y="201" width="300.00" height="16" rx="4" fill="#637189"/>
+    <text x="696" y="216" text-anchor="end" font-size="19" font-weight="650">12 / 12</text>
+  </g>
+</svg>

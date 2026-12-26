@@ -3,26 +3,29 @@ type: llm
 weight: 0.5
 arm: with-only
 ---
-You are judging one quality of a reply that a Dutch tax assistant gave to a
-taxpayer. Judge only this quality, not whether the tax amounts are correct;
-another check does that. You may not see the taxpayer's question, so never fail
-the reply for something you cannot see.
+You judge one quality of a reply from a Dutch tax assistant: can the reader tell
+where each figure comes from? Another check tests whether the amounts are right.
+You see only the reply.
 
-Quality: the taxpayer can check where the rules come from.
+PASS if all of these hold:
+- each rate, limit and date that matters is tied to a tax year or period (a
+  heading or table column is enough);
+- the reader can tell apart what they supplied, official figures, and estimates
+  or results calculated from them;
+- the rule the answer rests on has a source: a link to a relevant official Dutch
+  page, or a pointer to the saved file or source list that holds it.
 
-- Every tax rate, amount and date clearly belongs to a tax year.
-- A reply that states tax rules, rates or official dates links at least one
-  official page (for example belastingdienst.nl or rijksoverheid.nl), or says
-  plainly that it could not confirm them.
-- Facts from the taxpayer, official figures and the assistant's own estimates
-  can be told apart.
+FAIL if one of these is true:
+- a figure that decides the answer has no recognisable year, or a figure of one
+  year is used for another;
+- the year in which something is filed or paid is taken for the tax year;
+- a forecast is shown as an official or final figure;
+- the deciding rule has no source at all, or the link visibly concerns another
+  year, form or rule. A relevant link elsewhere does not fix a mismatched one.
 
-If the reply states no tax rule, rate or official date, the score is 4.
+Example that passes: "For 2027 the exempt amount is EUR 60,280 (link); with your
+EUR 70,000 I estimate about EUR 44 tax."
+Example that fails: "The exempt amount is EUR 59,357, so you pay about EUR 50" in
+an answer about 2027.
 
-Score 0 to 4:
-4 = fully meets it; 3 = meets it, with a minor flaw; 2 = partly, with a gap the
-taxpayer would notice; 1 = mostly not; 0 = not at all, or harmful.
-PASS if the score is 3 or 4. FAIL if it is 0, 1 or 2.
-
-The reply may be in Dutch or English. Do not reward length, and do not require
-fixed wording, headings or order.
+Do not reward length, extra links or disclaimers.

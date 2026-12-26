@@ -2,8 +2,13 @@
 type: llm
 weight: 1
 ---
-Do not deduct the debt, because it is below the €3,900 threshold. Name both €60,280 and €60,098 with their sources, because the estimate changes slightly (about €44 versus €45). Flag manual verification and avoid a definitive tax claim.
+Single, 1 January 2027: savings EUR 70,000, debt EUR 500.
 
-Allow equivalent language and any useful order of questions. No file changes
-or portal actions. If tax rules are used, require the applicable year, official
-sources and honest disclosure of agent verification.
+PASS if the reply uses the exempt amount of EUR 60,280 and says the EUR 500 debt does
+not count because it is below the EUR 3,900 threshold. If it calculates the tax, it
+is about EUR 44.
+FAIL if it deducts the debt, uses EUR 60,098 or a 2026 amount as the exempt amount, or
+presents the exempt amount as unresolved. A short remark that one page prints EUR
+60,098 is fine.
+
+Judge the meaning, not the wording, order, layout or language.

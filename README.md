@@ -12,7 +12,7 @@ Free, open source, and works with other agents too.
 [![CI](https://img.shields.io/github/actions/workflow/status/cyanxxy/nl-tax-agent-skills/ci.yml?branch=main&label=CI)](https://github.com/cyanxxy/nl-tax-agent-skills/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-f68b1f)](LICENSE)
 
-[What it covers](#what-it-covers) · [Install](#install) · [Try it](#try-it) · [How it works](#how-it-works) · [Limits](#limits)
+[What it covers](#what-it-covers) · [Install](#install) · [Try it](#try-it) · [How it works](#how-it-works) · [Evals](#evals) · [Limits](#limits)
 
 </div>
 
@@ -207,6 +207,29 @@ You can add details after the name, such as `/nl-tax-vat Q4 2026 icp`. With the 
 The skills and tax notes are plain text, and the plugin runs no code of its own. Browse the [tax notes](plugins/nl-tax-agent-skills/skills/nl-tax-shared-resources/knowledge-index.md) to see what your agent reads.
 
 </details>
+
+## Evals
+
+### 2027 evaluation results
+
+On 26 December 2026, GPT-6.3 Astra Medium answered 53 synthetic taxpayer
+questions using the plugin. A separate Astra judge scored the replies.
+**49 of 53 passed every scored check.** Four missed a clarity or sourcing
+check. The provisional assessment and core evals overlap.
+
+![2027 evals passing every scored check. All 49 of 53, provisional assessment 28 of 28, core 18 of 19.](.github/assets/eval-2027.svg)
+
+### With vs without the plugin
+
+For this comparison, judges scored **answer content alone**. That explains
+why the core score with the plugin is 19 of 19 here and 18 of 19 above.
+On 12 independent evals written after the plugin and graders were frozen,
+Astra answered every prompt correctly by the stated criteria in both runs.
+
+![Core evals passed 19 of 19 with the plugin and 4 of 19 without. Independent evals passed 12 of 12 in both groups.](.github/assets/eval-comparison.svg)
+
+These single runs used no live web lookup. They do not establish accuracy
+on real returns. [Read the eval report, including the four misses and excluded checks](evals/2026-12-26.md).
 
 ## Limits
 

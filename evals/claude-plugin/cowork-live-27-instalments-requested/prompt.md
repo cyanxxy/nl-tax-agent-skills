@@ -2,7 +2,7 @@
 schema_version: "1.1"
 name: cowork-live-27-instalments-requested
 description: "The 1 March instalment date is only for assessments sent without a request."
-tags: [cowork, live-test, rules-2027, deadlines]
+tags: [cowork, live-test, rules-2027, deadlines, provisional-2027, tax-2027]
 runs: 1
 max_turns: 20
 timeout_seconds: 600
